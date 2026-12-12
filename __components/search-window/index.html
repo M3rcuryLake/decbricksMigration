@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contra Search Window — Cloned Component</title>
+    <link rel="stylesheet" href="./search-window.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #ffffff;
+        font-family: var(--csw-font-body);
+      }
+      .preview-stage {
+        position: relative;
+        min-height: 100vh;
+        padding-top: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preview-stage">
+      <section aria-label="Search" class="csw-root" data-phase="floating">
+        <div aria-hidden="true" class="csw-backdrop"></div>
+        <button
+          aria-description="Use the arrow keys to move. Press Home to center."
+          aria-label="Move search window"
+          class="csw-drag-handle"
+          type="button"
+        ></button>
+
+        <div class="csw-content">
+          <div class="csw-header">
+            <div
+              aria-hidden="true"
+              class="csw-glow"
+              style="
+                background-image: url('./assets/brandGlow.BNqsVr3i.webp');
+                background-position: 75% 25%;
+                background-size: auto 135%;
+              "
+            >
+              <div class="csw-glow-shade"></div>
+              <canvas class="csw-glow-canvas"></canvas>
+            </div>
+
+            <h1 class="csw-title">Get more creative.</h1>
+
+            <div class="csw-interactive">
+              <button
+                aria-controls="discover-feed-saved-tray"
+                aria-expanded="false"
+                aria-label="Saved, 0 items"
+                class="csw-saved-btn"
+                title="Saved inspiration"
+                type="button"
+              >
+                <span aria-hidden="true" class="csw-saved-stack">
+                  <span
+                    class="csw-saved-card"
+                    style="
+                      --stack-angle: -14deg;
+                      --stack-hover-angle: -24deg;
+                      left: 3px;
+                      top: 5px;
+                      z-index: 0;
+                    "
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="csw-saved-thumb"
+                      style="height: 28px; width: 28px"
+                    ></span>
+                  </span>
+                  <span
+                    class="csw-saved-card"
+                    style="
+                      --stack-angle: 3deg;
+                      --stack-hover-angle: 3deg;
+                      left: 17px;
+                      top: 2px;
+                      z-index: 1;
+                    "
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="csw-saved-thumb"
+                      style="height: 28px; width: 28px"
+                    ></span>
+                    <span class="csw-saved-heart">
+                      <svg
+                        fill="none"
+                        focusable="false"
+                        height="16"
+                        role="img"
+                        stroke-width="1"
+                        viewBox="0 0 24 24"
+                        width="16"
+                      >
+                        <g>
+                          <path
+                            fill-rule="evenodd"
+                            clip-rule="evenodd"
+                            d="M20.6801 2.4737C17.9899 0.860891 14.5463 1.28438 12.3277 3.50115L12 3.82861L11.6723 3.50115C9.45368 1.28438 6.01013 0.860891 3.31991 2.4737C1.26043 3.70838 0 5.93242 0 8.33275C0 11.5046 2.00459 14.4968 4.36297 16.9001C6.7446 19.3272 9.61922 21.2886 11.6366 22.4061L12 22.6074L12.3634 22.4061C14.3808 21.2886 17.2554 19.3272 19.637 16.9001C21.9954 14.4968 24 11.5046 24 8.33275C24 5.93242 22.7396 3.70838 20.6801 2.4737ZM13.388 4.56225C15.1198 2.8318 17.8084 2.501 19.9088 3.76022C21.5166 4.72408 22.5 6.4599 22.5 8.33275C22.5 10.898 20.8485 13.5239 18.5664 15.8495C16.4464 18.0099 13.8935 19.7975 12 20.8885C10.1065 19.7975 7.55358 18.0099 5.4336 15.8495C3.15146 13.5239 1.5 10.898 1.5 8.33275C1.5 6.4599 2.48344 4.72408 4.09119 3.76022C6.1916 2.501 8.88018 2.8318 10.612 4.56225L12 5.94906L13.388 4.56225Z"
+                            fill="currentColor"
+                          ></path>
+                        </g>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="csw-search-section">
+            <div class="csw-interactive">
+              <div class="csw-search-field" data-discover-feed-search-field="rest">
+                <form aria-hidden="false" aria-label="Search Discover" class="csw-search-form" role="search">
+                  <svg
+                    fill="none"
+                    focusable="false"
+                    height="18"
+                    role="img"
+                    stroke-width="1"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    class="csw-search-icon"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M13.2142 16.3399C11.833 17.3821 10.1137 18 8.25 18C3.69365 18 0 14.3063 0 9.75C0 5.19365 3.69365 1.5 8.25 1.5C12.8063 1.5 16.5 5.19365 16.5 9.75C16.5 11.5988 15.8918 13.3056 14.8647 14.6812C15.235 14.7852 15.5892 14.9624 15.9048 15.2125L22.4658 20.4122L21.5342 21.5878L14.9731 16.3881C14.4618 15.9829 13.7453 15.9643 13.2142 16.3399ZM1.5 9.75C1.5 6.02208 4.52208 3 8.25 3C11.9779 3 15 6.02208 15 9.75C15 11.9483 13.9491 13.9012 12.3223 15.1337C12.317 15.1375 12.3117 15.1413 12.3065 15.1452C11.1772 15.9956 9.77257 16.5 8.25 16.5C4.52208 16.5 1.5 13.4779 1.5 9.75Z"
+                      fill="currentColor"
+                    ></path>
+                  </svg>
+
+                  <div class="csw-input-wrap">
+                    <input
+                      aria-autocomplete="list"
+                      aria-expanded="false"
+                      aria-label="Get more creative"
+                      autocomplete="off"
+                      class="csw-input"
+                      enterkeyhint="search"
+                      placeholder="Ask a question or search projects &amp; people"
+                      role="combobox"
+                      type="text"
+                      value=""
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    tabindex="0"
+                    aria-label="Search"
+                    class="csw-submit-btn"
+                  >
+                    <svg
+                      fill="none"
+                      focusable="false"
+                      height="20"
+                      role="img"
+                      stroke-width="1"
+                      viewBox="0 0 24 24"
+                      width="20"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M11.4697 19.4697L18.1893 12.75H4V11.25H18.1893L11.4697 4.53033L12.5303 3.46967L21.0607 12L12.5303 20.5303L11.4697 19.4697Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div aria-hidden="true" aria-label="Keep this for later" class="csw-drop-region" inert role="region">
+          <div aria-hidden="true" class="csw-drop-stack-wrap" data-discover-drop-stack="" inert>
+            <div class="csw-drop-stack-scale">
+              <button
+                aria-controls="discover-feed-saved-tray"
+                aria-expanded="false"
+                aria-label="Saved, 0 items"
+                class="csw-saved-btn"
+                title="Saved inspiration"
+                type="button"
+                style="min-height: 44px; width: 120px"
+              >
+                <span aria-hidden="true" class="csw-saved-stack" style="height: 64px">
+                  <span
+                    class="csw-saved-card"
+                    style="
+                      --stack-angle: -14deg;
+                      --stack-hover-angle: -24deg;
+                      left: 20px;
+                      top: 6px;
+                      z-index: 0;
+                    "
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="csw-saved-thumb"
+                      style="height: 52px; width: 52px"
+                    ></span>
+                  </span>
+                  <span
+                    class="csw-saved-card"
+                    style="
+                      --stack-angle: 3deg;
+                      --stack-hover-angle: 3deg;
+                      left: 44px;
+                      top: 2px;
+                      z-index: 1;
+                    "
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="csw-saved-thumb"
+                      style="height: 52px; width: 52px"
+                    ></span>
+                    <span class="csw-saved-heart">
+                      <svg
+                        fill="none"
+                        focusable="false"
+                        height="20"
+                        role="img"
+                        stroke-width="1"
+                        viewBox="0 0 24 24"
+                        width="20"
+                      >
+                        <g>
+                          <path
+                            fill-rule="evenodd"
+                            clip-rule="evenodd"
+                            d="M20.6801 2.4737C17.9899 0.860891 14.5463 1.28438 12.3277 3.50115L12 3.82861L11.6723 3.50115C9.45368 1.28438 6.01013 0.860891 3.31991 2.4737C1.26043 3.70838 0 5.93242 0 8.33275C0 11.5046 2.00459 14.4968 4.36297 16.9001C6.7446 19.3272 9.61922 21.2886 11.6366 22.4061L12 22.6074L12.3634 22.4061C14.3808 21.2886 17.2554 19.3272 19.637 16.9001C21.9954 14.4968 24 11.5046 24 8.33275C24 5.93242 22.7396 3.70838 20.6801 2.4737ZM13.388 4.56225C15.1198 2.8318 17.8084 2.501 19.9088 3.76022C21.5166 4.72408 22.5 6.4599 22.5 8.33275C22.5 10.898 20.8485 13.5239 18.5664 15.8495C16.4464 18.0099 13.8935 19.7975 12 20.8885C10.1065 19.7975 7.55358 18.0099 5.4336 15.8495C3.15146 13.5239 1.5 10.898 1.5 8.33275C1.5 6.4599 2.48344 4.72408 4.09119 3.76022C6.1916 2.501 8.88018 2.8318 10.612 4.56225L12 5.94906L13.388 4.56225Z"
+                            fill="currentColor"
+                          ></path>
+                        </g>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <span>Keep this for later</span>
+        </div>
+      </section>
+    </div>
+
+    <script type="module">
+      import { initSearchWindow } from "./search-window.js";
+
+      const el = document.querySelector('section[aria-label="Search"]');
+      initSearchWindow(el, {
+        onSubmit: (q) => console.log("Search submitted:", q),
+        onSavedClick: () => console.log("Saved clicked"),
+      });
+    </script>
+  </body>
+</html>

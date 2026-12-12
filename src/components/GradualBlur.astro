@@ -1,0 +1,176 @@
+---
+import "../styles/gradual-blur.css";
+
+interface Props {
+  position?: "top" | "bottom" | "left" | "right";
+  target?: "parent" | "page";
+  height?: string | number;
+  width?: string | number;
+  strength?: number;
+  layers?: number;
+  curve?: "linear" | "bezier" | "ease-in" | "ease-out" | "ease-in-out";
+  exponential?: boolean;
+  opacity?: number;
+  saturation?: number;
+  tint?: string;
+  autoHide?: boolean;
+  container?: string;
+  hoverIntensity?: number;
+  duration?: number | string;
+  easing?: string;
+  zIndex?: number;
+  className?: string;
+  style?: Record<string, string | number>;
+}
+
+const {
+  position = "bottom",
+  target = "parent",
+  height = "6rem",
+  width,
+  strength = 2,
+  layers = 8,
+  curve = "linear",
+  exponential = true,
+  opacity = 1,
+  saturation = 1,
+  tint = "transparent",
+  autoHide = false,
+  container,
+  hoverIntensity = 1,
+  duration = 0.3,
+  easing = "ease-out",
+  zIndex = 1000,
+  className = "",
+  style = {},
+} = Astro.props;
+
+const CURVES: Record<string, (t: number) => number> = {
+  linear: (t) => t,
+  bezier: (t) => t * t * (3 - 2 * t),
+  "ease-in": (t) => t * t,
+  "ease-out": (t) => 1 - (1 - t) * (1 - t),
+  "ease-in-out": (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2),
+};
+
+const DIRECTIONS: Record<string, string> = {
+  top: "to top",
+  bottom: "to bottom",
+  left: "to left",
+  right: "to right",
+};
+
+const clamp01 = (v: number) => Math.min(Math.max(v, 0), 1);
+const toLength = (v: string | number) => (typeof v === "number" ? `${v}px` : v);
+const toTime = (v: string | number) => (typeof v === "number" ? `${v}s` : v);
+
+const edge = DIRECTIONS[position] ? position : "bottom";
+const vertical = edge === "top" || edge === "bottom";
+
+const count = Math.min(Math.max(Math.round(layers) || 1, 1), 16);
+const shape = CURVES[curve] || CURVES.linear;
+const maxBlur = Math.max(strength, 0) * 12;
+const level = (u: number) => {
+  const t = shape(clamp01(u));
+  return maxBlur * (exponential ? (Math.pow(2, 4 * t) - 1) / 15 : t);
+};
+const boost = Math.pow(Math.max(saturation, 0), 1 / count);
+const fade = `${toTime(duration)} ${easing}`;
+const direction = DIRECTIONS[edge];
+
+const stepStyles = [];
+for (let i = 0; i < count; i++) {
+  const from = level(i / count);
+  const to = level((i + 1) / count);
+  const radius = Math.sqrt(Math.max(to * to - from * from, 0));
+  const filter = [
+    `blur(calc(${radius.toFixed(3)}px * var(--gradual-blur-reveal, 1) * var(--gradual-blur-hover, 1)))`,
+    boost !== 1 ? `saturate(calc(1 + ${(boost - 1).toFixed(4)} * var(--gradual-blur-reveal, 1)))` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const mask = `linear-gradient(${direction}, transparent ${((i / count) * 100).toFixed(2)}%, #000 ${(((i + 1) / count) * 100).toFixed(2)}%)`;
+  stepStyles.push({
+    position: "absolute",
+    inset: 0,
+    borderRadius: "inherit",
+    backdropFilter: filter,
+    WebkitBackdropFilter: filter,
+    maskImage: mask,
+    WebkitMaskImage: mask,
+    opacity,
+    transition: `backdrop-filter ${fade}, -webkit-backdrop-filter ${fade}`,
+  });
+}
+
+const stops = Array.from({ length: 9 }, (_, k) => {
+  const u = k / 8;
+  const t = shape(u);
+  const alpha = t * t * t * (t * (t * 6 - 15) + 10);
+  return `rgba(0, 0, 0, ${alpha.toFixed(3)}) ${(u * 100).toFixed(1)}%`;
+}).join(", ");
+const tintMask = `linear-gradient(${direction}, ${stops})`;
+
+const washStyle =
+  tint && tint !== "transparent"
+    ? {
+        position: "absolute",
+        inset: 0,
+        borderRadius: "inherit",
+        background: tint,
+        maskImage: tintMask,
+        WebkitMaskImage: tintMask,
+        opacity: "calc(var(--gradual-blur-reveal, 1) * min(var(--gradual-blur-hover, 1), 1))",
+        transition: `opacity ${fade}`,
+      }
+    : null;
+
+const depth = toLength(vertical ? height : (width ?? height));
+const span = vertical && width != null ? toLength(width) : null;
+const rounded = target !== "page" && !span;
+const corner = (a: string, b: string) => (rounded && (edge === a || edge === b) ? "inherit" : undefined);
+
+const rootStyle = {
+  position: target === "page" ? "fixed" : "absolute",
+  zIndex,
+  borderTopLeftRadius: corner("top", "left"),
+  borderTopRightRadius: corner("top", "right"),
+  borderBottomLeftRadius: corner("bottom", "left"),
+  borderBottomRightRadius: corner("bottom", "right"),
+  top: edge === "bottom" ? undefined : 0,
+  bottom: edge === "top" ? undefined : 0,
+  left: edge === "right" ? undefined : 0,
+  right: edge === "left" ? undefined : 0,
+  height: vertical ? depth : undefined,
+  width: vertical ? (span ?? undefined) : depth,
+  marginInline: span ? "auto" : undefined,
+  ...style,
+};
+
+const optionsJson = JSON.stringify({
+  position: edge,
+  target,
+  autoHide,
+  container,
+  hoverIntensity,
+});
+---
+
+<div
+  class:list={["gradual-blur", className]}
+  style={rootStyle}
+  data-gradual-blur={optionsJson}
+  aria-hidden="true"
+>
+  {stepStyles.map((layer) => (
+    <div style={layer} />
+  ))}
+  {washStyle && <div style={washStyle} />}
+</div>
+
+<script>
+  import { initGradualBlur } from "../scripts/gradual-blur.js";
+  document.querySelectorAll("[data-gradual-blur]").forEach((el) => {
+    initGradualBlur(el);
+  });
+</script>

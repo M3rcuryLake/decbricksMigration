@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cal.com Hero — Cloned Component</title>
+    <link rel="stylesheet" href="./cal-hero.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <section
+      class="cal-hero-section"
+      data-align-exempt="true"
+      data-step="person"
+    >
+      <div class="cal-hero-pills">
+        <a class="cal-hero-pill" href="/ai">
+          <span class="cal-hero-pill-badge">NEW</span>
+          <span>#1 Agentic scheduling platform</span>
+        </a>
+      </div>
+
+      <h1
+        aria-label="Where people find the time to meet"
+        class="cal-hero-title"
+      >
+        Where
+        <span aria-hidden="true" class="cal-hero-inline-tile cal-hero-photo-tile">
+          <img
+            alt=""
+            class="cal-hero-photo"
+            data-active="true"
+            src="./assets/halloween-house-party.webp"
+            style="object-position: 82% 40%"
+          />
+          <img
+            alt=""
+            class="cal-hero-photo"
+            data-active="false"
+            src="./assets/kitchen-dance.webp"
+            style="object-position: 60% 30%"
+          />
+          <img
+            alt=""
+            class="cal-hero-photo"
+            data-active="false"
+            src="./assets/brownstone-block-party.webp"
+            style="object-position: 86% 42%"
+          />
+        </span>
+        people
+        <span aria-hidden="true" class="cal-hero-inline-tile cal-hero-booking-tile">
+          <span class="cal-hero-booking-card">
+            <span class="cal-hero-booking-meta">
+              <span class="cal-hero-booking-name">Intro call</span>
+              <span class="cal-hero-booking-dur">30m</span>
+            </span>
+            <span class="cal-hero-booking-slot" data-picked="false">
+              <span class="cal-hero-slot-state cal-hero-slot-open" data-visible="true">
+                <i class="cal-hero-dot"></i>
+                <span data-slot-time="open">7:30 PM</span>
+              </span>
+              <span class="cal-hero-slot-state cal-hero-slot-picked" data-visible="false">
+                <i class="cal-hero-dot"></i>
+                <span data-slot-time="picked">7:30 PM</span>
+              </span>
+              <span class="cal-hero-slot-state cal-hero-slot-booked" data-visible="false">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 10 10">
+                  <path
+                    d="m2 5.3 2 2 4-4.6"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                  ></path>
+                </svg>
+                Booked
+              </span>
+            </span>
+          </span>
+        </span>
+        find
+        <span aria-hidden="true" class="cal-hero-inline-tile cal-hero-clock-tile">
+          <span class="cal-hero-clock-wrap">
+            <span class="cal-hero-clock-face">
+              <svg aria-hidden="true" class="cal-hero-clock-svg" viewBox="-50 -50 100 100">
+                <g class="cal-hero-clock-ticks">
+                  <line class="cal-hero-clock-tick cal-hero-clock-tick-major" transform="rotate(0)" x1="0" x2="0" y1="-44" y2="-35"></line>
+                  <line class="cal-hero-clock-tick" transform="rotate(30)" x1="0" x2="0" y1="-44" y2="-40"></line>
+                  <line class="cal-hero-clock-tick" transform="rotate(60)" x1="0" x2="0" y1="-44" y2="-40"></line>
+                  <line class="cal-hero-clock-tick cal-hero-clock-tick-major" transform="rotate(90)" x1="0" x2="0" y1="-44" y2="-35"></line>
+                  <line class="cal-hero-clock-tick" transform="rotate(120)" x1="0" x2="0" y1="-44" y2="-40"></line>
+                  <line class="cal-hero-clock-tick" transform="rotate(150)" x1="0" x2="0" y1="-44" y2="-40"></line>
+                  <line class="cal-hero-clock-tick cal-hero-clock-tick-major" transform="rotate(180)" x1="0" x2="0" y1="-44" y2="-35"></line>
+                  <line class="cal-hero-clock-tick" transform="rotate(210)" x1="0" x2="0" y1="-44" y2="-40"></line>
+                  <line class="cal-hero-clock-tick" transform="rotate(240)" x1="0" x2="0" y1="-44" y2="-40"></line>
+                  <line class="cal-hero-clock-tick cal-hero-clock-tick-major" transform="rotate(270)" x1="0" x2="0" y1="-44" y2="-35"></line>
+                  <line class="cal-hero-clock-tick" transform="rotate(300)" x1="0" x2="0" y1="-44" y2="-40"></line>
+                  <line class="cal-hero-clock-tick" transform="rotate(330)" x1="0" x2="0" y1="-44" y2="-40"></line>
+                </g>
+                <line class="cal-hero-clock-hand cal-hero-clock-hour" x1="0" x2="0" y1="5" y2="-24"></line>
+                <line class="cal-hero-clock-hand cal-hero-clock-minute" x1="0" x2="0" y1="7" y2="-37"></line>
+                <line class="cal-hero-clock-hand cal-hero-clock-second" x1="0" x2="0" y1="10" y2="-40"></line>
+                <circle class="cal-hero-clock-center" r="3.6"></circle>
+              </svg>
+            </span>
+            <span class="cal-hero-clock-tz">CAL</span>
+          </span>
+        </span>
+        the time to meet
+      </h1>
+
+      <p class="cal-hero-lead">Making time for millions of people every month.</p>
+
+      <div class="cal-hero-signup">
+        <div class="cal-hero-btn-row">
+          <a
+            class="cal-hero-btn cal-hero-btn-primary"
+            data-tracking-id="button-signup-google-(hero)"
+            href="https://app.cal.com/auth/sso/google"
+          >
+            <img alt="" aria-hidden="true" src="./assets/google-icon.svg" />
+            Sign up with Google
+          </a>
+          <a
+            class="cal-hero-btn cal-hero-btn-outline"
+            data-tracking-id="button-signup-microsoft-(hero)"
+            href="https://app.cal.com/auth/sso/microsoft"
+          >
+            <img alt="" aria-hidden="true" src="./assets/microsoft-logo.svg" />
+            Sign up with Microsoft
+          </a>
+        </div>
+
+        <p class="cal-hero-meta-line">
+          <a
+            class="cal-hero-meta-link"
+            data-tracking-id="button-signup-email-(hero)"
+            href="https://app.cal.com/signup"
+          >Sign up with email.</a>
+          No credit card required. For Agents:
+          <span class="cal-hero-agent-entry" data-agent-entry="true">
+            <span class="cal-hero-agent-pill" data-agent-pill="true">
+              <span>
+                Read
+                <a
+                  class="cal-hero-meta-link"
+                  href="https://cal.com/auth.md"
+                  rel="noopener"
+                  target="_blank"
+                >cal.com/auth.md</a>
+              </span>
+              <button
+                aria-label="Copy instruction"
+                class="cal-hero-copy-btn"
+                title="Copy instruction"
+                type="button"
+              >
+                <svg data-copy-icon aria-hidden="true" fill="none" viewBox="0 0 16 16">
+                  <path
+                    d="M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2m-7-5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                  ></path>
+                </svg>
+                <svg data-check-icon aria-hidden="true" fill="none" viewBox="0 0 16 16" style="display: none">
+                  <path
+                    d="m3.5 8.5 3 3 6-7"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                  ></path>
+                </svg>
+              </button>
+            </span>
+          </span>
+        </p>
+
+        <ul class="cal-hero-agents-list" data-agent-links="true">
+          <li>
+            <a aria-label="Continue with Claude" class="cal-hero-agent-link" href="https://claude.ai" rel="noopener" target="_blank">
+              <img alt="Claude" src="./assets/claude.svg" />
+            </a>
+          </li>
+          <li>
+            <a aria-label="Continue with ChatGPT" class="cal-hero-agent-link" href="https://chatgpt.com" rel="noopener" target="_blank">
+              <img alt="ChatGPT" src="./assets/openai.svg" />
+            </a>
+          </li>
+          <li>
+            <a aria-label="Continue with Grok" class="cal-hero-agent-link" href="https://grok.com" rel="noopener" target="_blank">
+              <img alt="Grok" src="./assets/grok.svg" />
+            </a>
+          </li>
+          <li>
+            <a aria-label="Continue with Perplexity" class="cal-hero-agent-link" href="https://perplexity.ai" rel="noopener" target="_blank">
+              <img alt="Perplexity" src="./assets/perplexity.svg" />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <script type="module">
+      import { initCalHero } from "./cal-hero.js";
+
+      const hero = document.querySelector('section[data-step]');
+      initCalHero(hero);
+    </script>
+  </body>
+</html>

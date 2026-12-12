@@ -1,0 +1,234 @@
+---
+import "../styles/reflective-card.css";
+import "../styles/service-cards.css";
+import "../styles/depth-carousel.css";
+
+const CARDS = [
+  {
+    num: "01",
+    tag: "Demand",
+    status: "Live",
+    statusColor: "#38bdf8",
+    tint: "#60a5fa",
+    shineAngle: 0.52,
+    shineOffset: -0.14,
+    shine: 0.92,
+    rough: 0.22,
+    title: "For Developers",
+    subtitle: "Tired of endless threads?",
+    items: [
+      "Stack Overflow not really helping?",
+      "Digging through Discord & Reddit for the right person?",
+      "Willing to pay, but can't find who you need?",
+      "Post your problem, match live, and solve it together.",
+    ],
+    metaLabel: "Session",
+    metaValue: "Live Pair",
+    tileIcon: "code",
+  },
+  {
+    num: "02",
+    tag: "Supply",
+    status: "Open",
+    statusColor: "#f59e0b",
+    tint: "#fbbf24",
+    shineAngle: -0.68,
+    shineOffset: 0.12,
+    shine: 0.86,
+    rough: 0.34,
+    title: "For Contributors",
+    subtitle: "Turn expertise into income.",
+    items: [
+      "Searching endlessly for projects worth your time?",
+      "Doing free OSS work when you'd rather get paid?",
+      "Wanting to help, but missing the right problem?",
+      "Discover matched tasks, earn fast, build real ties.",
+    ],
+    metaLabel: "Payout",
+    metaValue: "Direct Split",
+    tileIcon: "terminal",
+  },
+  {
+    num: "03",
+    tag: "Scope",
+    status: "Auto",
+    statusColor: "#c084fc",
+    tint: "#a78bfa",
+    shineAngle: 1.25,
+    shineOffset: -0.02,
+    shine: 1.08,
+    rough: 0.18,
+    title: "Smart Problem Posting",
+    subtitle: "Scoped in seconds.",
+    items: [
+      "Add title, description & repository link",
+      "AI auto-tags difficulty — Easy, Medium, Hard",
+      "Choose your incentive type up front",
+      "Track status: open, in progress, resolved",
+    ],
+    metaLabel: "Triage",
+    metaValue: "Repo + AI",
+    tileIcon: "layers",
+  },
+  {
+    num: "04",
+    tag: "Sync",
+    status: "Ready",
+    statusColor: "#22c55e",
+    tint: "#34d399",
+    shineAngle: 0.22,
+    shineOffset: 0.18,
+    shine: 0.82,
+    rough: 0.36,
+    title: "Match & Collaborate",
+    subtitle: "Vetted before you ship.",
+    items: [
+      "Contributors request to help directly",
+      "Inspect profile, stack & verified history first",
+      "Accept only the request you trust",
+      "Chat live, agree terms, or hop on a voice call",
+    ],
+    metaLabel: "Channel",
+    metaValue: "Chat & Voice",
+    tileIcon: "git",
+  },
+  {
+    num: "05",
+    tag: "Trust",
+    status: "Verified",
+    statusColor: "#f43f5e",
+    tint: "#fb7185",
+    shineAngle: -1.18,
+    shineOffset: -0.22,
+    shine: 0.94,
+    rough: 0.26,
+    title: "Feedback & Reputation",
+    subtitle: "Proof that compounds.",
+    items: [
+      "Mark the problem resolved cleanly",
+      "Both sides exchange structured feedback",
+      "Verified ratings reflect on your profile",
+      "Build lasting trust for future matches",
+    ],
+    metaLabel: "Ledger",
+    metaValue: "Two-Way",
+    tileIcon: "shield",
+  },
+];
+---
+
+<div class="service-cards-wrapper" data-service-cards>
+  <div class="title-container">
+    <h2 class="main-title" data-text-reveal>
+      call on dev helpers when you <span class="italic-text">need:</span>
+    </h2>
+    <svg xmlns="http://www.w3.org/2000/svg" width="160" viewBox="0 0 159 17" fill="none" class="title-underline-svg" aria-hidden="true">
+      <path d="M1 12.1515C53.0771 5.7187 105.529 2.30552 158 1.93652" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M30.2672 15.9461C64.1899 12.8158 98.2663 11.3583 132.33 11.5735" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+
+  <div class="cards-wrapper" id="cards-wrapper">
+    {
+      CARDS.map((card) => (
+        <article
+          class="card reflective-card"
+          tabindex="0"
+          data-rc-tint={card.tint}
+          data-rc-angle={String(card.shineAngle)}
+          data-rc-offset={String(card.shineOffset)}
+          data-rc-shine={String(card.shine)}
+          data-rc-rough={String(card.rough)}
+          style={`--rc-status: ${card.statusColor};`}
+          aria-label={`${card.title} — ${card.subtitle}`}
+        >
+          <div class="reflective-card__body">
+            <canvas class="reflective-card__canvas" aria-hidden="true"></canvas>
+            <div class="reflective-card__content">
+              <div class="reflective-card__header">
+                <span class="reflective-card__badge">
+                  <span>{card.num}</span>
+                  <span aria-hidden="true">/</span>
+                  <span>{card.tag}</span>
+                </span>
+                <span class="reflective-card__status">
+                  <span class="reflective-card__dot" aria-hidden="true"></span>
+                  <span>{card.status}</span>
+                </span>
+              </div>
+
+              <div class="reflective-card__identity">
+                <h3 class="reflective-card__name">{card.title}</h3>
+                <p class="reflective-card__role">{card.subtitle}</p>
+              </div>
+
+              <hr class="reflective-card__rule" aria-hidden="true" />
+
+              <ul class="reflective-card__list">
+                {card.items.map((item) => (
+                  <li>
+                    <span class="reflective-card__pip" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="reflective-card__footer">
+                <div class="reflective-card__id">
+                  <span class="reflective-card__label">{card.metaLabel}</span>
+                  <span class="reflective-card__value">{card.metaValue}</span>
+                </div>
+                <span class="reflective-card__tile" aria-hidden="true">
+                  {card.tileIcon === "code" && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m18 16 4-4-4-4" />
+                      <path d="m6 8-4 4 4 4" />
+                      <path d="m14.5 4-5 16" />
+                    </svg>
+                  )}
+                  {card.tileIcon === "terminal" && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="4 17 10 11 4 5" />
+                      <line x1="12" x2="20" y1="19" y2="19" />
+                    </svg>
+                  )}
+                  {card.tileIcon === "layers" && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                      <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                      <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                    </svg>
+                  )}
+                  {card.tileIcon === "git" && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="18" cy="18" r="3" />
+                      <circle cx="6" cy="6" r="3" />
+                      <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+                      <line x1="6" x2="6" y1="9" y2="21" />
+                    </svg>
+                  )}
+                  {card.tileIcon === "shield" && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+            </div>
+            <span class="reflective-card__rim" aria-hidden="true"></span>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="service-cards-carousel" data-service-carousel></div>
+</div>
+
+<script>
+  import { initServiceCards } from "../scripts/service-cards.js";
+  document.querySelectorAll("[data-service-cards]").forEach((el) => {
+    initServiceCards(el);
+  });
+</script>

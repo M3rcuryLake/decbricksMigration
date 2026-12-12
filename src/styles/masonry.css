@@ -1,0 +1,71 @@
+/* React Bits Masonry adapted for variable-height review cards */
+
+.masonry {
+  position: relative;
+  width: 100%;
+}
+
+.masonry__item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.masonry__item[data-dragging] {
+  z-index: 10;
+}
+
+.masonry__item[data-hidden="true"] {
+  display: none !important;
+}
+
+.masonry__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  transform: perspective(900px) rotateX(var(--masonry-tilt-x, 0deg)) rotateY(var(--masonry-tilt-y, 0deg))
+    translateY(var(--masonry-lift, 0px)) scale(var(--masonry-scale, 1));
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s ease;
+}
+
+.masonry[data-hover="lift"] .masonry__item:hover .masonry__card {
+  --masonry-lift: -5px;
+  --masonry-scale: 1.015;
+  box-shadow: 0 22px 40px -22px rgba(0, 0, 0, 0.55);
+}
+
+.masonry[data-hover="tilt"] .masonry__item:hover .masonry__card {
+  --masonry-lift: -3px;
+  --masonry-scale: 1.02;
+  box-shadow: 0 26px 44px -24px rgba(0, 0, 0, 0.6);
+}
+
+.masonry__item[data-dragging] .masonry__card {
+  --masonry-scale: 1.04;
+  box-shadow: 0 34px 60px -26px rgba(0, 0, 0, 0.65);
+  cursor: grabbing;
+}
+
+.masonry__item[data-dimmed] .masonry__card {
+  opacity: 0.42;
+}
+
+@media (hover: none) {
+  .masonry__card {
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masonry__card {
+    transform: none !important;
+    transition: none !important;
+  }
+}

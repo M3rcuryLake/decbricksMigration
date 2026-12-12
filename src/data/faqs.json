@@ -1,0 +1,47 @@
+[
+  {
+    "category": "General Questions",
+    "items": [
+      {
+        "question": "What exactly is PX PUSH?",
+        "answer": "A retained creative department. You subscribe, submit requests, and receive ongoing design support across brand, product, web, motion, and marketing. Think of it as having a senior design team embedded in your business without the overhead of hiring and managing one internally."
+      },
+      {
+        "question": "Who is PX PUSH for?",
+        "answer": "Startups that need to move fast. Established brands that need consistent output. Agencies that are at capacity. Marketing teams that have outgrown their current setup. If you regularly need high-quality design work and want a simpler way to get it done, PX PUSH is built for you."
+      },
+      {
+        "question": "What's the delivery process like?",
+        "answer": "We start with a brief onboarding call to understand your goals, brand standards, and working preferences. From there, requests move through a shared Notion workspace where priorities remain visible at all times. Most deliverables are completed within 72 hours and announced through direct messages. When additional context is helpful, we include Loom walkthroughs to explain decisions and next steps."
+      },
+      {
+        "question": "How fast will I get my designs?",
+        "answer": "Most requests are completed within 72 hours. Larger initiatives such as websites, product experiences, presentations, or brand systems are broken into smaller deliverables and completed in stages. Progress remains visible throughout, and you'll always know what's being worked on next."
+      },
+      {
+        "question": "Is there a limit on design requests?",
+        "answer": "No. Add as many requests as you'd like to your queue. We work through them in priority order—one active task at a time on Standard and two active tasks at a time on Pro."
+      },
+      {
+        "question": "How do you handle larger projects?",
+        "answer": "Large projects are broken into smaller deliverables and organized within the shared workspace. Each task moves through the queue according to agreed priorities and follows the same delivery rhythm as any other request. This creates faster feedback loops, greater visibility, and steady momentum throughout the project."
+      },
+      {
+        "question": "Why not just hire a full-time designer?",
+        "answer": "Hiring a senior designer comes with salary, benefits, onboarding, management overhead, and capacity limitations. PX PUSH gives you access to a broader range of design skills and a dedicated team without the commitment of building an internal department."
+      },
+      {
+        "question": "How do I share feedback?",
+        "answer": "Feedback can be shared directly through Figma comments, the shared Notion workspace, or your dedicated team group messages. We recommend leaving comments directly on designs via Figma whenever possible, as it provides the clearest context and speeds up revisions."
+      },
+      {
+        "question": "What if I'm not satisfied with the work?",
+        "answer": "Revisions are unlimited while your subscription is active. We work collaboratively and iterate until the deliverable aligns with the agreed brief. Each revision request is treated like a new design task in the queue. Clear feedback helps us move quickly and ensures the final result meets your expectations."
+      },
+      {
+        "question": "Who are the designers?",
+        "answer": "PX PUSH is staffed by experienced designers working across branding, web, product, motion, and marketing design. Depending on the request, you'll benefit from the collective expertise of the department rather than relying on a single specialist."
+      }
+    ]
+  }
+]

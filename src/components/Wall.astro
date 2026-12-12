@@ -1,0 +1,245 @@
+---
+import "../styles/wall.css";
+import "../styles/masonry.css";
+
+interface Testimonial {
+    id: string;
+    quote: string;
+    author: string;
+    sourceLabel: string;
+    href: string;
+    avatar: string;
+    itemClass?: string;
+}
+
+const REVIEWS: Testimonial[] = [
+    {
+        id: "mickey",
+        quote: "Thrilled with this scheduling app—it's a game-changer. The intuitive interface and advanced features streamline my time management. The standout, however, is the incredible support team—swift, expert responses to every query. A perfect combo for seamless scheduling and top-notch customer service. P.s. Way better than Calendly",
+        author: "Mickey",
+        sourceLabel: "on Trustpilot",
+        href: "https://www.trustpilot.com/reviews/65b1014c89c01f5de174f12b",
+        avatar: "/assets/wall/854ab96c-3d72-4427-a21d-423b1332b590.svg",
+    },
+    {
+        id: "kent",
+        quote: "I just migrated from calendly to cal.com I'm liking it so far. I wasn't particularly displeased with calendly. It's fine. But I like that cal is OSS and my sub to calendly was coming up for renewal so I thought I'd check it out. Looks good.",
+        author: "Kent C. Dodds 🌌",
+        sourceLabel: "@kentcdodds on X",
+        href: "https://x.com/kentcdodds/status/1749916873201008863",
+        avatar: "/assets/wall/e1631b19-fec8-4792-8f27-cf846ac6f9fb.jpg",
+    },
+    {
+        id: "anuvesh",
+        quote: "2 days of using @calcom is enough to never look back at calendly",
+        author: "Anuvesh Singh",
+        sourceLabel: "@singh_anuvesh on X",
+        href: "https://x.com/singh_anuvesh/status/1747985983742922834",
+        avatar: "/assets/wall/d66db8ba-919d-4b07-a71f-20cb4b0d0839.jpg",
+    },
+    {
+        id: "david",
+        quote: "Without a doubt the best calendar/scheduling application I have ever used. It has all of the advanced features I need while also being insanely intuitive and straightforward for both end-users and booking recipients. Love it!!",
+        author: "davidvkimball",
+        sourceLabel: "on Trustpilot",
+        href: "https://www.trustpilot.com/reviews/65a6f085d749fb09a556c835",
+        avatar: "/assets/wall/f092230d-08b0-4d0d-aa58-ae2cfd37e43e.png",
+    },
+    {
+        id: "ant",
+        quote: "(finally) made the move to @calcom after I couldn't find how to edit events in the calendly dashboard and I must say - dash is 10/10 Bravo @peer_rich and team (I should have moved over years ago!) OSS fam",
+        author: "Ant Wilson",
+        sourceLabel: "@AntWilson on X",
+        href: "https://x.com/AntWilson/status/1742562512103506350",
+        avatar: "/assets/wall/677a8e3d-efc9-4f85-a046-dddfea63dccd.png",
+    },
+    {
+        id: "denis",
+        quote: "One of the best tools for scheduling and my favorite after so many other options tried.",
+        author: "Denis",
+        sourceLabel: "on Product Hunt",
+        href: "https://www.producthunt.com/posts/cal-com",
+        avatar: "/assets/wall/4ee028df-ab06-44cf-a812-658f80734ab6.jpg",
+    },
+    {
+        id: "flo",
+        quote: "more elegant than Calendly, more open than Savvycal, cal.com works and it feels just right.",
+        author: "flo merian",
+        sourceLabel: "on Product Hunt",
+        href: "https://www.producthunt.com/posts/cal-com",
+        avatar: "/assets/wall/10fa236a-bf8f-4461-8f3c-7de538396d59.jpg",
+        itemClass: "max-tablet:hidden",
+    },
+    {
+        id: "ahmed",
+        quote: "This platform's open-source nature and flexible licensing are a developer's dream. Self-hosting and white-labeling empower personalization and seamless integration.",
+        author: "Ahmed Elnaggar",
+        sourceLabel: "on Product Hunt",
+        href: "https://www.producthunt.com/posts/cal-com",
+        avatar: "/assets/wall/c35ae6eb-18e0-423a-acfd-bbbd34b82fd7.jpg",
+        itemClass: "max-tablet:hidden",
+    },
+    {
+        id: "rotimi",
+        quote: "for the love of me, why do people still use Calendly? Just today I have seen products reference Calendly while they know of @calcom It's a no brainer for me to use , their brand is amazing, cool team + they even have more compelling features 🤷",
+        author: "Rotimi Best",
+        sourceLabel: "@rotimi_best on X",
+        href: "https://x.com/rotimi_best/status/1719443453665280325",
+        avatar: "/assets/wall/af88a803-f363-44bd-b771-31ffe5c4b495.jpg",
+        itemClass: "max-tablet:hidden",
+    },
+    {
+        id: "ben",
+        quote: "Amazing. I've been sharing it with everyone I know. It's helped me create more events spontaneously, because of how smooth it is compared to Calendly and Harmonizely.",
+        author: "Ben",
+        sourceLabel: "on Product Hunt",
+        href: "https://www.producthunt.com/posts/cal-com",
+        avatar: "/assets/wall/05fc58ea-9fd1-45fd-81b6-f67da057b195.jpg",
+        itemClass: "max-tablet:hidden",
+    },
+    {
+        id: "pankaj",
+        quote: "Very easy to set up and start. Connected with my Google calendar without any problem. Connecting with Microsoft gives me an error. But other than that the user interface is very good.",
+        author: "Pankaj Dixit",
+        sourceLabel: "on Product Hunt",
+        href: "https://www.producthunt.com/posts/cal-com",
+        avatar: "/assets/wall/5009cbd6-b417-429e-b619-880125269b5b.jpg",
+        itemClass: "max-tablet:hidden",
+    },
+    {
+        id: "aria",
+        quote: "Just gave it a go and it's definitely the easiest meeting I've ever scheduled! No context switching, no distractions, and works even better on mobile too.",
+        author: "Aria Minaei",
+        sourceLabel: "on Product Hunt",
+        href: "https://www.producthunt.com/posts/cal-com",
+        avatar: "/assets/wall/0d4630d5-d78d-42dc-98dc-a20632255fb7.jpg",
+        itemClass: "max-tablet:hidden",
+    },
+];
+---
+
+<section
+    aria-label="Wall of love"
+    class="page-measure section-y group/section"
+    data-wall-of-love
+>
+    <div class="topOverlay topOverlay__section" aria-hidden="true"></div>
+    <div class="wall-inner">
+        <header class="grid max-w-[760px] justify-items-start gap-6">
+            <h2 data-text-reveal class="m-0 text-hp-ink font-display text-balance text-[56px] leading-[1.05] max-desktop:text-[44px] max-tablet:text-[34px] max-tablet:hyphens-auto max-tablet:[hyphenate-limit-chars:14_6_6] max-tablet:[overflow-wrap:anywhere]">
+                <span class="block">See why our users love Cal.com.</span>
+            </h2>
+            <p
+                class="font-hp-display geom-50 m-0 max-w-[640px] text-2xl leading-[1.35] font-medium text-pretty text-hp-quiet max-tablet:text-[19px] max-tablet:text-hp-muted translate-y-6 opacity-0 transition-[opacity,transform] duration-600 ease-hp motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none"
+                data-reveal
+                style="--i:1"
+            >
+                Read the impact we've had from those who matter most: our
+                customers.
+            </p>
+        </header>
+
+        <div class="mt-12 max-tablet:mt-10">
+            <div class="masonry text-left" data-masonry data-hover="tilt">
+                {REVIEWS.map((item) => (
+                    <div
+                        class={`masonry__item ${item.itemClass || ""}`}
+                        data-masonry-item
+                    >
+                        <div class="masonry__card">
+                            <figure class="m-0 rounded-[20px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--color-hp-hairline)]">
+                                <blockquote class="m-0 text-pretty text-[17px] text-foreground leading-[1.45]">
+                                    {item.quote}
+                                </blockquote>
+                                <figcaption class="mt-5 flex items-center gap-3">
+                                    <img
+                                        alt=""
+                                        loading="lazy"
+                                        width="36"
+                                        height="36"
+                                        decoding="async"
+                                        class="size-9 shrink-0 rounded-full bg-muted object-cover"
+                                        style="color:transparent"
+                                        src={item.avatar}
+                                    />
+                                    <span class="grid min-w-0 gap-0.5 text-[14px] leading-[1.3]">
+                                        <span class="truncate font-medium text-foreground">
+                                            {item.author}
+                                        </span>
+                                        <a
+                                            class="truncate text-[13px] text-muted-foreground no-underline transition-colors duration-100 ease-out hover:text-foreground"
+                                            href={item.href}
+                                            rel="noopener nofollow"
+                                            target="_blank"
+                                        >
+                                            {item.sourceLabel}
+                                        </a>
+                                    </span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            <div class="wall-show-more-wrap mt-8 justify-center">
+                <button
+                    type="button"
+                    class="relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap border outline-none border-input bg-popover text-foreground shadow-xs/5 hover:bg-accent/50 dark:bg-input/32 dark:hover:bg-input/64 rounded-[12px] pt-px font-medium transition-[background-color,box-shadow] duration-150 ease-out active:duration-100 h-9 gap-1.5 px-3.5 text-sm leading-[21px]"
+                    data-slot="button"
+                    data-wall-toggle
+                    aria-expanded="false"
+                >
+                    Show more
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { initMasonry } from "../scripts/masonry.js";
+
+    const wallSections = document.querySelectorAll("[data-wall-of-love]");
+
+    wallSections.forEach((section) => {
+        const masonryEl = section.querySelector("[data-masonry]");
+        const masonry = masonryEl
+            ? initMasonry(masonryEl, {
+                  gap: 16,
+                  duration: 0.62,
+                  stagger: 0.045,
+                  bounce: 0.16,
+                  blurToFocus: true,
+                  hoverEffect: "tilt",
+                  draggable: true,
+              })
+            : null;
+
+        const toggleBtn = section.querySelector("[data-wall-toggle]");
+        toggleBtn?.addEventListener("click", () => {
+            const next = section.dataset.expanded !== "true";
+            section.dataset.expanded = next ? "true" : "false";
+            toggleBtn.setAttribute("aria-expanded", next ? "true" : "false");
+            toggleBtn.textContent = next ? "Show less" : "Show more";
+            masonry?.relayout();
+        });
+
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(
+                (entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting) {
+                            section.dataset.in = "true";
+                            io.disconnect();
+                        }
+                    }
+                },
+                { threshold: 0.08 },
+            );
+            io.observe(section);
+        } else {
+            section.dataset.in = "true";
+        }
+    });
+</script>

@@ -1,0 +1,296 @@
+.search-root,
+.search-root *,
+.search-root *::before,
+.search-root *::after {
+  box-sizing: border-box;
+}
+
+.search-root {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  pointer-events: auto;
+  z-index: 2;
+  transition: max-width 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.search-field {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #131316, #19191d);
+  border: 0;
+  box-shadow:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.78),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.035),
+    0 6px 18px rgba(0, 0, 0, 0.45);
+  cursor: text;
+  overflow: hidden;
+  transition:
+    height 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s ease-out,
+    background 0.18s ease-out;
+}
+
+.search-root.is-chat-active .search-field {
+  height: 256px;
+}
+
+.search-field:hover {
+  box-shadow:
+    inset 5px 5px 11px rgba(0, 0, 0, 0.82),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.045),
+    0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.search-field:focus-within {
+  background: linear-gradient(145deg, #111114, #17171b);
+  box-shadow:
+    inset 5px 5px 12px rgba(0, 0, 0, 0.86),
+    inset -3px -3px 9px rgba(255, 255, 255, 0.055);
+}
+
+.search-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 14px 12px 14px 18px;
+  border: 0;
+  outline: none;
+}
+
+.search-answer-pane {
+  flex: 0 0 0px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.28s ease-out;
+}
+
+.search-root.is-chat-active .search-answer-pane {
+  flex: 1 1 0;
+  max-height: 100%;
+  min-height: 0;
+  opacity: 1;
+  padding-bottom: 10px;
+  pointer-events: auto;
+  transition: opacity 0.36s ease-out 0.12s;
+}
+
+.search-answer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.search-answer-query {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a1a1aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-reset-btn {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: #a1a1aa;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.search-reset-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #f4f4f5;
+}
+
+.search-answer-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  color: #e4e4e7;
+  white-space: pre-wrap;
+  padding-right: 4px;
+}
+
+.search-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.search-root.is-chat-active .search-input-row {
+  flex: 0 0 auto;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.search-icon {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 2px;
+  color: #71717a;
+  transition: color 0.15s ease-out;
+}
+
+.search-root.is-chat-active .search-icon {
+  align-self: center;
+  margin-top: 0;
+}
+
+.search-field:focus-within .search-icon {
+  color: #a1a1aa;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.search-input {
+  display: block;
+  width: 100%;
+  min-height: 66px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  resize: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+  color: #e4e4e7;
+}
+
+.search-root.is-chat-active .search-input {
+  min-height: 22px;
+  height: 22px;
+}
+
+.search-input::placeholder {
+  color: #71717a;
+  opacity: 1;
+}
+
+.search-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(145deg, #242429, #19191d);
+  color: #d4d4d8;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    3px 3px 7px rgba(0, 0, 0, 0.72),
+    -2px -2px 5px rgba(255, 255, 255, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: background 0.15s ease-out, color 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.search-root.is-chat-active .search-submit-btn {
+  align-self: center;
+}
+
+.search-submit-btn svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.search-submit-btn:hover {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: linear-gradient(145deg, #2a2a30, #1e1e23);
+  color: #fafafa;
+}
+
+.search-submit-btn:active {
+  background: #17171a;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.8),
+    inset -1px -1px 4px rgba(255, 255, 255, 0.04);
+}
+
+.search-submit-btn:focus-visible {
+  outline: 2px solid #52525b;
+  outline-offset: 2px;
+}
+
+@media (max-width: 809px) {
+  .search-field {
+    height: 92px;
+    border-radius: 14px;
+  }
+
+  .search-root.is-chat-active .search-field {
+    height: var(--search-mobile-target-h, clamp(300px, 46dvh, 440px));
+  }
+
+  .search-form {
+    padding: 12px 10px 12px 14px;
+  }
+
+  .search-input-row {
+    gap: 10px;
+  }
+
+  .search-input {
+    min-height: 60px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .search-root.is-chat-active .search-input {
+    min-height: 20px;
+    height: 20px;
+  }
+
+  .search-submit-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-root,
+  .search-field,
+  .search-answer-pane,
+  .search-icon,
+  .search-submit-btn,
+  .search-reset-btn {
+    transition: none;
+  }
+}

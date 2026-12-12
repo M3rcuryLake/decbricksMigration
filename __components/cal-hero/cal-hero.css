@@ -1,0 +1,572 @@
+@font-face {
+  font-family: "calSans";
+  src: url("./assets/calSans.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: "calSans Fallback";
+  src: local("Arial");
+  ascent-override: 83.88%;
+  descent-override: 22.83%;
+  line-gap-override: 0%;
+  size-adjust: 107.3%;
+}
+
+:root {
+  --cal-hero-font-display: "calSans", "calSans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --cal-hero-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --cal-hero-ink: #242424;
+  --cal-hero-on-ink: #ffffff;
+  --cal-hero-muted: #676b75;
+  --cal-hero-body: #374151;
+  --cal-hero-surface: #ffffff;
+  --cal-hero-raised: #ffffff;
+  --cal-hero-plate: #f3f4f6;
+  --cal-hero-field: #f5f6f8;
+  --cal-hero-line: rgba(36, 36, 36, 0.12);
+  --cal-hero-border: #e5e7eb;
+  --cal-hero-accent: #e1652c;
+  --cal-hero-slot-selected: #242424;
+  --cal-hero-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --cal-hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --cal-hero-ink: #f2f2f2;
+  --cal-hero-on-ink: #171717;
+  --cal-hero-muted: #a3a3a3;
+  --cal-hero-body: #d4d5d8;
+  --cal-hero-surface: #0f0f0f;
+  --cal-hero-raised: #202020;
+  --cal-hero-plate: #1c1c1c;
+  --cal-hero-field: #171717;
+  --cal-hero-line: rgba(255, 255, 255, 0.12);
+  --cal-hero-border: rgba(255, 255, 255, 0.12);
+  --cal-hero-slot-selected: #f2f2f2;
+}
+
+.cal-hero-section,
+.cal-hero-section *,
+.cal-hero-section *::before,
+.cal-hero-section *::after {
+  box-sizing: border-box;
+}
+
+.cal-hero-section {
+  width: min(100% - 48px, 1320px);
+  margin-inline: auto;
+  padding-top: 168px;
+  padding-bottom: 96px;
+  text-align: center;
+  font-family: var(--cal-hero-font-sans);
+  color: var(--cal-hero-ink);
+}
+
+.cal-hero-pills {
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cal-hero-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(36, 36, 36, 0.18);
+  background-color: var(--cal-hero-raised);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cal-hero-ink);
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.dark .cal-hero-pill {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cal-hero-pill:hover {
+  background-color: var(--cal-hero-plate);
+}
+
+.cal-hero-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding-inline: 7px;
+  border-radius: 6px;
+  background-color: var(--cal-hero-plate);
+  border: 1px solid var(--cal-hero-line);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--cal-hero-ink);
+}
+
+.cal-hero-title {
+  margin: 0 auto;
+  max-width: 980px;
+  font-family: var(--cal-hero-font-display);
+  font-size: 80px;
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--cal-hero-ink);
+}
+
+.cal-hero-inline-tile {
+  position: relative;
+  display: inline-block;
+  height: 0.86em;
+  overflow: hidden;
+  border-radius: 0.2em;
+  background-color: var(--cal-hero-field);
+  text-align: left;
+  font-size: 1em;
+  letter-spacing: normal;
+  vertical-align: -0.12em;
+  box-shadow: inset 0 0 0 1px var(--cal-hero-line);
+}
+
+.cal-hero-photo-tile {
+  width: 1.5em;
+}
+
+.cal-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 400ms ease-in;
+}
+
+.cal-hero-photo[data-active="true"] {
+  opacity: 1;
+  transition: opacity 700ms ease-out;
+}
+
+.cal-hero-booking-tile {
+  height: auto;
+  padding: 0.125em;
+}
+
+.cal-hero-booking-card {
+  display: grid;
+  gap: 0.25em;
+  font-family: var(--cal-hero-font-sans);
+  font-size: 0.19em;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: normal;
+  white-space: nowrap;
+  color: var(--cal-hero-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-hero-booking-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.cal-hero-booking-name {
+  font-weight: 600;
+  color: var(--cal-hero-ink);
+}
+
+.cal-hero-booking-dur {
+  border-radius: 0.35em;
+  background-color: var(--cal-hero-line);
+  padding-inline: 0.4em;
+  font-size: 0.9em;
+}
+
+.cal-hero-booking-slot {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: 1.7em;
+  align-items: center;
+  border-radius: 0.45em;
+  background-color: var(--cal-hero-raised);
+  padding-inline: 0.6em;
+  box-shadow: inset 0 0 0 1px var(--cal-hero-line);
+}
+
+.cal-hero-booking-slot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  border-radius: inherit;
+  background-color: var(--cal-hero-slot-selected);
+  opacity: 0;
+  transition: opacity 150ms ease-in;
+}
+
+.cal-hero-booking-slot[data-picked="true"]::before {
+  opacity: 1;
+  transition: opacity 100ms ease-out;
+}
+
+.cal-hero-slot-state {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  opacity: 0;
+}
+
+.cal-hero-slot-state[data-visible="true"] {
+  opacity: 1;
+  transition: opacity 200ms ease-out;
+}
+
+.cal-hero-slot-open {
+  color: var(--cal-hero-ink);
+}
+
+.cal-hero-slot-picked {
+  font-weight: 600;
+  color: var(--cal-hero-on-ink);
+}
+
+.cal-hero-slot-booked {
+  font-weight: 600;
+  color: var(--cal-hero-accent);
+}
+
+.cal-hero-slot-booked svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+.cal-hero-dot {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 9999px;
+  background-color: #22c55e;
+}
+
+.cal-hero-clock-tile {
+  width: auto;
+  min-width: max(1.45em, 70px);
+  padding-inline: 0.08em 0.14em;
+}
+
+.cal-hero-clock-wrap {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 0.08em;
+}
+
+.cal-hero-clock-face {
+  aspect-ratio: 1 / 1;
+  height: calc(100% - 0.12em);
+  width: auto;
+  flex: none;
+  border-radius: 9999px;
+  background-color: var(--cal-hero-raised);
+  box-shadow: var(--cal-hero-shadow-raised);
+}
+
+.cal-hero-clock-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cal-hero-clock-tick {
+  stroke: var(--cal-hero-ink);
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+
+.cal-hero-clock-tick-major {
+  stroke-width: 2.6;
+  opacity: 1;
+}
+
+.cal-hero-clock-hand {
+  transform-origin: 0 0;
+  transform-box: view-box;
+  stroke-linecap: round;
+}
+
+.cal-hero-clock-hour {
+  stroke: var(--cal-hero-ink);
+  stroke-width: 5.5;
+}
+
+.cal-hero-clock-minute {
+  stroke: var(--cal-hero-ink);
+  stroke-width: 3.6;
+}
+
+.cal-hero-clock-second {
+  stroke: var(--cal-hero-accent);
+  stroke-width: 1.4;
+}
+
+.cal-hero-clock-center {
+  fill: var(--cal-hero-ink);
+}
+
+.cal-hero-clock-tz {
+  flex: none;
+  font-family: var(--cal-hero-font-sans);
+  font-size: max(10px, 0.19em);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--cal-hero-ink);
+}
+
+.cal-hero-lead {
+  margin: 20px 0 0;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  text-wrap: balance;
+  color: var(--cal-hero-muted);
+}
+
+.cal-hero-signup {
+  margin: 32px auto 0;
+  display: flex;
+  width: 100%;
+  max-width: 640px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cal-hero-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cal-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding-inline: 20px;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.cal-hero-btn img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.cal-hero-btn-primary {
+  border-color: var(--cal-hero-ink);
+  background-color: var(--cal-hero-ink);
+  color: var(--cal-hero-on-ink);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.16), 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.cal-hero-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.cal-hero-btn-outline {
+  border-color: var(--cal-hero-border);
+  background-color: var(--cal-hero-raised);
+  color: var(--cal-hero-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.cal-hero-btn-outline:hover {
+  background-color: var(--cal-hero-plate);
+}
+
+.cal-hero-meta-line {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cal-hero-muted);
+}
+
+.cal-hero-meta-link {
+  font-weight: 500;
+  color: var(--cal-hero-ink);
+  text-decoration: none;
+}
+
+.cal-hero-meta-link:hover {
+  color: var(--cal-hero-muted);
+}
+
+.cal-hero-agent-entry {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.cal-hero-agent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 9999px;
+  background-color: var(--cal-hero-plate);
+  padding: 2px 4px 2px 10px;
+  color: var(--cal-hero-ink);
+  transition: background-color 150ms var(--cal-hero-ease);
+}
+
+.cal-hero-agent-pill:hover {
+  background-color: var(--cal-hero-line);
+}
+
+.cal-hero-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--cal-hero-muted);
+  cursor: pointer;
+}
+
+.cal-hero-copy-btn:hover {
+  color: var(--cal-hero-ink);
+}
+
+.cal-hero-copy-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.cal-hero-agents-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  color: var(--cal-hero-ink);
+}
+
+.cal-hero-agent-link {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 150ms var(--cal-hero-ease);
+}
+
+.cal-hero-agent-link:hover {
+  background-color: var(--cal-hero-plate);
+}
+
+.cal-hero-agent-link img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.dark .cal-hero-agent-link img {
+  filter: invert(1);
+}
+
+@media (min-width: 768px) {
+  .cal-hero-btn-row {
+    flex-direction: row;
+  }
+
+  .cal-hero-btn {
+    flex: 1 1 0%;
+    height: 64px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .cal-hero-section {
+    padding-top: 136px;
+  }
+
+  .cal-hero-title {
+    font-size: 60px;
+  }
+}
+
+@media (max-width: 809px) {
+  .cal-hero-section {
+    width: calc(100% - 16px);
+    padding-top: 112px;
+    padding-bottom: 96px;
+  }
+
+  .cal-hero-pills {
+    margin-bottom: 20px;
+  }
+
+  .cal-hero-title {
+    font-size: 42px;
+  }
+
+  .cal-hero-inline-tile {
+    height: 0.98em;
+    vertical-align: -0.16em;
+  }
+
+  .cal-hero-booking-tile {
+    height: auto;
+    padding: 0.15em;
+  }
+
+  .cal-hero-booking-card {
+    font-size: 0.215em;
+  }
+
+  .cal-hero-lead {
+    margin-top: 16px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-hero-photo,
+  .cal-hero-booking-slot::before,
+  .cal-hero-slot-state,
+  .cal-hero-agent-pill {
+    transition: none;
+  }
+}

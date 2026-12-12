@@ -1,0 +1,999 @@
+@font-face {
+  font-family: "calSans";
+  src: url("./assets/calSans.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: "calSans Fallback";
+  src: local("Arial");
+  ascent-override: 83.88%;
+  descent-override: 22.83%;
+  line-gap-override: 0%;
+  size-adjust: 107.3%;
+}
+
+:root {
+  --cal-nav-page-margin: 8px;
+  --cal-nav-page-max: 1320px;
+  --cal-nav-page-gutter: 14px;
+  --cal-nav-font-sans: "calSans", "calSans Fallback", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --cal-nav-ink: #242424;
+  --cal-nav-tint: #0f234b;
+  --cal-nav-fg: #242424;
+  --cal-nav-muted-fg: #676b75;
+  --cal-nav-primary: #242424;
+  --cal-nav-primary-fg: #ffffff;
+  --cal-nav-card: #ffffff;
+  --cal-nav-plate: #f3f4f6;
+  --cal-nav-surface: #ffffff;
+  --cal-nav-line: rgba(36, 36, 36, 0.12);
+  --cal-nav-accent: #e1652c;
+  --cal-nav-border: #e5e7eb;
+  --cal-nav-ring: #9ca3af;
+  --cal-nav-glass: rgba(244, 244, 244, 0.72);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --cal-nav-page-margin: 24px;
+  }
+}
+
+.dark {
+  --cal-nav-ink: #f2f2f2;
+  --cal-nav-tint: #f2f2f2;
+  --cal-nav-fg: #fafafa;
+  --cal-nav-muted-fg: #a3a3a3;
+  --cal-nav-primary: #ebebeb;
+  --cal-nav-primary-fg: #171717;
+  --cal-nav-card: #1c1c1c;
+  --cal-nav-plate: #262626;
+  --cal-nav-surface: #171717;
+  --cal-nav-line: rgba(255, 255, 255, 0.12);
+  --cal-nav-border: rgba(255, 255, 255, 0.1);
+  --cal-nav-glass: rgba(23, 23, 23, 0.72);
+}
+
+.cal-nav-bar,
+.cal-nav-bar *,
+.cal-nav-bar *::before,
+.cal-nav-bar *::after {
+  box-sizing: border-box;
+}
+
+.cal-nav-bar {
+  position: sticky;
+  top: 8px;
+  z-index: 40;
+  margin-inline: auto;
+  margin-top: 8px;
+  display: flex;
+  height: 64px;
+  width: calc(100% - 2 * var(--cal-nav-page-margin));
+  max-width: var(--cal-nav-page-max);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 16px;
+  background-color: var(--cal-nav-glass);
+  padding-inline: var(--cal-nav-page-gutter);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.dark .cal-nav-bar {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.cal-nav-logo-wrap {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.cal-nav-logo-link {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  text-decoration: none;
+}
+
+.cal-nav-logo-img {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
+.dark .cal-nav-logo-img {
+  filter: invert(1);
+}
+
+.cal-nav-center {
+  margin-left: 8px;
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0%;
+  align-items: center;
+}
+
+.cal-nav-menu {
+  display: none;
+  position: relative;
+}
+
+.cal-nav-list {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.cal-nav-highlight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -10;
+  pointer-events: none;
+  border-radius: 8px;
+  background-color: color-mix(in oklab, var(--cal-nav-fg) 5%, transparent);
+  opacity: 0;
+  transition-property: transform, width, opacity;
+  transition-duration: 0.2s, 0.2s, 0.15s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cal-nav-highlight[data-visible="true"] {
+  opacity: 1;
+}
+
+.cal-nav-item {
+  position: relative;
+}
+
+.cal-nav-trigger,
+.cal-nav-plain-link {
+  display: flex;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  padding-inline: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cal-nav-ink);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.cal-nav-trigger:focus-visible,
+.cal-nav-plain-link:focus-visible {
+  box-shadow: 0 0 0 2px var(--cal-nav-ring);
+}
+
+.cal-nav-chevron {
+  display: inline-flex;
+  transition: transform 0.15s ease-out;
+}
+
+.cal-nav-trigger[aria-expanded="true"] .cal-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.cal-nav-chevron svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.5;
+}
+
+/* Mega-menu popover */
+.cal-nav-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  z-index: 50;
+  width: max-content;
+  max-width: calc(100vw - 48px);
+  border-radius: 20px;
+  border: 1px solid var(--cal-nav-border);
+  background-color: var(--cal-nav-card);
+  color: var(--cal-nav-fg);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px) scale(0.985);
+  transform-origin: top left;
+  transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.16s;
+}
+
+.cal-nav-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+.cal-nav-dropdown[data-open="true"] {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.cal-nav-card {
+  display: block;
+  margin: -8px;
+  padding: 8px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+  transition: background-color 0.1s ease-out;
+}
+
+.cal-nav-card:hover,
+.cal-nav-card:focus-visible {
+  background-color: color-mix(in oklab, var(--cal-nav-fg) 4%, transparent);
+}
+
+.cal-nav-photo-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--cal-nav-plate);
+}
+
+.cal-nav-photo-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cal-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 5px;
+  background-color: var(--cal-nav-plate);
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--cal-nav-ink);
+}
+
+/* Products (solutions) dropdown */
+.cal-nav-solutions-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  padding: 28px 28px 0;
+}
+
+.cal-nav-desktop-art {
+  position: relative;
+  display: block;
+  height: 132px;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--cal-nav-plate);
+  margin-bottom: 12px;
+}
+
+.cal-nav-desktop-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 220px;
+  transform-origin: top left;
+  transform: scale(0.52);
+}
+
+.cal-nav-desktop-menubar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding-inline: 14px;
+  background-color: var(--cal-nav-surface);
+  border-bottom: 1px solid var(--cal-nav-line);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cal-nav-ink);
+}
+
+.cal-nav-desktop-icon {
+  position: absolute;
+  top: 56px;
+  left: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 72px;
+}
+
+.cal-nav-desktop-icon img {
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45);
+}
+
+.cal-nav-desktop-icon span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cal-nav-ink);
+}
+
+.cal-nav-desktop-widget {
+  position: absolute;
+  top: 56px;
+  left: 150px;
+  width: 210px;
+  border-radius: 18px;
+  background-color: var(--cal-nav-surface);
+  padding: 12px;
+  box-shadow: 0 0 0 1px var(--cal-nav-line), 0 10px 24px -14px rgba(0, 0, 0, 0.35);
+}
+
+.cal-nav-desktop-day {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cal-nav-desktop-weekday {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cal-nav-accent);
+}
+
+.cal-nav-desktop-date {
+  font-family: var(--cal-nav-font-sans);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--cal-nav-ink);
+}
+
+.cal-nav-desktop-events {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-nav-desktop-ev {
+  position: relative;
+  border-radius: 8px;
+  padding: 4px 8px 4px 12px;
+  background-color: var(--cal-nav-plate);
+  font-size: 12px;
+  color: var(--cal-nav-ink);
+}
+
+.cal-nav-desktop-ev::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: 3px;
+  border-radius: 9999px;
+  background-color: var(--cal-nav-accent);
+}
+
+.cal-nav-desktop-ev-blue::before {
+  background-color: #3b82f6;
+}
+
+.cal-nav-desktop-ev-time {
+  display: block;
+  font-size: 10px;
+  color: var(--cal-nav-muted-fg);
+}
+
+.cal-nav-companion-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 132px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background-color: var(--cal-nav-plate);
+  padding: 16px;
+}
+
+.cal-nav-companion-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  background-color: var(--cal-nav-surface);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cal-nav-ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.cal-nav-solutions-cards {
+  margin: 0;
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  padding: 24px 28px 28px;
+}
+
+.cal-nav-solutions-cards > li {
+  width: 208px;
+}
+
+.cal-nav-aspect-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.cal-nav-aspect-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.cal-nav-card-title {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--cal-nav-fg);
+}
+
+.cal-nav-card-desc {
+  margin-top: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--cal-nav-muted-fg);
+}
+
+.cal-nav-update-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--cal-nav-border);
+  padding: 14px 28px;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--cal-nav-fg);
+  transition: background-color 0.15s ease-out;
+}
+
+.cal-nav-update-bar:hover {
+  background-color: color-mix(in oklab, var(--cal-nav-fg) 3%, transparent);
+}
+
+.cal-nav-update-label {
+  font-weight: 500;
+}
+
+.cal-nav-update-text {
+  min-width: 0;
+  color: var(--cal-nav-muted-fg);
+}
+
+.cal-nav-update-cta {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cal-nav-muted-fg);
+}
+
+.cal-nav-update-bar:hover .cal-nav-update-cta {
+  color: var(--cal-nav-fg);
+}
+
+/* Columns + Featured layout (AI, Features, Resources) */
+.cal-nav-cols-wrap {
+  display: flex;
+  gap: 40px;
+  padding: 28px;
+}
+
+.cal-nav-col {
+  display: flex;
+  width: 248px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cal-nav-group-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--cal-nav-muted-fg);
+}
+
+.cal-nav-row-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.cal-nav-row-link {
+  display: block;
+  margin-inline: -12px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-decoration: none;
+  outline: none;
+  transition: background-color 0.15s ease-out;
+}
+
+.cal-nav-row-link:hover,
+.cal-nav-row-link:focus-visible {
+  background-color: color-mix(in oklab, var(--cal-nav-fg) 4%, transparent);
+}
+
+.cal-nav-row-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--cal-nav-fg);
+}
+
+.cal-nav-row-desc {
+  margin-top: 2px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--cal-nav-muted-fg);
+}
+
+.cal-nav-featured-col {
+  width: 232px;
+  flex-shrink: 0;
+}
+
+.cal-nav-featured-col-ai {
+  width: 288px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Use cases (industries + audiences + photo) */
+.cal-nav-industries-wrap {
+  display: flex;
+  gap: 40px;
+  padding: 28px;
+}
+
+.cal-nav-industries-tabs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  width: 176px;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal-nav-industry-tab {
+  display: block;
+  width: 100%;
+  margin-inline: -12px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: color-mix(in oklab, var(--cal-nav-fg) 70%, transparent);
+  text-align: left;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.cal-nav-industry-tab:hover,
+.cal-nav-industry-tab[aria-current="true"] {
+  background-color: color-mix(in oklab, var(--cal-nav-fg) 5%, transparent);
+  color: var(--cal-nav-fg);
+}
+
+.cal-nav-audiences-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  width: 380px;
+  flex-direction: column;
+}
+
+.cal-nav-audiences-list[hidden] {
+  display: none;
+}
+
+.cal-nav-industry-photo {
+  position: relative;
+  width: 240px;
+  flex-shrink: 0;
+  align-self: stretch;
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--cal-nav-plate);
+}
+
+.cal-nav-industry-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+.cal-nav-industry-photo img[data-current="true"] {
+  opacity: 1;
+}
+
+/* Right actions */
+.cal-nav-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.cal-nav-sales-wrap {
+  position: relative;
+  display: none;
+}
+
+.cal-nav-sales-link {
+  display: flex;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-radius: 8px;
+  padding-inline: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cal-nav-ink);
+  text-decoration: none;
+  user-select: none;
+  outline: none;
+  transition: background-color 0.15s ease-out;
+}
+
+.cal-nav-sales-link:hover {
+  background-color: color-mix(in oklab, var(--cal-nav-fg) 4%, transparent);
+}
+
+.cal-nav-sales-link:focus-visible {
+  box-shadow: 0 0 0 2px var(--cal-nav-ring);
+}
+
+.cal-nav-avatars {
+  display: flex;
+}
+
+.cal-nav-avatars > span + span {
+  margin-left: -8px;
+}
+
+.cal-nav-avatar {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  overflow: hidden;
+  display: block;
+}
+
+.cal-nav-avatar-front {
+  z-index: 10;
+}
+
+.cal-nav-avatar-masked {
+  -webkit-mask-image: radial-gradient(circle at -4px 50%, transparent 14px, black 14.5px);
+  mask-image: radial-gradient(circle at -4px 50%, transparent 14px, black 14.5px);
+}
+
+.cal-nav-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.2s ease-out;
+}
+
+/* Talk to sales popover */
+.cal-nav-sales-dialog {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 50;
+  margin-top: 10px;
+  width: 264px;
+  border-radius: 16px;
+  border: 1px solid var(--cal-nav-border);
+  background-color: var(--cal-nav-card);
+  color: var(--cal-nav-fg);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.95);
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
+}
+
+.cal-nav-sales-dialog[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.cal-nav-sales-inner {
+  padding: 16px;
+}
+
+.cal-nav-sales-heading {
+  margin: 0;
+  font-family: var(--cal-nav-font-sans);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--cal-nav-fg);
+}
+
+.cal-nav-sales-grid {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cal-nav-sales-choice {
+  display: flex;
+  height: 40px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: color-mix(in srgb, var(--cal-nav-tint) 5%, transparent);
+  color: var(--cal-nav-ink);
+  transition: background-color 0.1s ease-out, color 0.1s ease-out;
+}
+
+.cal-nav-sales-choice:hover {
+  background-color: color-mix(in srgb, var(--cal-nav-tint) 10%, transparent);
+}
+
+.cal-nav-sales-choice[aria-pressed="true"] {
+  background-color: var(--cal-nav-primary);
+  color: var(--cal-nav-primary-fg);
+}
+
+.cal-nav-sales-help {
+  grid-column: span 2 / span 2;
+}
+
+.cal-nav-sales-hint {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.625;
+  color: var(--cal-nav-muted-fg);
+}
+
+.cal-nav-signin {
+  display: none;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  border-radius: 8px;
+  padding-inline: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cal-nav-ink);
+  text-decoration: none;
+  user-select: none;
+  transition: background-color 0.15s ease-out;
+}
+
+.cal-nav-signin:hover {
+  background-color: color-mix(in oklab, var(--cal-nav-fg) 4%, transparent);
+}
+
+.cal-nav-cta {
+  position: relative;
+  display: inline-flex;
+  height: 36px;
+  margin-left: 8px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 14px;
+  padding-top: 1px;
+  border-radius: 12px;
+  border: 1px solid var(--cal-nav-primary);
+  background-color: var(--cal-nav-primary);
+  color: var(--cal-nav-primary-fg);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.16), 0 1px 2px 0 color-mix(in oklab, var(--cal-nav-primary) 24%, transparent);
+  transition: background-color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.cal-nav-cta:hover {
+  background-color: color-mix(in oklab, var(--cal-nav-primary) 90%, transparent);
+}
+
+.cal-nav-cta:active {
+  box-shadow: inset 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.cal-nav-mobile-btn {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cal-nav-fg);
+  cursor: pointer;
+}
+
+.cal-nav-mobile-btn:hover {
+  background-color: color-mix(in oklab, var(--cal-nav-fg) 4%, transparent);
+}
+
+.cal-nav-mobile-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Mobile sheet */
+.cal-nav-mobile-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: var(--cal-nav-surface);
+  color: var(--cal-nav-fg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.cal-nav-mobile-sheet[hidden] {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .cal-nav-bar {
+    gap: 8px;
+  }
+
+  .cal-nav-cta {
+    margin-left: 4px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 640px) {
+  .cal-nav-signin {
+    display: flex;
+  }
+
+  .cal-nav-mobile-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .cal-nav-sales-wrap {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cal-nav-menu {
+    display: block;
+  }
+
+  .cal-nav-sales-wrap {
+    display: none;
+  }
+
+  .cal-nav-mobile-btn {
+    display: none;
+  }
+}
+
+@media (min-width: 71.25rem) {
+  .cal-nav-sales-wrap {
+    display: block;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cal-nav-bar {
+    gap: 24px;
+  }
+
+  .cal-nav-center {
+    margin-left: 24px;
+  }
+
+  .cal-nav-list {
+    gap: 4px;
+  }
+
+  .cal-nav-trigger,
+  .cal-nav-plain-link,
+  .cal-nav-sales-link,
+  .cal-nav-signin {
+    padding-inline: 14px;
+  }
+}

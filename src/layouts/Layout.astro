@@ -1,0 +1,30 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Cal.com — Where people find the time to meet",
+  description = "Making time for millions of people every month.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark" data-type="software">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initLenis } from "../scripts/lenis-scroll.js";
+      initLenis();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,230 @@
+[aria-label="Wall of love"] {
+  --page-max: 1320px;
+  --page-margin: 24px;
+  --page-gutter: 14px;
+  --ease-hp: cubic-bezier(0.19, 1, 0.22, 1);
+  --background: #ffffff;
+  --foreground: #242424;
+  --card: #ffffff;
+  --muted: #f3f4f6;
+  --muted-foreground: #676b75;
+  --popover: #ffffff;
+  --input: #e5e7eb;
+  --accent: #f3f4f6;
+  --color-hp-ink: #242424;
+  --color-hp-quiet: #6a6e78;
+  --color-hp-muted: #6a6e78;
+  --color-hp-hairline: rgba(15, 35, 75, 0.08);
+  --font-display: "Display", "Display Fallback", ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+  z-index: 2;
+  background-color: var(--background);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.dark [aria-label="Wall of love"] {
+  --background: #0f0f0f;
+  --foreground: #fafafa;
+  --card: #1c1c1c;
+  --muted: #262626;
+  --muted-foreground: #9c9c9c;
+  --popover: #1c1c1c;
+  --input: rgba(255, 255, 255, 0.15);
+  --accent: #262626;
+  --color-hp-ink: #f2f2f2;
+  --color-hp-quiet: #9c9c9c;
+  --color-hp-muted: #9c9c9c;
+  --color-hp-hairline: rgba(255, 255, 255, 0.08);
+}
+
+[aria-label="Wall of love"] .topOverlay__section {
+  left: 0;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  height: 88px;
+  margin-bottom: -88px;
+  transform: none;
+  z-index: 3;
+}
+
+@media (max-width: 768px) {
+  [aria-label="Wall of love"] .topOverlay__section {
+    top: 72px;
+    height: 120px;
+    margin-bottom: -120px;
+  }
+}
+
+[aria-label="Wall of love"].page-measure {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - 2 * var(--page-margin));
+  max-width: var(--page-max);
+  padding-inline: var(--page-gutter);
+  margin-inline: auto;
+}
+
+[aria-label="Wall of love"].section-y {
+  padding-block: 0 128px;
+}
+
+[aria-label="Wall of love"] .wall-inner {
+  padding-top: 72px;
+}
+
+[aria-label="Wall of love"] .font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "GEOM" 50;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+[aria-label="Wall of love"] .font-hp-display.geom-50 {
+  font-family: var(--font-display);
+  font-variation-settings: "GEOM" 50;
+}
+
+[aria-label="Wall of love"] .text-hp-ink {
+  color: var(--color-hp-ink);
+}
+
+[aria-label="Wall of love"] .text-hp-quiet {
+  color: var(--color-hp-quiet);
+}
+
+[aria-label="Wall of love"] .text-hp-muted {
+  color: var(--color-hp-muted);
+}
+
+[aria-label="Wall of love"] .text-foreground {
+  color: var(--foreground);
+}
+
+[aria-label="Wall of love"] .text-muted-foreground {
+  color: var(--muted-foreground);
+}
+
+[aria-label="Wall of love"] .hover\:text-foreground:hover {
+  color: var(--foreground);
+}
+
+[aria-label="Wall of love"] .bg-card {
+  background-color: var(--card);
+}
+
+[aria-label="Wall of love"] .bg-muted {
+  background-color: var(--muted);
+}
+
+[aria-label="Wall of love"] .border-input {
+  border-color: var(--input);
+}
+
+[aria-label="Wall of love"] .bg-popover {
+  background-color: var(--popover);
+}
+
+.dark [aria-label="Wall of love"] .dark\:bg-input\/32 {
+  background-color: rgba(255, 255, 255, 0.048);
+}
+
+.dark [aria-label="Wall of love"] .dark\:hover\:bg-input\/64:hover {
+  background-color: rgba(255, 255, 255, 0.096);
+}
+
+[aria-label="Wall of love"] .shadow-\[inset_0_0_0_1px_var\(--color-hp-hairline\)\] {
+  box-shadow: inset 0 0 0 1px var(--color-hp-hairline);
+}
+
+[aria-label="Wall of love"] .ease-hp {
+  transition-timing-function: var(--ease-hp);
+}
+
+[aria-label="Wall of love"] .duration-600 {
+  transition-duration: 600ms;
+}
+
+[aria-label="Wall of love"] [data-reveal] {
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+[aria-label="Wall of love"][data-in="true"] [data-reveal] {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+[aria-label="Wall of love"] .wall-show-more-wrap {
+  display: none;
+}
+
+@media not all and (min-width: 1200px) {
+  [aria-label="Wall of love"].section-y {
+    padding-block: 0 96px;
+  }
+
+  [aria-label="Wall of love"] .wall-inner {
+    padding-top: 56px;
+  }
+
+  [aria-label="Wall of love"] .max-desktop\:text-\[44px\] {
+    font-size: 44px;
+  }
+}
+
+@media not all and (min-width: 810px) {
+  [aria-label="Wall of love"] {
+    --page-margin: 8px;
+  }
+
+  [aria-label="Wall of love"].section-y {
+    padding-block: 0 72px;
+  }
+
+  [aria-label="Wall of love"] .wall-inner {
+    padding-top: 48px;
+  }
+
+  [aria-label="Wall of love"] .max-tablet\:mt-10 {
+    margin-top: 2.5rem;
+  }
+
+  [aria-label="Wall of love"] .max-tablet\:text-\[34px\] {
+    font-size: 34px;
+  }
+
+  [aria-label="Wall of love"] .max-tablet\:text-\[19px\] {
+    font-size: 19px;
+  }
+
+  [aria-label="Wall of love"] .max-tablet\:text-hp-muted {
+    color: var(--color-hp-muted);
+  }
+
+  [aria-label="Wall of love"] .max-tablet\:hyphens-auto {
+    hyphens: auto;
+  }
+
+  [aria-label="Wall of love"] .max-tablet\:\[hyphenate-limit-chars\:14_6_6\] {
+    hyphenate-limit-chars: 14 6 6;
+  }
+
+  [aria-label="Wall of love"] .max-tablet\:\[overflow-wrap\:anywhere\] {
+    overflow-wrap: anywhere;
+  }
+
+  [aria-label="Wall of love"]:not([data-expanded="true"]) .max-tablet\:hidden {
+    display: none;
+  }
+
+  [aria-label="Wall of love"] .wall-show-more-wrap {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [aria-label="Wall of love"] [data-reveal] {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

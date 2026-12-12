@@ -1,0 +1,62 @@
+---
+import "../styles/logo-loop.css";
+
+const PARTNER_LOGOS = [
+  { name: "Chargebee", src: "/assets/logo-loop/chargebee.webp", ratio: 1 },
+  { name: "EY", src: "/assets/logo-loop/ey.webp", ratio: 1.32 },
+  { name: "Findtern", src: "/assets/logo-loop/findtern.webp", ratio: 1 },
+  { name: "FourKites", src: "/assets/logo-loop/fourkites.webp", ratio: 1 },
+  { name: "Launch", src: "/assets/logo-loop/launch.webp", ratio: 1.32 },
+  { name: "Sparq", src: "/assets/logo-loop/sparq.webp", ratio: 1.18 },
+  { name: "TCS", src: "/assets/logo-loop/tcs.webp", ratio: 1.24 },
+  { name: "Turing", src: "/assets/logo-loop/turing.webp", ratio: 1 },
+  { name: "Upcoming Engineer", src: "/assets/logo-loop/upcoming-engineer.webp", ratio: 1 },
+  { name: "Vedricx Global LLP", src: "/assets/logo-loop/vedricx.webp", ratio: 1 },
+  { name: "Zoho", src: "/assets/logo-loop/zoho.webp", ratio: 1.18 },
+];
+---
+
+<section class="logo-loop-section w-full" aria-label="Trusted teams">
+  <div class="logo-loop-inner">
+    <p class="logo-loop-kicker">Trusted by engineering &amp; operations teams</p>
+  </div>
+  <div
+    class="logoloop"
+    role="region"
+    aria-label="Partner logos"
+    data-draggable=""
+    data-logo-loop=""
+  >
+    <div class="logoloop__track">
+      <ul class="logoloop__list" role="list">
+        {
+          PARTNER_LOGOS.map((logo) => (
+            <li
+              class="logoloop__item"
+              role="listitem"
+              style={`--item-h-ratio: ${logo.ratio};`}
+            >
+              <div class="logoloop__content">
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  title={logo.name}
+                  loading="eager"
+                  decoding="async"
+                  draggable="false"
+                />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initLogoLoop } from "../scripts/logo-loop.js";
+  document.querySelectorAll("[data-logo-loop]").forEach((el) => {
+    initLogoLoop(el);
+  });
+</script>

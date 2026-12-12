@@ -1,0 +1,544 @@
+---
+import "../styles/footer.css";
+
+interface FooterLink {
+    label: string;
+    href: string;
+}
+
+interface FooterGroup {
+    title: string;
+    links: FooterLink[];
+}
+
+interface FooterColumn {
+    groups: FooterGroup[];
+}
+
+const FOOTER_COLUMNS: FooterColumn[] = [
+    {
+        groups: [
+            {
+                title: "For independents",
+                links: [
+                    { label: "Contra Pro", href: "https://contra.com/pro" },
+                    {
+                        label: "Manage freelance projects",
+                        href: "https://contra.com/features/manage-freelance-projects",
+                    },
+                    {
+                        label: "Get verified as an expert",
+                        href: "https://contra.com/experts",
+                    },
+                    {
+                        label: "Engage in the community",
+                        href: "https://contra.com/community",
+                    },
+                    {
+                        label: "Find jobs",
+                        href: "https://contra.com/features/find-freelance-jobs",
+                    },
+                    {
+                        label: "Get discovered",
+                        href: "https://contra.com/features/get-discovered",
+                    },
+                    {
+                        label: "Sign contracts",
+                        href: "https://contra.com/features/sign-freelance-contracts",
+                    },
+                    {
+                        label: "Send invoices",
+                        href: "https://contra.com/features/global-payments",
+                    },
+                    {
+                        label: "Commission-free",
+                        href: "https://contra.com/commission-free",
+                    },
+                    {
+                        label: "Payments",
+                        href: "https://contra.com/features/payments",
+                    },
+                    {
+                        label: "Digital products",
+                        href: "https://contra.com/features/products",
+                    },
+                    {
+                        label: "Gumroad alternative",
+                        href: "https://contra.com/blog/gumroad-alternative",
+                    },
+                    {
+                        label: "Lemon Squeezy alternative",
+                        href: "https://contra.com/blog/lemonsqueezy-alternative",
+                    },
+                    {
+                        label: "Polar alternative",
+                        href: "https://contra.com/blog/polar-alternative",
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        groups: [
+            {
+                title: "For companies",
+                links: [
+                    {
+                        label: "For companies",
+                        href: "https://contra.com/companies",
+                    },
+                    {
+                        label: "Manage team projects",
+                        href: "https://contra.com/features/manage-projects",
+                    },
+                    {
+                        label: "Share hiring workspace",
+                        href: "https://contra.com/features/network",
+                    },
+                    {
+                        label: "Post jobs",
+                        href: "https://contra.com/features/ats",
+                    },
+                    {
+                        label: "Discover contractors",
+                        href: "https://contra.com/features/discover",
+                    },
+                    {
+                        label: "Sign contracts",
+                        href: "https://contra.com/features/sign-contracts",
+                    },
+                    {
+                        label: "Approve invoices",
+                        href: "https://contra.com/features/approve-invoices",
+                    },
+                    {
+                        label: "Global payments & tax compliance",
+                        href: "https://contra.com/features/global-payments",
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        groups: [
+            {
+                title: "Use cases",
+                links: [
+                    {
+                        label: "For companies",
+                        href: "https://contra.com/companies",
+                    },
+                    {
+                        label: "For freelancers",
+                        href: "https://contra.com/home?userType=independent",
+                    },
+                    {
+                        label: "For partners",
+                        href: "https://contra.com/partners",
+                    },
+                    {
+                        label: "For agencies",
+                        href: "https://contra.com/agencies",
+                    },
+                    {
+                        label: "For VCs",
+                        href: "https://contra.com/vc-networks",
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        groups: [
+            {
+                title: "Resources",
+                links: [
+                    {
+                        label: "Contra MCP",
+                        href: "https://contra.com/features/mcp",
+                    },
+                    { label: "Events", href: "https://contra.com/events" },
+                    {
+                        label: "Challenges",
+                        href: "https://contra.com/hackathons",
+                    },
+                    {
+                        label: "Partnerships",
+                        href: "https://contra.com/partners",
+                    },
+                    {
+                        label: "Case study: Figma",
+                        href: "https://contra.com/partnerships/figma-product-love/",
+                    },
+                    { label: "Contra Labs", href: "https://contralabs.com" },
+                    {
+                        label: "Creative Human Data",
+                        href: "https://contralabs.com/creative-human-data",
+                    },
+                    {
+                        label: "Human Creativity Benchmark",
+                        href: "https://contralabs.com/human-creativity-benchmark",
+                    },
+                    {
+                        label: "Research",
+                        href: "https://contralabs.com/research",
+                    },
+                    {
+                        label: "Project-based hiring calculator",
+                        href: "https://contra.com/project-rate-hiring-calculator/",
+                    },
+                    {
+                        label: "Guide to flexible hiring",
+                        href: "https://contra.com/flexible-hiring-report-2024",
+                    },
+                    {
+                        label: "Guide for agencies",
+                        href: "https://contra.com/flexible-hiring-report-agencies-2024",
+                    },
+                    {
+                        label: "Creator tools awards",
+                        href: "https://contra.com/creator-tools-awards",
+                    },
+                    {
+                        label: "Customer stories",
+                        href: "https://contra.com/customers",
+                    },
+                    { label: "Blog", href: "https://contra.com/blog" },
+                    {
+                        label: "FAQs for freelancers",
+                        href: "https://help.contra.com/en",
+                    },
+                    {
+                        label: "FAQs for companies",
+                        href: "https://intercom.help/contra-client-help-center/en",
+                    },
+                    {
+                        label: "Referrals",
+                        href: "https://contra.com/refer-clients",
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        groups: [
+            {
+                title: "Hire freelancers",
+                links: [
+                    { label: "Explore all", href: "https://contra.com/hire" },
+                    {
+                        label: "Top independents",
+                        href: "https://contra.com/top-independents",
+                    },
+                    { label: "Design", href: "https://contra.com/hire#design" },
+                    {
+                        label: "Engineering",
+                        href: "https://contra.com/hire#engineering",
+                    },
+                    {
+                        label: "Marketing",
+                        href: "https://contra.com/hire#marketing",
+                    },
+                    {
+                        label: "Music & audio",
+                        href: "https://contra.com/hire#music-and-audio",
+                    },
+                    {
+                        label: "Social media",
+                        href: "https://contra.com/hire#social-media",
+                    },
+                    {
+                        label: "Video & animation",
+                        href: "https://contra.com/hire#video-and-animation",
+                    },
+                    {
+                        label: "Product",
+                        href: "https://contra.com/hire#product",
+                    },
+                    {
+                        label: "Business consulting & HR",
+                        href: "https://contra.com/hire#business-consulting-and-hr",
+                    },
+                    { label: "Other", href: "https://contra.com/hire#other" },
+                ],
+            },
+        ],
+    },
+    {
+        groups: [
+            {
+                title: "Company",
+                links: [
+                    { label: "Mission", href: "https://contra.com/mission" },
+                    { label: "Careers", href: "https://contra.com/careers" },
+                    {
+                        label: "Terms & conditions",
+                        href: "https://contra.com/policies/terms",
+                    },
+                    {
+                        label: "Privacy policy",
+                        href: "https://contra.com/policies/privacy",
+                    },
+                    {
+                        label: "Cookie policy",
+                        href: "https://contra.com/policies/cookies",
+                    },
+                ],
+            },
+            {
+                title: "Contact",
+                links: [
+                    {
+                        label: "Contact support",
+                        href: "mailto:hello@contra.com",
+                    },
+                ],
+            },
+        ],
+    },
+];
+
+const COMPLIANCE = [
+    { alt: "ISO 27001", src: "/assets/enterprise/iso.svg", w: 38, h: 38 },
+    {
+        alt: "AICPA SOC 2",
+        src: "/assets/enterprise/soc2.svg",
+        w: 34,
+        h: 35,
+    },
+    {
+        alt: "CCPA compliant",
+        src: "/assets/enterprise/ccpa.svg",
+        w: 27,
+        h: 39,
+    },
+    {
+        alt: "GDPR aligned",
+        src: "/assets/enterprise/gdpr.svg",
+        w: 28,
+        h: 39,
+    },
+    {
+        alt: "HIPAA compliant",
+        src: "/assets/enterprise/hipaa.svg",
+        w: 59,
+        h: 40,
+    },
+];
+---
+
+<footer
+    data-footer
+    class="relative mt-12 overflow-hidden bg-hp-text text-sm leading-normal font-normal text-white/60 dark:bg-[#161616] [&_a]:text-inherit [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:text-white [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0"
+>
+    <div
+        aria-hidden="true"
+        class="h-12 rounded-b-[40px] bg-(--page-surface) max-tablet:h-6 max-tablet:rounded-b-3xl"
+    ></div>
+
+    <div class="page-measure pt-24 max-tablet:pt-14">
+        <div class="grid grid-cols-[1.3fr_repeat(6,1fr)] gap-x-8 gap-y-12 max-desktop:grid-cols-3 max-tablet:grid-cols-2 max-tablet:gap-y-10">
+            <div class="grid content-start justify-items-start gap-5 max-desktop:col-span-full [&_img]:block">
+                <img
+                    alt="Cal.com"
+                    loading="lazy"
+                    width="101"
+                    height="22"
+                    decoding="async"
+                    class="footer-logo-white"
+                    src="/assets/nav/logo.svg"
+                />
+
+                <p class="m-0 max-w-[300px] text-pretty leading-[1.5]">
+                    Everything independents and companies need to collaborate,
+                    contract, and get paid commission-free.
+                </p>
+
+                <div class="grid gap-1.5 leading-[1.5]">
+                    <p class="m-0 font-medium text-white">Need help?</p>
+                    <p class="m-0">
+                        <a class="text-white/85" href="mailto:hello@contra.com">
+                            hello@contra.com
+                        </a>{" "}
+                        or visit{" "}
+                        <a
+                            class="text-white/85"
+                            href="https://help.contra.com/en"
+                            rel="noopener"
+                            target="_blank"
+                        >
+                            help.contra.com
+                        </a>
+                    </p>
+                </div>
+
+                <a
+                    class="inline-flex h-9 w-fit items-center gap-2 whitespace-nowrap rounded-lg bg-white/5 px-3 text-sm text-white/85 transition-colors duration-100 ease-out hover:bg-white/10"
+                    href="https://contra.com/commission-free"
+                    rel="noopener"
+                    target="_blank"
+                >
+                    <span
+                        aria-hidden="true"
+                        class="size-2 rounded-full bg-emerald-400"
+                    ></span>
+                    All systems operational
+                </a>
+
+                <ul aria-label="Social" class="flex flex-wrap gap-1.5">
+                    <li>
+                        <a
+                            aria-label="X"
+                            class="grid size-8 place-items-center rounded-[9px] bg-white/[0.06] text-white/55 transition-colors duration-100 hover:bg-white/[0.12] hover:text-white"
+                            href="https://twitter.com/contra"
+                            rel="noopener"
+                            target="_blank"
+                        >
+                            <svg
+                                aria-hidden="true"
+                                class="size-[15px]"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="m21.742 21.75-7.563-11.179 7.056-8.321h-2.456l-5.691 6.714-4.54-6.714h-6.189l7.29 10.776-7.399 8.724h2.456l6.035-7.118 4.818 7.118h6.191zm-14.003-17.932 11.071 16.364h-2.447l-11.073-16.364h2.447z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            aria-label="LinkedIn"
+                            class="grid size-8 place-items-center rounded-[9px] bg-white/[0.06] text-white/55 transition-colors duration-100 hover:bg-white/[0.12] hover:text-white"
+                            href="https://www.linkedin.com/company/contrahq"
+                            rel="noopener"
+                            target="_blank"
+                        >
+                            <svg
+                                aria-hidden="true"
+                                class="size-[15px]"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            aria-label="Instagram"
+                            class="grid size-8 place-items-center rounded-[9px] bg-white/[0.06] text-white/55 transition-colors duration-100 hover:bg-white/[0.12] hover:text-white"
+                            href="https://instagram.com/contra"
+                            rel="noopener"
+                            target="_blank"
+                        >
+                            <svg
+                                aria-hidden="true"
+                                class="size-[15px]"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                viewBox="0 0 24 24"
+                            >
+                                <rect
+                                    width="20"
+                                    height="20"
+                                    x="2"
+                                    y="2"
+                                    rx="5"
+                                    ry="5"
+                                />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            aria-label="YouTube"
+                            class="grid size-8 place-items-center rounded-[9px] bg-white/[0.06] text-white/55 transition-colors duration-100 hover:bg-white/[0.12] hover:text-white"
+                            href="https://www.youtube.com/channel/UCd7T78W3G9jEzy2N7mwDocg"
+                            rel="noopener"
+                            target="_blank"
+                        >
+                            <svg
+                                aria-hidden="true"
+                                class="size-[15px]"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            {FOOTER_COLUMNS.map((column) => (
+                <nav class="grid content-start gap-8">
+                    {column.groups.map((group) => (
+                        <div>
+                            <p class="mt-0 mb-4 font-medium text-white">
+                                {group.title}
+                            </p>
+                            <ul class="grid gap-2.5">
+                                {group.links.map((link) => (
+                                    <li>
+                                        <a
+                                            class="inline-flex items-center gap-2 leading-[1.35]"
+                                            href={link.href}
+                                            rel={
+                                                link.href.startsWith("http")
+                                                    ? "noopener noreferrer"
+                                                    : undefined
+                                            }
+                                            target={
+                                                link.href.startsWith("http")
+                                                    ? "_blank"
+                                                    : undefined
+                                            }
+                                        >
+                                            {link.label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </nav>
+            ))}
+        </div>
+
+        <div class="mt-24 flex items-center justify-between gap-8 border-t border-white/10 pt-8 max-tablet:mt-14 mb-10">
+            <p class="m-0 max-w-[520px] text-right text-[13px] text-balance text-white/55 max-tablet:text-left [&>span]:block">
+                <span>
+                    © 2026 Contra.Work Inc Created with ♡ by{" "}
+                    <a
+                        href="https://erinhorner.com/"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                    >
+                        Erin Horner
+                    </a>
+                    ,{" "}
+                    <a
+                        href="https://contra.com/adrianoreis"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                    >
+                        Adriano Reis
+                    </a>
+                    , &amp;{" "}
+                    <a
+                        href="https://contra.com/imdylanc"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                    >
+                        Dylan Campbell
+                    </a>
+                    .
+                </span>
+            </p>
+        </div>
+    </div>
+</footer>

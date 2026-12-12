@@ -1,0 +1,465 @@
+@font-face {
+  font-family: "Graphik";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/Graphik-Regular-Web.C0YoM5Bw.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "SemiSqueezed";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/SemiSqueezedMedium.DVwdXl-1.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/PPNeueMontrealMono-Book.D9DlBA0F.woff2") format("woff2");
+}
+
+:root {
+  --bgcolor: #1a1a1a;
+  --primarycolor: #bababa;
+  --red: #ff001a;
+  --grey: #bababa;
+  --black: #111;
+  --lightblue: #9fe4f3;
+  --blue: #03049c;
+  --cream: #bab5a6;
+  --green: #0f0;
+  --pink: #a7849d;
+  --lightgrey: #71737d;
+  --columns: 20;
+  --radius: 0.5vw;
+  --border: 1px solid hsla(0, 0%, 100%, 0.7);
+  --borderFade: 1px solid hsla(0, 0%, 100%, 0.5);
+}
+
+@media screen and (max-width: 600px) {
+  :root {
+    --radius: 1vh;
+  }
+}
+
+.section.section__grey,
+.section.section__grey * {
+  box-sizing: border-box;
+}
+
+.section {
+  padding: 5vw 0 10vw;
+  position: relative;
+  --color: var(--primarycolor);
+  background-color: var(--background);
+  color: var(--color);
+  font-family: Graphik, sans-serif;
+  font-size: 1.7vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media screen and (max-width: 1300px) {
+  .section {
+    font-size: 20px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .section {
+    padding: 30px 0 60px;
+  }
+}
+
+.section__grey {
+  --background: var(--bgcolor);
+}
+
+.section__grey a {
+  color: inherit;
+  cursor: pointer;
+  font-weight: inherit;
+  outline: 0;
+  text-decoration: none;
+}
+
+.section__grey h5 {
+  font-family: SemiSqueezed, serif;
+  font-size: 3vw;
+  font-weight: 400;
+  line-height: 0.95;
+  margin: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .section__grey h5 {
+    font-size: 10vw;
+  }
+}
+
+.section__grey p {
+  margin: 0;
+}
+
+.opacity__50 {
+  opacity: 0.5;
+}
+
+.monospace {
+  font-family: Mono, monospace;
+  font-size: 50%;
+  font-weight: 400;
+  letter-spacing: -0.05vw;
+  text-transform: uppercase;
+}
+
+.monospace__p {
+  font-size: 70%;
+  text-transform: none;
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 1.5vw 3vw;
+  width: 100%;
+}
+
+.layout__third {
+  width: 33%;
+}
+
+.layout__third.monospace {
+  padding-left: 3vw;
+  padding-top: 0.8vw;
+  position: relative;
+  white-space: pre-line;
+}
+
+.layout__third.monospace:before {
+  content: "⬤";
+  left: 0;
+  position: absolute;
+  top: 0.8vw;
+}
+
+@media screen and (max-width: 600px) {
+  .layout__third {
+    width: 100%;
+  }
+
+  .layout__third.monospace {
+    padding-bottom: 40px;
+    padding-left: 0;
+  }
+
+  .layout__third.monospace:before {
+    content: "";
+  }
+}
+
+.layout__second {
+  width: 66%;
+}
+
+@media screen and (max-width: 600px) {
+  .layout__second {
+    width: 100%;
+  }
+
+  .layout {
+    display: block;
+    padding: 10px 20px;
+  }
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+}
+
+.line__inner {
+  display: block;
+  transform-origin: left top;
+}
+
+.journal__list {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.journal__list.is-ready {
+  opacity: 1;
+}
+
+.journal__list--item {
+  background-color: var(--bgcolor);
+  position: relative;
+}
+
+.journal__list--item:before {
+  border-top: var(--borderFade);
+  content: "";
+  left: 3vw;
+  position: absolute;
+  top: 0;
+  width: calc(100% - 6vw);
+}
+
+@media screen and (max-width: 600px) {
+  .journal__list--item {
+    padding: 20px 0;
+  }
+}
+
+.journal__list--item .layout {
+  position: relative;
+}
+
+@media screen and (max-width: 600px) {
+  .journal__list--item .layout__third {
+    position: absolute;
+    right: 20px;
+    width: auto;
+  }
+}
+
+.journal__list--item .layout__second {
+  display: flex;
+  justify-content: space-between;
+}
+
+@media screen and (max-width: 600px) {
+  .journal__list--item .layout__second {
+    display: block;
+  }
+}
+
+.journal__list--desc {
+  opacity: 0.6;
+  width: 35%;
+}
+
+@media screen and (max-width: 600px) {
+  .journal__list--desc {
+    width: 80%;
+  }
+}
+
+.journal__list--desc p {
+  padding: 0 0 3vw;
+}
+
+@media screen and (max-width: 600px) {
+  .journal__list--desc p {
+    margin-top: 20px;
+  }
+}
+
+.journal__list--title {
+  padding-bottom: 2vw;
+  width: 50%;
+}
+
+@media screen and (max-width: 600px) {
+  .journal__list--title {
+    width: 80%;
+  }
+}
+
+.menu__hover {
+  counter-reset: menucounter;
+  position: relative;
+}
+
+.menu__hover .menu__item {
+  position: relative;
+}
+
+.menu__hover .hover-reveal {
+  height: 25vw;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 20vw;
+  will-change: transform, filter;
+  z-index: -1;
+}
+
+@media screen and (max-width: 600px) {
+  .menu__hover .hover-reveal {
+    display: none;
+  }
+}
+
+.menu__hover .hover-reveal__inner {
+  border-radius: var(--radius);
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.menu__hover .hover-reveal__img {
+  background-position: 50% 50%;
+  background-size: cover;
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+
+/* Optional CRT + film grain overlays matching pxpush.com wrapper */
+.pxpush-overlays .scanlines {
+  height: 100vh;
+  left: 0;
+  opacity: 0.25;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  width: 100vw;
+  z-index: 22;
+}
+
+.pxpush-overlays .scanlines:before,
+.pxpush-overlays .scanlines:after {
+  content: "";
+  display: block;
+  pointer-events: none;
+  position: absolute;
+}
+
+.pxpush-overlays .scanlines:before {
+  animation: pxpush-scanline 8s linear infinite;
+  background: #000000b3;
+  background-size: 100% 0.6vw;
+  height: clamp(2px, 0.1vw, 3px);
+  opacity: 0.8;
+  transform: translate3d(0, -10vh, 0);
+  width: 100%;
+  will-change: transform;
+  z-index: 22;
+}
+
+.pxpush-overlays .scanlines:after {
+  animation: pxpush-scanlines 1s steps(60) infinite;
+  background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.3) 51%);
+  background-size: 100% 0.4vw;
+  inset: 0;
+  z-index: 22;
+}
+
+.pxpush-overlays .vignette {
+  height: 100dvh;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  width: 100vw;
+  z-index: 100;
+}
+
+.pxpush-overlays .vignette:before {
+  background-image: url("./assets/img/crt.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  content: "";
+  height: 100%;
+  left: 0;
+  opacity: 0.7;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transform: scale(1.02);
+  width: 100%;
+}
+
+.pxpush-overlays .noise-grain {
+  animation: pxpush-foreground 0.5s steps(1) infinite;
+  background-image: url("./assets/img/noise.png");
+  background-position: 50%;
+  content: "";
+  height: calc(100% + 20rem);
+  left: -10rem;
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+  pointer-events: none;
+  position: fixed;
+  top: -10rem;
+  width: calc(100% + 20rem);
+  z-index: 100;
+}
+
+@media screen and (max-width: 600px) {
+  .pxpush-overlays .noise-grain {
+    display: none;
+  }
+
+  .pxpush-overlays .scanlines:before {
+    background-size: 100% 0.6vh;
+    opacity: 0.5;
+  }
+
+  .pxpush-overlays .scanlines:after {
+    background-size: 100% 0.4vh;
+  }
+}
+
+@keyframes pxpush-scanline {
+  0% {
+    transform: translate3d(0, 110vh, 0);
+  }
+  to {
+    transform: translate3d(0, -200vh, 0);
+  }
+}
+
+@keyframes pxpush-scanlines {
+  0% {
+    background-position: 0 50%;
+  }
+}
+
+@keyframes pxpush-foreground {
+  0% {
+    transform: translate3d(0, 9rem, 0);
+  }
+  10% {
+    transform: translate3d(-1rem, -4rem, 0);
+  }
+  20% {
+    transform: translate3d(-8rem, 2rem, 0);
+  }
+  30% {
+    transform: translate3d(9rem, -9rem, 0);
+  }
+  40% {
+    transform: translate3d(-2rem, 7rem, 0);
+  }
+  50% {
+    transform: translate3d(-9rem, -4rem, 0);
+  }
+  60% {
+    transform: translate3d(2rem, 6rem, 0);
+  }
+  70% {
+    transform: translate3d(7rem, -8rem, 0);
+  }
+  80% {
+    transform: translate3d(-9rem, 1rem, 0);
+  }
+  90% {
+    transform: translate3d(6rem, -5rem, 0);
+  }
+  to {
+    transform: translate3d(-7rem, 0, 0);
+  }
+}

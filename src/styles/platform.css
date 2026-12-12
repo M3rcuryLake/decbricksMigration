@@ -1,0 +1,337 @@
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/assets/fonts/inter-tight-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/assets/fonts/inter-tight-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/assets/fonts/inter-tight-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/assets/fonts/inter-tight-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --page-max: 1680px;
+  --page-margin: 16px;
+  --page-gutter: 8px;
+  --ease-hp: cubic-bezier(0.19, 1, 0.22, 1);
+  --color-hp-surface: #ffffff;
+  --color-hp-ink: #242424;
+  --color-hp-body: #374151;
+  --color-hp-muted: #6a6e78;
+  --color-hp-line: #e5e7eb;
+  --color-hp-field: #f5f6f8;
+  --color-hp-hairline: rgba(15, 35, 75, 0.08);
+  --color-hp-raised: #ffffff;
+  --color-hp-print-ink: #292929;
+  --color-hp-paper: #e3dccd;
+  --hp-shadow-raised: inset 0 1px 0 #ffffff, 0 0 0 1px rgba(15, 35, 75, 0.08), 0 8px 24px -8px rgba(15, 35, 75, 0.14);
+  --platform-bubble-bg: #f3f4f6;
+  --platform-word-off: rgb(185, 183, 175);
+  --platform-word-on: #0b0b0a;
+  --platform-panel-h: min(680px, calc((100vh - 128px) * 0.85));
+}
+
+.dark {
+  --color-hp-surface: #141416;
+  --color-hp-ink: #f4f4f5;
+  --color-hp-body: #c4c7cf;
+  --color-hp-muted: #989aa4;
+  --color-hp-line: rgba(255, 255, 255, 0.09);
+  --color-hp-field: #1e1e22;
+  --color-hp-hairline: rgba(255, 255, 255, 0.09);
+  --color-hp-raised: rgba(20, 20, 23, 0.86);
+  --color-hp-print-ink: #292929;
+  --color-hp-paper: #e3dccd;
+  --hp-shadow-raised: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.1), 0 22px 48px -14px rgba(0, 0, 0, 0.78);
+  --platform-bubble-bg: rgba(255, 255, 255, 0.07);
+  --platform-word-off: rgba(242, 242, 242, 0.28);
+  --platform-word-on: #f7f7f7;
+}
+
+@media not all and (min-width: 810px) {
+  :root {
+    --page-margin: 8px;
+  }
+}
+
+.platform-stage {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  height: var(--platform-panel-h);
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 32px 72px -22px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.platform-print {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-hp-paper);
+}
+
+.dark .platform-print {
+  filter: brightness(0.92) contrast(1.03);
+}
+
+/* Subtle dark scrim at bottom of stage so floating glass card reads effortlessly */
+.platform-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 12, 0.28) 0%,
+    transparent 24%,
+    transparent 52%,
+    rgba(10, 10, 12, 0.55) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top inside-frame telemetry HUD */
+.platform-stage-hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.platform-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  background: rgba(14, 14, 17, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e4e4e7;
+}
+
+.platform-hud-hint {
+  color: #a1a1aa;
+}
+
+.platform-card {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  align-items: end;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--color-hp-raised);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+  color: var(--color-hp-ink);
+  box-shadow: var(--hp-shadow-raised);
+  transition: height 450ms var(--ease-hp), transform 220ms var(--ease-hp), border-color 200ms ease;
+}
+
+.platform-card:hover {
+  transform: translateY(-2px);
+}
+
+@media not all and (min-width: 1200px) {
+  .platform-card {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+  }
+}
+
+.platform-panel {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+}
+
+.platform-agent-face {
+  text-align: left;
+}
+
+.platform-agent-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-hp-line);
+  padding: 10px 14px 10px 16px;
+}
+
+.platform-orb-wrap {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--color-hp-ink);
+}
+
+.platform-orb-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+.platform-agent-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.platform-agent-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+
+.platform-turn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.platform-user-msg {
+  margin: 0 0 0 auto;
+  width: fit-content;
+  max-width: 85%;
+  text-wrap: pretty;
+  border-radius: 10px;
+  background-color: var(--platform-bubble-bg);
+  padding: 8px 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-hp-ink);
+}
+
+.platform-agent-text p {
+  margin: 0;
+  text-wrap: pretty;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-hp-ink);
+}
+
+.platform-agent-text strong {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(214, 255, 61, 0.55);
+  text-underline-offset: 3px;
+}
+
+/* React Bits GlareHover overlay layers */
+.platform-card .glare-hover__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.platform-card .glare-hover__band {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--gh-glare);
+  will-change: transform;
+}
+
+.platform-card .glare-hover__rim {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-clip: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-clip: content-box, border-box;
+  mask-composite: exclude;
+}
+
+.platform-card .glare-hover__band--rim {
+  background: var(--gh-rim);
+}
+
+@media not all and (min-width: 810px) {
+
+  .platform-stage {
+    height: auto;
+    aspect-ratio: 4 / 4.8;
+    min-height: 440px;
+  }
+
+  .platform-hud-hint {
+    display: none;
+  }
+
+  .platform-agent-body {
+    gap: 10px;
+    padding: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .platform-card {
+    transition: none !important;
+  }
+}

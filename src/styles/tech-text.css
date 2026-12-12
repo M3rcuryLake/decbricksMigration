@@ -1,0 +1,41 @@
+.tech-text {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tech-text-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tech-text-dom {
+  position: relative;
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.tech-text-dom > .tech-text-canvas {
+  position: absolute;
+  inset: -48px;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tech-text-dom .tech-text-source {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+
+.tech-text-dom .tech-text-source .hero-inline-tile {
+  position: relative;
+  z-index: 2;
+  color: var(--hero-ink);
+  -webkit-text-fill-color: initial;
+}

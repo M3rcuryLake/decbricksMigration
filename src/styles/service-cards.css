@@ -1,0 +1,181 @@
+.service-cards-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: visible;
+}
+
+.service-cards-wrapper .title-container {
+  margin-bottom: 34px;
+  position: relative;
+  display: inline-block;
+}
+
+.service-cards-wrapper .main-title {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.2vw, 4.1rem);
+  font-family: var(--font-display, "Display", ui-sans-serif, system-ui, sans-serif);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.service-cards-wrapper .italic-text {
+  font-family: "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  margin-left: 0.04em;
+}
+
+.service-cards-wrapper .title-underline-svg {
+  position: absolute;
+  bottom: -14px;
+  right: 0;
+  width: clamp(100px, 12vw, 156px);
+  height: auto;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.service-cards-wrapper .title-underline-svg path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-cards-wrapper.is-inview .title-underline-svg path {
+  stroke-dashoffset: 0;
+}
+
+/* Decotriva-exact desktop stacked overlap + spring fan physics */
+.service-cards-wrapper .cards-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  height: 552px;
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+.service-cards-wrapper .cards-wrapper .card {
+  width: 332px;
+  height: 488px;
+  position: absolute;
+  transform-origin: center center;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1.25, 0.36, 1),
+    z-index 0s;
+}
+
+.service-cards-wrapper .cards-wrapper .card:nth-child(1) {
+  left: calc(50% - 676px);
+  top: 22px;
+  transform: rotate(4deg);
+  z-index: 1;
+}
+
+.service-cards-wrapper .cards-wrapper .card:nth-child(2) {
+  left: calc(50% - 421px);
+  top: 56px;
+  transform: rotate(-5deg);
+  z-index: 2;
+}
+
+.service-cards-wrapper .cards-wrapper .card:nth-child(3) {
+  left: calc(50% - 166px);
+  top: 8px;
+  transform: rotate(5deg);
+  z-index: 3;
+}
+
+.service-cards-wrapper .cards-wrapper .card:nth-child(4) {
+  left: calc(50% + 89px);
+  top: 18px;
+  transform: rotate(-8deg);
+  z-index: 4;
+}
+
+.service-cards-wrapper .cards-wrapper .card:nth-child(5) {
+  left: calc(50% + 344px);
+  top: 44px;
+  transform: rotate(5deg);
+  z-index: 5;
+}
+
+/* Sticky scroll runway */
+.showcase-scroll-runway {
+  position: relative;
+  height: 135vh;
+}
+
+.showcase-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Mobile DepthCarousel container */
+.service-cards-carousel {
+  display: none;
+  width: 100%;
+  height: 490px;
+  position: relative;
+}
+
+@media (max-width: 1425px) and (min-width: 1025px) {
+  .service-cards-wrapper .cards-wrapper {
+    transform: scale(0.84);
+    transform-origin: center top;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .service-cards-wrapper .cards-wrapper {
+    transform: scale(0.7);
+    transform-origin: center top;
+  }
+}
+
+@media (max-width: 768px) {
+  .showcase-scroll-runway {
+    height: 420vh;
+  }
+
+  .service-cards-wrapper {
+    justify-content: space-between;
+    padding-block: 4px;
+  }
+
+  .service-cards-wrapper .title-container {
+    margin-bottom: 16px;
+  }
+
+  .service-cards-wrapper .cards-wrapper {
+    display: none;
+  }
+
+  .service-cards-carousel {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 470px;
+    max-height: 590px;
+  }
+
+  .depth-carousel__card .reflective-card__name {
+    font-size: 24px;
+  }
+
+  .depth-carousel__card .reflective-card__role {
+    font-size: 14px;
+  }
+
+  .depth-carousel__card .reflective-card__list li {
+    font-size: 13.5px;
+  }
+}

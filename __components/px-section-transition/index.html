@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PX PUSH Section Transition — Cloned Component</title>
+    <link rel="stylesheet" href="./px-section-transition.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      }
+
+      .demo-inner {
+        width: min(100% - 48px, 1120px);
+        margin-inline: auto;
+        min-height: 120vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .demo-label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+
+      .demo-lead {
+        margin: 0;
+        font-size: clamp(28px, 3.6vw, 52px);
+        line-height: 1.15;
+        max-width: 24ch;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="px-section px-section__grey about__intro">
+      <div class="topOverlay topOverlay__section"></div>
+      <div class="demo-inner">
+        <span class="demo-label">01 / Section Grey (about__intro)</span>
+        <p class="demo-lead">Scroll down to trigger the staggered overlay wipe into the blue section.</p>
+      </div>
+      <div class="overlay overlay__blue" effect__overlayIn=""></div>
+    </section>
+
+    <section class="px-section px-section__blue no__pt team">
+      <div class="topOverlay topOverlay__section"></div>
+      <div class="demo-inner">
+        <span class="demo-label">02 / Section Blue (team)</span>
+        <p class="demo-lead">Each horizontal strip scales up from the bottom with a staggered power4 scrub.</p>
+      </div>
+      <div class="overlay overlay__grey" effect__overlayIn=""></div>
+    </section>
+
+    <section class="px-section px-section__grey">
+      <div class="topOverlay topOverlay__section"></div>
+      <div class="demo-inner">
+        <span class="demo-label">03 / Section Grey</span>
+        <p class="demo-lead">Transition back to grey completes cleanly.</p>
+      </div>
+    </section>
+
+    <script type="module">
+      import { initPxSectionTransition } from "./px-section-transition.js";
+
+      initPxSectionTransition(document);
+    </script>
+  </body>
+</html>

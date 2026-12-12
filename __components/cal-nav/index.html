@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cal.com Main Nav — Full Cloned Component</title>
+    <link rel="stylesheet" href="./cal-nav.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Main" class="cal-nav-bar" data-nav-bar="true" data-tight="1">
+      <div class="cal-nav-logo-wrap">
+        <a class="cal-nav-logo-link" data-tracking-id="nav-link-logo" href="/">
+          <img
+            alt="Cal.com"
+            width="101"
+            height="22"
+            decoding="async"
+            class="cal-nav-logo-img"
+            src="./assets/logo.svg"
+          />
+        </a>
+      </div>
+
+      <div class="cal-nav-center">
+        <nav data-nav-menu="true" class="cal-nav-menu">
+          <ul class="cal-nav-list">
+            <li
+              aria-hidden="true"
+              class="cal-nav-highlight"
+              data-nav-highlight="true"
+              data-visible="false"
+            ></li>
+
+            <!-- Products (solutions) -->
+            <li class="cal-nav-item">
+              <button
+                type="button"
+                aria-expanded="false"
+                data-base-ui-navigation-menu-trigger=""
+                data-nav-target="true"
+                data-nav-value="solutions"
+                class="cal-nav-trigger"
+              >
+                Products
+                <span aria-hidden="true" class="cal-nav-chevron">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="cal-nav-dropdown" data-open="false">
+                <div class="cal-nav-solutions-top">
+                  <a class="cal-nav-card" data-item="calDesktop" href="/desktop">
+                    <div class="cal-nav-desktop-art" aria-hidden="true">
+                      <div class="cal-nav-desktop-stage">
+                        <div class="cal-nav-desktop-menubar">
+                          <span>Cal</span>
+                          <span>Design review now · Mon 2 Nov 10:00</span>
+                        </div>
+                        <div class="cal-nav-desktop-icon">
+                          <img alt="" src="./assets/nav/cal-icon.svg" />
+                          <span>Cal</span>
+                        </div>
+                        <div class="cal-nav-desktop-widget">
+                          <div class="cal-nav-desktop-day">
+                            <span class="cal-nav-desktop-weekday">Monday</span>
+                            <span class="cal-nav-desktop-date">2</span>
+                          </div>
+                          <div class="cal-nav-desktop-events">
+                            <div class="cal-nav-desktop-ev">
+                              <strong>Design review</strong>
+                              <span class="cal-nav-desktop-ev-time">Now</span>
+                            </div>
+                            <div class="cal-nav-desktop-ev cal-nav-desktop-ev-blue">
+                              <strong>Lunch with Lena</strong>
+                              <span class="cal-nav-desktop-ev-time">12:30</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="cal-nav-card-title">
+                      Cal Desktop
+                      <span class="cal-nav-badge">New</span>
+                    </span>
+                    <span class="cal-nav-card-desc">Meeting notes, dictation and your calendar, in one app for your Mac.</span>
+                  </a>
+
+                  <a class="cal-nav-card" data-item="companion" href="/app">
+                    <div class="cal-nav-companion-art" aria-hidden="true">
+                      <span class="cal-nav-companion-pill">iOS</span>
+                      <span class="cal-nav-companion-pill">Android</span>
+                      <span class="cal-nav-companion-pill">Chrome</span>
+                      <span class="cal-nav-companion-pill">Mac</span>
+                    </div>
+                    <span class="cal-nav-card-title">Companion app</span>
+                    <span class="cal-nav-card-desc">Cal.com on iOS, Android, Chrome and desktop.</span>
+                  </a>
+                </div>
+
+                <ul class="cal-nav-solutions-cards">
+                  <li>
+                    <a class="cal-nav-card" data-item="schedulingLinks" href="/scheduling">
+                      <div class="cal-nav-photo-box cal-nav-aspect-16-9">
+                        <img alt="" src="./assets/nav/laptop-and-salad-lunch.webp" style="object-position: 60% 45%" />
+                      </div>
+                      <span class="cal-nav-card-title">Scheduling Links</span>
+                      <span class="cal-nav-card-desc">Share one link. Get booked without the back and forth.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="cal-nav-card" data-item="eventPlanning" href="/events">
+                      <div class="cal-nav-photo-box cal-nav-aspect-16-9">
+                        <img alt="" src="./assets/nav/baker-beach-waves-golden-gate.webp" style="object-position: 45% 55%" />
+                      </div>
+                      <span class="cal-nav-card-title">
+                        Event planning
+                        <span class="cal-nav-badge">New</span>
+                      </span>
+                      <span class="cal-nav-card-desc">Plan any event. In-Person or online.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="cal-nav-card" data-item="discoverServices" href="/discover">
+                      <div class="cal-nav-photo-box cal-nav-aspect-16-9">
+                        <img alt="" src="./assets/nav/sanding-a-panel.webp" style="object-position: 70% 35%" />
+                      </div>
+                      <span class="cal-nav-card-title">
+                        Discover Services
+                        <span class="cal-nav-badge">New</span>
+                      </span>
+                      <span class="cal-nav-card-desc">Find and book trusted local professionals.</span>
+                    </a>
+                  </li>
+                </ul>
+
+                <a class="cal-nav-update-bar" data-update="true" href="/changelog">
+                  <span class="cal-nav-update-label">New</span>
+                  <span class="cal-nav-update-text">Cal.com launches v6.9.5</span>
+                  <span class="cal-nav-update-cta">
+                    Learn more
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </li>
+
+            <!-- Use cases (industries) -->
+            <li class="cal-nav-item">
+              <button
+                type="button"
+                aria-expanded="false"
+                data-base-ui-navigation-menu-trigger=""
+                data-nav-target="true"
+                data-nav-value="use-cases"
+                class="cal-nav-trigger"
+              >
+                Use cases
+                <span aria-hidden="true" class="cal-nav-chevron">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="cal-nav-dropdown" data-open="false">
+                <div class="cal-nav-industries-wrap">
+                  <ul class="cal-nav-industries-tabs">
+                    <li><a class="cal-nav-industry-tab" data-industry="healthcare" aria-current="true" href="/scheduling/healthcare">Healthcare</a></li>
+                    <li><a class="cal-nav-industry-tab" data-industry="sales" aria-current="false" href="/scheduling/sales-teams">Sales</a></li>
+                    <li><a class="cal-nav-industry-tab" data-industry="recruiting" aria-current="false" href="/scheduling/talent-acquisition-teams">Recruiting</a></li>
+                    <li><a class="cal-nav-industry-tab" data-industry="education" aria-current="false" href="/scheduling/higher-education">Education</a></li>
+                    <li><a class="cal-nav-industry-tab" data-industry="fitness" aria-current="false" href="/scheduling/fitness">Fitness</a></li>
+                    <li><a class="cal-nav-industry-tab" data-industry="beauty" aria-current="false" href="/scheduling/beauty">Beauty</a></li>
+                    <li><a class="cal-nav-industry-tab" data-industry="companyWide" aria-current="false" href="/enterprise">Company-wide</a></li>
+                  </ul>
+
+                  <div>
+                    <ul class="cal-nav-audiences-list" data-audiences="healthcare">
+                      <li><a class="cal-nav-row-link" href="/scheduling/healthcare/single-practices"><span class="cal-nav-row-title">Single practices</span><span class="cal-nav-row-desc">Solo clinics with online booking and patient reminders.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/healthcare/clinics"><span class="cal-nav-row-title">Clinics</span><span class="cal-nav-row-desc">Multi-provider care, rooms and intake routed cleanly.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/healthcare/dental"><span class="cal-nav-row-title">Dental practices</span><span class="cal-nav-row-desc">Hygiene chairs, checkups and follow-ups on autopilot.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/healthcare/mental-health"><span class="cal-nav-row-title">Mental health</span><span class="cal-nav-row-desc">Private telehealth sessions with HIPAA-ready controls.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/healthcare/hospitals"><span class="cal-nav-row-title">Hospitals</span><span class="cal-nav-row-desc">Department-scale scheduling with EHR &amp; SSO support.</span></a></li>
+                    </ul>
+                    <ul class="cal-nav-audiences-list" data-audiences="sales" hidden>
+                      <li><a class="cal-nav-row-link" href="/scheduling/sales-teams/startups"><span class="cal-nav-row-title">Startups <span class="cal-nav-badge">Deal</span></span><span class="cal-nav-row-desc">Book inbound leads in seconds with zero friction.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/sales-teams/inbound"><span class="cal-nav-row-title">Inbound teams</span><span class="cal-nav-row-desc">Qualify with routing forms and assign via round-robin.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/sales-teams/enterprise"><span class="cal-nav-row-title">Enterprise sales</span><span class="cal-nav-row-desc">Territory routing, CRM sync and executive handoffs.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/sales-teams/agencies"><span class="cal-nav-row-title">Agencies</span><span class="cal-nav-row-desc">Discovery calls, client retainers and multi-host reviews.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/sales-teams/real-estate"><span class="cal-nav-row-title">Real estate</span><span class="cal-nav-row-desc">Property tours and buyer consultations booked on site.</span></a></li>
+                    </ul>
+                    <ul class="cal-nav-audiences-list" data-audiences="recruiting" hidden>
+                      <li><a class="cal-nav-row-link" href="/scheduling/talent-acquisition-teams/in-house"><span class="cal-nav-row-title">In-house teams</span><span class="cal-nav-row-desc">Coordinate recruiters and interviewers across time zones.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/talent-acquisition-teams/hiring-managers"><span class="cal-nav-row-title">Hiring managers</span><span class="cal-nav-row-desc">Protected interview blocks without calendar chaos.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/talent-acquisition-teams/staffing-agencies"><span class="cal-nav-row-title">Staffing agencies</span><span class="cal-nav-row-desc">High-velocity candidate screens and client panels.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/talent-acquisition-teams/campus"><span class="cal-nav-row-title">Campus recruiting</span><span class="cal-nav-row-desc">Seated info sessions and interview blocks for the season.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/talent-acquisition-teams/high-volume"><span class="cal-nav-row-title">High-volume hiring</span><span class="cal-nav-row-desc">Hundreds of screens a week, spread by round-robin.</span></a></li>
+                    </ul>
+                    <ul class="cal-nav-audiences-list" data-audiences="education" hidden>
+                      <li><a class="cal-nav-row-link" href="/scheduling/higher-education/universities"><span class="cal-nav-row-title">Universities</span><span class="cal-nav-row-desc">Office hours, advising and admissions with campus SSO.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/higher-education/schools"><span class="cal-nav-row-title">Schools</span><span class="cal-nav-row-desc">Parent-teacher conferences that families book themselves.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/higher-education/tutoring"><span class="cal-nav-row-title">Tutors</span><span class="cal-nav-row-desc">Recurring lessons, paid on booking, per subject and level.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/higher-education/online-courses"><span class="cal-nav-row-title">Online courses</span><span class="cal-nav-row-desc">Mentor calls and live sessions for learners everywhere.</span></a></li>
+                    </ul>
+                    <ul class="cal-nav-audiences-list" data-audiences="fitness" hidden>
+                      <li><a class="cal-nav-row-link" href="/scheduling/fitness/personal-trainers"><span class="cal-nav-row-title">Personal trainers</span><span class="cal-nav-row-desc">A bio link that takes bookings, payments and reminders.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/fitness/studios"><span class="cal-nav-row-title">Studios</span><span class="cal-nav-row-desc">Seated classes with waitlists and a page per instructor.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/fitness/gyms"><span class="cal-nav-row-title">Gyms</span><span class="cal-nav-row-desc">Inductions, PT and classes, with a team per location.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/fitness/yoga-pilates"><span class="cal-nav-row-title">Yoga &amp; Pilates studios</span><span class="cal-nav-row-desc">Seated classes, class packs and a page per teacher.</span></a></li>
+                    </ul>
+                    <ul class="cal-nav-audiences-list" data-audiences="beauty" hidden>
+                      <li><a class="cal-nav-row-link" href="/scheduling/beauty/salons"><span class="cal-nav-row-title">Hair salons</span><span class="cal-nav-row-desc">A page per stylist, deposits and rebooking after visits.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/beauty/barbershops"><span class="cal-nav-row-title">Barbershops</span><span class="cal-nav-row-desc">Next available barber, quick services and SMS reminders.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/beauty/spas"><span class="cal-nav-row-title">Spas</span><span class="cal-nav-row-desc">Therapists and rooms booked together, with deposits.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/beauty/massage"><span class="cal-nav-row-title">Massage therapists</span><span class="cal-nav-row-desc">Treatments by length, intake forms and room buffers.</span></a></li>
+                    </ul>
+                    <ul class="cal-nav-audiences-list" data-audiences="companyWide" hidden>
+                      <li><a class="cal-nav-row-link" href="/scheduling/c-suite"><span class="cal-nav-row-title">C-suite</span><span class="cal-nav-row-desc">Executive calendars, protected and delegated.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/customer-support"><span class="cal-nav-row-title">Customer support</span><span class="cal-nav-row-desc">Support calls booked straight from the ticket.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/marketing"><span class="cal-nav-row-title">Marketing</span><span class="cal-nav-row-desc">Launches, webinars and demos from one link.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/people-operations"><span class="cal-nav-row-title">People ops</span><span class="cal-nav-row-desc">Onboarding, 1:1s and reviews without the back and forth.</span></a></li>
+                      <li><a class="cal-nav-row-link" href="/scheduling/software"><span class="cal-nav-row-title">Software</span><span class="cal-nav-row-desc">Product demos, onboarding and developer calls.</span></a></li>
+                    </ul>
+                  </div>
+
+                  <div aria-hidden="true" class="cal-nav-industry-photo">
+                    <img alt="" data-industry="healthcare" data-current="true" src="./assets/nav/free-flu-shots-sign-tall.webp" style="object-position: 50% 62%" />
+                    <img alt="" data-industry="sales" data-current="false" src="./assets/nav/leaning-back-in-thought-tall.webp" style="object-position: 50% 45%" />
+                    <img alt="" data-industry="recruiting" data-current="false" src="./assets/nav/phone-booth-focus-tall.webp" style="object-position: 50% 35%" />
+                    <img alt="" data-industry="education" data-current="false" src="./assets/nav/museum-exhibit-tall.webp" style="object-position: 50% 40%" />
+                    <img alt="" data-industry="fitness" data-current="false" src="./assets/nav/running-with-the-dog-tall.webp" style="object-position: 50% 65%" />
+                    <img alt="" data-industry="beauty" data-current="false" src="./assets/nav/stylist-at-the-mirror-station-tall.webp" style="object-position: 50% 60%" />
+                    <img alt="" data-industry="companyWide" data-current="false" src="./assets/nav/rooftop-silhouettes-tall.webp" style="object-position: 50% 55%" />
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- AI -->
+            <li class="cal-nav-item">
+              <button
+                type="button"
+                aria-expanded="false"
+                data-base-ui-navigation-menu-trigger=""
+                data-nav-target="true"
+                data-nav-value="ai"
+                class="cal-nav-trigger"
+              >
+                AI
+                <span aria-hidden="true" class="cal-nav-chevron">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="cal-nav-dropdown" data-open="false">
+                <div class="cal-nav-cols-wrap">
+                  <div class="cal-nav-col">
+                    <section data-group="ai">
+                      <p class="cal-nav-group-label">Intelligence</p>
+                      <ul class="cal-nav-row-list">
+                        <li><a class="cal-nav-row-link" href="/ai"><span class="cal-nav-row-title">Cal.ai</span><span class="cal-nav-row-desc">One agent across Cal.com</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/agent"><span class="cal-nav-row-title">Agent</span><span class="cal-nav-row-desc">Books and reports on your meetings</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/assistant"><span class="cal-nav-row-title">Assistant</span><span class="cal-nav-row-desc">Cal.ai by text and email</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/mcp"><span class="cal-nav-row-title">MCP server</span><span class="cal-nav-row-desc">Connect your own AI agent</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/grok-bot"><span class="cal-nav-row-title">Grok Bot</span><span class="cal-nav-row-desc">Schedule meetings from Grok Bot</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/desktop"><span class="cal-nav-row-title">Cal Desktop</span><span class="cal-nav-row-desc">Ask from any app on your Mac</span></a></li>
+                      </ul>
+                    </section>
+                  </div>
+                  <div class="cal-nav-featured-col cal-nav-featured-col-ai">
+                    <p class="cal-nav-group-label">Featured</p>
+                    <a class="cal-nav-card" href="/blog/how-to-connect-calcom-to-claude-using-mcp">
+                      <div class="cal-nav-photo-box cal-nav-aspect-4-3">
+                        <img alt="" src="./assets/nav/hands-on-the-laptop.webp" style="object-position: 50% 50%" />
+                      </div>
+                      <span class="cal-nav-card-title">Connect Cal.com to Claude</span>
+                      <span class="cal-nav-card-desc">A step-by-step guide to the MCP connector</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Features -->
+            <li class="cal-nav-item">
+              <button
+                type="button"
+                aria-expanded="false"
+                data-base-ui-navigation-menu-trigger=""
+                data-nav-target="true"
+                data-nav-value="features"
+                class="cal-nav-trigger"
+              >
+                Features
+                <span aria-hidden="true" class="cal-nav-chevron">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="cal-nav-dropdown" data-open="false">
+                <div class="cal-nav-cols-wrap">
+                  <div class="cal-nav-col">
+                    <section data-group="scheduling">
+                      <p class="cal-nav-group-label">Scheduling</p>
+                      <ul class="cal-nav-row-list">
+                        <li><a class="cal-nav-row-link" href="/features/recurring-events"><span class="cal-nav-row-title">Recurring events</span><span class="cal-nav-row-desc">Book a series in one go.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/requires-confirmation"><span class="cal-nav-row-title">Requires confirmation</span><span class="cal-nav-row-desc">Approve bookings before they land.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/instant-meetings"><span class="cal-nav-row-title">Instant meetings</span><span class="cal-nav-row-desc">Talk to whoever on the team is free.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/ooo"><span class="cal-nav-row-title">Out of office</span><span class="cal-nav-row-desc">Redirect bookings while you're away.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/dynamic-group-links"><span class="cal-nav-row-title">Dynamic group links</span><span class="cal-nav-row-desc">Two people, one combined link.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/seats"><span class="cal-nav-row-title">Seats</span><span class="cal-nav-row-desc">Several people in one slot.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/booking-questions"><span class="cal-nav-row-title">Booking questions</span><span class="cal-nav-row-desc">Ask what you need up front.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/buffers-and-limits"><span class="cal-nav-row-title">Buffers &amp; limits</span><span class="cal-nav-row-desc">Breathing room and daily caps.</span></a></li>
+                      </ul>
+                    </section>
+                  </div>
+                  <div class="cal-nav-col">
+                    <section data-group="teamsRouting">
+                      <p class="cal-nav-group-label">Teams &amp; routing</p>
+                      <ul class="cal-nav-row-list">
+                        <li><a class="cal-nav-row-link" href="/features/collective-events"><span class="cal-nav-row-title">Collective events</span><span class="cal-nav-row-desc">One slot, several hosts.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/round-robin"><span class="cal-nav-row-title">Round-robin</span><span class="cal-nav-row-desc">Spread bookings across a team.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/smart-routing"><span class="cal-nav-row-title">Smart routing</span><span class="cal-nav-row-desc">Qualify, then route to the right person.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/managed-events"><span class="cal-nav-row-title">Managed links</span><span class="cal-nav-row-desc">Define once, roll out to everyone.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/teams"><span class="cal-nav-row-title">Teams &amp; organizations</span><span class="cal-nav-row-desc">Sub-teams, SSO, SCIM and roles.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/insights"><span class="cal-nav-row-title">Insights</span><span class="cal-nav-row-desc">Bookings, no-shows and busy hours.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/audit-logs"><span class="cal-nav-row-title">Audit logs</span><span class="cal-nav-row-desc">Every change, on record.</span></a></li>
+                      </ul>
+                    </section>
+                  </div>
+                  <div class="cal-nav-col">
+                    <section data-group="automation">
+                      <p class="cal-nav-group-label">Automation</p>
+                      <ul class="cal-nav-row-list">
+                        <li><a class="cal-nav-row-link" href="/workflows"><span class="cal-nav-row-title">Workflows</span><span class="cal-nav-row-desc">Reminders and follow-ups on autopilot.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/payments"><span class="cal-nav-row-title">Cal Pay</span><span class="cal-nav-row-desc">Payments and deposits on booking.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/cal-video"><span class="cal-nav-row-title">Cal Video</span><span class="cal-nav-row-desc">Built-in video with recordings.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/embed"><span class="cal-nav-row-title">Embed</span><span class="cal-nav-row-desc">Booking inside your site or product.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/app-store"><span class="cal-nav-row-title">App Store</span><span class="cal-nav-row-desc">Calendars, CRMs and tools connected.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/features/webhooks"><span class="cal-nav-row-title">Webhooks</span><span class="cal-nav-row-desc">Real-time events to your backend.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/app"><span class="cal-nav-row-title">Mobile &amp; desktop</span><span class="cal-nav-row-desc">Cal.com on every device.</span></a></li>
+                      </ul>
+                    </section>
+                  </div>
+                  <div class="cal-nav-featured-col">
+                    <p class="cal-nav-group-label">Featured</p>
+                    <a class="cal-nav-card" href="/workflows">
+                      <div class="cal-nav-photo-box cal-nav-aspect-4-3">
+                        <img alt="" src="./assets/nav/coding-in-the-phone-booth.webp" style="object-position: 70% 45%" />
+                      </div>
+                      <span class="cal-nav-card-title">Workflows</span>
+                      <span class="cal-nav-card-desc">Reminders and follow-ups on autopilot.</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Resources -->
+            <li class="cal-nav-item">
+              <button
+                type="button"
+                aria-expanded="false"
+                data-base-ui-navigation-menu-trigger=""
+                data-nav-target="true"
+                data-nav-value="resources"
+                class="cal-nav-trigger"
+              >
+                Resources
+                <span aria-hidden="true" class="cal-nav-chevron">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="cal-nav-dropdown" data-open="false">
+                <div class="cal-nav-cols-wrap">
+                  <div class="cal-nav-col">
+                    <section data-group="developers">
+                      <p class="cal-nav-group-label">Developers</p>
+                      <ul class="cal-nav-row-list">
+                        <li><a class="cal-nav-row-link" href="/mcp"><span class="cal-nav-row-title">For AI agents</span><span class="cal-nav-row-desc">Booking for your AI assistant.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/font"><span class="cal-nav-row-title">Font: Cal Sans</span><span class="cal-nav-row-desc">Our own typeface, UI and Text.</span></a></li>
+                      </ul>
+                    </section>
+                    <section data-group="learn">
+                      <p class="cal-nav-group-label">Learn</p>
+                      <ul class="cal-nav-row-list">
+                        <li><a class="cal-nav-row-link" href="/blog"><span class="cal-nav-row-title">Blog</span><span class="cal-nav-row-desc">News, releases and how-tos.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/customers"><span class="cal-nav-row-title">Customer stories</span><span class="cal-nav-row-desc">How teams run on Cal.com.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/calcom-vs-calendly"><span class="cal-nav-row-title">Cal.com vs Calendly</span><span class="cal-nav-row-desc">Why teams switch, and how.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/migrate"><span class="cal-nav-row-title">Migrate to Cal.com</span><span class="cal-nav-row-desc">Import from Calendly in one click.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/changelog"><span class="cal-nav-row-title">Changelog</span><span class="cal-nav-row-desc">What shipped this month.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/faq"><span class="cal-nav-row-title">FAQ</span><span class="cal-nav-row-desc">The short answers.</span></a></li>
+                      </ul>
+                    </section>
+                  </div>
+                  <div class="cal-nav-col">
+                    <section data-group="company">
+                      <p class="cal-nav-group-label">Company</p>
+                      <ul class="cal-nav-row-list">
+                        <li><a class="cal-nav-row-link" href="/about"><span class="cal-nav-row-title">About</span><span class="cal-nav-row-desc">Who we are and why.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/jobs"><span class="cal-nav-row-title">Jobs</span><span class="cal-nav-row-desc">Work with us, remotely.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/press-kit"><span class="cal-nav-row-title">Press</span><span class="cal-nav-row-desc">Coverage and press kit.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/open"><span class="cal-nav-row-title">Open Startup</span><span class="cal-nav-row-desc">Our numbers, in public.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/brand"><span class="cal-nav-row-title">Brand assets</span><span class="cal-nav-row-desc">Logos, colours and usage.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/security"><span class="cal-nav-row-title">Security &amp; compliance</span><span class="cal-nav-row-desc">SOC 2, HIPAA, ISO 27001, GDPR.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="/contact"><span class="cal-nav-row-title">Contact</span><span class="cal-nav-row-desc">Sales, support and press.</span></a></li>
+                      </ul>
+                    </section>
+                  </div>
+                  <div class="cal-nav-col">
+                    <section data-group="offSite">
+                      <p class="cal-nav-group-label">Docs and links</p>
+                      <ul class="cal-nav-row-list">
+                        <li><a class="cal-nav-row-link" href="https://cal.com/docs" target="_blank" rel="noopener"><span class="cal-nav-row-title">Docs ↗</span><span class="cal-nav-row-desc">Guides for every feature and API.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="https://cal.com/docs/api-reference/v2/introduction" target="_blank" rel="noopener"><span class="cal-nav-row-title">API reference ↗</span><span class="cal-nav-row-desc">The v2 API, endpoint by endpoint.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="https://coss.com/products/scheduling" target="_blank" rel="noopener"><span class="cal-nav-row-title">Scheduling API (coss.com) ↗</span><span class="cal-nav-row-desc">Scheduling inside your own product.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="https://github.com/calcom/cal.com" target="_blank" rel="noopener"><span class="cal-nav-row-title">GitHub ↗</span><span class="cal-nav-row-desc">Cal.com on GitHub.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="https://cal.com/help" target="_blank" rel="noopener"><span class="cal-nav-row-title">Help docs ↗</span><span class="cal-nav-row-desc">Answers to the how-do-I questions.</span></a></li>
+                        <li><a class="cal-nav-row-link" href="https://status.cal.com" target="_blank" rel="noopener"><span class="cal-nav-row-title">Status ↗</span><span class="cal-nav-row-desc">Uptime and incidents.</span></a></li>
+                      </ul>
+                    </section>
+                  </div>
+                  <div class="cal-nav-featured-col">
+                    <p class="cal-nav-group-label">Featured</p>
+                    <a class="cal-nav-card" href="/customers/manifest-law">
+                      <div class="cal-nav-photo-box cal-nav-aspect-4-3">
+                        <img alt="" src="./assets/nav/corner-office-view.webp" style="object-position: 50% 50%" />
+                      </div>
+                      <span class="cal-nav-card-title">Manifest Law</span>
+                      <span class="cal-nav-card-desc">How Manifest Law scales legal intake without sacrificing control</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="cal-nav-item">
+              <a data-nav-target="true" class="cal-nav-plain-link" href="/enterprise">Enterprise</a>
+            </li>
+
+            <li class="cal-nav-item">
+              <a data-nav-target="true" class="cal-nav-plain-link" href="/pricing">Pricing</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="cal-nav-actions">
+        <div class="cal-nav-sales-wrap">
+          <a
+            aria-expanded="false"
+            aria-haspopup="dialog"
+            aria-label="Talk to sales"
+            class="cal-nav-sales-link"
+            data-tracking-id="nav-link-sales"
+            href="/talk-to-sales"
+            title="Talk to sales"
+          >
+            <span class="cal-nav-avatars">
+              <span class="cal-nav-avatar cal-nav-avatar-front">
+                <img alt="" src="./assets/avatar-3.png" />
+              </span>
+              <span class="cal-nav-avatar cal-nav-avatar-masked">
+                <img alt="" src="./assets/avatar-4.png" />
+              </span>
+            </span>
+            <span data-nav-sales-label="true">Talk to sales</span>
+          </a>
+
+          <div
+            aria-hidden="true"
+            class="cal-nav-sales-dialog"
+            data-open="false"
+            inert
+            role="dialog"
+          >
+            <div class="cal-nav-sales-inner">
+              <p class="cal-nav-sales-heading">How big is your team?</p>
+              <ul class="cal-nav-sales-grid">
+                <li><button aria-pressed="false" class="cal-nav-sales-choice" type="button">Just me</button></li>
+                <li><button aria-pressed="false" class="cal-nav-sales-choice" type="button">1-20</button></li>
+                <li><button aria-pressed="false" class="cal-nav-sales-choice" type="button">21-200</button></li>
+                <li><button aria-pressed="false" class="cal-nav-sales-choice" type="button">201-1000</button></li>
+                <li><button aria-pressed="false" class="cal-nav-sales-choice" type="button">1001-2000</button></li>
+                <li><button aria-pressed="false" class="cal-nav-sales-choice" type="button">2001+</button></li>
+                <li class="cal-nav-sales-help">
+                  <a class="cal-nav-sales-choice" href="https://go.cal.com/support">I need help</a>
+                </li>
+              </ul>
+              <p class="cal-nav-sales-hint">Pick a size to see the team's available times.</p>
+            </div>
+          </div>
+        </div>
+
+        <a
+          class="cal-nav-signin"
+          data-nav-sign-in="true"
+          data-tracking-id="nav-link-button-sign-in"
+          href="https://app.cal.com/auth/login"
+        >Sign in</a>
+
+        <a
+          class="cal-nav-cta"
+          data-slot="button"
+          data-tracking-id="nav-link-button-get-started"
+          href="https://app.cal.com/signup"
+        >Get started</a>
+
+        <button
+          type="button"
+          class="cal-nav-mobile-btn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-label="Open menu"
+          data-nav-sheet-toggle="true"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 19h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="cal-nav-mobile-sheet" data-cal-nav-mobile-sheet hidden role="dialog" aria-label="Navigation menu">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <img alt="Cal.com" width="101" height="22" class="cal-nav-logo-img" src="./assets/logo.svg" />
+        <button type="button" data-cal-nav-mobile-close class="cal-nav-mobile-btn" aria-label="Close menu">✕</button>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+        <a class="cal-nav-plain-link" href="/scheduling">Products</a>
+        <a class="cal-nav-plain-link" href="/scheduling/healthcare">Use cases</a>
+        <a class="cal-nav-plain-link" href="/ai">AI</a>
+        <a class="cal-nav-plain-link" href="/workflows">Features</a>
+        <a class="cal-nav-plain-link" href="/docs">Resources</a>
+        <a class="cal-nav-plain-link" href="/enterprise">Enterprise</a>
+        <a class="cal-nav-plain-link" href="/pricing">Pricing</a>
+      </nav>
+    </div>
+
+    <script type="module">
+      import { initCalNav } from "./cal-nav.js";
+
+      const nav = document.querySelector('nav[aria-label="Main"]');
+      initCalNav(nav);
+    </script>
+  </body>
+</html>

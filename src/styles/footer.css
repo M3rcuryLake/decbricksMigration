@@ -1,0 +1,103 @@
+[data-footer] {
+  --page-max: 1320px;
+  --page-margin: 24px;
+  --page-gutter: 14px;
+  --page-surface: #ffffff;
+  --color-hp-text: #111111;
+  --color-hp-paper: #e3dccd;
+  --color-hp-print-ink: #292929;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.dark [data-footer] {
+  --page-surface: #0f0f0f;
+  --color-hp-text: #161616;
+}
+
+[data-footer] .page-measure {
+  width: calc(100% - 2 * var(--page-margin));
+  max-width: var(--page-max);
+  padding-inline: var(--page-gutter);
+  margin-inline: auto;
+}
+
+[data-footer] .bg-\(--page-surface\) {
+  background-color: var(--page-surface);
+}
+
+[data-footer].bg-hp-text {
+  background-color: var(--color-hp-text);
+}
+
+.dark [data-footer].bg-hp-text {
+  background-color: #161616;
+}
+
+[data-footer] .footer-logo-white {
+  filter: brightness(0) invert(1);
+}
+
+@media not all and (min-width: 1200px) {
+  [data-footer] .max-desktop\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0px, 1fr));
+  }
+
+  [data-footer] .max-desktop\:col-span-full {
+    grid-column: 1 / -1;
+  }
+}
+
+@media not all and (min-width: 810px) {
+  [data-footer] {
+    --page-margin: 8px;
+  }
+
+  [data-footer] .max-tablet\:h-6 {
+    height: 1.5rem;
+  }
+
+  [data-footer] .max-tablet\:rounded-b-3xl {
+    border-bottom-right-radius: 1.5rem;
+    border-bottom-left-radius: 1.5rem;
+  }
+
+  [data-footer] .max-tablet\:pt-14 {
+    padding-top: 3.5rem;
+  }
+
+  [data-footer] .max-tablet\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0px, 1fr));
+  }
+
+  [data-footer] .max-tablet\:gap-y-10 {
+    row-gap: 2.5rem;
+  }
+
+  [data-footer] .max-tablet\:mt-14 {
+    margin-top: 3.5rem;
+  }
+
+  [data-footer] .max-tablet\:flex-col-reverse {
+    flex-direction: column-reverse;
+  }
+
+  [data-footer] .max-tablet\:items-start {
+    align-items: flex-start;
+  }
+
+  [data-footer] .max-tablet\:flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  [data-footer] .max-tablet\:gap-4 {
+    gap: 1rem;
+  }
+
+  [data-footer] .max-tablet\:text-left {
+    text-align: left;
+  }
+
+  [data-footer] .max-tablet\:mt-10 {
+    margin-top: 2.5rem;
+  }
+}

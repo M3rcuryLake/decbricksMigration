@@ -1,0 +1,26 @@
+/* SVG gooey text reveal inverted to white text on dark/black grounds */
+
+[data-text-reveal] {
+  color: #ffffff !important;
+  opacity: 0;
+}
+
+[data-text-reveal][data-text-reveal-shown="true"] {
+  opacity: 1;
+}
+
+[data-text-reveal] [data-goo-line] {
+  position: relative;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-text-reveal] {
+    opacity: 1 !important;
+  }
+
+  [data-text-reveal] [data-goo-line] {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}

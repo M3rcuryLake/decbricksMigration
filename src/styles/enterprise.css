@@ -1,0 +1,258 @@
+#enterprise {
+  --page-max: 1320px;
+  --page-margin: 24px;
+  --page-gutter: 14px;
+  --color-hp-ink: #242424;
+  --color-hp-body: #374151;
+  --color-hp-muted: #6a6e78;
+  --color-hp-quiet: #6a6e78;
+  --color-hp-subtle: #6a6e78;
+  --color-hp-line: #e5e7eb;
+  --color-hp-tint: #0f234b;
+  --color-hp-plate: #f3f4f6;
+  --color-hp-paper: #e3dccd;
+  --color-hp-print-ink: #292929;
+  --hp-shadow-plate: inset 0 0 0 1px rgba(15, 35, 75, 0.05);
+  --hp-white-mark-invert: 1;
+  --background: #ffffff;
+  --foreground: #242424;
+  --primary: #242424;
+  --primary-foreground: #ffffff;
+  --popover: #ffffff;
+  --input: #e5e7eb;
+  --accent: #f3f4f6;
+  --font-display: "Display", "Display Fallback", ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+  z-index: 1;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.dark #enterprise {
+  --color-hp-ink: #f2f2f2;
+  --color-hp-body: #d4d5d8;
+  --color-hp-muted: #9c9c9c;
+  --color-hp-quiet: #9c9c9c;
+  --color-hp-subtle: #ababb3;
+  --color-hp-line: #282828;
+  --color-hp-tint: #f2f2f2;
+  --color-hp-plate: #181818;
+  --hp-shadow-plate: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --hp-white-mark-invert: 0;
+  --background: #0f0f0f;
+  --foreground: #fafafa;
+  --primary: #ebebeb;
+  --primary-foreground: #171717;
+  --popover: #1c1c1c;
+  --input: rgba(255, 255, 255, 0.15);
+  --accent: #262626;
+}
+
+#enterprise.page-measure {
+  width: calc(100% - 2 * var(--page-margin));
+  max-width: var(--page-max);
+  padding-inline: var(--page-gutter);
+  margin-inline: auto;
+}
+
+#enterprise.section-y {
+  padding-block: 72px 64px;
+}
+
+#enterprise .font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "GEOM" 50;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+#enterprise .font-hp-display.geom-50 {
+  font-family: var(--font-display);
+  font-variation-settings: "GEOM" 50;
+}
+
+#enterprise .text-hp-ink {
+  color: var(--color-hp-ink);
+}
+
+#enterprise .text-hp-body {
+  color: var(--color-hp-body);
+}
+
+#enterprise .text-hp-quiet {
+  color: var(--color-hp-quiet);
+}
+
+#enterprise .text-hp-muted {
+  color: var(--color-hp-muted);
+}
+
+#enterprise .text-hp-subtle {
+  color: var(--color-hp-subtle);
+}
+
+#enterprise .border-hp-line {
+  border-color: var(--color-hp-line);
+}
+
+#enterprise .bg-hp-tint\/\[0\.07\] {
+  background-color: rgba(242, 242, 242, 0.07);
+  background-color: color-mix(in oklab, var(--color-hp-tint) 7%, transparent);
+}
+
+#enterprise .bg-background {
+  background-color: var(--background);
+}
+
+.dark #enterprise .dark\:bg-\[color-mix\(in_srgb\,var\(--color-hp-line\)_32\%\,var\(--background\)\)\] {
+  background-color: color-mix(in srgb, var(--color-hp-line) 32%, var(--background));
+}
+
+#enterprise .border-primary {
+  border-color: var(--primary);
+}
+
+#enterprise .bg-primary {
+  background-color: var(--primary);
+}
+
+#enterprise .text-primary-foreground {
+  color: var(--primary-foreground);
+}
+
+#enterprise .hover\:bg-primary\/90:hover {
+  background-color: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+#enterprise .border-input {
+  border-color: var(--input);
+}
+
+#enterprise .bg-popover {
+  background-color: var(--popover);
+}
+
+#enterprise .text-foreground {
+  color: var(--foreground);
+}
+
+.dark #enterprise .dark\:bg-input\/32 {
+  background-color: rgba(255, 255, 255, 0.048);
+}
+
+.dark #enterprise .dark\:hover\:bg-input\/64:hover {
+  background-color: rgba(255, 255, 255, 0.096);
+}
+
+#enterprise .hover\:text-hp-body:hover {
+  color: var(--color-hp-body);
+}
+
+/* Halftone kitchen-dance print stage sized to fit the 560x596 desktop plate */
+#enterprise .enterprise-media.platform-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 596px;
+  margin: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: var(--color-hp-paper);
+  border: none;
+  box-shadow: var(--hp-shadow-plate);
+}
+
+#enterprise .enterprise-media .platform-print {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-hp-paper);
+}
+
+.dark #enterprise .enterprise-media .platform-print {
+  filter: brightness(0.92) contrast(1.03);
+}
+
+#enterprise .platform-hud-hint {
+  display: inline-flex;
+}
+
+/* max-desktop (< 1200px) & max-tablet (< 810px) rules */
+@media not all and (min-width: 1200px) {
+  #enterprise.section-y {
+    padding-block: 72px 56px;
+  }
+
+  #enterprise.max-desktop\:grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0px, 1fr));
+  }
+
+  #enterprise.max-desktop\:gap-12 {
+    gap: 3rem;
+  }
+
+  #enterprise .max-desktop\:text-\[44px\] {
+    font-size: 44px;
+  }
+}
+
+@media not all and (min-width: 810px) {
+  #enterprise {
+    --page-margin: 8px;
+  }
+
+  #enterprise.section-y {
+    padding-block: 56px 44px;
+  }
+
+  #enterprise.max-tablet\:gap-10 {
+    gap: 2.5rem;
+  }
+
+  #enterprise .max-tablet\:text-\[34px\] {
+    font-size: 34px;
+  }
+
+  #enterprise .max-tablet\:text-\[19px\] {
+    font-size: 19px;
+  }
+
+  #enterprise .max-tablet\:text-hp-muted {
+    color: var(--color-hp-muted);
+  }
+
+  #enterprise .max-tablet\:mt-4 {
+    margin-top: 1rem;
+  }
+
+  #enterprise .max-tablet\:mt-2 {
+    margin-top: 0.5rem;
+  }
+
+  #enterprise .max-tablet\:hyphens-auto {
+    hyphens: auto;
+  }
+
+  #enterprise .max-tablet\:\[hyphenate-limit-chars\:14_6_6\] {
+    hyphenate-limit-chars: 14 6 6;
+  }
+
+  #enterprise .max-tablet\:\[overflow-wrap\:anywhere\] {
+    overflow-wrap: anywhere;
+  }
+
+  /* Phone canvas keeps original phone stage proportions without desktop resize */
+  #enterprise .enterprise-media.platform-stage {
+    max-width: none;
+    height: auto;
+    aspect-ratio: 4 / 4.8;
+    min-height: 440px;
+    border-radius: 22px;
+  }
+
+  #enterprise .platform-hud-hint {
+    display: none;
+  }
+}

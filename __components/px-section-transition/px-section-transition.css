@@ -1,0 +1,118 @@
+/* PX PUSH in-page section transition (topOverlay + staggered overlay__in wipe) */
+
+:root {
+  --px-grey: #bababa;
+  --px-black: #111111;
+  --px-blue: #03049c;
+  --px-cream: #bab5a6;
+  --px-lightgrey: #71737d;
+  --px-red: #ff3b30;
+}
+
+.px-section {
+  position: relative;
+  padding: 5vw 0 10vw;
+  --color: var(--px-black);
+  --background: var(--px-grey);
+  background-color: var(--background);
+  color: var(--color);
+}
+
+.px-section__grey {
+  --background: var(--px-grey);
+  --color: var(--px-black);
+}
+
+.px-section__blue {
+  --background: var(--px-blue);
+  --color: var(--px-grey);
+}
+
+.px-section.no__pt {
+  padding-top: 0.3vw;
+}
+
+@media screen and (max-width: 600px) {
+  .px-section {
+    padding: 30px 0 60px;
+  }
+}
+
+/* Sticky top gradient overlay */
+.topOverlay {
+  background: linear-gradient(180deg, var(--background, var(--px-grey)) 2%, transparent 100%);
+  height: 20vh;
+  left: 0;
+  margin-bottom: -20vh;
+  opacity: 1;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+.topOverlay__section {
+  opacity: 0;
+  position: sticky;
+  top: 0;
+  transition: opacity 0.3s ease;
+}
+
+.topOverlay__section.is-visible {
+  opacity: 1;
+}
+
+/* Bottom staggered strip wipe overlay */
+.overlay {
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 1), 1fr);
+  height: 100vh;
+  pointer-events: none;
+  position: absolute;
+  width: 100vw;
+  z-index: 4;
+}
+
+.overlay div {
+  background: var(--color-bg-overlay);
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  will-change: opacity, transform;
+}
+
+.overlay__red {
+  --color-bg-overlay: var(--px-red);
+}
+
+.overlay__cream {
+  --color-bg-overlay: var(--px-cream);
+}
+
+.overlay__blue {
+  --color-bg-overlay: var(--px-blue);
+}
+
+.overlay__grey {
+  --color-bg-overlay: var(--px-grey);
+}
+
+.overlay__lightgrey {
+  --color-bg-overlay: var(--px-lightgrey);
+}
+
+.overlay__black {
+  --color-bg-overlay: var(--px-black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topOverlay__section {
+    transition: none;
+  }
+
+  .overlay div {
+    transform: none !important;
+  }
+}

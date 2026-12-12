@@ -1,0 +1,205 @@
+/* Hero stitch adjustments: 8px-grid vertical rhythm, flow-aligned search window, compact accessible signup */
+
+.hero-stage {
+  position: relative;
+  overflow-x: clip;
+}
+
+.hero-dither-bg {
+  position: absolute;
+  top: -80px;
+  left: 0;
+  right: 0;
+  height: 860px;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+.hero-section {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(112px, 22vh, 200px);
+  padding-bottom: 48px;
+  transition: padding-top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-section .tech-text {
+  transform-origin: center bottom;
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .hero-pill {
+  background-color: rgba(18, 15, 23, 0.72);
+  border-color: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.hero-title {
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-inline-tile {
+  margin-inline: 0.14em;
+}
+
+.hero-lead {
+  margin-top: 24px;
+  margin-inline: auto;
+  transform-origin: center top;
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .hero-lead {
+  color: #cbd5e1;
+}
+
+.hero-section .search-root {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  margin: 24px auto 0;
+  width: 100%;
+  max-width: 440px;
+  text-align: left;
+}
+
+.hero-signup {
+  margin: 24px auto 0;
+  max-width: 440px;
+  max-height: 260px;
+  gap: 12px;
+  transition:
+    margin-top 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-signup .hero-btn-row {
+  flex-direction: row;
+  gap: 12px;
+}
+
+.hero-signup .hero-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  border-radius: 10px;
+  padding-inline: 16px;
+  font-size: 14px;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.hero-signup .hero-btn img {
+  width: 16px;
+  height: 16px;
+}
+
+.hero-signup .hero-meta-line {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hero-signup .hero-agents-list {
+  gap: 12px;
+}
+
+@media (max-width: 1199px) {
+  .hero-section {
+    padding-top: 112px;
+  }
+}
+
+@media (max-width: 809px) {
+  .hero-section {
+    padding-top: 112px;
+    padding-bottom: 40px;
+  }
+
+  .hero-title {
+    max-width: 300px;
+    font-size: 42px;
+    line-height: 1.08;
+  }
+
+  .hero-lead {
+    max-width: 280px;
+    margin-top: 20px;
+  }
+
+  .hero-section .search-root,
+  .hero-signup {
+    margin-top: 20px;
+  }
+
+  .hero-signup .hero-btn-row {
+    gap: 8px;
+  }
+
+  .hero-signup .hero-btn {
+    padding-inline: 10px;
+    font-size: 12.5px;
+    gap: 6px;
+  }
+
+  .hero-section.is-chat-active .hero-signup {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(10px) scale(0.98);
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 810px) {
+  .hero-section.is-chat-active {
+    padding-top: clamp(72px, 8vh, 96px);
+  }
+
+  .hero-section.is-chat-active .hero-title {
+    font-size: 64px;
+  }
+
+  .hero-section.is-chat-active .hero-lead {
+    transform: scale(0.9);
+    margin-top: 8px;
+    opacity: 0.85;
+  }
+
+  .hero-section.is-chat-active .search-root {
+    max-width: 880px;
+  }
+
+  .hero-section.is-chat-active .hero-signup {
+    margin-top: 32px;
+  }
+}
+
+body:has(.hero-section.is-chat-active) .gradual-blur {
+  opacity: 0 !important;
+  transition: opacity 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section,
+  .hero-section .tech-text,
+  .hero-lead,
+  .hero-signup {
+    transition: none;
+  }
+}
