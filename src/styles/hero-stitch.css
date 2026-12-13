@@ -25,13 +25,6 @@
   transition: padding-top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-section .tech-text {
-  transform-origin: center bottom;
-  transition:
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    margin-top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .dark .hero-pill {
   background-color: rgba(18, 15, 23, 0.72);
   border-color: rgba(255, 255, 255, 0.16);
@@ -172,12 +165,6 @@
     transition: padding-top 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .hero-section .tech-text {
-    transition:
-      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-      margin-top 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
   .hero-title {
     transition: font-size 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -228,7 +215,6 @@ body:has(.hero-section.is-chat-active) .gradual-blur {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-section,
-  .hero-section .tech-text,
   .hero-lead,
   .hero-signup {
     transition: none;

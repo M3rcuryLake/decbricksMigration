@@ -89,7 +89,7 @@ function initBayerFallback(canvas) {
   return () => ro.disconnect();
 }
 
-export function initPrintCanvases(root) {
+function initPrintCanvases(root) {
   const canvases = Array.from(root.querySelectorAll("canvas.platform-print"));
   const cleanups = [];
 

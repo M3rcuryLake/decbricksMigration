@@ -1,46 +1,4 @@
-import { initReflectiveCards } from "./reflective-card.js";
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function initContactCard(root) {
-  const card = root.querySelector("[data-contact-card]");
-  const status = root.querySelector("[data-contact-card-status]");
-  const live = root.querySelector("[data-contact-card-live]");
-  if (!card) return () => {};
-
-  let timer = null;
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText("hello@decbricks.com");
-      if (status) status.textContent = "Copied";
-      if (live) live.textContent = "Copied hello@decbricks.com to clipboard";
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (status) status.textContent = "Direct";
-        if (live) live.textContent = "";
-      }, 1800);
-    } catch {
-      if (live) live.textContent = "Copy unavailable";
-    }
-  };
-
-  const onKeydown = (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      copyEmail();
-    }
-  };
-
-  card.addEventListener("click", copyEmail);
-  card.addEventListener("keydown", onKeydown);
-
-  return () => {
-    clearTimeout(timer);
-    card.removeEventListener("click", copyEmail);
-    card.removeEventListener("keydown", onKeydown);
-  };
-}
 
 function validateField(fieldWrap) {
   const input = fieldWrap.querySelector("input, textarea");
@@ -154,8 +112,6 @@ function initForm(root) {
 export function initContact(section) {
   if (!section) return () => {};
 
-  const stopReflective = initReflectiveCards(section);
-  const stopCard = initContactCard(section);
   const stopForm = initForm(section);
 
   let observer = null;
@@ -175,8 +131,6 @@ export function initContact(section) {
   }
 
   return () => {
-    stopReflective();
-    stopCard();
     stopForm();
     observer?.disconnect();
   };

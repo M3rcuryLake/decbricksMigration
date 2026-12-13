@@ -3,11 +3,6 @@
 :root {
   --transition-bgcolor: #1a1a1a;
   --transition-site-bg: #ffffff;
-  --transition-black: #111111;
-  --transition-blue: #03049c;
-  --transition-cream: #bab5a6;
-  --transition-lightgrey: #71737d;
-  --transition-red: #ff3b30;
 }
 
 html.dark {
@@ -93,28 +88,8 @@ html.dark {
   will-change: opacity;
 }
 
-.overlay__red {
-  --color-bg-overlay: var(--transition-red);
-}
-
-.overlay__cream {
-  --color-bg-overlay: var(--transition-cream);
-}
-
-.overlay__blue {
-  --color-bg-overlay: var(--transition-blue);
-}
-
 .overlay__grey {
   --color-bg-overlay: var(--transition-bgcolor);
-}
-
-.overlay__lightgrey {
-  --color-bg-overlay: var(--transition-lightgrey);
-}
-
-.overlay__black {
-  --color-bg-overlay: var(--transition-black);
 }
 
 .overlay__site {

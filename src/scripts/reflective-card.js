@@ -294,7 +294,7 @@ function getSharedPlateRenderer() {
   return sharedRenderer;
 }
 
-export function mountReflectiveCard(root, options = {}) {
+function mountReflectiveCard(root, options = {}) {
   if (!root || root.dataset.rcMounted === "true") return () => {};
   root.dataset.rcMounted = "true";
 
