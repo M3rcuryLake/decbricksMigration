@@ -54,7 +54,7 @@ function populateOverlayCells(overlayEl) {
 }
 
 export function initSectionTransition(root = document) {
-  const overlays = [...root.querySelectorAll("[effect__overlayIn]")];
+  const overlays = [...root.querySelectorAll("[data-effect-overlay-in], [effect__overlayIn]")];
   const topOverlays = [...root.querySelectorAll(".topOverlay__section")];
 
   const overlayStates = overlays.map((el) => ({

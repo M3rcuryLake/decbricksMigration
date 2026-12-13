@@ -1,7 +1,16 @@
 ---
+import { getImage } from "astro:assets";
 import "../styles/platform.css";
 import "../styles/enterprise.css";
 import TargetCursor from "./TargetCursor.astro";
+import kitchenDanceImg from "../assets/platform/kitchen-dance.webp";
+
+const platformPrintImg = await getImage({
+    src: kitchenDanceImg,
+    width: 840,
+    format: "webp",
+    quality: 82,
+});
 
 const ENTERPRISE_POINTS = [
     "Fixed price, phased, acceptance criteria in writing",
@@ -157,7 +166,7 @@ const COMPLIANCE_BADGES = [
                 data-active="true"
                 data-focus-y="0.4"
                 data-photo="kitchenDance"
-                data-src="/assets/platform/kitchen-dance.webp"
+                data-src={platformPrintImg.src}
                 role="img"
             ></canvas>
 

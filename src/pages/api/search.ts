@@ -55,12 +55,17 @@ function sanitizeHistory(raw: unknown): HistoryTurn[] {
   return clean;
 }
 
+function getEnv(name: string): string | undefined {
+  const procEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+  return procEnv?.[name] || (import.meta.env as Record<string, string | undefined>)[name] || undefined;
+}
+
 function getApiKey(): string | undefined {
-  return process.env.GEMINI_API_KEY || import.meta.env.GEMINI_API_KEY || undefined;
+  return getEnv("GEMINI_API_KEY");
 }
 
 function getModel(): string {
-  const model = process.env.GEMINI_MODEL || import.meta.env.GEMINI_MODEL || DEFAULT_MODEL;
+  const model = getEnv("GEMINI_MODEL") || DEFAULT_MODEL;
   return /^[a-z0-9.-]+$/i.test(model) ? model : DEFAULT_MODEL;
 }
 
