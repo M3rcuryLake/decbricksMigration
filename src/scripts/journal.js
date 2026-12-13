@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { initTextIntro } from "./bleibtgleich-intro.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -328,12 +329,347 @@ function initTitleRandom(section) {
   return () => ctx.revert();
 }
 
+function initIntroParallax(section) {
+  const intro = section.querySelector(".journal__intro");
+  if (!intro) return () => {};
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (reduced) return () => {};
+
+  const ctx = gsap.context(() => {
+    gsap.fromTo(
+      intro,
+      { y: 260 },
+      {
+        y: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          scroller: window,
+          start: "top bottom",
+          end: "top 35%",
+          scrub: true,
+        },
+      },
+    );
+  }, section);
+
+  return () => ctx.revert();
+}
+
+function formatFiledDate(isoDate) {
+  if (!isoDate) return "Date not filed";
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return "Date not filed";
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+  }).format(parsed);
+}
+
+function initJournalDrawer(section) {
+  const dataScript = section.querySelector("[data-journal-posts]");
+  const drawer = section.querySelector("[data-journal-drawer]");
+  if (!dataScript || !drawer) return { destroy: () => {}, onResize: () => {} };
+
+  let posts = [];
+  try {
+    posts = JSON.parse(dataScript.textContent || "[]");
+  } catch {
+    return { destroy: () => {}, onResize: () => {} };
+  }
+  if (!posts.length) return { destroy: () => {}, onResize: () => {} };
+
+  // Portal to document.body so fixed positioning sits above section stacking contexts and overflow:clip
+  if (drawer.parentElement !== document.body) {
+    document.body.appendChild(drawer);
+  }
+
+  const scrollEl = drawer.querySelector("[data-drawer-scroll]");
+  const contentEl = drawer.querySelector("[data-drawer-content]");
+  const currentPanel = drawer.querySelector("[data-drawer-current-panel]");
+  const articleSlot = drawer.querySelector("[data-drawer-article-slot]");
+  const nextPanel = drawer.querySelector("[data-drawer-next-panel]");
+  const nextBar = drawer.querySelector("[data-drawer-next-bar]");
+  const nextInner = drawer.querySelector("[data-drawer-next-inner]");
+  const closeCurrentBtn = drawer.querySelector(".journalDrawer__close--current");
+  const closeButtons = Array.from(drawer.querySelectorAll("[data-drawer-close]"));
+
+  const docNumber = drawer.querySelector("[data-doc-number]");
+  const docSubject = drawer.querySelector("[data-doc-subject]");
+  const docAuthor = drawer.querySelector("[data-doc-author]");
+  const docDate = drawer.querySelector("[data-doc-date]");
+  const docClass = drawer.querySelector("[data-doc-classification]");
+  const docTitle = drawer.querySelector("[data-doc-title]");
+  const docExcerpt = drawer.querySelector("[data-doc-excerpt]");
+  const docBody = drawer.querySelector("[data-doc-body]");
+  const docHeader = drawer.querySelector(".journalArticle__documentHeader");
+
+  const nextImg = drawer.querySelector("[data-next-img]");
+  const nextTitle = drawer.querySelector("[data-next-title]");
+  const nextExcerpt = drawer.querySelector("[data-next-excerpt]");
+
+  const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+  let isOpen = false;
+  let isTransitioning = false;
+  let currentSlug = posts[0].slug;
+  let closeTimer = null;
+  let lastFocused = null;
+  let stopTitleIntro = null;
+
+  const getNextPost = (slug) => {
+    const idx = posts.findIndex((p) => p.slug === slug);
+    return idx < 0 ? posts[0] : posts[(idx + 1) % posts.length];
+  };
+
+  const renderPost = (slug) => {
+    const post = posts.find((p) => p.slug === slug) || posts[0];
+    const nextPost = getNextPost(post.slug);
+    currentSlug = post.slug;
+
+    drawer.setAttribute("aria-label", post.title);
+    if (docNumber) docNumber.textContent = post.number;
+    if (docSubject) docSubject.textContent = post.subject;
+    if (docAuthor) docAuthor.textContent = post.author;
+    if (docDate) docDate.textContent = formatFiledDate(post.date);
+    if (docClass) docClass.textContent = post.classification;
+    if (docBody) docBody.innerHTML = post.bodyHtml;
+
+    if (docTitle) {
+      stopTitleIntro?.();
+      stopTitleIntro = null;
+      delete docTitle._btgLines;
+      docTitle.textContent = post.title;
+      docTitle.style.visibility = "hidden";
+    }
+    if (docExcerpt) {
+      docExcerpt.dataset.rawText = post.excerpt;
+      splitLines(docExcerpt);
+    }
+
+    if (nextImg) {
+      nextImg.src = nextPost.thumb;
+      nextImg.alt = nextPost.title;
+    }
+    if (nextTitle) nextTitle.textContent = nextPost.title;
+    if (nextExcerpt) nextExcerpt.textContent = nextPost.excerpt;
+
+    return { post, nextPost };
+  };
+
+  const animateArticleReveal = () => {
+    if (reducedMotion()) {
+      gsap.set([docHeader, docBody, articleSlot], { clearProps: "opacity,transform" });
+      if (docTitle) docTitle.style.visibility = "visible";
+      docBody?.classList.add("is-visible");
+      return;
+    }
+
+    if (docTitle) {
+      stopTitleIntro?.();
+      stopTitleIntro = initTextIntro(docTitle, 0.05);
+    }
+
+    const lineInners = Array.from(drawer.querySelectorAll(".journalArticle__article > p.lead .line__inner"));
+
+    const tl = gsap.timeline();
+    if (docHeader) {
+      tl.fromTo(docHeader, { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out", overwrite: "auto" }, 0);
+    }
+    if (lineInners.length) {
+      gsap.set(lineInners, { opacity: 0 });
+      tl.fromTo(
+        lineInners,
+        { yPercent: 100, opacity: 0 },
+        { yPercent: 0, opacity: 1, ease: "expo.out", duration: 1, stagger: 0.05, overwrite: "auto" },
+        0,
+      );
+    }
+    if (docBody) {
+      docBody.classList.add("is-visible");
+      tl.fromTo(docBody, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power1.out", overwrite: "auto" }, 0.25);
+    }
+  };
+
+  const openDrawer = (slug, triggerEl) => {
+    if (isTransitioning) return;
+    clearTimeout(closeTimer);
+    lastFocused = triggerEl || document.activeElement;
+    isOpen = true;
+
+    drawer.hidden = false;
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.classList.add("journal-drawer-open");
+    window.__lenis?.stop?.();
+
+    if (scrollEl) scrollEl.scrollTop = 0;
+    renderPost(slug);
+
+    requestAnimationFrame(() => {
+      drawer.classList.add("is-open");
+      closeCurrentBtn?.classList.add("is-revealing");
+      animateArticleReveal();
+      closeCurrentBtn?.focus?.({ preventScroll: true });
+    });
+  };
+
+  const closeDrawer = () => {
+    if (!isOpen || isTransitioning) return;
+    isOpen = false;
+    drawer.classList.remove("is-open");
+    closeCurrentBtn?.classList.remove("is-revealing");
+
+    const finishClose = () => {
+      if (isOpen) return;
+      drawer.hidden = true;
+      drawer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("journal-drawer-open");
+      window.__lenis?.start?.();
+      lastFocused?.focus?.({ preventScroll: true });
+    };
+
+    if (reducedMotion()) {
+      finishClose();
+    } else {
+      closeTimer = setTimeout(finishClose, 700);
+    }
+  };
+
+  const openNextArticle = async () => {
+    if (!isOpen || isTransitioning || !scrollEl || !currentPanel || !nextPanel) return;
+    const nextPost = getNextPost(currentSlug);
+    isTransitioning = true;
+    contentEl?.classList.add("is-transitioning");
+    nextPanel.classList.add("is-incoming");
+    closeCurrentBtn?.classList.remove("is-revealing");
+
+    const marginTop = Number.parseFloat(window.getComputedStyle(nextPanel).marginTop) || 0;
+    const targetScroll = currentPanel.offsetHeight + marginTop;
+
+    if (!reducedMotion()) {
+      const state = { top: scrollEl.scrollTop };
+      await Promise.all([
+        new Promise((resolve) => {
+          gsap.to(state, {
+            top: targetScroll,
+            duration: 0.85,
+            ease: "expo.inOut",
+            overwrite: true,
+            onUpdate: () => {
+              scrollEl.scrollTop = state.top;
+            },
+            onComplete: resolve,
+          });
+        }),
+        nextInner
+          ? new Promise((resolve) => {
+              gsap.to(nextInner, { opacity: 0, duration: 0.85, ease: "expo.inOut", onComplete: resolve });
+            })
+          : Promise.resolve(),
+      ]);
+    }
+
+    nextBar?.classList.add("is-visible");
+    if (articleSlot) gsap.set(articleSlot, { opacity: 0 });
+    renderPost(nextPost.slug);
+    scrollEl.scrollTop = 0;
+
+    contentEl?.classList.remove("is-transitioning");
+    nextPanel.classList.remove("is-incoming");
+    nextBar?.classList.remove("is-visible");
+    if (nextInner) gsap.set(nextInner, { clearProps: "opacity" });
+    closeCurrentBtn?.classList.add("is-revealing");
+
+    if (articleSlot) {
+      if (reducedMotion()) {
+        gsap.set(articleSlot, { clearProps: "opacity" });
+      } else {
+        gsap.to(articleSlot, {
+          opacity: 1,
+          duration: 0.35,
+          ease: "power1.out",
+          clearProps: "opacity",
+        });
+      }
+    }
+    animateArticleReveal();
+    isTransitioning = false;
+  };
+
+  const list = section.querySelector(".journal__list");
+  const onListClick = (e) => {
+    const item = e.target.closest?.(".journal__list--item");
+    if (!item) return;
+    e.preventDefault();
+    const slug = item.dataset.slug || item.querySelector("[data-slug]")?.dataset.slug;
+    openDrawer(slug, item.querySelector("a") || item);
+  };
+  list?.addEventListener("click", onListClick);
+
+  const onCloseClick = (e) => {
+    e.stopPropagation();
+    closeDrawer();
+  };
+  closeButtons.forEach((btn) => btn.addEventListener("click", onCloseClick));
+
+  const onScrollClick = (e) => {
+    if (!e.target.closest?.(".journalDrawer__panel")) {
+      closeDrawer();
+    }
+  };
+  scrollEl?.addEventListener("click", onScrollClick);
+
+  const onNextClick = (e) => {
+    e.stopPropagation();
+    openNextArticle();
+  };
+  const onNextKeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openNextArticle();
+    }
+  };
+  nextPanel?.addEventListener("click", onNextClick);
+  nextPanel?.addEventListener("keydown", onNextKeydown);
+
+  const onKeyDown = (e) => {
+    if (e.key === "Escape" && isOpen) {
+      closeDrawer();
+    }
+  };
+  window.addEventListener("keydown", onKeyDown);
+
+  return {
+    onResize: () => {
+      if (!isOpen) return;
+      if (docExcerpt) splitLines(docExcerpt);
+    },
+    destroy: () => {
+      stopTitleIntro?.();
+      stopTitleIntro = null;
+      clearTimeout(closeTimer);
+      list?.removeEventListener("click", onListClick);
+      closeButtons.forEach((btn) => btn.removeEventListener("click", onCloseClick));
+      scrollEl?.removeEventListener("click", onScrollClick);
+      nextPanel?.removeEventListener("click", onNextClick);
+      nextPanel?.removeEventListener("keydown", onNextKeydown);
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.classList.remove("journal-drawer-open");
+      if (drawer.parentElement === document.body) {
+        drawer.remove();
+      }
+    },
+  };
+}
+
 export function initJournal(section) {
   if (!section) return () => {};
 
   const stopTitleRandom = initTitleRandom(section);
+  const stopIntroParallax = initIntroParallax(section);
   const list = section.querySelector(".journal__list");
-  const items = Array.from(section.querySelectorAll(".menu__item"));
+  const items = Array.from(section.querySelectorAll(".journal__list .menu__item"));
   const mouseState = {
     current: { x: 0, y: 0 },
     last: { x: 0, y: 0 },
@@ -351,10 +687,11 @@ export function initJournal(section) {
   };
 
   const menuInstances = items.map((item) => new HoverMenuItem(item, sharedState, mouseState));
+  const drawerController = initJournalDrawer(section);
 
   const runSplitAndReveal = () => {
     const lineInners = [];
-    section.querySelectorAll("[data-splitting='lines'], [data-raw-text]").forEach((el) => {
+    section.querySelectorAll(".journal__list [data-splitting='lines'], .journal__list [data-raw-text]").forEach((el) => {
       lineInners.push(...splitLines(el));
     });
 
@@ -379,7 +716,8 @@ export function initJournal(section) {
   const onResize = () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      section.querySelectorAll("[data-raw-text]").forEach((el) => splitLines(el));
+      section.querySelectorAll(".journal__list [data-raw-text]").forEach((el) => splitLines(el));
+      drawerController.onResize();
     }, 150);
   };
   window.addEventListener("resize", onResize);
@@ -392,6 +730,8 @@ export function initJournal(section) {
 
   return () => {
     stopTitleRandom();
+    stopIntroParallax();
+    drawerController.destroy();
     window.removeEventListener("mousemove", onWindowMove);
     window.removeEventListener("resize", onResize);
     clearTimeout(resizeTimer);

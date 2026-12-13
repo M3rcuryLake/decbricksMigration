@@ -1,26 +1,66 @@
-const clamp01 = (v) => Math.min(1, Math.max(0, v));
-const easePower4Out = (t) => 1 - Math.pow(1 - t, 4);
+// Run Rob Run pixel-block wipe ([effect__overlayIn]) + sticky .topOverlay__section
+
+const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
 function isMobileViewport() {
   return window.innerWidth <= 768;
 }
 
-function populateOverlayStrips(overlayEl) {
-  if (overlayEl.dataset.overlayReady === "true") return;
-  const rows = isMobileViewport() ? 15 : 10;
-  overlayEl.style.setProperty("--columns", "1");
-  overlayEl.innerHTML = "";
-  for (let i = 0; i < rows; i++) {
-    overlayEl.appendChild(document.createElement("div"));
+function computeGrid(width, height) {
+  const targetCellSize =
+    width >= 1440 ? 120 : width >= 1024 ? 140 : width >= 768 ? 160 : 180;
+  const safeW = Math.max(width, 1);
+  const safeH = Math.max(height, 1);
+  const cols = Math.max(6, Math.ceil(safeW / targetCellSize));
+  const rows = Math.max(4, Math.ceil(safeH / (safeW / cols)));
+  return { cols, rows };
+}
+
+function buildPanelCells(cols, rows) {
+  const cells = [];
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const seed = ((row + 1) * 23 + (col + 1) * 17) % 100;
+      const cluster =
+        ((Math.floor(row / 1.5) + 1) * 29 + (Math.floor(col / 1.5) + 1) * 31) % 100;
+      const threshold = Math.min(
+        1,
+        (1 - (row + 0.5) / rows) * 0.68 + (cluster / 100) * 0.14 + (seed / 100) * 0.08
+      );
+      cells.push({ threshold });
+    }
   }
+  return cells;
+}
+
+function populateOverlayCells(overlayEl) {
+  const { cols, rows } = computeGrid(window.innerWidth, window.innerHeight);
+  overlayEl.style.setProperty("--page-entry-panel-cols", String(cols));
+
+  const cells = buildPanelCells(cols, rows);
+  const frag = document.createDocumentFragment();
+  const cellEls = cells.map(() => {
+    const cell = document.createElement("span");
+    cell.className = "page-entry-panel-cell";
+    cell.setAttribute("aria-hidden", "true");
+    frag.appendChild(cell);
+    return cell;
+  });
+
+  overlayEl.innerHTML = "";
+  overlayEl.appendChild(frag);
   overlayEl.dataset.overlayReady = "true";
+  return { cells, cellEls };
 }
 
 export function initSectionTransition(root = document) {
   const overlays = [...root.querySelectorAll("[effect__overlayIn]")];
   const topOverlays = [...root.querySelectorAll(".topOverlay__section")];
 
-  overlays.forEach(populateOverlayStrips);
+  const overlayStates = overlays.map((el) => ({
+    el,
+    ...populateOverlayCells(el),
+  }));
 
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   let rafId = 0;
@@ -40,26 +80,18 @@ export function initSectionTransition(root = document) {
 
     if (reducedMotion) return;
 
-    for (const overlay of overlays) {
-      const rect = overlay.getBoundingClientRect();
+    for (const state of overlayStates) {
+      const rect = state.el.getBoundingClientRect();
       const totalDist = vh * 0.8;
-      const progress = clamp01(-rect.top / totalDist);
+      const raw = clamp(-rect.top / totalDist, 0, 1);
+      const reveal = Math.pow(raw, 1.15);
 
-      const strips = overlay.children;
-      const count = strips.length;
-      if (!count) continue;
-
-      const each = 0.04;
-      const totalStagger = each * (count - 1);
-      const tweenDur = 1;
-      const totalTimeline = tweenDur + totalStagger;
-
-      for (let i = 0; i < count; i++) {
-        const orderFromEnd = count - 1 - i;
-        const startTime = orderFromEnd * each;
-        const localT = clamp01((progress * totalTimeline - startTime) / tweenDur);
-        const eased = easePower4Out(localT);
-        strips[i].style.transform = `scaleY(${(eased * 1.01).toFixed(4)})`;
+      const { cells, cellEls } = state;
+      for (let i = 0; i < cellEls.length; i++) {
+        const opacity = reveal >= (cells[i]?.threshold ?? 1) ? "1" : "0";
+        if (cellEls[i].style.opacity !== opacity) {
+          cellEls[i].style.opacity = opacity;
+        }
       }
     }
   };
@@ -69,10 +101,12 @@ export function initSectionTransition(root = document) {
   };
 
   const handleResize = () => {
-    overlays.forEach((el) => {
-      delete el.dataset.overlayReady;
-      populateOverlayStrips(el);
-    });
+    for (const state of overlayStates) {
+      delete state.el.dataset.overlayReady;
+      const next = populateOverlayCells(state.el);
+      state.cells = next.cells;
+      state.cellEls = next.cellEls;
+    }
     scheduleUpdate();
   };
 

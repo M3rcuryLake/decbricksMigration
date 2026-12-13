@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PX PUSH — Gooey Pixel Cursor Hover Effect</title>
+    <link rel="stylesheet" href="./pxpush-cursor.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #1a1a1a;
+        color: #f4f4f5;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+
+      .demo {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        text-align: center;
+        padding: 24px;
+      }
+
+      .demo h1 {
+        margin: 0;
+        font-size: clamp(2rem, 6vw, 5rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+
+      .demo p {
+        margin: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+
+      .demo-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 12px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        color: inherit;
+        text-decoration: none;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="px-cursor" data-ttl="0.2">
+      <div class="px-cursor__inner"></div>
+    </div>
+
+    <main class="demo">
+      <h1>Move your cursor across the screen</h1>
+      <p>20-column difference pixel grid with SVG #gooey melt</p>
+      <a class="demo-btn cursor_disabled" href="#noop">Disabled zone (.cursor_disabled)</a>
+    </main>
+
+    <script type="module">
+      import { initPxPushCursor } from "./pxpush-cursor.js";
+
+      initPxPushCursor(document.querySelector(".px-cursor"));
+    </script>
+  </body>
+</html>

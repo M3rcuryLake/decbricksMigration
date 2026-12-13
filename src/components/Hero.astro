@@ -1,37 +1,39 @@
 ---
 import "../styles/hero.css";
 import Search from "./Search.astro";
-import TechText from "./TechText.astro";
 ---
 
 <section class="hero-section" data-step="person">
     <div class="hero-pills">
         <a class="hero-pill" href="/ai">
-            <span class="hero-pill-badge">NEW</span>
-            <span>#1 Agentic scheduling platform</span>
+            <span class="hero-pill-badge">
+                <svg
+                    data-slot="icon"
+                    fill="none"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                    ></path>
+                </svg>
+            </span>
+            <span>Scale with us!</span>
         </a>
     </div>
 
-    <TechText
-        text="Where people find the time to meet"
-        reveal="letter"
-        dashLength={4}
-        dashGap={2}
-        specks={15}
-        intro="none"
-        introDuration={2}
-        clickKick={true}
-        guides={false}
+    <h1
+        aria-label="Build, secure and grow your product with one team."
+        class="hero-title"
+        data-reveal="text"
     >
-        <h1
-            aria-label="Where people find the time to meet"
-            class="hero-title"
-        >
-        Where
-        <span
-            aria-hidden="true"
-            class="hero-inline-tile hero-photo-tile"
-        >
+        Build,
+        <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
             <img
                 alt=""
                 class="hero-photo"
@@ -54,191 +56,61 @@ import TechText from "./TechText.astro";
                 style="object-position: 86% 42%"
             />
         </span>
-        people
-        <span
-            aria-hidden="true"
-            class="hero-inline-tile hero-booking-tile"
-        >
-            <span class="hero-booking-card">
-                <span class="hero-booking-meta">
-                    <span class="hero-booking-name">Intro call</span>
-                    <span class="hero-booking-dur">30m</span>
-                </span>
-                <span class="hero-booking-slot" data-picked="false">
-                    <span
-                        class="hero-slot-state hero-slot-open"
-                        data-visible="true"
-                    >
-                        <i class="hero-dot"></i>
-                        <span data-slot-time="open">7:30 PM</span>
-                    </span>
-                    <span
-                        class="hero-slot-state hero-slot-picked"
-                        data-visible="false"
-                    >
-                        <i class="hero-dot"></i>
-                        <span data-slot-time="picked">7:30 PM</span>
-                    </span>
-                    <span
-                        class="hero-slot-state hero-slot-booked"
-                        data-visible="false"
-                    >
-                        <svg aria-hidden="true" fill="none" viewBox="0 0 10 10">
-                            <path
-                                d="m2 5.3 2 2 4-4.6"
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="1.5"
-                            ></path>
-                        </svg>
-                        Booked
-                    </span>
-                </span>
-            </span>
+        secure and grow your
+        <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
+            <img
+                alt=""
+                class="hero-photo"
+                data-active="true"
+                src="/assets/hero/kitchen-dance.webp"
+                style="object-position: 20% 30%"
+            />
+            <img
+                alt=""
+                class="hero-photo"
+                data-active="false"
+                src="/assets/hero/brownstone-block-party.webp"
+                style="object-position: 40% 50%"
+            />
+            <img
+                alt=""
+                class="hero-photo"
+                data-active="false"
+                src="/assets/hero/halloween-house-party.webp"
+                style="object-position: 10% 60%"
+            />
         </span>
-        find
-        <span
-            aria-hidden="true"
-            class="hero-inline-tile hero-clock-tile"
-        >
-            <span class="hero-clock-wrap">
-                <span class="hero-clock-face">
-                    <svg
-                        aria-hidden="true"
-                        class="hero-clock-svg"
-                        viewBox="-50 -50 100 100"
-                    >
-                        <g>
-                            <line
-                                class="hero-clock-tick hero-clock-tick-major"
-                                transform="rotate(0)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-35"
-                            ></line>
-                            <line
-                                class="hero-clock-tick"
-                                transform="rotate(30)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-40"
-                            ></line>
-                            <line
-                                class="hero-clock-tick"
-                                transform="rotate(60)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-40"
-                            ></line>
-                            <line
-                                class="hero-clock-tick hero-clock-tick-major"
-                                transform="rotate(90)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-35"
-                            ></line>
-                            <line
-                                class="hero-clock-tick"
-                                transform="rotate(120)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-40"
-                            ></line>
-                            <line
-                                class="hero-clock-tick"
-                                transform="rotate(150)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-40"
-                            ></line>
-                            <line
-                                class="hero-clock-tick hero-clock-tick-major"
-                                transform="rotate(180)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-35"
-                            ></line>
-                            <line
-                                class="hero-clock-tick"
-                                transform="rotate(210)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-40"
-                            ></line>
-                            <line
-                                class="hero-clock-tick"
-                                transform="rotate(240)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-40"
-                            ></line>
-                            <line
-                                class="hero-clock-tick hero-clock-tick-major"
-                                transform="rotate(270)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-35"
-                            ></line>
-                            <line
-                                class="hero-clock-tick"
-                                transform="rotate(300)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-40"
-                            ></line>
-                            <line
-                                class="hero-clock-tick"
-                                transform="rotate(330)"
-                                x1="0"
-                                x2="0"
-                                y1="-44"
-                                y2="-40"
-                            ></line>
-                        </g>
-                        <line
-                            class="hero-clock-hand hero-clock-hour"
-                            x1="0"
-                            x2="0"
-                            y1="5"
-                            y2="-24"
-                        ></line>
-                        <line
-                            class="hero-clock-hand hero-clock-minute"
-                            x1="0"
-                            x2="0"
-                            y1="7"
-                            y2="-37"
-                        ></line>
-                        <line
-                            class="hero-clock-hand hero-clock-second"
-                            x1="0"
-                            x2="0"
-                            y1="10"
-                            y2="-40"
-                        ></line>
-                        <circle class="hero-clock-center" r="3.6"></circle>
-                    </svg>
-                </span>
-                <span class="hero-clock-tz">CAL</span>
-            </span>
+        product with
+        <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
+            <img
+                alt=""
+                class="hero-photo"
+                data-active="true"
+                src="/assets/hero/brownstone-block-party.webp"
+                style="object-position: 50% 20%"
+            />
+            <img
+                alt=""
+                class="hero-photo"
+                data-active="false"
+                src="/assets/hero/halloween-house-party.webp"
+                style="object-position: 70% 50%"
+            />
+            <img
+                alt=""
+                class="hero-photo"
+                data-active="false"
+                src="/assets/hero/kitchen-dance.webp"
+                style="object-position: 30% 70%"
+            />
         </span>
-        the time to meet
-        </h1>
-    </TechText>
+        one team.
+    </h1>
 
-    <p class="hero-lead">Making time for millions of people every month.</p>
+    <p class="hero-lead">
+        Every build ships with the evidence your customer's security team will
+        ask for.
+    </p>
 
     <Search />
 
@@ -246,138 +118,122 @@ import TechText from "./TechText.astro";
         <div class="hero-btn-row">
             <a
                 class="hero-btn hero-btn-primary"
-                data-tracking-id="button-signup-google-(hero)"
-                href="https://app.cal.com/auth/sso/google"
+                data-tracking-id="button-book-call-(hero)"
+                href="https://cal.com/decbricks-team/meeting"
             >
                 <img
                     alt=""
                     aria-hidden="true"
                     src="/assets/hero/google-icon.svg"
                 />
-                Sign up with Google
+                Book a 20-minute call
             </a>
             <a
                 class="hero-btn hero-btn-outline"
-                data-tracking-id="button-signup-microsoft-(hero)"
-                href="https://app.cal.com/auth/sso/microsoft"
+                data-tracking-id="button-evidence-(hero)"
+                href="#enterprise"
             >
                 <img
                     alt=""
                     aria-hidden="true"
                     src="/assets/hero/microsoft-logo.svg"
                 />
-                Sign up with Microsoft
+                See the evidence pack
             </a>
         </div>
 
         <p class="hero-meta-line">
             <a
                 class="hero-meta-link"
-                data-tracking-id="button-signup-email-(hero)"
-                href="https://app.cal.com/signup"
+                data-tracking-id="button-email-(hero)"
+                href="mailto:hello@decbricks.com"
             >
-                Sign up with email.
+                Email hello@decbricks.com.
             </a>
-            No credit card required. For Agents:
-            <span class="hero-agent-entry">
-                <span class="hero-agent-pill">
-                    <span>
-                        Read
-                        <a
-                            class="hero-meta-link"
-                            href="https://cal.com/auth.md"
-                            rel="noopener"
-                            target="_blank"
-                        >
-                            cal.com/auth.md
-                        </a>
-                    </span>
-                    <button
-                        aria-label="Copy instruction"
-                        class="hero-copy-btn"
-                        title="Copy instruction"
-                        type="button"
-                    >
-                        <svg
-                            data-copy-icon
-                            aria-hidden="true"
-                            fill="none"
-                            viewBox="0 0 16 16"
-                        >
-                            <path
-                                d="M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2m-7-5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z"
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="1.5"
-                            ></path>
-                        </svg>
-                        <svg
-                            data-check-icon
-                            aria-hidden="true"
-                            fill="none"
-                            viewBox="0 0 16 16"
-                            style="display: none"
-                        >
-                            <path
-                                d="m3.5 8.5 3 3 6-7"
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="1.5"
-                            ></path>
-                        </svg>
-                    </button>
-                </span>
-            </span>
+            <br />
+            We reply within one working day. Or find us here:
         </p>
 
-        <ul class="hero-agents-list">
+        <ul class="hero-agents-list" aria-label="Social">
             <li>
                 <a
-                    aria-label="Continue with Claude"
-                    class="hero-agent-link"
-                    href="https://claude.ai"
+                    aria-label="X"
+                    class="hero-agent-link hero-social-x"
+                    href="https://decbricks.com/"
                     rel="noopener"
                     target="_blank"
                 >
-                    <img alt="Claude" src="/assets/hero/claude.svg" />
+                    <svg
+                        aria-hidden="true"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="m21.742 21.75-7.563-11.179 7.056-8.321h-2.456l-5.691 6.714-4.54-6.714h-6.189l7.29 10.776-7.399 8.724h2.456l6.035-7.118 4.818 7.118h6.191zm-14.003-17.932 11.071 16.364h-2.447l-11.073-16.364h2.447z" />
+                    </svg>
                 </a>
             </li>
             <li>
                 <a
-                    aria-label="Continue with ChatGPT"
-                    class="hero-agent-link"
-                    href="https://chatgpt.com"
+                    aria-label="LinkedIn"
+                    class="hero-agent-link hero-social-linkedin"
+                    href="https://decbricks.com/"
                     rel="noopener"
                     target="_blank"
                 >
-                    <img alt="ChatGPT" src="/assets/hero/openai.svg" />
+                    <svg
+                        aria-hidden="true"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
                 </a>
             </li>
             <li>
                 <a
-                    aria-label="Continue with Grok"
-                    class="hero-agent-link"
-                    href="https://grok.com"
+                    aria-label="Instagram"
+                    class="hero-agent-link hero-social-instagram"
+                    href="https://decbricks.com/"
                     rel="noopener"
                     target="_blank"
                 >
-                    <img alt="Grok" src="/assets/hero/grok.svg" />
+                    <svg
+                        aria-hidden="true"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        viewBox="0 0 24 24"
+                    >
+                        <rect
+                            width="20"
+                            height="20"
+                            x="2"
+                            y="2"
+                            rx="5"
+                            ry="5"
+                        />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
                 </a>
             </li>
             <li>
                 <a
-                    aria-label="Continue with Perplexity"
-                    class="hero-agent-link"
-                    href="https://perplexity.ai"
+                    aria-label="YouTube"
+                    class="hero-agent-link hero-social-youtube"
+                    href="https://decbricks.com/"
                     rel="noopener"
                     target="_blank"
                 >
-                    <img
-                        alt="Perplexity"
-                        src="/assets/hero/perplexity.svg"
-                    />
+                    <svg
+                        aria-hidden="true"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                    </svg>
                 </a>
             </li>
         </ul>
@@ -386,6 +242,8 @@ import TechText from "./TechText.astro";
 
 <script>
     import { initHero } from "../scripts/hero.js";
+    import { initTextIntro } from "../scripts/bleibtgleich-intro.js";
     const hero = document.querySelector("section[data-step]");
     if (hero) initHero(hero);
+    initTextIntro(document.querySelector(".hero-title"));
 </script>

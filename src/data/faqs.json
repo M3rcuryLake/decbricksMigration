@@ -1,46 +1,46 @@
 [
   {
-    "category": "General Questions",
+    "category": "Common questions",
     "items": [
       {
-        "question": "What exactly is PX PUSH?",
-        "answer": "A retained creative department. You subscribe, submit requests, and receive ongoing design support across brand, product, web, motion, and marketing. Think of it as having a senior design team embedded in your business without the overhead of hiring and managing one internally."
+        "question": "What does Decbricks build?",
+        "answer": "Web products, mobile apps and end-to-end SaaS, plus the automations around them. Fixed price, phased, with acceptance criteria written before work starts."
       },
       {
-        "question": "Who is PX PUSH for?",
-        "answer": "Startups that need to move fast. Established brands that need consistent output. Agencies that are at capacity. Marketing teams that have outgrown their current setup. If you regularly need high-quality design work and want a simpler way to get it done, PX PUSH is built for you."
+        "question": "Who is Decbricks for?",
+        "answer": "Seed to Series A software teams without a security hire, and Indian SaaS or MSME teams facing the DPDP deadline. If a buyer's security team will review your product, this is built for that."
       },
       {
-        "question": "What's the delivery process like?",
-        "answer": "We start with a brief onboarding call to understand your goals, brand standards, and working preferences. From there, requests move through a shared Notion workspace where priorities remain visible at all times. Most deliverables are completed within 72 hours and announced through direct messages. When additional context is helpful, we include Loom walkthroughs to explain decisions and next steps."
+        "question": "How does a project start?",
+        "answer": "A 20-minute call, then a diagnostic proposal within 24 hours. The diagnostic takes five working days and ends with a findings call and a scoped build proposal."
       },
       {
-        "question": "How fast will I get my designs?",
-        "answer": "Most requests are completed within 72 hours. Larger initiatives such as websites, product experiences, presentations, or brand systems are broken into smaller deliverables and completed in stages. Progress remains visible throughout, and you'll always know what's being worked on next."
+        "question": "How long does a build take?",
+        "answer": "Four to ten weeks for a team of two to fifteen people. Larger scope is split into phases, and each phase has its own acceptance criteria and fixed price."
       },
       {
-        "question": "Is there a limit on design requests?",
-        "answer": "No. Add as many requests as you'd like to your queue. We work through them in priority order—one active task at a time on Standard and two active tasks at a time on Pro."
+        "question": "What is in the evidence pack?",
+        "answer": "Data flow diagram. Control mapping matrix. Auth and access model. Encryption and key management. Logging and retention. Subprocessor list. SBOM and scan reports. Threat model. Incident runbook. A written list of known limitations."
       },
       {
-        "question": "How do you handle larger projects?",
-        "answer": "Large projects are broken into smaller deliverables and organized within the shared workspace. Each task moves through the queue according to agreed priorities and follows the same delivery rhythm as any other request. This creates faster feedback loops, greater visibility, and steady momentum throughout the project."
+        "question": "Are you SOC 2 certified?",
+        "answer": "No. We can't issue a certificate. We deliver SOC 2-ready controls mapped to the criteria, and your auditor issues the report."
       },
       {
-        "question": "Why not just hire a full-time designer?",
-        "answer": "Hiring a senior designer comes with salary, benefits, onboarding, management overhead, and capacity limitations. PX PUSH gives you access to a broader range of design skills and a dedicated team without the commitment of building an internal department."
+        "question": "Who owns the code and the accounts?",
+        "answer": "You do. Source, credentials, domains and cloud accounts transfer on final payment, and that clause is written into the contract."
       },
       {
-        "question": "How do I share feedback?",
-        "answer": "Feedback can be shared directly through Figma comments, the shared Notion workspace, or your dedicated team group messages. We recommend leaving comments directly on designs via Figma whenever possible, as it provides the clearest context and speeds up revisions."
+        "question": "Who actually does the work?",
+        "answer": "About three contributors per project, reviewed by a lead and run by one project manager. A named partner signs off auth, data handling and deployment, and signs the evidence pack."
       },
       {
-        "question": "What if I'm not satisfied with the work?",
-        "answer": "Revisions are unlimited while your subscription is active. We work collaboratively and iterate until the deliverable aligns with the agreed brief. Each revision request is treated like a new design task in the queue. Clear feedback helps us move quickly and ensures the final result meets your expectations."
+        "question": "What happens after launch?",
+        "answer": "A retainer proposal at handover: a monthly window for fixes, patches and monitoring review. Month to month, with scope agreed before each month starts."
       },
       {
-        "question": "Who are the designers?",
-        "answer": "PX PUSH is staffed by experienced designers working across branding, web, product, motion, and marketing design. Depending on the request, you'll benefit from the collective expertise of the department rather than relying on a single specialist."
+        "question": "What do you not take on?",
+        "answer": "Core authentication, payments, safety-critical systems and anything that needs a certified firm. We decline or refer those out."
       }
     ]
   }

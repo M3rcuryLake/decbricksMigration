@@ -4,18 +4,18 @@ import "../styles/enterprise.css";
 import TargetCursor from "./TargetCursor.astro";
 
 const ENTERPRISE_POINTS = [
-    "SAML SSO and SCIM provisioning",
-    "Audit log for every admin change",
-    "99.99% uptime SLA",
-    "Pay only for active members",
+    "Fixed price, phased, acceptance criteria in writing",
+    "Evidence pack on every project",
+    "Source, accounts and domains handed over",
+    "A named partner signs the security review",
 ];
 
 const COMPLIANCE_BADGES = [
-    { alt: "ISO 27001", src: "/assets/enterprise/iso.svg" },
-    { alt: "SOC 2", src: "/assets/enterprise/soc2.svg" },
-    { alt: "CCPA", src: "/assets/enterprise/ccpa.svg" },
-    { alt: "GDPR", src: "/assets/enterprise/gdpr.svg" },
-    { alt: "HIPAA", src: "/assets/enterprise/hipaa.svg" },
+    { alt: "ISO 27001 readiness", src: "/assets/enterprise/iso.svg" },
+    { alt: "SOC 2 readiness", src: "/assets/enterprise/soc2.svg" },
+    { alt: "CCPA readiness", src: "/assets/enterprise/ccpa.svg" },
+    { alt: "GDPR aligned", src: "/assets/enterprise/gdpr.svg" },
+    { alt: "HIPAA-aligned safeguards", src: "/assets/enterprise/hipaa.svg" },
 ];
 
 const SLOTS = [
@@ -34,10 +34,10 @@ const SLOTS = [
             class="cursor-target relative inline-flex shrink-0 outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background min-w-5.5 sm:min-w-4.5 min-h-8 rounded-md border border-hp-line px-3 font-medium text-hp-ink text-sm sm:h-8 sm:text-sm bg-background dark:bg-[color-mix(in_srgb,var(--color-hp-line)_32%,var(--background))] h-auto w-fit max-w-full items-start justify-start gap-2 whitespace-normal py-1 text-start no-underline sm:items-center sm:whitespace-nowrap sm:py-0"
             data-slot="badge"
            
-            data-cursor-label="Enterprise"
+            data-cursor-label="Evidence"
         >
             <span class="min-w-0 self-center text-pretty sm:truncate">
-                Enterprise
+                Evidence
             </span>
         </span>
 
@@ -46,24 +46,24 @@ const SLOTS = [
             class="cursor-target m-0 text-hp-ink font-display text-balance text-[56px] leading-[1.05] max-desktop:text-[44px] max-tablet:text-[34px] max-tablet:hyphens-auto max-tablet:[hyphenate-limit-chars:14_6_6] max-tablet:[overflow-wrap:anywhere]"
             data-cursor-label="Rollout"
         >
-            <span class="block">Scheduling the whole company</span>{" "}
-            <span class="block">actually adopts.</span>
+            <span class="block">The security review your buyer</span>{" "}
+            <span class="block">runs before they sign.</span>
         </h2>
 
         <p class="font-hp-display geom-50 m-0 max-w-[640px] text-2xl leading-[1.35] font-medium text-pretty text-hp-quiet max-tablet:text-[19px] max-tablet:text-hp-muted">
-            One organization for every team, inside the company and out: the
-            same links, rules and admin controls, so the rollout sticks.
+            One team builds it. A named partner signs off auth, data handling
+            and deployment, then hands over the documents your buyer tests.
         </p>
 
         <div class="mt-2 flex flex-wrap gap-2">
             <a
-                href="https://cal.com/talk-to-sales"
-                data-tracking-id="button-talk-to-sales-(enterprise)"
-                data-cursor-label="Talk to sales"
+                href="https://cal.com/decbricks-team/meeting"
+                data-tracking-id="button-book-call-(enterprise)"
+                data-cursor-label="Book a call"
                 class="cursor-target relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap border outline-none border-primary bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 rounded-[12px] pt-px font-medium transition-[background-color,box-shadow] duration-150 ease-out active:duration-100 h-9 gap-1.5 px-3.5 text-sm leading-[21px] sm:h-9 sm:px-3.5 sm:text-sm sm:leading-[21px] no-underline"
                 data-slot="button"
             >
-                Talk to sales
+                Book a 20-minute call
                 <svg
                     aria-hidden="true"
                     fill="none"
@@ -83,13 +83,13 @@ const SLOTS = [
             </a>
 
             <a
-                href="https://cal.com/enterprise"
-                data-tracking-id="button-learn-more-(enterprise)"
-                data-cursor-label="Learn more"
+                href="#services"
+                data-tracking-id="button-whats-inside-(enterprise)"
+                data-cursor-label="What is inside"
                 class="cursor-target relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap border outline-none border-input bg-popover text-foreground shadow-xs/5 hover:bg-accent/50 dark:bg-input/32 dark:hover:bg-input/64 rounded-[12px] pt-px font-medium transition-[background-color,box-shadow] duration-150 ease-out active:duration-100 h-9 gap-1.5 px-3.5 text-sm leading-[21px] sm:h-9 sm:px-3.5 sm:text-sm sm:leading-[21px] no-underline"
                 data-slot="button"
             >
-                Learn more
+                What is in the pack
             </a>
         </div>
 
@@ -141,14 +141,14 @@ const SLOTS = [
             </ul>
 
             <p class="m-0 max-w-md text-sm leading-[1.45] text-pretty text-hp-subtle">
-                Encrypted in transit and at rest, continuously monitored, hosted
-                in the US or the EU.{" "}
+                Built to the controls an auditor tests, mapped to the framework
+                your buyer names. The certificate comes from your auditor.{" "}
                 <a
-                    href="https://cal.com/compliance"
+                    href="#faq"
                     class="cursor-target text-hp-ink no-underline hover:text-hp-body"
-                    data-cursor-label="Compliance"
+                    data-cursor-label="Evidence"
                 >
-                    Read the compliance overview
+                    Read what the pack contains
                 </a>
             </p>
         </div>
@@ -175,7 +175,7 @@ const SLOTS = [
 
             <div
                 class="platform-card cursor-target"
-                data-cursor-label="Project Manager"
+                data-cursor-label="Delivery lead"
             >
                 <span class="glare-hover__glare" aria-hidden="true">
                     <span class="glare-hover__band"></span>
@@ -186,7 +186,7 @@ const SLOTS = [
 
                 <section
                     aria-hidden="false"
-                    aria-label="Project Manager"
+                    aria-label="Delivery lead"
                     class="platform-panel"
                     data-active="true"
                     data-panel="link"
@@ -208,24 +208,23 @@ const SLOTS = [
                                 />
                             </span>
                             <span class="platform-agent-title">
-                                Project Manager
+                                Delivery lead
                             </span>
                         </div>
                         <div class="platform-agent-body">
                             <div class="platform-turn" data-shown="true">
                                 <p class="platform-user-msg">
-                                    What’s the bare minimum we need signed off
-                                    to ship, versus what can wait?
+                                    What do we need signed off before the
+                                    pilot ships, and what can wait?
                                 </p>
                             </div>
                             <div class="platform-turn" data-shown="true">
                                 <div class="platform-agent-text">
                                     <p>
-                                        We need role-based access controls,
-                                        encryption at rest, and a privacy policy
-                                        update for GA; the full SOC 2 Type II
-                                        audit observation window can start
-                                        post-launch.
+                                        Role-based access, encryption at rest
+                                        and a privacy note for the pilot. The
+                                        full SOC 2 Type II observation window
+                                        can start after launch.
                                     </p>
                                 </div>
                             </div>

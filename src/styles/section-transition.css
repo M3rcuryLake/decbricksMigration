@@ -1,12 +1,17 @@
-/* In-page section transition (topOverlay + staggered overlay__in wipe) */
+/* In-page section transition (topOverlay + Run Rob Run pixel-block wipe) */
 
 :root {
   --transition-bgcolor: #1a1a1a;
+  --transition-site-bg: #ffffff;
   --transition-black: #111111;
   --transition-blue: #03049c;
   --transition-cream: #bab5a6;
   --transition-lightgrey: #71737d;
   --transition-red: #ff3b30;
+}
+
+html.dark {
+  --transition-site-bg: #0f0f0f;
 }
 
 .showcase-scroll-runway {
@@ -59,24 +64,33 @@
   }
 }
 
-/* Bottom staggered strip wipe overlay */
+/* Run Rob Run pixel-block wipe overlay */
 .overlay {
+  --page-entry-panel-cols: 6;
+  --page-entry-pixel-size: calc(100vw / var(--page-entry-panel-cols));
   bottom: 0;
   left: 0;
   display: grid;
-  grid-template-columns: repeat(var(--columns, 1), 1fr);
+  grid-template-columns: repeat(var(--page-entry-panel-cols), var(--page-entry-pixel-size));
+  grid-auto-rows: var(--page-entry-pixel-size);
+  place-content: end stretch;
   height: 100vh;
+  overflow: hidden;
   pointer-events: none;
   position: absolute;
   width: 100%;
   z-index: 20;
+  will-change: opacity;
 }
 
-.overlay div {
-  background: var(--color-bg-overlay);
-  transform-origin: 50% 100%;
-  transform: scaleY(0);
-  will-change: opacity, transform;
+.overlay .page-entry-panel-cell {
+  aspect-ratio: 1 / 1;
+  background: var(--color-bg-overlay, var(--transition-bgcolor));
+  display: block;
+  height: 100%;
+  opacity: 0;
+  width: 100%;
+  will-change: opacity;
 }
 
 .overlay__red {
@@ -104,7 +118,7 @@
 }
 
 .overlay__site {
-  --color-bg-overlay: #0f0f0f;
+  --color-bg-overlay: var(--transition-site-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,7 +126,7 @@
     transition: none;
   }
 
-  .overlay div {
-    transform: none !important;
+  .overlay .page-entry-panel-cell {
+    opacity: 0 !important;
   }
 }

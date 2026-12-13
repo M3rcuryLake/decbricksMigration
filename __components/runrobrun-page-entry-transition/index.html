@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Run Rob Run — Page Entry Transition</title>
+    <link rel="stylesheet" href="./runrobrun-page-entry-transition.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--rr-bg);
+        color: var(--rr-ink);
+        font-family: var(--rr-font-heading);
+      }
+
+      .hero-placeholder {
+        height: 200vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 38vh;
+        font-family: var(--rr-font-mono);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .demo-content-block {
+        min-height: 160vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1rem;
+        max-width: 720px;
+      }
+
+      .demo-label {
+        font-family: var(--rr-font-mono);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.72;
+      }
+
+      .demo-copy {
+        margin: 0;
+        font-size: clamp(1.75rem, 3.2vw, 3rem);
+        line-height: 1.05;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .next-section {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--rr-font-mono);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero-placeholder">
+      <span>Scroll down to trigger transition</span>
+    </section>
+
+    <section class="page-entry-track">
+      <div class="page-entry-inner">
+        <div class="page-entry-row page-entry-row-headings">
+          <div class="col">
+            <h2 class="page-entry-heading page-entry-heading-left">
+              Thoughtful ideas shaped with meaning
+            </h2>
+          </div>
+          <div class="col">
+            <h2 class="page-entry-heading page-entry-heading-right">
+              Bold systems built to hold attention
+            </h2>
+          </div>
+        </div>
+      </div>
+      <div class="page-entry-inner page-entry-split-trigger" aria-hidden="true"></div>
+    </section>
+
+    <section class="page-entry-pixel-section">
+      <div class="page-entry-pixel-wrap">
+        <div class="page-entry-panel-secondary" aria-hidden="true"></div>
+        <div class="page-entry-content">
+          <div class="page-entry-content-inner">
+            <div class="demo-content-block">
+              <span class="demo-label">.page-entry-content</span>
+              <p class="demo-copy">
+                Orange pixel blocks wipe in from the bottom across the sticky grid and clear out as the section finishes scrolling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="next-section">
+      <span>Next section</span>
+    </section>
+
+    <script type="module">
+      import { initRunRobRunPageEntryTransition } from "./runrobrun-page-entry-transition.js";
+
+      initRunRobRunPageEntryTransition(document);
+    </script>
+  </body>
+</html>

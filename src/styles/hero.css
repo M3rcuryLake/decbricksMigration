@@ -28,8 +28,6 @@
   --hero-line: rgba(36, 36, 36, 0.12);
   --hero-border: #e5e7eb;
   --hero-accent: #e1652c;
-  --hero-slot-selected: #242424;
-  --hero-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
   --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -44,7 +42,6 @@
   --hero-field: #1c1c1c;
   --hero-line: rgba(255, 255, 255, 0.12);
   --hero-border: rgba(255, 255, 255, 0.12);
-  --hero-slot-selected: #f2f2f2;
 }
 
 .hero-section,
@@ -104,14 +101,21 @@
 .hero-pill-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   height: 22px;
-  padding-inline: 8px;
+  padding-inline: 6px;
   border-radius: 6px;
   background-color: var(--hero-plate);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--hero-ink);
+}
+
+.hero-pill-badge svg {
+  width: 12px;
+  height: 12px;
+  display: block;
 }
 
 .dark .hero-pill-badge {
@@ -128,6 +132,16 @@
   letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--hero-ink);
+}
+
+.hero-title[data-reveal="text"] {
+  visibility: hidden;
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    max-width: 1080px;
+  }
 }
 
 .hero-inline-tile {
@@ -161,185 +175,6 @@
 .hero-photo[data-active="true"] {
   opacity: 1;
   transition: opacity 700ms ease-out;
-}
-
-.hero-booking-tile {
-  height: auto;
-  padding: 0.125em;
-}
-
-.hero-booking-card {
-  display: grid;
-  gap: 0.25em;
-  font-family: var(--hero-font-sans);
-  font-size: 0.19em;
-  line-height: 1.25;
-  font-weight: 500;
-  letter-spacing: normal;
-  white-space: nowrap;
-  color: var(--hero-body);
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-booking-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-}
-
-.hero-booking-name {
-  font-weight: 600;
-  color: var(--hero-ink);
-}
-
-.hero-booking-dur {
-  border-radius: 0.35em;
-  background-color: var(--hero-line);
-  padding-inline: 0.4em;
-  font-size: 0.9em;
-}
-
-.hero-booking-slot {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  height: 1.7em;
-  align-items: center;
-  border-radius: 0.45em;
-  background-color: var(--hero-raised);
-  padding-inline: 0.6em;
-  box-shadow: inset 0 0 0 1px var(--hero-line);
-}
-
-.hero-booking-slot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -10;
-  border-radius: inherit;
-  background-color: var(--hero-slot-selected);
-  opacity: 0;
-  transition: opacity 150ms ease-in;
-}
-
-.hero-booking-slot[data-picked="true"]::before {
-  opacity: 1;
-  transition: opacity 100ms ease-out;
-}
-
-.hero-slot-state {
-  grid-area: 1 / 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  opacity: 0;
-}
-
-.hero-slot-state[data-visible="true"] {
-  opacity: 1;
-  transition: opacity 200ms ease-out;
-}
-
-.hero-slot-open {
-  color: var(--hero-ink);
-}
-
-.hero-slot-picked {
-  font-weight: 600;
-  color: var(--hero-on-ink);
-}
-
-.hero-slot-booked {
-  font-weight: 600;
-  color: var(--hero-accent);
-}
-
-.hero-slot-booked svg {
-  width: 0.9em;
-  height: 0.9em;
-}
-
-.hero-dot {
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  border-radius: 9999px;
-  background-color: #22c55e;
-}
-
-.hero-clock-tile {
-  width: auto;
-  min-width: max(1.45em, 70px);
-  padding-inline: 0.08em 0.14em;
-}
-
-.hero-clock-wrap {
-  display: flex;
-  height: 100%;
-  align-items: center;
-  gap: 0.08em;
-}
-
-.hero-clock-face {
-  aspect-ratio: 1 / 1;
-  height: calc(100% - 0.12em);
-  width: auto;
-  flex: none;
-  border-radius: 9999px;
-  background-color: var(--hero-raised);
-  box-shadow: var(--hero-shadow-raised);
-}
-
-.hero-clock-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-clock-tick {
-  stroke: var(--hero-ink);
-  stroke-width: 0.9;
-  opacity: 0.55;
-}
-
-.hero-clock-tick-major {
-  stroke-width: 2.6;
-  opacity: 1;
-}
-
-.hero-clock-hand {
-  transform-origin: 0 0;
-  transform-box: view-box;
-  stroke-linecap: round;
-}
-
-.hero-clock-hour {
-  stroke: var(--hero-ink);
-  stroke-width: 5.5;
-}
-
-.hero-clock-minute {
-  stroke: var(--hero-ink);
-  stroke-width: 3.6;
-}
-
-.hero-clock-second {
-  stroke: var(--hero-accent);
-  stroke-width: 1.4;
-}
-
-.hero-clock-center {
-  fill: var(--hero-ink);
-}
-
-.hero-clock-tz {
-  flex: none;
-  font-family: var(--hero-font-sans);
-  font-size: max(10px, 0.19em);
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: normal;
-  color: var(--hero-ink);
 }
 
 .hero-lead {
@@ -499,6 +334,29 @@
   background-color: var(--hero-plate);
 }
 
+.hero-agent-link svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.hero-social-x,
+.hero-social-linkedin,
+.hero-social-instagram,
+.hero-social-youtube {
+  color: rgba(255, 255, 255, 0.55);
+  transition:
+    background-color 150ms var(--hero-ease),
+    color 150ms var(--hero-ease);
+}
+
+.hero-social-x:hover,
+.hero-social-linkedin:hover,
+.hero-social-instagram:hover,
+.hero-social-youtube:hover {
+  color: #ffffff;
+}
+
 .hero-agent-link img {
   width: 20px;
   height: 20px;
@@ -543,21 +401,13 @@
   }
 
   .hero-title {
-    font-size: 42px;
+    font-size: 39px;
+    line-height: 1;
   }
 
   .hero-inline-tile {
     height: 0.98em;
     vertical-align: -0.16em;
-  }
-
-  .hero-booking-tile {
-    height: auto;
-    padding: 0.15em;
-  }
-
-  .hero-booking-card {
-    font-size: 0.215em;
   }
 
   .hero-lead {
@@ -568,8 +418,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-photo,
-  .hero-booking-slot::before,
-  .hero-slot-state,
   .hero-agent-pill {
     transition: none;
   }

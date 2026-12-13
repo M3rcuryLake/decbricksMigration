@@ -12,7 +12,16 @@ import "../styles/search-window.css";
             Reset
           </button>
         </div>
-        <div class="search-answer-body"></div>
+        <div class="search-thinking-row" aria-hidden="true">
+          <div class="search-lattice-loader">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <span class="search-thinking-label">Thinking</span>
+          <span class="search-thinking-time" data-thinking-time>0.0s</span>
+        </div>
+        <div class="search-answer-body" data-lenis-prevent=""></div>
       </div>
 
       <div class="search-input-row">
@@ -74,9 +83,106 @@ import "../styles/search-window.css";
   import { initSearchWindow } from "../scripts/search-window.js";
 
   const el = document.querySelector('section[aria-label="Search"]');
-  if (el) {
+  if (el instanceof HTMLElement) {
+    let history: Array<{ role: "user" | "model"; text: string }> = [];
+    let thinkingTimer: number | null = null;
+    const timeEl = el.querySelector("[data-thinking-time]");
+
+    const formatElapsed = (ms: number) => {
+      const s = Math.max(0, ms / 1000);
+      if (s < 60) return `${s.toFixed(1)}s`;
+      const m = Math.floor(s / 60);
+      return `${m}m ${(s - m * 60).toFixed(1)}s`;
+    };
+
+    const startThinkingTimer = () => {
+      stopThinkingTimer();
+      el.dataset.thinking = "true";
+      const startedAt = performance.now();
+      if (timeEl) timeEl.textContent = "0.0s";
+      thinkingTimer = window.setInterval(() => {
+        if (timeEl) timeEl.textContent = formatElapsed(performance.now() - startedAt);
+      }, 100);
+    };
+
+    const stopThinkingTimer = () => {
+      if (thinkingTimer !== null) {
+        window.clearInterval(thinkingTimer);
+        thinkingTimer = null;
+      }
+      delete el.dataset.thinking;
+    };
+
+    el.addEventListener("search:reset", () => {
+      history = [];
+      stopThinkingTimer();
+    });
+
     initSearchWindow(el, {
-      onSubmit: (q) => console.log("Search submitted:", q),
+      onSubmit: async (query: string, { setAnswer, signal }: { setAnswer: (t: string) => void; signal: AbortSignal }) => {
+        if (!query) {
+          setAnswer("Ask about scope, the evidence pack, the DPDP deadline, or a build timeline.");
+          return;
+        }
+
+        el.dataset.streaming = "true";
+        el.dataset.thinking = "true";
+        startThinkingTimer();
+        setAnswer("");
+
+        try {
+          const res = await fetch("/api/search", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query, history }),
+            signal,
+          });
+
+          if (!res.ok || !res.body) {
+            stopThinkingTimer();
+            const errText = (await res.text().catch(() => "")).trim();
+            setAnswer(
+              errText ||
+                "Could not reach the assistant right now. Book a call at https://cal.com/decbricks-team/meeting or email hello@decbricks.com."
+            );
+            return;
+          }
+
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let accumulated = "";
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            accumulated += decoder.decode(value, { stream: true });
+            if (accumulated && el.dataset.thinking) stopThinkingTimer();
+            if (!signal.aborted) setAnswer(accumulated);
+          }
+
+          accumulated += decoder.decode();
+          if (signal.aborted) return;
+
+          const finalAnswer = accumulated.trim();
+          if (finalAnswer) {
+            setAnswer(finalAnswer);
+            history.push({ role: "user", text: query }, { role: "model", text: finalAnswer });
+            if (history.length > 6) history = history.slice(-6);
+          } else {
+            setAnswer("No answer returned. Try rephrasing, or email hello@decbricks.com.");
+          }
+        } catch (err) {
+          if (err instanceof Error && err.name === "AbortError") return;
+          setAnswer(
+            "Unable to connect right now. Book a call at https://cal.com/decbricks-team/meeting or email hello@decbricks.com."
+          );
+        } finally {
+          if (!signal.aborted) {
+            stopThinkingTimer();
+            delete el.dataset.streaming;
+          }
+        }
+      },
     });
   }
 </script>

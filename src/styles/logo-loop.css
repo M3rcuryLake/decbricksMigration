@@ -4,8 +4,8 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  margin: 0 0 28px;
-  padding: 32px 0 48px;
+  margin: 0 0 20px;
+  padding: 20px 0 36px;
   overflow: hidden;
   overflow: clip;
 }
@@ -21,7 +21,7 @@
 
 .logo-loop-kicker {
   margin: 0;
-  color: rgba(244, 244, 245, 0.72);
+  color: rgba(244, 244, 245, 0.45);
   font-family: Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 500;
@@ -30,8 +30,8 @@
 }
 
 .logoloop {
-  --logoloop-gap: 56px;
-  --logoloop-logoHeight: 58px;
+  --logoloop-gap: 48px;
+  --logoloop-logoHeight: 40px;
   position: relative;
   width: 100%;
   overflow: hidden;
@@ -56,6 +56,29 @@
     rgba(0, 0, 0, 0.45) 97%,
     transparent 100%
   );
+}
+
+@media (min-width: 810px) {
+  .logoloop {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.25) 8%,
+      #000 22%,
+      #000 78%,
+      rgba(0, 0, 0, 0.25) 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.25) 8%,
+      #000 22%,
+      #000 78%,
+      rgba(0, 0, 0, 0.25) 92%,
+      transparent 100%
+    );
+  }
 }
 
 .logoloop[data-draggable] {
@@ -98,7 +121,7 @@
   align-items: center;
   padding: 6px 4px;
   border-radius: 6px;
-  opacity: 0.9;
+  opacity: 0.48;
   transition:
     opacity 0.25s ease,
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -106,8 +129,8 @@
 
 .logoloop__content:hover,
 .logoloop__item:focus-within .logoloop__content {
-  opacity: 1;
-  transform: scale(1.08);
+  opacity: 0.85;
+  transform: scale(1.04);
 }
 
 .logoloop__item img {
@@ -115,7 +138,7 @@
   width: auto;
   height: calc(var(--item-h-ratio, 1) * var(--logoloop-logoHeight));
   object-fit: contain;
-  filter: brightness(0) invert(1) drop-shadow(0 0 0.35px rgba(255, 255, 255, 0.45));
+  filter: brightness(0) invert(1);
   image-rendering: -webkit-optimize-contrast;
   -webkit-user-drag: none;
   pointer-events: none;

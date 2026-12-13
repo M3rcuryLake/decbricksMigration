@@ -9,11 +9,13 @@ import RoundedSection from "../components/RoundedSection.astro";
 import Journal from "../components/Journal.astro";
 import Wall from "../components/Wall.astro";
 import Faqs from "../components/Faqs.astro";
+import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import Dither from "../components/Dither.astro";
 import GradualBlur from "../components/GradualBlur.astro";
 import "../styles/hero-stitch.css";
 import "../styles/text-reveal.css";
+import "../styles/pxpush-cursor.css";
 ---
 
 <Layout>
@@ -31,6 +33,19 @@ import "../styles/text-reveal.css";
         waveAmplitude={0.3}
         mouseEffect="erase"
         mouseRadius={0.3}
+        mobileOptions={{
+          waveColor: "#564a7a",
+          backgroundColor: "#120f17",
+          ditherMode: "noise",
+          colorNum: 4,
+          pixelSize: 2,
+          waveSpeed: 0.05,
+          waveFrequency: 3,
+          waveAmplitude: 0.13,
+          mouseEffect: "erase",
+          mouseRadius: 0.3,
+          scale: 0.75,
+        }}
       />
     </div>
     <Hero />
@@ -40,6 +55,7 @@ import "../styles/text-reveal.css";
     <Journal />
     <Wall />
     <Faqs />
+    <Contact />
     <Footer />
   </main>
   <GradualBlur
@@ -53,9 +69,21 @@ import "../styles/text-reveal.css";
     tint="rgba(15, 15, 15, 0.65)"
     autoHide
   />
+  <div class="px-cursor" data-ttl="0.2" aria-hidden="true">
+    <div class="px-cursor__inner"></div>
+  </div>
 </Layout>
 
 <script>
   import { initTextReveal } from "../scripts/text-reveal.js";
+  import { initPxPushCursor } from "../scripts/pxpush-cursor.js";
+
   initTextReveal(document);
+  const pxCursorEl = document.querySelector(".px-cursor");
+  if (pxCursorEl instanceof HTMLElement) {
+    initPxPushCursor(pxCursorEl, {
+      activeSelector: ".journal-section, .faqs-section",
+      disabledSelector: ".journalDrawer, .cursor_disabled, .hover_effect, .button",
+    });
+  }
 </script>

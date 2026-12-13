@@ -1,10 +1,14 @@
 ---
 import "../styles/journal.css";
+import posts from "../data/journal.json";
+
+const serializedPosts = JSON.stringify(posts).replace(/<\/script>/gi, "<\\/script>");
 ---
 
 <section
     class="section section__grey journal-section"
     aria-label="Journal"
+    id="journal"
 >
     <div class="topOverlay topOverlay__section" aria-hidden="true"></div>
     <div class="journal__intro layout">
@@ -20,199 +24,158 @@ import "../styles/journal.css";
         </div>
         <div class="layout__second">
             <h4 data-text-reveal>
-                Notes on taste, systems, and making things worth noticing.
+                Notes on shipping, security reviews and the last 20%.
             </h4>
         </div>
     </div>
     <div class="journal__list menu__hover">
-        <div class="journal__list--item">
-            <a
-                href="https://pxpush.com/journal/tipping-point-of-centralisation"
-                class="layout menu__item"
-                data-img="/assets/journal/thumb/tipping-point-of-centralisation.webp"
-            >
-                <div class="layout__third monospace opacity__50">
-                    <span data-splitting="lines">Nº001</span>
-                </div>
-                <div class="layout__second">
-                    <div class="journal__list--title">
-                        <h5 class="title" data-splitting="lines">
-                            The Tipping Point of Centralisation: From Helpful
-                            Order to Mandatory Control
-                        </h5>
+        {posts.map((post) => (
+            <div class="journal__list--item" data-slug={post.slug}>
+                <a
+                    href={`#journal-${post.slug}`}
+                    class="layout menu__item"
+                    data-img={post.thumb}
+                    data-slug={post.slug}
+                    aria-haspopup="dialog"
+                >
+                    <div class="layout__third monospace opacity__50">
+                        <span data-splitting="lines">{post.label}</span>
                     </div>
-                    <div class="journal__list--desc">
-                        <p
-                            class="monospace monospace__p"
-                            data-splitting="lines"
-                        >
-                            Centralisation starts efficient, ends obedient -
-                            from ancient grain to modern data. Explore Big
-                            Brother's fear vs. Big Mother's comfort, and freedom
-                            tech's rebellious role.
-                        </p>
+                    <div class="layout__second">
+                        <div class="journal__list--title">
+                            <h5 class="title" data-splitting="lines">
+                                {post.title}
+                            </h5>
+                        </div>
+                        <div class="journal__list--desc">
+                            <p
+                                class="monospace monospace__p"
+                                data-splitting="lines"
+                            >
+                                {post.excerpt}
+                            </p>
+                        </div>
                     </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="journal__list--item">
-            <a
-                href="https://pxpush.com/journal/world-class"
-                class="layout menu__item"
-                data-img="/assets/journal/thumb/world-class.webp"
-            >
-                <div class="layout__third monospace opacity__50">
-                    <span data-splitting="lines">Nº002</span>
-                </div>
-                <div class="layout__second">
-                    <div class="journal__list--title">
-                        <h5 class="title" data-splitting="lines">
-                            What 'World-Class' Actually Means
-                        </h5>
-                    </div>
-                    <div class="journal__list--desc">
-                        <p
-                            class="monospace monospace__p"
-                            data-splitting="lines"
-                        >
-                            The lengths the best brands go to, even when
-                            nobody's looking - from Apple packaging tests to
-                            Ritz-Carlton rituals, and the quiet details that
-                            make care impossible to fake.
-                        </p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="journal__list--item">
-            <a
-                href="https://pxpush.com/journal/y2k-translucent-aesthetic"
-                class="layout menu__item"
-                data-img="/assets/journal/thumb/y2k-translucent-aesthetic.webp"
-            >
-                <div class="layout__third monospace opacity__50">
-                    <span data-splitting="lines">Nº003</span>
-                </div>
-                <div class="layout__second">
-                    <div class="journal__list--title">
-                        <h5 class="title" data-splitting="lines">
-                            When Devices Were Yours to Open: The Y2K Translucent
-                            Aesthetic Revolution
-                        </h5>
-                    </div>
-                    <div class="journal__list--desc">
-                        <p
-                            class="monospace monospace__p"
-                            data-splitting="lines"
-                        >
-                            Remember gadgets you could see inside and fix? The
-                            Y2K translucent aesthetic symbolized ownership and
-                            repair - lessons for today's sealed devices and
-                            'right to repair' movement.
-                        </p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="journal__list--item">
-            <a
-                href="https://pxpush.com/journal/users-language-design"
-                class="layout menu__item"
-                data-img="/assets/journal/thumb/users-language-design.webp"
-            >
-                <div class="layout__third monospace opacity__50">
-                    <span data-splitting="lines">Nº004</span>
-                </div>
-                <div class="layout__second">
-                    <div class="journal__list--title">
-                        <h5 class="title" data-splitting="lines">
-                            You're Not a "User": How One Word Warps Tech Design
-                        </h5>
-                    </div>
-                    <div class="journal__list--desc">
-                        <p
-                            class="monospace monospace__p"
-                            data-splitting="lines"
-                        >
-                            "User" echoes addiction - drug user, substance user.
-                            Discover how shifting to "reader," "player," or
-                            "maker" transforms product design from dependency to
-                            empowerment.
-                        </p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="journal__list--item">
-            <a
-                href="https://pxpush.com/journal/gravity-of-centralisation"
-                class="layout menu__item"
-                data-img="/assets/journal/thumb/gravity-of-centralisation.webp"
-            >
-                <div class="layout__third monospace opacity__50">
-                    <span data-splitting="lines">Nº005</span>
-                </div>
-                <div class="layout__second">
-                    <div class="journal__list--title">
-                        <h5 class="title" data-splitting="lines">
-                            The Gravity of Centralisation: Why Open Tools Always
-                            Get Pulled In
-                        </h5>
-                    </div>
-                    <div class="journal__list--desc">
-                        <p
-                            class="monospace monospace__p"
-                            data-splitting="lines"
-                        >
-                            From RSS to feeds, Napster to streaming - open
-                            innovations spark freedom, then centralized
-                            platforms absorb them. Uncover the pattern and why
-                            storytelling is key to resistance.
-                        </p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="journal__list--item">
-            <a
-                href="https://pxpush.com/journal/curation"
-                class="layout menu__item"
-                data-img="/assets/journal/thumb/curation.webp"
-            >
-                <div class="layout__third monospace opacity__50">
-                    <span data-splitting="lines">Nº006</span>
-                </div>
-                <div class="layout__second">
-                    <div class="journal__list--title">
-                        <h5 class="title" data-splitting="lines">
-                            Curation: The Human Edge AI Can't Generate
-                        </h5>
-                    </div>
-                    <div class="journal__list--desc">
-                        <p
-                            class="monospace monospace__p"
-                            data-splitting="lines"
-                        >
-                            AI generates endless options - but can't choose
-                            wisely. Explore curation as judgment: why human
-                            taste and art direction endure in an AI-flooded
-                            world.
-                        </p>
-                    </div>
-                </div>
-            </a>
-        </div>
+                </a>
+            </div>
+        ))}
     </div>
     <div
         class="overlay overlay__site"
         effect__overlayIn=""
         aria-hidden="true"
     ></div>
+
+    <script type="application/json" data-journal-posts set:html={serializedPosts}></script>
+
+    <aside
+        class="journalDrawer"
+        aria-modal="true"
+        role="dialog"
+        aria-label="Journal article"
+        aria-hidden="true"
+        hidden
+        data-journal-drawer
+    >
+        <button
+            class="journalDrawer__backdrop"
+            type="button"
+            aria-label="Close article"
+            data-drawer-close
+        ></button>
+        <div
+            class="journalDrawer__scroll"
+            data-lenis-prevent=""
+            data-drawer-scroll
+        >
+            <div class="journalDrawer__content" data-drawer-content>
+                <div class="journalDrawer__panel" data-drawer-current-panel>
+                    <div class="journalDrawer__bar">
+                        <button
+                            class="journalDrawer__close journalDrawer__close--current monospace"
+                            type="button"
+                            aria-label="Close article"
+                            data-drawer-close
+                        ></button>
+                    </div>
+                    <div class="journalDrawer__articleSlot" data-drawer-article-slot>
+                        <div class="journalArticle">
+                            <article class="journalArticle__article">
+                                <header class="journalArticle__documentHeader monospace">
+                                    <div class="journalArticle__documentCell journalArticle__documentCell--brand">
+                                        <span>Document Number</span>
+                                        <strong class="journalArticle__documentStamp" data-doc-number>001</strong>
+                                    </div>
+                                    <div class="journalArticle__documentCell">
+                                        <span>Subject of Record</span>
+                                        <strong data-doc-subject></strong>
+                                    </div>
+                                    <div class="journalArticle__documentCell">
+                                        <span>Prepared By</span>
+                                        <strong data-doc-author></strong>
+                                    </div>
+                                    <div class="journalArticle__documentCell">
+                                        <span>Date Filed</span>
+                                        <strong data-doc-date></strong>
+                                    </div>
+                                    <div class="journalArticle__documentCell">
+                                        <span>Classification</span>
+                                        <strong data-doc-classification>Internal Studio Memorandum</strong>
+                                    </div>
+                                </header>
+                                <h1 data-doc-title></h1>
+                                <p class="lead">
+                                    <span data-splitting="lines" data-doc-excerpt></span>
+                                </p>
+                                <hr />
+                                <div class="article__md is-visible" data-doc-body></div>
+                                <section class="article__footer">
+                                    <p class="monospace">
+                                        Decbricks Journal documents how we scope, build, review and hand over software that survives security review and day-two ownership.
+                                    </p>
+                                </section>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="journalDrawer__panel journalDrawer__nextPanel"
+                    role="button"
+                    tabindex="0"
+                    data-drawer-next-panel
+                >
+                    <div class="journalDrawer__bar journalDrawer__nextBar" data-drawer-next-bar>
+                        <button
+                            class="journalDrawer__close journalDrawer__close--next monospace"
+                            type="button"
+                            aria-label="Close article"
+                            data-drawer-close
+                        ></button>
+                    </div>
+                    <div
+                        class="journalDrawer__nextPanelInner layout"
+                        data-drawer-next-inner
+                    >
+                        <div class="layout__third journalDrawer__nextPanelMedia">
+                            <div class="journalDrawer__nextPanelImage">
+                                <img src="" alt="" loading="lazy" decoding="async" data-next-img />
+                            </div>
+                        </div>
+                        <div class="layout__second">
+                            <div class="journalDrawer__nextPanelTitle">
+                                <span class="journalDrawer__nextPanelLabel monospace">Read next</span>
+                                <h5 class="title" data-next-title></h5>
+                            </div>
+                            <div class="journalDrawer__nextPanelDesc">
+                                <p class="monospace monospace__p" data-next-excerpt></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
 </section>
 
 <script>

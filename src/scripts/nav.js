@@ -9,11 +9,17 @@ export function initNav(navBar) {
   const mobileBtn = navBar.querySelector("[data-nav-sheet-toggle]");
   const mobileSheet = document.querySelector("[data-nav-mobile-sheet]");
   const mobileClose = mobileSheet?.querySelector("[data-nav-mobile-close]");
+  const sheetScroll = mobileSheet?.querySelector(".nav-sheet-scroll");
+  const sheetRoot = mobileSheet?.querySelector('[data-sheet-level="root"]');
+  const sheetDetail = mobileSheet?.querySelector('[data-sheet-level="detail"]');
+  const sheetDetailTitle = mobileSheet?.querySelector("[data-sheet-detail-title]");
+  const sheetDetailBody = mobileSheet?.querySelector("[data-sheet-detail-body]");
+  const sheetBack = mobileSheet?.querySelector("[data-sheet-back]");
+  const drillBtns = mobileSheet ? Array.from(mobileSheet.querySelectorAll("[data-drill]")) : [];
 
   // Use cases industry switcher
   const industryTabs = Array.from(navBar.querySelectorAll(".nav-industry-tab"));
   const audienceLists = Array.from(navBar.querySelectorAll(".nav-audiences-list"));
-  const industryPhotos = Array.from(navBar.querySelectorAll(".nav-industry-photo img"));
 
   let closeTimer = null;
   let lastPointerOpenAt = 0;
@@ -99,9 +105,6 @@ export function initNav(navBar) {
     for (const ul of audienceLists) {
       ul.hidden = ul.dataset.audiences !== key;
     }
-    for (const img of industryPhotos) {
-      img.dataset.current = img.dataset.industry === key ? "true" : "false";
-    }
   }
 
   for (const tab of industryTabs) {
@@ -149,19 +152,88 @@ export function initNav(navBar) {
     }
   }
 
+  let sheetCloseTimer = null;
+
+  function showSheetRoot() {
+    if (!sheetRoot || !sheetDetail) return;
+    sheetDetail.hidden = true;
+    sheetRoot.hidden = false;
+    if (sheetScroll) sheetScroll.scrollTop = 0;
+  }
+
+  function openMobileDrill(key, label) {
+    if (!sheetRoot || !sheetDetail || !sheetDetailTitle || !sheetDetailBody) return;
+    const desktopTrigger = navBar.querySelector(`[data-nav-value="${key}"]`);
+    const panel = desktopTrigger?.parentElement?.querySelector(".nav-dropdown");
+    if (!panel) return;
+
+    sheetDetailTitle.textContent = label || "";
+    sheetDetailBody.innerHTML = panel.innerHTML;
+
+    // Wire industry pill switcher inside cloned "Who it's for" panel
+    const tabs = Array.from(sheetDetailBody.querySelectorAll(".nav-industry-tab"));
+    const lists = Array.from(sheetDetailBody.querySelectorAll(".nav-audiences-list"));
+    for (const tab of tabs) {
+      tab.addEventListener("click", (e) => {
+        e.preventDefault();
+        const k = tab.dataset.industry;
+        for (const t of tabs) t.setAttribute("aria-current", t.dataset.industry === k ? "true" : "false");
+        for (const ul of lists) ul.hidden = ul.dataset.audiences !== k;
+      });
+    }
+
+    sheetRoot.hidden = true;
+    sheetDetail.hidden = false;
+    if (sheetScroll) sheetScroll.scrollTop = 0;
+    sheetDetailTitle.focus({ preventScroll: true });
+  }
+
+  function openMobileSheet() {
+    if (!mobileSheet) return;
+    clearTimeout(sheetCloseTimer);
+    showSheetRoot();
+    mobileSheet.hidden = false;
+    document.body.classList.add("nav-mobile-open");
+    window.__lenis?.stop?.();
+    mobileBtn?.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => {
+      mobileSheet.dataset.open = "true";
+      mobileClose?.focus({ preventScroll: true });
+    });
+  }
+
+  function closeMobileSheet() {
+    if (!mobileSheet || mobileSheet.hidden) return;
+    mobileSheet.dataset.open = "false";
+    mobileBtn?.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-mobile-open");
+    window.__lenis?.start?.();
+    sheetCloseTimer = setTimeout(() => {
+      if (mobileSheet.dataset.open === "false") {
+        mobileSheet.hidden = true;
+        showSheetRoot();
+      }
+    }, 200);
+  }
+
   if (mobileBtn && mobileSheet) {
     mobileBtn.addEventListener("click", () => {
-      const next = mobileSheet.hidden;
-      mobileSheet.hidden = !next;
-      mobileBtn.setAttribute("aria-expanded", String(next));
+      if (mobileSheet.hidden) {
+        openMobileSheet();
+      } else {
+        closeMobileSheet();
+      }
     });
   }
   if (mobileClose && mobileSheet) {
-    mobileClose.addEventListener("click", () => {
-      mobileSheet.hidden = true;
-      mobileBtn?.setAttribute("aria-expanded", "false");
+    mobileClose.addEventListener("click", closeMobileSheet);
+  }
+  for (const btn of drillBtns) {
+    btn.addEventListener("click", () => {
+      openMobileDrill(btn.dataset.drill, btn.textContent?.trim());
     });
   }
+  sheetBack?.addEventListener("click", showSheetRoot);
 
   const onKeyDown = (e) => {
     if (e.key === "Escape") {
@@ -173,8 +245,7 @@ export function initNav(navBar) {
         salesTrigger?.setAttribute("aria-expanded", "false");
       }
       if (mobileSheet && !mobileSheet.hidden) {
-        mobileSheet.hidden = true;
-        mobileBtn?.setAttribute("aria-expanded", "false");
+        closeMobileSheet();
       }
     }
   };

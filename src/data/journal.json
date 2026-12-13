@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "the-last-20-percent",
+    "number": "001",
+    "label": "Nº001",
+    "subject": "Production Readiness",
+    "author": "Ankit Mukherjee",
+    "date": "2026-03-14",
+    "classification": "Internal Studio Memorandum",
+    "title": "The Last 20%: Why AI-Built Products Stall Before Launch",
+    "excerpt": "A prototype in a weekend, then months of auth, data handling and rollback. What the last 20% actually contains.",
+    "thumb": "/assets/journal/thumb/tipping-point-of-centralisation.webp",
+    "bodyHtml": "<p>AI coding tools make the first eighty percent look effortless. A founder brings a working flow by Monday morning: forms submit, charts render, and the demo clicks cleanly on a laptop screen. Then the product meets its first real customer, and every missing boundary shows up at once.</p><h2>Where the prototype stops holding</h2><p>The gap between a working demo and a shippable SaaS product is rarely another screen. It sits inside the parts a demo skips because one test user in local development never triggers them.</p><ul><li><strong>Session boundaries and tenant isolation:</strong> Every query scoped to the verified workspace, role checks enforced on the server, and expired sessions revoked cleanly.</li><li><strong>Input validation at the API edge:</strong> Schemas checked before data hits storage, rate limits on public routes, and error responses that avoid leaking stack traces or table names.</li><li><strong>Audit trails and destructive actions:</strong> Logs of who changed permissions, exported data, or deleted a record, alongside soft-delete or recovery paths.</li><li><strong>Rollback and deploy checks:</strong> Migrations that can reverse without losing rows, environment secrets separated from source, and automated dependency scans on every build.</li></ul><blockquote>Keep the UI the prototype proved. Rebuild the load-bearing foundation underneath it with written acceptance criteria before the first paying user signs in.</blockquote><h2>How we scope a rescue build</h2><p>Every Decbricks rescue starts with a five-day diagnostic. We map what works, list what breaks under real traffic or a buyer review, and quote a fixed-price phase to close the gap. A named partner reviews auth, data handling and deployment before the build ships.</p>"
+  },
+  {
+    "slug": "what-a-security-questionnaire-asks",
+    "number": "002",
+    "label": "Nº002",
+    "subject": "Vendor Review",
+    "author": "Khushal Mittal",
+    "date": "2026-04-02",
+    "classification": "Internal Studio Memorandum",
+    "title": "What a Security Questionnaire Really Asks",
+    "excerpt": "The 40 questions a buyer sends, what the answers must show, and the four documents that end the back and forth.",
+    "thumb": "/assets/journal/thumb/world-class.webp",
+    "bodyHtml": "<p>When an enterprise or mid-market buyer likes your product, procurement sends a spreadsheet. Whether the sheet has thirty rows or two hundred, the security reviewer is testing four concrete things about how you handle their data.</p><h2>The four questions underneath the spreadsheet</h2><ol><li><strong>Where does customer data enter, move and rest?</strong> Reviewers look for a clear boundary diagram naming every service, region, and subprocessor that touches payloads.</li><li><strong>Who inside your team can reach production?</strong> They check for least-privilege access, MFA enforcement, separate staging accounts, and how access ends when someone leaves.</li><li><strong>What happens when a dependency breaks or a secret leaks?</strong> They look for automated dependency scans, centralised audit logs, retention periods, and an incident contact order.</li><li><strong>What have you consciously left out of scope?</strong> Honest teams list known limitations in writing rather than burying them behind vague assurances.</li></ol><h2>The four documents that close the loop</h2><p>Answering row by row without attachments stretches a pilot by weeks. Handing over a concise evidence pack turns a month of back-and-forth into one review call:</p><ul><li>A single-page data flow diagram with storage regions and subprocessors.</li><li>An auth and access control matrix showing tenant isolation and admin boundaries.</li><li>Recent SBOM and dependency scan outputs tied to the deployed release.</li><li>An incident runbook naming severity tiers, notification steps, and rollback paths.</li></ul><p>Every Decbricks project ships with this pack assembled during the build, signed off by a partner, and formatted so you can forward it straight to your buyer's reviewer.</p>"
+  },
+  {
+    "slug": "what-soc2-ready-means",
+    "number": "003",
+    "label": "Nº003",
+    "subject": "Compliance Boundaries",
+    "author": "Sagarika Mishra",
+    "date": "2026-04-19",
+    "classification": "Internal Studio Memorandum",
+    "title": "What SOC 2-Ready Actually Means",
+    "excerpt": "What a studio can hand you, what only an auditor can, and how to read the difference on a sales call.",
+    "thumb": "/assets/journal/thumb/y2k-translucent-aesthetic.webp",
+    "bodyHtml": "<p>Seed and Series A founders often hear vendors promise compliance out of the box. On a live procurement call, confusing readiness with certification costs credibility faster than admitting you have not started an audit yet.</p><h2>What only an external auditor can issue</h2><p>A Type I or Type II SOC 2 report is an independent attestation by a licensed CPA firm after examining your systems and operating evidence over time. No engineering studio can sign that report for you, and claiming otherwise fails basic diligence.</p><h2>What a build partner can deliver</h2><p>A disciplined build can put every technical control and artifact in place so your team passes readiness without rewriting the codebase six months later:</p><ul><li>Controls mapped directly to Trust Services Criteria or ISO 27001 clauses.</li><li>Role-based access, encryption at rest and in transit, and immutable admin audit logs built into the product from sprint one.</li><li>Documented retention schedules, backup tests, and change-review records pulled straight from your repository history.</li></ul><blockquote>Controls are mapped to the framework your buyer names. We never call that certified.</blockquote><p>On a sales call, stating the boundary plainly builds trust: your technical controls are implemented and documented, your evidence pack is attached, and an external audit is scheduled once deal volume justifies the retainer.</p>"
+  },
+  {
+    "slug": "no-lock-in-in-writing",
+    "number": "004",
+    "label": "Nº004",
+    "subject": "Ownership & Handover",
+    "author": "Decbricks Contracts",
+    "date": "2026-05-06",
+    "classification": "Internal Studio Memorandum",
+    "title": "No Lock-In, In Writing",
+    "excerpt": "Why the repo, the cloud account and the domain should carry your name from day one, and what to put in the contract.",
+    "thumb": "/assets/journal/thumb/users-language-design.webp",
+    "bodyHtml": "<p>Too many software projects end with a founder discovering their production database lives inside an agency's cloud organisation, billed through a reseller account they cannot administer alone.</p><h2>Day-one account hygiene</h2><p>Ownership works best when there is nothing to migrate at handover. Before code starts, we set up infrastructure so your company holds root control:</p><ul><li><strong>Source repository:</strong> Created inside your GitHub or GitLab organisation, with our contributors invited as collaborators.</li><li><strong>Cloud and DNS accounts:</strong> Provisioned under your billing entity and root email from the first deployment.</li><li><strong>Credentials and secrets:</strong> Stored in a vault you own, rotated at handover without breaking running jobs.</li></ul><h2>What belongs in the agreement</h2><p>Verbal assurances fade when teams change. The statement of work should state plainly that all source code, infrastructure configuration, documentation, credentials, domains and cloud accounts belong to you upon final phase payment, with zero proprietary runtime dependencies tying your deployment back to the studio.</p><p>When handover arrives, your next hire or internal engineer clones one repository, opens one runbook, and owns the system outright.</p>"
+  },
+  {
+    "slug": "dpdp-deadline-small-saas",
+    "number": "005",
+    "label": "Nº005",
+    "subject": "DPDP Readiness",
+    "author": "Ankit Mukherjee",
+    "date": "2026-05-24",
+    "classification": "Internal Studio Memorandum",
+    "title": "India's DPDP Deadline: What Changes for a Small SaaS",
+    "excerpt": "Consent, retention and breach notice. The work a five-person team can finish before 13 May 2027.",
+    "thumb": "/assets/journal/thumb/gravity-of-centralisation.webp",
+    "bodyHtml": "<p>For Indian SaaS and MSME software teams, the Digital Personal Data Protection deadline of 13 May 2027 turns privacy from a footer link into product engineering work. Small teams do not need a legal department to address the core technical requirements.</p><h2>Four engineering tasks that cover the ground</h2><ol><li><strong>Data mapping:</strong> Inventory every table, log stream, analytics pixel and third-party webhook that receives personal data, and drop fields the product never uses.</li><li><strong>Itemised consent and withdrawal:</strong> Present clear notice before collection and give users a working withdrawal control that stops downstream processing rather than hiding behind support tickets.</li><li><strong>Retention rules in code:</strong> Set automated expiry on logs, exports and inactive accounts so personal data is deleted once its purpose ends.</li><li><strong>Breach runbook:</strong> Document who detects, isolates and drafts notice when an incident happens, tested once before launch so nobody improvises under pressure.</li></ol><hr /><p>Building these four habits into a four-to-ten-week product phase costs a fraction of retrofitting an unmapped monolith weeks before enforcement begins.</p>"
+  },
+  {
+    "slug": "debugging-is-the-product",
+    "number": "006",
+    "label": "Nº006",
+    "subject": "Aftercare & Retainers",
+    "author": "Khushal Mittal",
+    "date": "2026-06-08",
+    "classification": "Internal Studio Memorandum",
+    "title": "Debugging Is the Product",
+    "excerpt": "Why maintenance is a budget line, not an afterthought, and what a good retainer covers.",
+    "thumb": "/assets/journal/thumb/curation.webp",
+    "bodyHtml": "<p>Launch day is the start of real state: third-party APIs deprecate endpoints, browser updates shift edge cases, dependencies publish security advisories, and customers invent workflows no test script anticipated.</p><h2>Why aftercare belongs at handover</h2><p>When maintenance is treated as an emergency favour instead of a budgeted line item, teams skip dependency patches until a buyer scan flags twenty critical findings before renewal.</p><p>At Decbricks, we quote maintenance at handover so nobody discovers the cost in month nine.</p><h2>What a clean monthly retainer covers</h2><ul><li><strong>Dependency and security patching:</strong> Reviewing advisories, updating packages, and re-running scans without breaking production flows.</li><li><strong>Monitoring and error triage:</strong> Reading structured logs, resolving edge-case exceptions, and keeping alerts actionable rather than noisy.</li><li><strong>Small scoped fixes:</strong> A defined monthly window with scope agreed before each month starts, billed month to month with no multi-year lock-in.</li></ul><p>Good software feels calm months after launch because someone owns the boring upkeep every week.</p>"
+  }
+]

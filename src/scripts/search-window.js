@@ -14,6 +14,17 @@ export function initSearchWindow(root, options = {}) {
 
   if (!field || !form || !input) return () => {};
 
+  let activeController = null;
+
+  const abortActive = () => {
+    if (activeController) {
+      activeController.abort();
+      activeController = null;
+    }
+    delete root.dataset.thinking;
+    delete root.dataset.streaming;
+  };
+
   const syncMobileHeight = () => {
     if (!hero || root.classList.contains("is-chat-active")) return;
     const signup = hero.querySelector(".hero-signup");
@@ -25,7 +36,11 @@ export function initSearchWindow(root, options = {}) {
   };
 
   const setAnswer = (text) => {
-    if (answerBody) answerBody.textContent = text;
+    if (!answerBody) return;
+    const nearBottom =
+      answerBody.scrollHeight - answerBody.scrollTop - answerBody.clientHeight < 48;
+    answerBody.textContent = text;
+    if (nearBottom) answerBody.scrollTop = answerBody.scrollHeight;
   };
 
   const activate = (query) => {
@@ -34,13 +49,14 @@ export function initSearchWindow(root, options = {}) {
     root.dataset.chatState = "active";
     hero?.classList.add("is-chat-active");
     answerPane?.setAttribute("aria-hidden", "false");
-    if (answerQuery) answerQuery.textContent = query || "Cal AI";
+    if (answerQuery) answerQuery.textContent = query || "Decbricks";
     input.placeholder = FOLLOWUP_PLACEHOLDER;
     input.rows = 1;
     input.value = "";
   };
 
   const reset = () => {
+    abortActive();
     root.classList.remove("is-chat-active");
     delete root.dataset.chatState;
     hero?.classList.remove("is-chat-active");
@@ -51,28 +67,40 @@ export function initSearchWindow(root, options = {}) {
     input.rows = 3;
     input.value = "";
     input.focus();
+    root.dispatchEvent(new CustomEvent("search:reset", { bubbles: true }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const query = input.value.trim();
+    abortActive();
     activate(query);
 
-    const fallback = query
-      ? `Answer for "${query}":\n\nConnect your AI backend via the search:submit event or onSubmit callback to stream live scheduling answers, availability lookups, and booking links here.`
-      : "Ask anything about scheduling, team availability, routing forms, or Cal.com workflows.";
-    setAnswer(fallback);
+    const controller = new AbortController();
+    activeController = controller;
+    const { signal } = controller;
+
+    if (typeof onSubmit !== "function") {
+      const fallback = query
+        ? `Answer for "${query}":\n\nConnect your AI backend via the search:submit event or onSubmit callback to stream answers on scope, the evidence pack and booking here.`
+        : "Ask about scope, the evidence pack, the DPDP deadline, or a build timeline.";
+      setAnswer(fallback);
+    }
 
     root.dispatchEvent(
       new CustomEvent("search:submit", {
         bubbles: true,
-        detail: { query, setAnswer, reset },
+        detail: { query, setAnswer, reset, signal },
       }),
     );
 
     if (typeof onSubmit === "function") {
-      const result = await onSubmit(query, { setAnswer, reset });
-      if (typeof result === "string") setAnswer(result);
+      try {
+        const result = await onSubmit(query, { setAnswer, reset, signal });
+        if (!signal.aborted && typeof result === "string") setAnswer(result);
+      } finally {
+        if (activeController === controller) activeController = null;
+      }
     }
   };
 
@@ -93,6 +121,7 @@ export function initSearchWindow(root, options = {}) {
   window.addEventListener("resize", handleResize);
 
   return () => {
+    abortActive();
     form.removeEventListener("submit", handleSubmit);
     input.removeEventListener("keydown", handleKeyDown);
     resetBtn?.removeEventListener("click", reset);

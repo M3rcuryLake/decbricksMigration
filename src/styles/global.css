@@ -1,6 +1,37 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+@font-face {
+  font-family: "FG Futurist";
+  src:
+    url("../assets/Fonts/FG_FuturistTRIAL-Regular.woff2") format("woff2"),
+    url("../assets/Fonts/FG_FuturistTRIAL-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FG Futurist";
+  src:
+    url("../assets/Fonts/FG_FuturistTRIAL-Medium.woff2") format("woff2"),
+    url("../assets/Fonts/FG_FuturistTRIAL-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1,
+h2,
+h4 {
+  font-family: "FG Futurist", "Display", ui-sans-serif, system-ui, sans-serif !important;
+}
+
+h1 {
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+}
+
 html,
 body {
   margin: 0;
