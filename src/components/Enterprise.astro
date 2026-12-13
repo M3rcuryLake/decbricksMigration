@@ -1,7 +1,16 @@
 ---
+import { getImage } from "astro:assets";
 import "../styles/platform.css";
 import "../styles/enterprise.css";
 import TargetCursor from "./TargetCursor.astro";
+import kitchenDanceImg from "../assets/platform/kitchen-dance.webp";
+
+const platformPrintImg = await getImage({
+    src: kitchenDanceImg,
+    width: 840,
+    format: "webp",
+    quality: 82,
+});
 
 const ENTERPRISE_POINTS = [
     "Fixed price, phased, acceptance criteria in writing",
@@ -16,12 +25,6 @@ const COMPLIANCE_BADGES = [
     { alt: "CCPA readiness", src: "/assets/enterprise/ccpa.svg" },
     { alt: "GDPR aligned", src: "/assets/enterprise/gdpr.svg" },
     { alt: "HIPAA-aligned safeguards", src: "/assets/enterprise/hipaa.svg" },
-];
-
-const SLOTS = [
-    { time: "Tue 10:00", selected: true },
-    { time: "Tue 14:30", selected: false },
-    { time: "Wed 09:00", selected: false },
 ];
 ---
 
@@ -163,7 +166,7 @@ const SLOTS = [
                 data-active="true"
                 data-focus-y="0.4"
                 data-photo="kitchenDance"
-                data-src="/assets/platform/kitchen-dance.webp"
+                data-src={platformPrintImg.src}
                 role="img"
             ></canvas>
 

@@ -2,10 +2,24 @@
 @import "lenis/dist/lenis.css";
 
 @font-face {
+  font-family: "Display";
+  src: url("/assets/hero/sans.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: "Display Fallback";
+  src: local("Arial");
+  ascent-override: 83.88%;
+  descent-override: 22.83%;
+  line-gap-override: 0%;
+  size-adjust: 107.3%;
+}
+
+@font-face {
   font-family: "FG Futurist";
-  src:
-    url("../assets/Fonts/FG_FuturistTRIAL-Regular.woff2") format("woff2"),
-    url("../assets/Fonts/FG_FuturistTRIAL-Regular.otf") format("opentype");
+  src: url("../assets/Fonts/FG_FuturistTRIAL-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -13,9 +27,7 @@
 
 @font-face {
   font-family: "FG Futurist";
-  src:
-    url("../assets/Fonts/FG_FuturistTRIAL-Medium.woff2") format("woff2"),
-    url("../assets/Fonts/FG_FuturistTRIAL-Medium.otf") format("opentype");
+  src: url("../assets/Fonts/FG_FuturistTRIAL-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;

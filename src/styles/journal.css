@@ -361,9 +361,7 @@ body.journal-drawer-open {
   --bgcolor: #1a1a1a;
   --primarycolor: #bababa;
   --grey: #bababa;
-  --lightgrey: #71737d;
   --radius: 0.5vw;
-  --border: 1px solid hsla(0, 0%, 100%, 0.7);
   --borderFade: 1px solid hsla(0, 0%, 100%, 0.5);
   --close-reveal-delay: 0.25s;
   position: fixed;

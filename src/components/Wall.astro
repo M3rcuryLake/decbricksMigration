@@ -198,6 +198,7 @@ const REVIEWS: Testimonial[] = [
     const wallSections = document.querySelectorAll("[data-wall-of-love]");
 
     wallSections.forEach((section) => {
+        if (!(section instanceof HTMLElement)) return;
         const masonryEl = section.querySelector("[data-masonry]");
         const masonry = masonryEl
             ? initMasonry(masonryEl, {
