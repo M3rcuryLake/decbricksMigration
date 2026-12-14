@@ -449,6 +449,16 @@ export function initDither(container, rawOptions = {}) {
   const frame = (now) => {
     raf = 0;
     if (!visible || document.hidden) return;
+    const interactive =
+      (s.enableMouseInteraction && pointer.inside) ||
+      ripples.length > 0 ||
+      state.presence > 0.002 ||
+      trailPoints.length > 1 ||
+      state.reveal < 1;
+    if (!interactive && last && now - last < 33) {
+      if (!s.disableAnimation && !reduce) raf = requestAnimationFrame(frame);
+      return;
+    }
     const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
     last = now;
     if (!s.disableAnimation && !reduce) state.time += dt;
