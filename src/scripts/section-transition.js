@@ -59,8 +59,24 @@ export function initSectionTransition(root = document) {
 
   const overlayStates = overlays.map((el) => ({
     el,
+    visible: true,
+    prevReveal: -1,
     ...populateOverlayCells(el),
   }));
+
+  const io =
+    typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const st = overlayStates.find((o) => o.el === entry.target);
+              if (st) st.visible = entry.isIntersecting;
+            }
+          },
+          { rootMargin: "100% 0px" }
+        )
+      : null;
+  for (const st of overlayStates) io?.observe(st.el);
 
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   let rafId = 0;
@@ -81,10 +97,13 @@ export function initSectionTransition(root = document) {
     if (reducedMotion) return;
 
     for (const state of overlayStates) {
+      if (!state.visible) continue;
       const rect = state.el.getBoundingClientRect();
       const totalDist = vh * 0.8;
       const raw = clamp(-rect.top / totalDist, 0, 1);
       const reveal = Math.pow(raw, 1.15);
+      if (Math.abs(reveal - state.prevReveal) < 0.002) continue;
+      state.prevReveal = reveal;
 
       const { cells, cellEls } = state;
       for (let i = 0; i < cellEls.length; i++) {
@@ -106,6 +125,7 @@ export function initSectionTransition(root = document) {
       const next = populateOverlayCells(state.el);
       state.cells = next.cells;
       state.cellEls = next.cellEls;
+      state.prevReveal = -1;
     }
     scheduleUpdate();
   };
@@ -116,6 +136,7 @@ export function initSectionTransition(root = document) {
 
   return () => {
     if (rafId) window.cancelAnimationFrame(rafId);
+    io?.disconnect();
     window.removeEventListener("scroll", scheduleUpdate);
     window.removeEventListener("resize", handleResize);
   };

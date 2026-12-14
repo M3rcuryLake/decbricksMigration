@@ -143,13 +143,18 @@ export function initMasonry(root, options = {}) {
         s.y = s.ty;
         s.s = 1;
         s.vx = s.vy = s.vs = 0;
+        if (s.reveal >= 1 && el.style.willChange) el.style.willChange = "";
       } else {
+        if (!el.style.willChange) el.style.willChange = "transform";
         active = true;
       }
 
       if (s.reveal < 1) {
         s.reveal = clamp((now - s.start) / (duration * 1000), 0, 1);
-        if (s.reveal < 1) active = true;
+        if (s.reveal < 1) {
+          if (!el.style.willChange) el.style.willChange = "transform";
+          active = true;
+        }
       }
       paint(el, s);
     });

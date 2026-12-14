@@ -55,6 +55,7 @@ export function initPxPushCursor(el, options = {}) {
   let cellsTotal = 0;
   let cells = [];
   let cachedCell = null;
+  let activeCount = 0;
   let lastWidth = window.innerWidth;
   const timers = new WeakMap();
 
@@ -82,6 +83,8 @@ export function initPxPushCursor(el, options = {}) {
     inner.appendChild(frag);
     cells = inner.children;
     cachedCell = null;
+    activeCount = 0;
+    delete el.dataset.active;
   };
 
   const onMove = (e) => {
@@ -104,14 +107,21 @@ export function initPxPushCursor(el, options = {}) {
     if (!cell || cell === cachedCell) return;
     cachedCell = cell;
 
-    cell.style.opacity = "1";
     const prevTimer = timers.get(cell);
-    if (prevTimer) clearTimeout(prevTimer);
+    if (prevTimer) {
+      clearTimeout(prevTimer);
+    } else {
+      if (activeCount === 0) el.dataset.active = "true";
+      activeCount++;
+    }
+    cell.style.opacity = "1";
     timers.set(
       cell,
       setTimeout(() => {
         cell.style.opacity = "0";
         timers.delete(cell);
+        activeCount = Math.max(0, activeCount - 1);
+        if (activeCount === 0) delete el.dataset.active;
       }, ttlMs)
     );
   };

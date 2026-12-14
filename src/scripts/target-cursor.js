@@ -243,12 +243,17 @@ export function initTargetCursor(root) {
     if (!raf) raf = requestAnimationFrame(frame);
   };
 
+  let scopeRect = null;
+  const invalidateScopeRect = () => {
+    scopeRect = null;
+  };
+
   const insideScope = (x, y, element) => {
     const scope = scopeOf();
     if (!scope) return true;
-    if (element && scope.contains(element)) return true;
-    const box = scope.getBoundingClientRect();
-    return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+    if (element instanceof Node && scope.contains(element)) return true;
+    if (!scopeRect) scopeRect = scope.getBoundingClientRect();
+    return x >= scopeRect.left && x <= scopeRect.right && y >= scopeRect.top && y <= scopeRect.bottom;
   };
 
   const onPointerMove = (event) => {
@@ -256,6 +261,7 @@ export function initTargetCursor(root) {
     pointer.x = event.clientX;
     pointer.y = event.clientY;
     const inside = insideScope(pointer.x, pointer.y, event.target);
+    if (!inside && !pointer.inside && !target) return;
     if (inside !== pointer.inside) {
       pointer.inside = inside;
       hideCursor();
@@ -284,6 +290,7 @@ export function initTargetCursor(root) {
   };
 
   const onScroll = () => {
+    invalidateScopeRect();
     if (!pointer.inside) return;
     lockOn(findTarget(pointer.x, pointer.y));
     wake();
@@ -293,6 +300,7 @@ export function initTargetCursor(root) {
   window.addEventListener("pointerdown", onPointerDown, { passive: true });
   window.addEventListener("pointerup", onPointerUp, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+  window.addEventListener("resize", invalidateScopeRect, { passive: true });
   document.documentElement.addEventListener("pointerleave", onLeave);
   window.addEventListener("blur", onLeave);
 
@@ -302,6 +310,7 @@ export function initTargetCursor(root) {
     window.removeEventListener("pointerdown", onPointerDown);
     window.removeEventListener("pointerup", onPointerUp);
     window.removeEventListener("scroll", onScroll, { capture: true });
+    window.removeEventListener("resize", invalidateScopeRect);
     document.documentElement.removeEventListener("pointerleave", onLeave);
     window.removeEventListener("blur", onLeave);
     lastScope?.removeAttribute("data-target-cursor-scope");

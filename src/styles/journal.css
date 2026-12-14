@@ -302,7 +302,6 @@
   position: absolute;
   top: 0;
   width: 20vw;
-  will-change: transform, filter;
   z-index: -1;
 }
 

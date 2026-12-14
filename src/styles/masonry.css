@@ -9,7 +9,6 @@
   position: absolute;
   top: 0;
   left: 0;
-  will-change: transform;
 }
 
 .masonry__item[data-dragging] {

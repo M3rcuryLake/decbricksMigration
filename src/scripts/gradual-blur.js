@@ -40,6 +40,13 @@ export function initGradualBlur(root) {
     if (scroller) {
       const element = scroller instanceof Element ? scroller : null;
       const start = edge === "top" || edge === "left";
+      let cachedReach = 1;
+      let lastReveal = "";
+
+      const measureReach = () => {
+        const box = root.getBoundingClientRect();
+        cachedReach = Math.max(vertical ? box.height : box.width, 1);
+      };
 
       const update = () => {
         const page = document.documentElement;
@@ -57,17 +64,25 @@ export function initGradualBlur(root) {
           : vertical
             ? page.scrollHeight - window.innerHeight
             : page.scrollWidth - window.innerWidth;
-        const box = root.getBoundingClientRect();
-        const reach = Math.max(vertical ? box.height : box.width, 1);
         const room = start ? offset : limit - offset;
-        root.style.setProperty("--gradual-blur-reveal", clamp01(room / reach).toFixed(3));
+        const nextReveal = clamp01(room / cachedReach).toFixed(3);
+        if (nextReveal !== lastReveal) {
+          lastReveal = nextReveal;
+          root.style.opacity = nextReveal;
+        }
       };
 
+      const onResize = () => {
+        measureReach();
+        update();
+      };
+
+      measureReach();
       update();
       const source = element ?? window;
       source.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update, { passive: true });
-      const observer = element && typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+      window.addEventListener("resize", onResize, { passive: true });
+      const observer = element && typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
       if (observer && element) {
         observer.observe(element);
         if (element.firstElementChild) observer.observe(element.firstElementChild);
@@ -75,9 +90,9 @@ export function initGradualBlur(root) {
 
       cleanups.push(() => {
         source.removeEventListener("scroll", update);
-        window.removeEventListener("resize", update);
+        window.removeEventListener("resize", onResize);
         observer?.disconnect();
-        root.style.removeProperty("--gradual-blur-reveal");
+        root.style.removeProperty("opacity");
       });
     }
   }

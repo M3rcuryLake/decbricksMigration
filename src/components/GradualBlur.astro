@@ -84,8 +84,10 @@ for (let i = 0; i < count; i++) {
   const to = level((i + 1) / count);
   const radius = Math.sqrt(Math.max(to * to - from * from, 0));
   const filter = [
-    `blur(calc(${radius.toFixed(3)}px * var(--gradual-blur-reveal, 1) * var(--gradual-blur-hover, 1)))`,
-    boost !== 1 ? `saturate(calc(1 + ${(boost - 1).toFixed(4)} * var(--gradual-blur-reveal, 1)))` : "",
+    hoverIntensity !== 1
+      ? `blur(calc(${radius.toFixed(3)}px * var(--gradual-blur-hover, 1)))`
+      : `blur(${radius.toFixed(3)}px)`,
+    boost !== 1 ? `saturate(${boost.toFixed(4)})` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -99,7 +101,6 @@ for (let i = 0; i < count; i++) {
     maskImage: mask,
     WebkitMaskImage: mask,
     opacity,
-    transition: `backdrop-filter ${fade}, -webkit-backdrop-filter ${fade}`,
   });
 }
 
@@ -120,8 +121,7 @@ const washStyle =
         background: tint,
         maskImage: tintMask,
         WebkitMaskImage: tintMask,
-        opacity: "calc(var(--gradual-blur-reveal, 1) * min(var(--gradual-blur-hover, 1), 1))",
-        transition: `opacity ${fade}`,
+        opacity: hoverIntensity !== 1 ? "min(var(--gradual-blur-hover, 1), 1)" : undefined,
       }
     : null;
 
@@ -144,6 +144,7 @@ const rootStyle = {
   height: vertical ? depth : undefined,
   width: vertical ? (span ?? undefined) : depth,
   marginInline: span ? "auto" : undefined,
+  transition: `opacity ${fade}`,
   ...style,
 };
 

@@ -13,6 +13,10 @@
   z-index: 35;
 }
 
+.px-cursor:not([data-active="true"]) {
+  display: none;
+}
+
 .px-cursor__inner {
   display: grid;
   grid-template-columns: repeat(var(--columns), var(--size));
