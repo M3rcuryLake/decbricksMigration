@@ -40,67 +40,6 @@
   color: var(--hero-ink);
 }
 
-.hero-pills {
-  margin-bottom: 28px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.hero-pill {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 34px;
-  padding: 4px 14px 4px 6px;
-  border-radius: 10px;
-  border: 1px solid rgba(36, 36, 36, 0.16);
-  background-color: var(--hero-raised);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--hero-ink);
-  text-decoration: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
-}
-
-.dark .hero-pill {
-  background-color: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.hero-pill:hover {
-  background-color: var(--hero-plate);
-}
-
-.hero-pill-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 22px;
-  padding-inline: 6px;
-  border-radius: 6px;
-  background-color: var(--hero-plate);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--hero-ink);
-}
-
-.hero-pill-badge svg {
-  width: 12px;
-  height: 12px;
-  display: block;
-}
-
-.dark .hero-pill-badge {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
 .hero-title {
   margin: 0 auto;
   max-width: 980px;
@@ -351,10 +290,6 @@
     width: calc(100% - 16px);
     padding-top: 112px;
     padding-bottom: 96px;
-  }
-
-  .hero-pills {
-    margin-bottom: 20px;
   }
 
   .hero-title {
