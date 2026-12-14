@@ -14,7 +14,7 @@
   --color-hp-paper: #e3dccd;
   --hp-shadow-raised: inset 0 1px 0 #ffffff, 0 0 0 1px rgba(15, 35, 75, 0.08), 0 8px 24px -8px rgba(15, 35, 75, 0.14);
   --platform-bubble-bg: #f3f4f6;
-  --platform-panel-h: min(680px, calc((100vh - 128px) * 0.85));
+  --platform-panel-h: min(680px, calc((100dvh - 128px) * 0.85));
 }
 
 .dark {

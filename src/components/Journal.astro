@@ -147,7 +147,7 @@ const serializedPosts = JSON.stringify(
                                         <strong data-doc-classification>Internal Studio Memorandum</strong>
                                     </div>
                                 </header>
-                                <h1 data-doc-title></h1>
+                                <h2 data-doc-title></h2>
                                 <p class="lead">
                                     <span data-splitting="lines" data-doc-excerpt></span>
                                 </p>
@@ -194,7 +194,7 @@ const serializedPosts = JSON.stringify(
                                         data-next-img
                                     />
                                 ) : (
-                                    <img src="" alt="" loading="lazy" decoding="async" data-next-img />
+                                    <img alt="" loading="lazy" decoding="async" data-next-img hidden />
                                 )}
                             </div>
                         </div>

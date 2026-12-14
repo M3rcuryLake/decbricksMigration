@@ -805,7 +805,7 @@ body.journal-drawer-open {
   }
 }
 
-.journalDrawer .journalArticle__article > h1 {
+.journalDrawer .journalArticle__article > h2 {
   font-family: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif !important;
   font-weight: 500 !important;
   font-size: 5vw;
@@ -817,7 +817,7 @@ body.journal-drawer-open {
   padding: 0 0 4vw;
 }
 
-.journalDrawer .journalArticle__article > h1 .line__inner {
+.journalDrawer .journalArticle__article > h2 .line__inner {
   padding-bottom: 0.5vw;
   position: relative;
   top: 0.3vw;
@@ -825,13 +825,13 @@ body.journal-drawer-open {
 }
 
 @media screen and (max-width: 1300px) {
-  .journalDrawer .journalArticle__article > h1 {
+  .journalDrawer .journalArticle__article > h2 {
     font-size: 62px;
   }
 }
 
 @media screen and (max-width: 600px) {
-  .journalDrawer .journalArticle__article > h1 {
+  .journalDrawer .journalArticle__article > h2 {
     font-size: 40px;
     padding-bottom: 5vh;
   }

@@ -76,6 +76,7 @@ html.dark {
   grid-auto-rows: var(--page-entry-pixel-size);
   place-content: end stretch;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   pointer-events: none;
   position: absolute;
