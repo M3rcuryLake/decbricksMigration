@@ -45,7 +45,7 @@
 }
 
 .journal-section h4 {
-  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
   font-stretch: condensed;
   letter-spacing: -0.04em;
@@ -68,7 +68,7 @@
 }
 
 .journal-section h5 {
-  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 3vw;
   font-weight: 400;
   font-stretch: condensed;
@@ -182,14 +182,14 @@
 }
 
 .journal-section .journal__list {
-  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
 .journal-section .journal__list p {
-  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
 }
 
@@ -655,7 +655,7 @@ body.journal-drawer-open {
 .journalDrawer h3,
 .journalDrawer h4,
 .journalDrawer h5 {
-  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif !important;
   font-weight: 400 !important;
   font-stretch: condensed;
   letter-spacing: -0.035em;
@@ -806,7 +806,7 @@ body.journal-drawer-open {
 }
 
 .journalDrawer .journalArticle__article > h1 {
-  font-family: "FG Futurist", "Display", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif !important;
   font-weight: 500 !important;
   font-size: 5vw;
   line-height: 0.9;
@@ -838,7 +838,7 @@ body.journal-drawer-open {
 }
 
 .journalDrawer .journalArticle__article > p.lead {
-  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
   font-stretch: condensed;
   letter-spacing: -0.03em;

@@ -18,7 +18,7 @@
 .service-cards-wrapper .main-title {
   margin: 0;
   font-size: clamp(2.1rem, 4.2vw, 4.1rem);
-  font-family: var(--font-display, "Display", ui-sans-serif, system-ui, sans-serif);
+  font-family: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.025em;

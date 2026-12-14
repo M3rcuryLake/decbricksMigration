@@ -129,7 +129,7 @@
 .faqs-heading h2 {
   margin: 0;
   color: #f4f4f5;
-  font-family: var(--font-display, "Display", ui-sans-serif, system-ui, sans-serif);
+  font-family: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.015em;
   font-size: 56px;
@@ -252,7 +252,7 @@
 
 .faqs-section .faqs__q {
   margin: 0;
-  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 110%;
   font-weight: 400;
   font-stretch: condensed;
@@ -266,7 +266,7 @@
 }
 
 .faqs-section .accordion {
-  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
   line-height: 1.2;
   list-style-type: none;
@@ -275,7 +275,7 @@
 }
 
 .faqs-section .accordion p:not(.faqs__q) {
-  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
 }
 

@@ -1,6 +1,6 @@
 :root {
-  --hero-font-display: "Display", "Display Fallback", ui-sans-serif, system-ui, sans-serif;
-  --hero-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --hero-font-display: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --hero-font-sans: "Google Sans", ui-sans-serif, system-ui, sans-serif;
   --hero-ink: #242424;
   --hero-on-ink: #ffffff;
   --hero-muted: #676b75;

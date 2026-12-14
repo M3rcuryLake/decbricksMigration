@@ -140,7 +140,7 @@
 .reflective-card__name {
   margin: 0;
   color: #ffffff;
-  font-family: var(--font-display, "Display", ui-sans-serif, system-ui, sans-serif);
+  font-family: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 27px;
   font-weight: 600;
   letter-spacing: -0.025em;
