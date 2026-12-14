@@ -163,8 +163,8 @@
   overflow: hidden;
   border-radius: 16px;
   background-color: var(--color-hp-raised);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   color: var(--color-hp-ink);
   box-shadow: var(--hp-shadow-raised);
   transition: height 450ms var(--ease-hp), transform 220ms var(--ease-hp), border-color 200ms ease;
