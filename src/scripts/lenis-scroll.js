@@ -3,7 +3,8 @@ import Lenis from "lenis";
 export function initLenis() {
   if (typeof window === "undefined") return () => {};
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  if (reduced) return () => {};
+  const isTouchPrimary = window.matchMedia?.("(pointer: coarse)")?.matches;
+  if (reduced || isTouchPrimary) return () => {};
 
   const lenis = new Lenis({
     lerp: 0.075,

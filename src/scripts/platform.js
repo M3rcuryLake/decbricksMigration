@@ -148,22 +148,22 @@ function initChatOrbs(root) {
     let raf = 0;
     let angle = 0;
     let last = performance.now();
+    let visible = false;
+    let cachedColor = getComputedStyle(canvas).color || "#f2f2f2";
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
 
     const frame = (now) => {
+      raf = 0;
+      if (!visible) return;
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       if (!reduced) angle += dt * 0.65;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (canvas.width !== Math.round(size * dpr)) {
-        canvas.width = Math.round(size * dpr);
-        canvas.height = Math.round(size * dpr);
-      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
-
-      const color = getComputedStyle(canvas).color || "#f2f2f2";
-      ctx.fillStyle = color;
+      ctx.fillStyle = cachedColor;
 
       const cos = Math.cos(angle);
       const sin = Math.sin(angle);
@@ -195,8 +195,22 @@ function initChatOrbs(root) {
       if (!reduced) raf = requestAnimationFrame(frame);
     };
 
-    raf = requestAnimationFrame(frame);
-    cleanups.push(() => cancelAnimationFrame(raf));
+    const io = new IntersectionObserver((entries) => {
+      visible = entries[0]?.isIntersecting ?? false;
+      if (visible) {
+        cachedColor = getComputedStyle(canvas).color || "#f2f2f2";
+        last = performance.now();
+        if (!raf) raf = requestAnimationFrame(frame);
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    });
+    io.observe(canvas);
+    cleanups.push(() => {
+      io.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    });
   }
 
   return () => cleanups.forEach((fn) => fn());

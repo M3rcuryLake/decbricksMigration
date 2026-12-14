@@ -5,24 +5,17 @@
   overflow-x: clip;
 }
 
-.hero-dither-bg {
-  position: absolute;
-  top: -80px;
-  left: 0;
-  right: 0;
-  height: 860px;
-  z-index: 0;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-}
-
 .hero-section {
   position: relative;
   z-index: 1;
   padding-top: clamp(112px, 22vh, 200px);
   padding-bottom: 48px;
   transition: padding-top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-section > *:not(.anon-hero-bg) {
+  position: relative;
+  z-index: 1;
 }
 
 .dark .hero-pill {
@@ -81,6 +74,9 @@
 .hero-signup .hero-btn-row {
   flex-direction: row;
   gap: 12px;
+  width: 100%;
+  max-width: 280px;
+  margin-inline: auto;
 }
 
 .hero-signup .hero-btn {
@@ -134,6 +130,8 @@
   .hero-lead {
     max-width: 360px;
     margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.45;
   }
 
   .hero-section .search-root,
@@ -144,6 +142,12 @@
 
   .hero-signup .hero-btn-row {
     gap: 8px;
+    max-width: 248px;
+  }
+
+  .hero-signup .hero-meta-line,
+  .hero-signup .hero-meta-link {
+    display: none;
   }
 
   .hero-signup .hero-btn {
@@ -174,7 +178,7 @@
 
   .hero-lead {
     margin-top: 12px;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 1.35;
   }
 

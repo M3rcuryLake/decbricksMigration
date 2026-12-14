@@ -372,44 +372,71 @@
 }
 
 :is(#contact, #talk-to-sales) .contact-btn--ghost {
-  border-color: transparent;
-  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.04);
+  background: linear-gradient(145deg, #f3f5f8, #e7eaef);
   color: var(--foreground);
-  height: 34px;
-  padding-inline: 0.75rem;
-  border-radius: 0.5rem;
+  height: 36px;
+  padding-inline: 0.875rem;
+  border-radius: 0.625rem;
+  box-shadow:
+    4px 4px 9px rgba(15, 35, 75, 0.09),
+    -3px -3px 7px rgba(255, 255, 255, 0.8);
+}
+
+:is(.dark #contact, .dark #talk-to-sales) .contact-btn--ghost {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(160deg, #1e1e21, #161618);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
 }
 
 :is(#contact, #talk-to-sales) .contact-btn--ghost:hover {
-  background-color: var(--accent);
+  background: linear-gradient(145deg, #eceff3, #e2e6ec);
+}
+
+:is(.dark #contact, .dark #talk-to-sales) .contact-btn--ghost:hover {
+  background: linear-gradient(160deg, #232326, #19191c);
+}
+
+:is(#contact, #talk-to-sales) .contact-btn--ghost:active {
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 :is(#contact, #talk-to-sales) .contact-btn--submit {
-  height: 34px;
-  padding-inline: 0.875rem;
-  border-radius: 0.5rem;
+  height: 36px;
+  padding-inline: 1rem;
+  border-radius: 0.625rem;
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.65);
 }
 
 :is(#contact, #talk-to-sales) .contact-btn:focus-visible {
   box-shadow: 0 0 0 2px var(--ring);
 }
 
-/* Right plate & form card */
+/* Right plate & form card (dark/light neumorphic) */
 :is(#contact, #talk-to-sales) .contact-plate {
   display: grid;
   gap: 0;
   border-radius: 28px;
-  background-color: var(--color-hp-plate);
+  background-color: transparent;
   padding: 0;
-  box-shadow: var(--hp-shadow-plate);
+  box-shadow: none;
 }
 
 :is(#contact, #talk-to-sales) .contact-form-surface {
   height: 100%;
   border-radius: 28px;
-  border: 1px solid var(--color-hp-line-2);
-  background-color: var(--color-hp-surface);
+  border: 1px solid rgba(15, 35, 75, 0.04);
+  background: linear-gradient(145deg, #f5f6f9, #e9ecf1);
+  box-shadow:
+    12px 12px 28px rgba(15, 35, 75, 0.1),
+    -10px -10px 24px rgba(255, 255, 255, 0.85);
   padding: 2.25rem;
+}
+
+:is(.dark #contact, .dark #talk-to-sales) .contact-form-surface {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(160deg, #1b1b1d, #141416);
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.78);
 }
 
 :is(#contact, #talk-to-sales) .contact-field {
@@ -438,27 +465,23 @@
   position: relative;
   display: inline-flex;
   width: 100%;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   border: 1px solid transparent;
-  background-color: #f1f2f5;
+  background: #eff1f5;
   box-shadow:
-    inset 1px 1px 3px rgba(15, 35, 75, 0.055),
-    inset -1px -1px 2px rgba(255, 255, 255, 0.65);
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    inset 4px 4px 8px rgba(15, 35, 75, 0.09),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+  transition: border-color 0.15s ease;
 }
 
 :is(.dark #contact, .dark #talk-to-sales) .contact-control {
-  background: linear-gradient(145deg, #161619, #1b1b1f);
-  box-shadow:
-    inset 2px 2px 4px rgba(0, 0, 0, 0.42),
-    inset -1px -1px 3px rgba(255, 255, 255, 0.025);
+  background: #121214;
+  border-color: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
 }
 
 :is(#contact, #talk-to-sales) .contact-control:focus-within {
-  border-color: var(--color-hp-ink);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-hp-tint) 14%, transparent);
+  border-color: transparent;
 }
 
 :is(#contact, #talk-to-sales) .contact-field[data-invalid="true"] .contact-control {
@@ -466,7 +489,7 @@
 }
 
 :is(#contact, #talk-to-sales) .contact-field[data-invalid="true"] .contact-control:focus-within {
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 18%, transparent);
+  border-color: color-mix(in oklab, var(--destructive) 55%, transparent);
 }
 
 :is(#contact, #talk-to-sales) .contact-input,

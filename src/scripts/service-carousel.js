@@ -57,6 +57,10 @@ export function initServiceCarousel(root, options = {}) {
   let dragLastT = 0;
   let dragVel = 0;
   let visible = true;
+  let lastRenderedActive = -1;
+  let lastRenderedFrac = -1;
+  const lastSlideZ = new Array(count).fill(-1);
+  const lastSlideVis = new Array(count).fill("");
 
   const DRAG_GAIN = 1.65;
   const INERTIA_PROJECTION = 0.28;
@@ -65,6 +69,8 @@ export function initServiceCarousel(root, options = {}) {
   const MAX_RELEASE_VEL = 10;
 
   const renderSlides = () => {
+    const activeChanged = active !== lastRenderedActive;
+    lastRenderedActive = active;
     for (let i = 0; i < count; i++) {
       const offset = loop ? nearest(i - pos, count) : i - pos;
       const dist = Math.abs(offset);
@@ -76,16 +82,29 @@ export function initServiceCarousel(root, options = {}) {
       const slide = slides[i];
       slide.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) scale(${scale.toFixed(4)})`;
       slide.style.opacity = opacity.toFixed(3);
-      slide.style.zIndex = String(10 - Math.min(9, Math.round(dist * 2)));
-      slide.style.visibility = dist > 1.8 ? "hidden" : "visible";
-      slide.setAttribute("data-current", i === active ? "true" : "false");
+      const nextZ = 10 - Math.min(9, Math.round(dist * 2));
+      if (nextZ !== lastSlideZ[i]) {
+        lastSlideZ[i] = nextZ;
+        slide.style.zIndex = String(nextZ);
+      }
+      const nextVis = dist > 1.8 ? "hidden" : "visible";
+      if (nextVis !== lastSlideVis[i]) {
+        lastSlideVis[i] = nextVis;
+        slide.style.visibility = nextVis;
+      }
+      if (activeChanged) {
+        slide.setAttribute("data-current", i === active ? "true" : "false");
+      }
     }
   };
 
   const renderBars = (frac) => {
+    const clamped = Math.max(0, Math.min(1, frac));
+    if (Math.abs(clamped - lastRenderedFrac) < 0.002) return;
+    lastRenderedFrac = clamped;
     for (let i = 0; i < fills.length; i++) {
       if (i < active) fills[i].style.transform = "scaleX(1)";
-      else if (i === active) fills[i].style.transform = `scaleX(${Math.max(0, Math.min(1, frac)).toFixed(4)})`;
+      else if (i === active) fills[i].style.transform = `scaleX(${clamped.toFixed(4)})`;
       else fills[i].style.transform = "scaleX(0)";
     }
   };
@@ -111,16 +130,18 @@ export function initServiceCarousel(root, options = {}) {
     }
 
     renderSlides();
-    if (!dragging && (Math.abs(pos - target) >= 0.001 || Math.abs(vel) >= 0.001)) {
+    if (!dragging && visible && (Math.abs(pos - target) >= 0.001 || Math.abs(vel) >= 0.001)) {
       raf = requestAnimationFrame(stepPhysics);
     } else {
       last = 0;
+      viewport.removeAttribute("data-animating");
     }
   };
 
   const wake = () => {
-    if (!raf) {
+    if (!raf && visible) {
       last = 0;
+      viewport.setAttribute("data-animating", "true");
       raf = requestAnimationFrame(stepPhysics);
     }
   };
@@ -136,6 +157,7 @@ export function initServiceCarousel(root, options = {}) {
     }
     active = resolved;
     progressStart = performance.now();
+    lastRenderedFrac = -1;
     renderBars(0);
     wake();
   };
@@ -273,13 +295,29 @@ export function initServiceCarousel(root, options = {}) {
     typeof IntersectionObserver !== "undefined"
       ? new IntersectionObserver((entries) => {
           visible = entries.some((entry) => entry.isIntersecting);
-          if (visible) startAutoplay();
-          else stopAutoplay();
+          if (visible) {
+            startAutoplay();
+          } else {
+            stopAutoplay();
+            if (raf) {
+              cancelAnimationFrame(raf);
+              raf = 0;
+              last = 0;
+              pos = target;
+              vel = 0;
+              viewport.removeAttribute("data-animating");
+              renderSlides();
+            }
+          }
         })
       : null;
   io?.observe(root);
 
+  let lastResizeWidth = window.innerWidth;
   const onResize = () => {
+    const nextWidth = window.innerWidth;
+    if (nextWidth === lastResizeWidth) return;
+    lastResizeWidth = nextWidth;
     syncSize();
     renderSlides();
   };

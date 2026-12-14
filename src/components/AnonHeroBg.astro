@@ -1,0 +1,15 @@
+---
+import "../styles/anon-hero-bg.css";
+---
+
+<div class="anon-hero-bg" data-anon-hero-bg aria-hidden="true">
+  <canvas class="anon-hero-bg-layer anon-hero-bg-canvas"></canvas>
+  <i class="anon-hero-bg-layer anon-hero-bg-grain"></i>
+</div>
+
+<script>
+  import { initAnonHeroBg } from "../scripts/anon-hero-bg.js";
+  document.querySelectorAll("[data-anon-hero-bg]").forEach((el) => {
+    initAnonHeroBg(el);
+  });
+</script>

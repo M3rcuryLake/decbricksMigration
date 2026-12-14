@@ -3,6 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initTextIntro } from "./bleibtgleich-intro.js";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const lerp = (a, b, n) => (1 - n) * a + n * b;
 const mapRange = (x, a, b, c, d) => ((x - a) * (d - c)) / (b - a) + c;
@@ -685,7 +686,11 @@ export function initJournal(section) {
   };
 
   let resizeTimer = null;
+  let lastResizeWidth = window.innerWidth;
   const onResize = () => {
+    const nextWidth = window.innerWidth;
+    if (nextWidth === lastResizeWidth) return;
+    lastResizeWidth = nextWidth;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       section.querySelectorAll(".journal__list [data-raw-text]").forEach((el) => splitLines(el));

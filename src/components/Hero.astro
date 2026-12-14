@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import "../styles/hero.css";
+import AnonHeroBg from "./AnonHeroBg.astro";
 import Search from "./Search.astro";
 import halloweenImg from "../assets/hero/halloween-house-party.jpg";
 import kitchenImg from "../assets/hero/kitchen-dance.jpg";
@@ -8,29 +9,7 @@ import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
 ---
 
 <section class="hero-section" data-step="person">
-    <div class="hero-pills">
-        <a class="hero-pill" href="/ai">
-            <span class="hero-pill-badge">
-                <svg
-                    data-slot="icon"
-                    fill="none"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                    ></path>
-                </svg>
-            </span>
-            <span>Scale with us!</span>
-        </a>
-    </div>
-
+    <AnonHeroBg />
     <h1
         aria-label="Build, secure and grow your product with one team."
         class="hero-title"
@@ -155,30 +134,14 @@ import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
                 data-tracking-id="button-book-call-(hero)"
                 href="https://cal.com/decbricks-team/meeting"
             >
-                <img
-                    alt=""
-                    aria-hidden="true"
-                    width="16"
-                    height="16"
-                    decoding="async"
-                    src="/assets/hero/google-icon.svg"
-                />
-                Book a 20-minute call
+                Book a call
             </a>
             <a
                 class="hero-btn hero-btn-outline"
                 data-tracking-id="button-evidence-(hero)"
                 href="#enterprise"
             >
-                <img
-                    alt=""
-                    aria-hidden="true"
-                    width="16"
-                    height="16"
-                    decoding="async"
-                    src="/assets/hero/microsoft-logo.svg"
-                />
-                See the evidence pack
+                Sign-in
             </a>
         </div>
 

@@ -11,7 +11,6 @@ import Wall from "../components/Wall.astro";
 import Faqs from "../components/Faqs.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
-import Dither from "../components/Dither.astro";
 import GradualBlur from "../components/GradualBlur.astro";
 import "../styles/hero-stitch.css";
 import "../styles/text-reveal.css";
@@ -21,33 +20,6 @@ import "../styles/pxpush-cursor.css";
 <Layout>
   <Nav />
   <main class="hero-stage">
-    <div class="hero-dither-bg" aria-hidden="true">
-      <Dither
-        waveColor="#6a7c94"
-        backgroundColor="#120f17"
-        ditherMode="bayer"
-        colorNum={4}
-        pixelSize={2}
-        waveSpeed={0.05}
-        waveFrequency={3}
-        waveAmplitude={0.3}
-        mouseEffect="erase"
-        mouseRadius={0.3}
-        mobileOptions={{
-          waveColor: "#564a7a",
-          backgroundColor: "#120f17",
-          ditherMode: "noise",
-          colorNum: 4,
-          pixelSize: 2,
-          waveSpeed: 0.05,
-          waveFrequency: 3,
-          waveAmplitude: 0.13,
-          mouseEffect: "erase",
-          mouseRadius: 0.3,
-          scale: 0.75,
-        }}
-      />
-    </div>
     <Hero />
     <Enterprise />
     <LogoLoop />

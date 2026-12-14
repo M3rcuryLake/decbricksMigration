@@ -119,7 +119,11 @@ export function initSectionTransition(root = document) {
     if (!rafId) rafId = window.requestAnimationFrame(update);
   };
 
+  let lastWidth = window.innerWidth;
   const handleResize = () => {
+    const nextWidth = window.innerWidth;
+    if (nextWidth === lastWidth) return;
+    lastWidth = nextWidth;
     for (const state of overlayStates) {
       delete state.el.dataset.overlayReady;
       const next = populateOverlayCells(state.el);

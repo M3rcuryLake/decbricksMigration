@@ -59,6 +59,11 @@
   cursor: grabbing;
 }
 
+.carousel-viewport[data-dragging="true"] .carousel-slide,
+.carousel-viewport[data-animating="true"] .carousel-slide {
+  will-change: transform, opacity;
+}
+
 .carousel-slide {
   position: absolute;
   top: 0;
@@ -97,6 +102,7 @@
   color: var(--carousel-ink);
   text-align: left;
   overflow: hidden;
+  contain: layout style paint;
 }
 
 .carousel-card-rim {

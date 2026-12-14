@@ -18,13 +18,6 @@ html.dark {
   z-index: 1;
 }
 
-@media (max-width: 768px) {
-  .showcase-sticky {
-    position: sticky;
-    top: 0;
-  }
-}
-
 /* Sticky top gradient overlay */
 .topOverlay {
   background: linear-gradient(180deg, color-mix(in srgb, var(--background, var(--transition-bgcolor)) 55%, transparent) 0%, transparent 100%);
@@ -76,12 +69,14 @@ html.dark {
   grid-auto-rows: var(--page-entry-pixel-size);
   place-content: end stretch;
   height: 100vh;
-  height: 100dvh;
+  height: 100lvh;
   overflow: hidden;
   pointer-events: none;
   position: absolute;
   width: 100%;
   z-index: 20;
+  contain: strict;
+  will-change: transform;
 }
 
 .overlay .page-entry-panel-cell {

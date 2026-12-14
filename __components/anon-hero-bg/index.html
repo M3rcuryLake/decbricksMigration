@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anon.black Hero Background Clone</title>
+    <link rel="stylesheet" href="./anon-hero-bg.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0c0c0d;
+      }
+      .demo {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="demo" data-anon-hero-bg>
+      <div class="anon-hero-bg" aria-hidden="true">
+        <canvas class="anon-hero-bg-layer anon-hero-bg-canvas"></canvas>
+        <i class="anon-hero-bg-layer anon-hero-bg-grain"></i>
+      </div>
+    </section>
+
+    <script type="module">
+      import { initAnonHeroBg } from "./anon-hero-bg.js";
+      initAnonHeroBg(document.querySelector("[data-anon-hero-bg]"));
+    </script>
+  </body>
+</html>

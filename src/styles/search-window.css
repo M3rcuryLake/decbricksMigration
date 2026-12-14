@@ -430,12 +430,6 @@
   opacity: 1;
 }
 
-@media (pointer: coarse) {
-  .search-input.prompt-bar__input {
-    font-size: 16px;
-  }
-}
-
 /* Toolbar */
 .prompt-bar__bar {
   display: flex;
