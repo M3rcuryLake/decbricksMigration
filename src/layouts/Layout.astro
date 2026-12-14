@@ -27,5 +27,35 @@ const {
       import { initLenis } from "../scripts/lenis-scroll.js";
       initLenis();
     </script>
+    {import.meta.env.DEV && (
+      <div
+        id="dev-fps"
+        aria-hidden="true"
+        style="position:fixed;bottom:10px;left:10px;z-index:99999;padding:4px 8px;border-radius:6px;background:rgba(15,15,18,.82);border:1px solid rgba(255,255,255,.12);color:#a1a1aa;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;pointer-events:none;backdrop-filter:blur(6px);"
+      >-- FPS</div>
+    )}
+    {import.meta.env.DEV && (
+      <script is:inline>
+        (() => {
+          const el = document.getElementById("dev-fps");
+          if (!el) return;
+          let frames = 0;
+          let last = performance.now();
+          const tick = (now) => {
+            frames += 1;
+            const dt = now - last;
+            if (dt >= 500) {
+              const fps = Math.round((frames * 1000) / dt);
+              el.textContent = `${fps} FPS`;
+              el.style.color = fps >= 50 ? "#4ade80" : fps >= 30 ? "#facc15" : "#f87171";
+              frames = 0;
+              last = now;
+            }
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        })();
+      </script>
+    )}
   </body>
 </html>

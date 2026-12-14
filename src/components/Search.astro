@@ -2,9 +2,11 @@
 import "../styles/search-window.css";
 ---
 
-<section aria-label="Search" class="search-root">
-  <div class="search-field">
-    <form aria-label="Search" class="search-form" role="search">
+<section aria-label="Search" class="search-root prompt-bar">
+  <div class="search-field prompt-bar__field">
+    <div class="prompt-bar__menu" data-pb-menu hidden></div>
+
+    <form aria-label="Search" class="search-form prompt-bar__form" role="search">
       <div class="search-answer-pane" aria-live="polite" aria-hidden="true">
         <div class="search-answer-header">
           <span class="search-answer-query"></span>
@@ -24,54 +26,51 @@ import "../styles/search-window.css";
         <div class="search-answer-body" data-lenis-prevent=""></div>
       </div>
 
-      <div class="search-input-row">
-        <svg
-          aria-hidden="true"
-          class="search-icon"
-          fill="none"
-          focusable="false"
-          height="18"
-          stroke-width="1"
-          viewBox="0 0 24 24"
-          width="18"
-        >
-          <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            d="M13.2142 16.3399C11.833 17.3821 10.1137 18 8.25 18C3.69365 18 0 14.3063 0 9.75C0 5.19365 3.69365 1.5 8.25 1.5C12.8063 1.5 16.5 5.19365 16.5 9.75C16.5 11.5988 15.8918 13.3056 14.8647 14.6812C15.235 14.7852 15.5892 14.9624 15.9048 15.2125L22.4658 20.4122L21.5342 21.5878L14.9731 16.3881C14.4618 15.9829 13.7453 15.9643 13.2142 16.3399ZM1.5 9.75C1.5 6.02208 4.52208 3 8.25 3C11.9779 3 15 6.02208 15 9.75C15 11.9483 13.9491 13.9012 12.3223 15.1337C12.317 15.1375 12.3117 15.1413 12.3065 15.1452C11.1772 15.9956 9.77257 16.5 8.25 16.5C4.52208 16.5 1.5 13.4779 1.5 9.75Z"
-            fill="currentColor"
-          ></path>
-        </svg>
+      <div class="prompt-bar__chips" data-pb-chips hidden></div>
 
-        <div class="search-input-wrap">
-          <textarea
-            aria-label="Search"
-            autocomplete="off"
-            class="search-input"
-            enterkeyhint="search"
-            placeholder="Ask a question or search projects &amp; people"
-            rows="3"
-          ></textarea>
-        </div>
+      <textarea
+        aria-label="Search"
+        autocomplete="off"
+        class="search-input prompt-bar__input"
+        enterkeyhint="search"
+        placeholder="Ask a question or search projects &amp; people"
+        rows="2"
+      ></textarea>
+
+      <input type="file" multiple hidden data-pb-file />
+
+      <div class="prompt-bar__bar">
+        <button
+          type="button"
+          class="prompt-bar__tool"
+          aria-label="Add files and sources"
+          aria-expanded="false"
+          data-pb-plus
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </button>
+
+        <span class="prompt-bar__spacer"></span>
 
         <button
-          type="submit"
-          aria-label="Submit search"
-          class="search-submit-btn"
+          type="button"
+          class="search-submit-btn prompt-bar__send"
+          aria-label="Send"
+          disabled
+          data-pb-send
         >
           <svg
-            aria-hidden="true"
-            fill="none"
-            focusable="false"
-            height="18"
-            stroke-width="1"
+            class="prompt-bar__glyph"
             viewBox="0 0 24 24"
-            width="18"
+            aria-hidden="true"
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
           >
-            <path
-              d="M11.4697 19.4697L18.1893 12.75H4V11.25H18.1893L11.4697 4.53033L12.5303 3.46967L21.0607 12L12.5303 20.5303L11.4697 19.4697Z"
-              fill="currentColor"
-            ></path>
+            <path d="M12 4.5L18.5 11L14.25 11L14.25 19.5L9.75 19.5L9.75 11L5.5 11Z"></path>
           </svg>
         </button>
       </div>
