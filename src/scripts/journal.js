@@ -329,33 +329,6 @@ function initTitleRandom(section) {
   return () => ctx.revert();
 }
 
-function initIntroParallax(section) {
-  const intro = section.querySelector(".journal__intro");
-  if (!intro) return () => {};
-  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  if (reduced) return () => {};
-
-  const ctx = gsap.context(() => {
-    gsap.fromTo(
-      intro,
-      { y: 260 },
-      {
-        y: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          scroller: window,
-          start: "top bottom",
-          end: "top 35%",
-          scrub: true,
-        },
-      },
-    );
-  }, section);
-
-  return () => ctx.revert();
-}
-
 function formatFiledDate(isoDate) {
   if (!isoDate) return "Date not filed";
   const parsed = new Date(isoDate);
@@ -667,7 +640,6 @@ export function initJournal(section) {
   if (!section) return () => {};
 
   const stopTitleRandom = initTitleRandom(section);
-  const stopIntroParallax = initIntroParallax(section);
   const list = section.querySelector(".journal__list");
   const items = Array.from(section.querySelectorAll(".journal__list .menu__item"));
   const mouseState = {
@@ -730,7 +702,6 @@ export function initJournal(section) {
 
   return () => {
     stopTitleRandom();
-    stopIntroParallax();
     drawerController.destroy();
     window.removeEventListener("mousemove", onWindowMove);
     window.removeEventListener("resize", onResize);

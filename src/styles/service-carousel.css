@@ -153,7 +153,7 @@
 
 .carousel-title {
   margin: 0;
-  font-family: var(--font-display, "Display", ui-sans-serif, system-ui, sans-serif);
+  font-family: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 24px;
   font-weight: 700;
   line-height: 1.12;

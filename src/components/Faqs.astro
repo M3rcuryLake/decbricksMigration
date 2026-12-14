@@ -1,6 +1,12 @@
 ---
+import { Image } from "astro:assets";
 import "../styles/faqs.css";
 import faqCategories from "../data/faqs.json";
+import passportSticker from "../assets/faq-stickers/sticker-passport.webp";
+import coordsSticker from "../assets/faq-stickers/sticker-coords.webp";
+import ovalSticker from "../assets/faq-stickers/sticker-oval.webp";
+import suitcaseSticker from "../assets/faq-stickers/sticker-suitcase.webp";
+import globeSticker from "../assets/faq-stickers/sticker-globe.webp";
 
 const fmtNum = (n: number) => String(n + 1).padStart(3, "0");
 ---
@@ -39,51 +45,46 @@ const fmtNum = (n: number) => String(n + 1).padStart(3, "0");
       </div>
 
       <div class="faqs-stickers" aria-hidden="true">
-        <img
-          src="/images/faq-stickers/sticker-passport.webp"
+        <Image
+          src={passportSticker}
           alt=""
-          width="800"
-          height="605"
+          width={480}
           class="faq-sticker faq-sticker--passport"
           data-paper-color="#e8e8d8"
           loading="lazy"
           decoding="async"
         />
-        <img
-          src="/images/faq-stickers/sticker-coords.webp"
+        <Image
+          src={coordsSticker}
           alt=""
-          width="378"
-          height="932"
+          width={220}
           class="faq-sticker faq-sticker--coords"
           data-paper-color="#88d8e8"
           loading="lazy"
           decoding="async"
         />
-        <img
-          src="/images/faq-stickers/sticker-oval.webp"
+        <Image
+          src={ovalSticker}
           alt=""
-          width="596"
-          height="583"
+          width={360}
           class="faq-sticker faq-sticker--oval"
           data-paper-color="#98b8c8"
           loading="lazy"
           decoding="async"
         />
-        <img
-          src="/images/faq-stickers/sticker-suitcase.webp"
+        <Image
+          src={suitcaseSticker}
           alt=""
-          width="575"
-          height="588"
+          width={360}
           class="faq-sticker faq-sticker--suitcase"
           data-paper-color="#d8d8d8"
           loading="lazy"
           decoding="async"
         />
-        <img
-          src="/images/faq-stickers/sticker-globe.webp"
+        <Image
+          src={globeSticker}
           alt=""
-          width="494"
-          height="494"
+          width={360}
           class="faq-sticker faq-sticker--globe"
           data-paper-color="#c8d8d8"
           loading="lazy"
