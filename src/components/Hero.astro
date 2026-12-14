@@ -1,6 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import "../styles/hero.css";
 import Search from "./Search.astro";
+import halloweenImg from "../assets/hero/halloween-house-party.jpg";
+import kitchenImg from "../assets/hero/kitchen-dance.jpg";
+import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
 ---
 
 <section class="hero-section" data-step="person">
@@ -34,106 +38,103 @@ import Search from "./Search.astro";
     >
         Build,
         <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
-            <img
+            <Image
                 alt=""
                 class="hero-photo"
                 data-active="true"
-                width="640"
-                height="425"
+                width={320}
+                loading="eager"
+                fetchpriority="high"
                 decoding="async"
-                src="/assets/hero/halloween-house-party.webp"
+                src={halloweenImg}
                 style="object-position: 82% 40%"
             />
-            <img
+            <Image
                 alt=""
                 class="hero-photo"
                 data-active="false"
-                width="384"
-                height="255"
+                width={320}
                 loading="lazy"
                 decoding="async"
-                src="/assets/hero/kitchen-dance.webp"
+                src={kitchenImg}
                 style="object-position: 60% 30%"
             />
-            <img
+            <Image
                 alt=""
                 class="hero-photo"
                 data-active="false"
-                width="384"
-                height="254"
+                width={320}
                 loading="lazy"
                 decoding="async"
-                src="/assets/hero/brownstone-block-party.webp"
+                src={brownstoneImg}
                 style="object-position: 86% 42%"
             />
         </span>
         secure and grow your
         <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
-            <img
+            <Image
                 alt=""
                 class="hero-photo"
                 data-active="true"
-                width="384"
-                height="255"
+                width={320}
+                loading="eager"
+                fetchpriority="high"
                 decoding="async"
-                src="/assets/hero/kitchen-dance.webp"
+                src={kitchenImg}
                 style="object-position: 20% 30%"
             />
-            <img
+            <Image
                 alt=""
                 class="hero-photo"
                 data-active="false"
-                width="384"
-                height="254"
+                width={320}
                 loading="lazy"
                 decoding="async"
-                src="/assets/hero/brownstone-block-party.webp"
+                src={brownstoneImg}
                 style="object-position: 40% 50%"
             />
-            <img
+            <Image
                 alt=""
                 class="hero-photo"
                 data-active="false"
-                width="640"
-                height="425"
+                width={320}
                 loading="lazy"
                 decoding="async"
-                src="/assets/hero/halloween-house-party.webp"
+                src={halloweenImg}
                 style="object-position: 10% 60%"
             />
         </span>
         product with
         <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
-            <img
+            <Image
                 alt=""
                 class="hero-photo"
                 data-active="true"
-                width="384"
-                height="254"
+                width={320}
+                loading="eager"
+                fetchpriority="high"
                 decoding="async"
-                src="/assets/hero/brownstone-block-party.webp"
+                src={brownstoneImg}
                 style="object-position: 50% 20%"
             />
-            <img
+            <Image
                 alt=""
                 class="hero-photo"
                 data-active="false"
-                width="640"
-                height="425"
+                width={320}
                 loading="lazy"
                 decoding="async"
-                src="/assets/hero/halloween-house-party.webp"
+                src={halloweenImg}
                 style="object-position: 70% 50%"
             />
-            <img
+            <Image
                 alt=""
                 class="hero-photo"
                 data-active="false"
-                width="384"
-                height="255"
+                width={320}
                 loading="lazy"
                 decoding="async"
-                src="/assets/hero/kitchen-dance.webp"
+                src={kitchenImg}
                 style="object-position: 30% 70%"
             />
         </span>

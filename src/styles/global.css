@@ -27,7 +27,7 @@
 
 @font-face {
   font-family: "BDO Grotesk";
-  src: url("../assets/Fonts/BDOGrotesk-VF.ttf") format("truetype");
+  src: url("../assets/Fonts/BDOGrotesk-VF.woff2") format("woff2");
   font-weight: 300 900;
   font-style: normal;
   font-display: swap;

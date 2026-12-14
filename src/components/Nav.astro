@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import "../styles/nav.css";
 import kitchenDanceImg from "../assets/platform/kitchen-dance.webp";
+import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
+import halloweenImg from "../assets/hero/halloween-house-party.jpg";
 import curationImg from "../assets/journal/thumb/curation.webp";
 import gravityImg from "../assets/journal/thumb/gravity-of-centralisation.webp";
 import tippingImg from "../assets/journal/thumb/tipping-point-of-centralisation.webp";
@@ -292,7 +294,7 @@ import y2kImg from "../assets/journal/thumb/y2k-translucent-aesthetic.webp";
         <li>
           <a class="nav-card" data-item="eventPlanning" href="/events">
             <div class="nav-solutions-thumb">
-              <img src="/assets/hero/brownstone-block-party.webp" alt="" width="384" height="254" loading="lazy" decoding="async" />
+              <Image src={brownstoneImg} alt="" width={384} loading="lazy" decoding="async" />
             </div>
             <span class="nav-card-title">
               AI and automation
@@ -304,7 +306,7 @@ import y2kImg from "../assets/journal/thumb/y2k-translucent-aesthetic.webp";
         <li>
           <a class="nav-card" data-item="discoverServices" href="/discover">
             <div class="nav-solutions-thumb">
-              <img src="/assets/hero/halloween-house-party.webp" alt="" width="640" height="425" loading="lazy" decoding="async" />
+              <Image src={halloweenImg} alt="" width={416} loading="lazy" decoding="async" />
             </div>
             <span class="nav-card-title">
               Design and brand

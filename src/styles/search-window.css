@@ -97,12 +97,10 @@
 
 @media (min-width: 810px) {
   .search-root.prompt-bar {
-    will-change: max-width;
     transition: max-width 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .search-field.prompt-bar__field {
-    will-change: height;
     transition:
       height 0.85s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
