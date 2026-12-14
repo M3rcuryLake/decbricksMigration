@@ -1,566 +1,722 @@
 ---
+import { Image } from "astro:assets";
 import "../styles/nav.css";
+import kitchenDanceImg from "../assets/platform/kitchen-dance.webp";
+import curationImg from "../assets/journal/thumb/curation.webp";
+import gravityImg from "../assets/journal/thumb/gravity-of-centralisation.webp";
+import tippingImg from "../assets/journal/thumb/tipping-point-of-centralisation.webp";
+import usersLangImg from "../assets/journal/thumb/users-language-design.webp";
+import worldClassImg from "../assets/journal/thumb/world-class.webp";
+import y2kImg from "../assets/journal/thumb/y2k-translucent-aesthetic.webp";
 ---
 
-<nav aria-label="Main" class="nav-bar">
-      <div class="nav-logo-wrap">
-        <a class="nav-logo-link" data-tracking-id="nav-link-logo" href="/">
-          <img
-            alt="Decbricks"
-            width="101"
-            height="22"
-            decoding="async"
-            class="nav-logo-img"
-            src="/assets/nav/logo.svg"
-          />
-        </a>
-      </div>
+<nav aria-label="Main" class="nav-bar" data-nav-bar="true">
+  <div class="nav-logo-wrap">
+    <a class="nav-logo-link" data-tracking-id="nav-link-logo" href="/">
+      <img
+        alt="Decbricks"
+        width="101"
+        height="22"
+        decoding="async"
+        class="nav-logo-img"
+        src="/assets/nav/logo.svg"
+      />
+    </a>
+  </div>
 
-      <div class="nav-center">
-        <nav class="nav-menu">
-          <ul class="nav-list">
-            <li
-              aria-hidden="true"
-              class="nav-highlight"
-              data-nav-highlight="true"
-              data-visible="false"
-            ></li>
+  <div class="nav-center">
+    <nav class="nav-menu" data-nav-menu="true">
+      <ul class="nav-list">
+        <li
+          aria-hidden="true"
+          class="nav-highlight"
+          data-nav-highlight="true"
+          data-visible="false"
+        ></li>
 
-            <!-- Products (solutions) -->
-            <li class="nav-item">
-              <button
-                type="button"
-                aria-expanded="false"
-                data-base-ui-navigation-menu-trigger=""
-                data-nav-target="true"
-                data-nav-value="solutions"
-                class="nav-trigger"
-              >
-                Services
-                <span aria-hidden="true" class="nav-chevron">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m6 9 6 6 6-6"></path>
-                  </svg>
-                </span>
-              </button>
-              <div class="nav-dropdown" data-open="false">
-                <div class="nav-solutions-top">
-                  <a class="nav-card" data-item="desktop" href="/desktop">
-                    <span class="nav-card-title">
-                      Scoped build
-                      <span class="nav-badge">New</span>
-                    </span>
-                    <span class="nav-card-desc">Web, mobile or end-to-end SaaS. Fixed price, written scope.</span>
-                  </a>
+        <li class="nav-item">
+          <button
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel-solutions"
+            data-base-ui-navigation-menu-trigger=""
+            data-nav-target="true"
+            data-nav-value="solutions"
+            class="nav-trigger"
+          >
+            Services
+            <span aria-hidden="true" class="nav-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+        </li>
 
-                  <a class="nav-card" data-item="companion" href="/app">
-                    <span class="nav-card-title">Evidence pack</span>
-                    <span class="nav-card-desc">Data flow, access model, logs, scans and known limits.</span>
-                  </a>
-                </div>
+        <li class="nav-item">
+          <button
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel-use-cases"
+            data-base-ui-navigation-menu-trigger=""
+            data-nav-target="true"
+            data-nav-value="use-cases"
+            class="nav-trigger"
+          >
+            Who it's for
+            <span aria-hidden="true" class="nav-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+        </li>
 
-                <ul class="nav-solutions-cards">
-                  <li>
-                    <a class="nav-card" data-item="schedulingLinks" href="/scheduling">
-                      <span class="nav-card-title">Web and SaaS</span>
-                      <span class="nav-card-desc">From prototype to production, with the review trail.</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="nav-card" data-item="eventPlanning" href="/events">
-                      <span class="nav-card-title">
-                        AI and automation
-                        <span class="nav-badge">New</span>
-                      </span>
-                      <span class="nav-card-desc">Repetitive work, scripted and documented.</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="nav-card" data-item="discoverServices" href="/discover">
-                      <span class="nav-card-title">
-                        Design and brand
-                        <span class="nav-badge">New</span>
-                      </span>
-                      <span class="nav-card-desc">Brand, site and product design from one team.</span>
-                    </a>
-                  </li>
-                </ul>
+        <li class="nav-item">
+          <button
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel-ai"
+            data-base-ui-navigation-menu-trigger=""
+            data-nav-target="true"
+            data-nav-value="ai"
+            class="nav-trigger"
+          >
+            Evidence
+            <span aria-hidden="true" class="nav-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+        </li>
 
-                <a class="nav-update-bar" href="/changelog">
-                  <span class="nav-update-label">New</span>
-                  <span class="nav-update-text">Sample evidence pack published</span>
-                  <span class="nav-update-cta">
-                    Learn more
-                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M5 12h14"></path>
-                      <path d="m12 5 7 7-7 7"></path>
-                    </svg>
-                  </span>
-                </a>
-              </div>
-            </li>
+        <li class="nav-item">
+          <button
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel-features"
+            data-base-ui-navigation-menu-trigger=""
+            data-nav-target="true"
+            data-nav-value="features"
+            class="nav-trigger"
+          >
+            Security
+            <span aria-hidden="true" class="nav-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+        </li>
 
-            <!-- Use cases (industries) -->
-            <li class="nav-item">
-              <button
-                type="button"
-                aria-expanded="false"
-                data-base-ui-navigation-menu-trigger=""
-                data-nav-target="true"
-                data-nav-value="use-cases"
-                class="nav-trigger"
-              >
-                Who it's for
-                <span aria-hidden="true" class="nav-chevron">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m6 9 6 6 6-6"></path>
-                  </svg>
-                </span>
-              </button>
-              <div class="nav-dropdown" data-open="false">
-                <div class="nav-industries-wrap">
-                  <ul class="nav-industries-tabs">
-                    <li><a class="nav-industry-tab" data-industry="healthcare" aria-current="true" href="/scheduling/healthcare">Seed SaaS</a></li>
-                    <li><a class="nav-industry-tab" data-industry="sales" aria-current="false" href="/scheduling/sales-teams">Series A</a></li>
-                    <li><a class="nav-industry-tab" data-industry="recruiting" aria-current="false" href="/scheduling/talent-acquisition-teams">Enterprise review</a></li>
-                    <li><a class="nav-industry-tab" data-industry="education" aria-current="false" href="/scheduling/higher-education">DPDP deadline</a></li>
-                    <li><a class="nav-industry-tab" data-industry="fitness" aria-current="false" href="/scheduling/fitness">Rescue</a></li>
-                    <li><a class="nav-industry-tab" data-industry="beauty" aria-current="false" href="/scheduling/beauty">Automation</a></li>
-                    <li><a class="nav-industry-tab" data-industry="companyWide" aria-current="false" href="/enterprise">Design</a></li>
-                  </ul>
+        <li class="nav-item">
+          <button
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel-resources"
+            data-base-ui-navigation-menu-trigger=""
+            data-nav-target="true"
+            data-nav-value="resources"
+            class="nav-trigger"
+          >
+            Resources
+            <span aria-hidden="true" class="nav-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+        </li>
 
-                  <div>
-                    <ul class="nav-audiences-list" data-audiences="healthcare">
-                      <li><a class="nav-row-link" href="/scheduling/healthcare/single-practices"><span class="nav-row-title">Prototype audit</span><span class="nav-row-desc">Auth, sessions and data handling before the first paying user.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/healthcare/clinics"><span class="nav-row-title">First paying user</span><span class="nav-row-desc">A scoped MVP with the evidence pack from day one.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/healthcare/dental"><span class="nav-row-title">Vendor review</span><span class="nav-row-desc">The questionnaire answered before a pilot signs.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/healthcare/mental-health"><span class="nav-row-title">AI rescue</span><span class="nav-row-desc">Keep the prototype, rebuild the load-bearing parts.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/healthcare/hospitals"><span class="nav-row-title">Handover</span><span class="nav-row-desc">Source, accounts and domains in your name.</span></a></li>
-                    </ul>
-                    <ul class="nav-audiences-list" data-audiences="sales" hidden>
-                      <li><a class="nav-row-link" href="/scheduling/sales-teams/startups"><span class="nav-row-title">Series A build</span><span class="nav-row-desc">A new surface with the same review trail.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/sales-teams/inbound"><span class="nav-row-title">New surface</span><span class="nav-row-desc">Ship the next feature without losing the audit log.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/sales-teams/enterprise"><span class="nav-row-title">DPDP readiness</span><span class="nav-row-desc">Consent, retention and breach notice before May 2027.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/sales-teams/agencies"><span class="nav-row-title">Automation</span><span class="nav-row-desc">The repetitive work, scripted and documented.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/sales-teams/real-estate"><span class="nav-row-title">Design</span><span class="nav-row-desc">Brand, site and product design from one team.</span></a></li>
-                    </ul>
-                    <ul class="nav-audiences-list" data-audiences="recruiting" hidden>
-                      <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/in-house"><span class="nav-row-title">Security questionnaire</span><span class="nav-row-desc">Forty answers with the documents attached.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/hiring-managers"><span class="nav-row-title">ISO 27001 mapping</span><span class="nav-row-desc">Controls mapped to clauses, not claimed.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/staffing-agencies"><span class="nav-row-title">SOC 2 readiness</span><span class="nav-row-desc">Criteria mapped; your auditor issues the report.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/campus"><span class="nav-row-title">Pen test support</span><span class="nav-row-desc">Scope, fixes and retest notes.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/high-volume"><span class="nav-row-title">Procurement</span><span class="nav-row-desc">A named partner on the call.</span></a></li>
-                    </ul>
-                    <ul class="nav-audiences-list" data-audiences="education" hidden>
-                      <li><a class="nav-row-link" href="/scheduling/higher-education/universities"><span class="nav-row-title">Data mapping</span><span class="nav-row-desc">Where personal data lives, and why.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/higher-education/schools"><span class="nav-row-title">Consent flow</span><span class="nav-row-desc">Notice, consent and withdrawal.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/higher-education/tutoring"><span class="nav-row-title">Retention rules</span><span class="nav-row-desc">Delete what the business does not need.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/higher-education/online-courses"><span class="nav-row-title">Breach runbook</span><span class="nav-row-desc">Who calls whom, in what order.</span></a></li>
-                    </ul>
-                    <ul class="nav-audiences-list" data-audiences="fitness" hidden>
-                      <li><a class="nav-row-link" href="/scheduling/fitness/personal-trainers"><span class="nav-row-title">Prototype audit</span><span class="nav-row-desc">What works, what breaks under load.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/fitness/studios"><span class="nav-row-title">Rebuild the core</span><span class="nav-row-desc">Auth, data and deploy, built properly.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/fitness/gyms"><span class="nav-row-title">Keep the design</span><span class="nav-row-desc">Your UI stays; the foundation changes.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/fitness/yoga-pilates"><span class="nav-row-title">Launch plan</span><span class="nav-row-desc">Four weeks to a reviewed build.</span></a></li>
-                    </ul>
-                    <ul class="nav-audiences-list" data-audiences="beauty" hidden>
-                      <li><a class="nav-row-link" href="/scheduling/beauty/salons"><span class="nav-row-title">Internal tools</span><span class="nav-row-desc">The spreadsheet, replaced.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/beauty/barbershops"><span class="nav-row-title">Integrations</span><span class="nav-row-desc">CRM, billing and support connected.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/beauty/spas"><span class="nav-row-title">AI workflows</span><span class="nav-row-desc">Draft, route and summarise the busywork.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/beauty/massage"><span class="nav-row-title">Runbooks</span><span class="nav-row-desc">Instructions for whoever runs it.</span></a></li>
-                    </ul>
-                    <ul class="nav-audiences-list" data-audiences="companyWide" hidden>
-                      <li><a class="nav-row-link" href="/scheduling/c-suite"><span class="nav-row-title">Brand system</span><span class="nav-row-desc">Identity that survives a redesign.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/customer-support"><span class="nav-row-title">Marketing site</span><span class="nav-row-desc">Copy and build in one pass.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/marketing"><span class="nav-row-title">Product UI</span><span class="nav-row-desc">Screens your users can read.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/people-operations"><span class="nav-row-title">Launch assets</span><span class="nav-row-desc">Deck, site and social, in one voice.</span></a></li>
-                      <li><a class="nav-row-link" href="/scheduling/software"><span class="nav-row-title">Design review</span><span class="nav-row-desc">A second pair of eyes before you ship.</span></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </li>
+        <li class="nav-item">
+          <a data-nav-target="true" class="nav-plain-link" href="/enterprise">Enterprise</a>
+        </li>
 
-            <!-- AI -->
-            <li class="nav-item">
-              <button
-                type="button"
-                aria-expanded="false"
-                data-base-ui-navigation-menu-trigger=""
-                data-nav-target="true"
-                data-nav-value="ai"
-                class="nav-trigger"
-              >
-                Evidence
-                <span aria-hidden="true" class="nav-chevron">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m6 9 6 6 6-6"></path>
-                  </svg>
-                </span>
-              </button>
-              <div class="nav-dropdown" data-open="false">
-                <div class="nav-cols-wrap">
-                  <div class="nav-col">
-                    <section data-group="ai">
-                      <p class="nav-group-label">In the pack</p>
-                      <ul class="nav-row-list">
-                        <li><a class="nav-row-link" href="/ai"><span class="nav-row-title">Data flow diagram</span><span class="nav-row-desc">Where data enters, moves and rests.</span></a></li>
-                        <li><a class="nav-row-link" href="/agent"><span class="nav-row-title">Control mapping</span><span class="nav-row-desc">Each control, mapped to a clause.</span></a></li>
-                        <li><a class="nav-row-link" href="/assistant"><span class="nav-row-title">Access model</span><span class="nav-row-desc">Who can read what, and why.</span></a></li>
-                        <li><a class="nav-row-link" href="/mcp"><span class="nav-row-title">Threat model</span><span class="nav-row-desc">The attacks we designed against.</span></a></li>
-                        <li><a class="nav-row-link" href="/grok-bot"><span class="nav-row-title">SBOM and scans</span><span class="nav-row-desc">Dependencies listed, findings attached.</span></a></li>
-                        <li><a class="nav-row-link" href="/desktop"><span class="nav-row-title">Incident runbook</span><span class="nav-row-desc">Who calls whom, in what order.</span></a></li>
-                      </ul>
-                    </section>
-                  </div>
-                  <div class="nav-featured-col nav-featured-col-ai">
-                    <p class="nav-group-label">Featured</p>
-                    <a class="nav-card" href="/blog/how-to-connect-calcom-to-claude-using-mcp">
-                      <span class="nav-card-title">How a buyer reads your pack</span>
-                      <span class="nav-card-desc">What a security team opens first.</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </li>
+        <li class="nav-item">
+          <a data-nav-target="true" class="nav-plain-link" href="/pricing">Pricing</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
 
-            <!-- Features -->
-            <li class="nav-item">
-              <button
-                type="button"
-                aria-expanded="false"
-                data-base-ui-navigation-menu-trigger=""
-                data-nav-target="true"
-                data-nav-value="features"
-                class="nav-trigger"
-              >
-                Security
-                <span aria-hidden="true" class="nav-chevron">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m6 9 6 6 6-6"></path>
-                  </svg>
-                </span>
-              </button>
-              <div class="nav-dropdown" data-open="false">
-                <div class="nav-cols-wrap">
-                  <div class="nav-col">
-                    <section data-group="scheduling">
-                      <p class="nav-group-label">Build</p>
-                      <ul class="nav-row-list">
-                        <li><a class="nav-row-link" href="/features/recurring-events"><span class="nav-row-title">Scoped discovery</span><span class="nav-row-desc">Two weeks, one written scope.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/requires-confirmation"><span class="nav-row-title">Acceptance criteria</span><span class="nav-row-desc">Agreed before code.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/instant-meetings"><span class="nav-row-title">Phased delivery</span><span class="nav-row-desc">Each phase signed off.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/ooo"><span class="nav-row-title">Fixed price</span><span class="nav-row-desc">No hourly drift.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/dynamic-group-links"><span class="nav-row-title">Weekly demo</span><span class="nav-row-desc">See the build, not a deck.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/seats"><span class="nav-row-title">Code review</span><span class="nav-row-desc">A lead reads every merge.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/booking-questions"><span class="nav-row-title">QA pass</span><span class="nav-row-desc">Tested before handover.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/buffers-and-limits"><span class="nav-row-title">Rollback plan</span><span class="nav-row-desc">How to undo a bad deploy.</span></a></li>
-                      </ul>
-                    </section>
-                  </div>
-                  <div class="nav-col">
-                    <section data-group="teamsRouting">
-                      <p class="nav-group-label">Security</p>
-                      <ul class="nav-row-list">
-                        <li><a class="nav-row-link" href="/features/collective-events"><span class="nav-row-title">Role-based access</span><span class="nav-row-desc">Least privilege by default.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/round-robin"><span class="nav-row-title">Encryption at rest</span><span class="nav-row-desc">Keys you control.</span></a></li>
-                        <li><a class="nav-row-link" href="/smart-routing"><span class="nav-row-title">Audit logging</span><span class="nav-row-desc">Every admin change recorded.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/managed-events"><span class="nav-row-title">Retention rules</span><span class="nav-row-desc">Delete what you don't need.</span></a></li>
-                        <li><a class="nav-row-link" href="/teams"><span class="nav-row-title">Subprocessor list</span><span class="nav-row-desc">Named, with locations.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/insights"><span class="nav-row-title">Dependency scanning</span><span class="nav-row-desc">Run on every build.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/audit-logs"><span class="nav-row-title">Known limits</span><span class="nav-row-desc">Written, not implied.</span></a></li>
-                      </ul>
-                    </section>
-                  </div>
-                  <div class="nav-col">
-                    <section data-group="automation">
-                      <p class="nav-group-label">Handover</p>
-                      <ul class="nav-row-list">
-                        <li><a class="nav-row-link" href="/workflows"><span class="nav-row-title">Source code</span><span class="nav-row-desc">Your repository, your access.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/payments"><span class="nav-row-title">Cloud accounts</span><span class="nav-row-desc">In your name from day one.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/cal-video"><span class="nav-row-title">Domains and DNS</span><span class="nav-row-desc">Transferred, not rented.</span></a></li>
-                        <li><a class="nav-row-link" href="/embed"><span class="nav-row-title">Credentials</span><span class="nav-row-desc">A vault you own.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/app-store"><span class="nav-row-title">Runbook</span><span class="nav-row-desc">What to do at 11pm.</span></a></li>
-                        <li><a class="nav-row-link" href="/features/webhooks"><span class="nav-row-title">Documentation</span><span class="nav-row-desc">How it is built.</span></a></li>
-                        <li><a class="nav-row-link" href="/app"><span class="nav-row-title">Retainer option</span><span class="nav-row-desc">Quoted at handover.</span></a></li>
-                      </ul>
-                    </section>
-                  </div>
-                  <div class="nav-featured-col">
-                    <p class="nav-group-label">Featured</p>
-                    <a class="nav-card" href="/workflows">
-                      <span class="nav-card-title">No lock-in</span>
-                      <span class="nav-card-desc">Source and accounts are yours on final payment.</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </li>
+  <div class="nav-actions">
+    <div class="nav-sales-wrap">
+      <a
+        aria-expanded="false"
+        aria-haspopup="dialog"
+        aria-label="Book a call"
+        class="nav-sales-link"
+        data-tracking-id="nav-link-sales"
+        href="https://cal.com/decbricks-team/meeting"
+        title="Book a call"
+      >
+        <span class="nav-avatars">
+          <span class="nav-avatar nav-avatar-front">
+            <img alt="" width="24" height="24" decoding="async" src="/assets/nav/avatar-3.png" />
+          </span>
+          <span class="nav-avatar nav-avatar-masked">
+            <img alt="" width="24" height="24" decoding="async" src="/assets/nav/avatar-4.png" />
+          </span>
+        </span>
+        <span>Book a call</span>
+      </a>
 
-            <!-- Resources -->
-            <li class="nav-item">
-              <button
-                type="button"
-                aria-expanded="false"
-                data-base-ui-navigation-menu-trigger=""
-                data-nav-target="true"
-                data-nav-value="resources"
-                class="nav-trigger"
-              >
-                Resources
-                <span aria-hidden="true" class="nav-chevron">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m6 9 6 6 6-6"></path>
-                  </svg>
-                </span>
-              </button>
-              <div class="nav-dropdown" data-open="false">
-                <div class="nav-cols-wrap">
-                  <div class="nav-col">
-                    <section data-group="developers">
-                      <p class="nav-group-label">Developers</p>
-                      <ul class="nav-row-list">
-                        <li><a class="nav-row-link" href="/mcp"><span class="nav-row-title">Evidence pack sample</span><span class="nav-row-desc">The redacted pack, as a PDF.</span></a></li>
-                        <li><a class="nav-row-link" href="/font"><span class="nav-row-title">Control mapping</span><span class="nav-row-desc">Controls mapped to clauses.</span></a></li>
-                      </ul>
-                    </section>
-                    <section data-group="learn">
-                      <p class="nav-group-label">Learn</p>
-                      <ul class="nav-row-list">
-                        <li><a class="nav-row-link" href="/blog"><span class="nav-row-title">Journal</span><span class="nav-row-desc">Shipping, security and the last 20%.</span></a></li>
-                        <li><a class="nav-row-link" href="/customers"><span class="nav-row-title">Case studies</span><span class="nav-row-desc">Who we built for.</span></a></li>
-                        <li><a class="nav-row-link" href="/calcom-vs-calendly"><span class="nav-row-title">SOC 2-ready vs certified</span><span class="nav-row-desc">What a studio can and cannot hand you.</span></a></li>
-                        <li><a class="nav-row-link" href="/migrate"><span class="nav-row-title">DPDP checklist</span><span class="nav-row-desc">What to fix before 13 May 2027.</span></a></li>
-                        <li><a class="nav-row-link" href="/changelog"><span class="nav-row-title">Diagnostic proposal</span><span class="nav-row-desc">What the first week produces.</span></a></li>
-                        <li><a class="nav-row-link" href="/faq"><span class="nav-row-title">FAQ</span><span class="nav-row-desc">The short answers.</span></a></li>
-                      </ul>
-                    </section>
-                  </div>
-                  <div class="nav-col">
-                    <section data-group="company">
-                      <p class="nav-group-label">Company</p>
-                      <ul class="nav-row-list">
-                        <li><a class="nav-row-link" href="/about"><span class="nav-row-title">About</span><span class="nav-row-desc">Who we are and why.</span></a></li>
-                        <li><a class="nav-row-link" href="/jobs"><span class="nav-row-title">Founders</span><span class="nav-row-desc">The people who sign.</span></a></li>
-                        <li><a class="nav-row-link" href="/press-kit"><span class="nav-row-title">Press</span><span class="nav-row-desc">Coverage and press kit.</span></a></li>
-                        <li><a class="nav-row-link" href="/open"><span class="nav-row-title">How we price</span><span class="nav-row-desc">Fixed price, per phase.</span></a></li>
-                        <li><a class="nav-row-link" href="/brand"><span class="nav-row-title">Brand assets</span><span class="nav-row-desc">Logos, colours and usage.</span></a></li>
-                        <li><a class="nav-row-link" href="/security"><span class="nav-row-title">Security &amp; compliance</span><span class="nav-row-desc">Controls, not certificates.</span></a></li>
-                        <li><a class="nav-row-link" href="#contact"><span class="nav-row-title">Contact</span><span class="nav-row-desc">Sales, support and press.</span></a></li>
-                      </ul>
-                    </section>
-                  </div>
-                  <div class="nav-col">
-                    <section data-group="offSite">
-                      <p class="nav-group-label">Elsewhere</p>
-                      <ul class="nav-row-list">
-                        <li><a class="nav-row-link" href="https://cal.com/decbricks-team/meeting" target="_blank" rel="noopener"><span class="nav-row-title">Book a call ↗</span><span class="nav-row-desc">20 minutes, no deck.</span></a></li>
-                        <li><a class="nav-row-link" href="mailto:hello@decbricks.com" target="_blank" rel="noopener"><span class="nav-row-title">Email us ↗</span><span class="nav-row-desc">hello@decbricks.com.</span></a></li>
-                        <li><a class="nav-row-link" href="https://decbricks.com/" target="_blank" rel="noopener"><span class="nav-row-title">LinkedIn ↗</span><span class="nav-row-desc">Studio updates.</span></a></li>
-                        <li><a class="nav-row-link" href="https://decbricks.com/" target="_blank" rel="noopener"><span class="nav-row-title">Website ↗</span><span class="nav-row-desc">The studio, in full.</span></a></li>
-                        <li><a class="nav-row-link" href="#journal"><span class="nav-row-title">Journal ↗</span><span class="nav-row-desc">Field notes.</span></a></li>
-                        <li><a class="nav-row-link" href="https://decbricks.com/" target="_blank" rel="noopener"><span class="nav-row-title">Status ↗</span><span class="nav-row-desc">Service status.</span></a></li>
-                      </ul>
-                    </section>
-                  </div>
-                  <div class="nav-featured-col">
-                    <p class="nav-group-label">Featured</p>
-                    <a class="nav-card" href="/customers/manifest-law">
-                      <span class="nav-card-title">AI prototype rescue</span>
-                      <span class="nav-card-desc">Keep the design, rebuild the foundation.</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="nav-item">
-              <a data-nav-target="true" class="nav-plain-link" href="/enterprise">Enterprise</a>
-            </li>
-
-            <li class="nav-item">
-              <a data-nav-target="true" class="nav-plain-link" href="/pricing">Pricing</a>
+      <div
+        aria-hidden="true"
+        class="nav-sales-dialog"
+        data-open="false"
+        inert
+        role="dialog"
+      >
+        <div class="nav-sales-inner">
+          <p class="nav-sales-heading">How big is your team?</p>
+          <ul class="nav-sales-grid">
+            <li><button aria-pressed="false" class="nav-sales-choice" type="button">Just me</button></li>
+            <li><button aria-pressed="false" class="nav-sales-choice" type="button">1-20</button></li>
+            <li><button aria-pressed="false" class="nav-sales-choice" type="button">21-200</button></li>
+            <li><button aria-pressed="false" class="nav-sales-choice" type="button">201-1000</button></li>
+            <li><button aria-pressed="false" class="nav-sales-choice" type="button">1001-2000</button></li>
+            <li><button aria-pressed="false" class="nav-sales-choice" type="button">2001+</button></li>
+            <li class="nav-sales-help">
+              <a class="nav-sales-choice" href="mailto:hello@decbricks.com">I need help</a>
             </li>
           </ul>
-        </nav>
-      </div>
-
-      <div class="nav-actions">
-        <div class="nav-sales-wrap">
-          <a
-            aria-expanded="false"
-            aria-haspopup="dialog"
-            aria-label="Book a call"
-            class="nav-sales-link"
-            data-tracking-id="nav-link-sales"
-            href="https://cal.com/decbricks-team/meeting"
-            title="Book a call"
-          >
-            <span class="nav-avatars">
-              <span class="nav-avatar nav-avatar-front">
-                <img alt="" width="24" height="24" decoding="async" src="/assets/nav/avatar-3.png" />
-              </span>
-              <span class="nav-avatar nav-avatar-masked">
-                <img alt="" width="24" height="24" decoding="async" src="/assets/nav/avatar-4.png" />
-              </span>
-            </span>
-            <span>Book a call</span>
-          </a>
-
-          <div
-            aria-hidden="true"
-            class="nav-sales-dialog"
-            data-open="false"
-            inert
-            role="dialog"
-          >
-            <div class="nav-sales-inner">
-              <p class="nav-sales-heading">How big is your team?</p>
-              <ul class="nav-sales-grid">
-                <li><button aria-pressed="false" class="nav-sales-choice" type="button">Just me</button></li>
-                <li><button aria-pressed="false" class="nav-sales-choice" type="button">1-20</button></li>
-                <li><button aria-pressed="false" class="nav-sales-choice" type="button">21-200</button></li>
-                <li><button aria-pressed="false" class="nav-sales-choice" type="button">201-1000</button></li>
-                <li><button aria-pressed="false" class="nav-sales-choice" type="button">1001-2000</button></li>
-                <li><button aria-pressed="false" class="nav-sales-choice" type="button">2001+</button></li>
-                <li class="nav-sales-help">
-                  <a class="nav-sales-choice" href="mailto:hello@decbricks.com">I need help</a>
-                </li>
-              </ul>
-              <p class="nav-sales-hint">Pick a size to see the team's available times.</p>
-            </div>
-          </div>
+          <p class="nav-sales-hint">Pick a size to see the team's available times.</p>
         </div>
-
-        <a
-          class="nav-signin"
-          data-tracking-id="nav-link-button-sign-in"
-          href="mailto:hello@decbricks.com"
-        >Email us</a>
-
-        <a
-          class="nav-cta"
-          data-slot="button"
-          data-tracking-id="nav-link-button-get-started"
-          href="https://cal.com/decbricks-team/meeting"
-        >Get a proposal</a>
-
-        <button
-          type="button"
-          class="nav-mobile-btn"
-          aria-haspopup="dialog"
-          aria-expanded="false"
-          aria-label="Open menu"
-          data-nav-sheet-toggle="true"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 5h16"></path>
-            <path d="M4 12h16"></path>
-            <path d="M4 19h16"></path>
-          </svg>
-        </button>
-      </div>
-    </nav>
-
-    <div
-      class="nav-mobile-sheet"
-      data-nav-mobile-sheet
-      data-nav-mobile="true"
-      data-slot="sheet-popup"
-      data-open="false"
-      hidden
-      role="dialog"
-      aria-modal="true"
-      aria-label="Navigation menu"
-      tabindex="-1"
-    >
-      <div class="nav-sheet-header" data-slot="sheet-header">
-        <a class="nav-logo-link" href="/" aria-label="Decbricks home">
-          <img alt="Decbricks" width="101" height="22" class="nav-logo-img" src="/assets/nav/logo.svg" />
-        </a>
-        <button type="button" data-nav-mobile-close class="nav-sheet-close" aria-label="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="nav-sheet-scroll" data-lenis-prevent="">
-        <div class="nav-sheet-panel" data-slot="sheet-panel">
-          <div class="nav-sheet-stage">
-            <div class="nav-sheet-level" data-sheet-level="root">
-              <ul class="nav-sheet-list">
-                <li>
-                  <button class="nav-sheet-item nav-sheet-drill" data-drill="solutions" type="button">
-                    <span>Services</span>
-                    <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m9 18 6-6-6-6"></path>
-                    </svg>
-                  </button>
-                </li>
-                <li>
-                  <button class="nav-sheet-item nav-sheet-drill" data-drill="use-cases" type="button">
-                    <span>Who it's for</span>
-                    <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m9 18 6-6-6-6"></path>
-                    </svg>
-                  </button>
-                </li>
-                <li>
-                  <button class="nav-sheet-item nav-sheet-drill" data-drill="ai" type="button">
-                    <span>Evidence</span>
-                    <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m9 18 6-6-6-6"></path>
-                    </svg>
-                  </button>
-                </li>
-                <li>
-                  <button class="nav-sheet-item nav-sheet-drill" data-drill="features" type="button">
-                    <span>Security</span>
-                    <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m9 18 6-6-6-6"></path>
-                    </svg>
-                  </button>
-                </li>
-                <li>
-                  <button class="nav-sheet-item nav-sheet-drill" data-drill="resources" type="button">
-                    <span>Resources</span>
-                    <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m9 18 6-6-6-6"></path>
-                    </svg>
-                  </button>
-                </li>
-              </ul>
-
-              <ul class="nav-sheet-list nav-sheet-list-secondary">
-                <li><a class="nav-sheet-item" href="/enterprise">Enterprise</a></li>
-                <li><a class="nav-sheet-item" href="/pricing">Pricing</a></li>
-              </ul>
-            </div>
-
-            <div class="nav-sheet-level" data-sheet-level="detail" hidden>
-              <div class="nav-sheet-detail-head">
-                <button class="nav-sheet-back" data-sheet-back type="button">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m15 18-6-6 6-6"></path>
-                  </svg>
-                  <span>Back</span>
-                </button>
-                <h2 class="nav-sheet-detail-title" data-sheet-detail-title tabindex="-1"></h2>
-              </div>
-              <div class="nav-sheet-detail-body" data-sheet-detail-body></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="nav-sheet-footer" data-slot="sheet-footer">
-        <a class="nav-sheet-btn nav-sheet-btn-secondary" href="mailto:hello@decbricks.com">Email us</a>
-        <a class="nav-sheet-btn nav-sheet-btn-primary" href="https://cal.com/decbricks-team/meeting">Get a proposal</a>
-        <a class="nav-sheet-btn nav-sheet-btn-secondary" href="https://cal.com/decbricks-team/meeting">Book a call</a>
       </div>
     </div>
+
+    <a
+      class="nav-signin"
+      data-tracking-id="nav-link-button-sign-in"
+      href="mailto:hello@decbricks.com"
+    >Email us</a>
+
+    <a
+      class="nav-cta"
+      data-slot="button"
+      data-tracking-id="nav-link-button-get-started"
+      href="https://cal.com/decbricks-team/meeting"
+    >Get a proposal</a>
+
+    <button
+      type="button"
+      class="nav-mobile-btn"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-label="Open menu"
+      data-nav-sheet-toggle="true"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5h16"></path>
+        <path d="M4 12h16"></path>
+        <path d="M4 19h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Bar-anchored mega-menu panels (matching Cal.com anchor-width=1320px, left=0, top=+8px) -->
+  <div class="nav-dropdowns">
+    <!-- Services (Products) -->
+    <div id="nav-panel-solutions" class="nav-dropdown" data-nav-panel="solutions" data-open="false" inert>
+      <div class="nav-solutions-top">
+        <a class="nav-card" data-item="desktop" href="/desktop">
+          <div class="nav-preview-box" aria-hidden="true">
+            <div class="nav-preview-desktop">
+              <div class="nav-preview-menubar">
+                <span class="nav-preview-brand">Decbricks</span>
+                <span>Scope</span>
+                <span>Build</span>
+                <span>QA</span>
+                <span class="nav-preview-tray">Fixed price</span>
+              </div>
+              <div class="nav-preview-desktop-body">
+                <div class="nav-preview-tile">
+                  <span class="nav-preview-badge-dot"></span>
+                  <span>Written scope · 4 weeks</span>
+                </div>
+                <div class="nav-preview-chip">Accepted</div>
+              </div>
+            </div>
+          </div>
+          <span class="nav-card-title">
+            Scoped build
+            <span class="nav-badge">New</span>
+          </span>
+          <span class="nav-card-desc">Web, mobile or end-to-end SaaS. Fixed price, written scope.</span>
+        </a>
+
+        <a class="nav-card" data-item="companion" href="/app">
+          <div class="nav-preview-box" aria-hidden="true">
+            <div class="nav-preview-companion">
+              <div class="nav-preview-mini-card nav-preview-mini-left">
+                <p class="nav-preview-mini-head">Evidence</p>
+                <div class="nav-preview-mini-row">
+                  <span class="nav-preview-accent-bar"></span>
+                  <span>Data flow</span>
+                </div>
+                <div class="nav-preview-mini-row">
+                  <span class="nav-preview-accent-bar"></span>
+                  <span>Access model</span>
+                </div>
+              </div>
+              <div class="nav-preview-mini-card nav-preview-mini-right">
+                <p class="nav-preview-mini-head">Ready for review</p>
+                <div class="nav-preview-mini-row">
+                  <span class="nav-preview-accent-bar"></span>
+                  <span>Controls mapped</span>
+                </div>
+                <div class="nav-preview-mini-row">
+                  <span class="nav-preview-accent-bar"></span>
+                  <span>SBOM &amp; scans</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="nav-card-title">Evidence pack</span>
+          <span class="nav-card-desc">Data flow, access model, logs, scans and known limits.</span>
+        </a>
+      </div>
+
+      <ul class="nav-solutions-cards">
+        <li>
+          <a class="nav-card" data-item="schedulingLinks" href="/scheduling">
+            <div class="nav-solutions-thumb">
+              <Image src={kitchenDanceImg} alt="" width={416} height={234} loading="lazy" decoding="async" />
+            </div>
+            <span class="nav-card-title">Web and SaaS</span>
+            <span class="nav-card-desc">From prototype to production, with the review trail.</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-card" data-item="eventPlanning" href="/events">
+            <div class="nav-solutions-thumb">
+              <img src="/assets/hero/brownstone-block-party.webp" alt="" width="384" height="254" loading="lazy" decoding="async" />
+            </div>
+            <span class="nav-card-title">
+              AI and automation
+              <span class="nav-badge">New</span>
+            </span>
+            <span class="nav-card-desc">Repetitive work, scripted and documented.</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-card" data-item="discoverServices" href="/discover">
+            <div class="nav-solutions-thumb">
+              <img src="/assets/hero/halloween-house-party.webp" alt="" width="640" height="425" loading="lazy" decoding="async" />
+            </div>
+            <span class="nav-card-title">
+              Design and brand
+              <span class="nav-badge">New</span>
+            </span>
+            <span class="nav-card-desc">Brand, site and product design from one team.</span>
+          </a>
+        </li>
+      </ul>
+
+      <a class="nav-update-bar" href="/changelog">
+        <span class="nav-update-label">New</span>
+        <span class="nav-update-text">Sample evidence pack published</span>
+        <span class="nav-update-cta">
+          Learn more
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- Who it's for (Use cases) -->
+    <div id="nav-panel-use-cases" class="nav-dropdown" data-nav-panel="use-cases" data-open="false" inert>
+      <div class="nav-industries-wrap">
+        <ul class="nav-industries-tabs">
+          <li><a class="nav-industry-tab" data-industry="healthcare" aria-current="true" href="/scheduling/healthcare">Seed SaaS</a></li>
+          <li><a class="nav-industry-tab" data-industry="sales" aria-current="false" href="/scheduling/sales-teams">Series A</a></li>
+          <li><a class="nav-industry-tab" data-industry="recruiting" aria-current="false" href="/scheduling/talent-acquisition-teams">Enterprise review</a></li>
+          <li><a class="nav-industry-tab" data-industry="education" aria-current="false" href="/scheduling/higher-education">DPDP deadline</a></li>
+          <li><a class="nav-industry-tab" data-industry="fitness" aria-current="false" href="/scheduling/fitness">Rescue</a></li>
+          <li><a class="nav-industry-tab" data-industry="beauty" aria-current="false" href="/scheduling/beauty">Automation</a></li>
+          <li><a class="nav-industry-tab" data-industry="companyWide" aria-current="false" href="/enterprise">Design</a></li>
+        </ul>
+
+        <div>
+          <ul class="nav-audiences-list" data-audiences="healthcare">
+            <li><a class="nav-row-link" href="/scheduling/healthcare/single-practices"><span class="nav-row-title">Prototype audit</span><span class="nav-row-desc">Auth, sessions and data handling before the first paying user.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/healthcare/clinics"><span class="nav-row-title">First paying user</span><span class="nav-row-desc">A scoped MVP with the evidence pack from day one.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/healthcare/dental"><span class="nav-row-title">Vendor review</span><span class="nav-row-desc">The questionnaire answered before a pilot signs.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/healthcare/mental-health"><span class="nav-row-title">AI rescue</span><span class="nav-row-desc">Keep the prototype, rebuild the load-bearing parts.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/healthcare/hospitals"><span class="nav-row-title">Handover</span><span class="nav-row-desc">Source, accounts and domains in your name.</span></a></li>
+          </ul>
+          <ul class="nav-audiences-list" data-audiences="sales" hidden>
+            <li><a class="nav-row-link" href="/scheduling/sales-teams/startups"><span class="nav-row-title">Series A build</span><span class="nav-row-desc">A new surface with the same review trail.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/sales-teams/inbound"><span class="nav-row-title">New surface</span><span class="nav-row-desc">Ship the next feature without losing the audit log.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/sales-teams/enterprise"><span class="nav-row-title">DPDP readiness</span><span class="nav-row-desc">Consent, retention and breach notice before May 2027.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/sales-teams/agencies"><span class="nav-row-title">Automation</span><span class="nav-row-desc">The repetitive work, scripted and documented.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/sales-teams/real-estate"><span class="nav-row-title">Design</span><span class="nav-row-desc">Brand, site and product design from one team.</span></a></li>
+          </ul>
+          <ul class="nav-audiences-list" data-audiences="recruiting" hidden>
+            <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/in-house"><span class="nav-row-title">Security questionnaire</span><span class="nav-row-desc">Forty answers with the documents attached.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/hiring-managers"><span class="nav-row-title">ISO 27001 mapping</span><span class="nav-row-desc">Controls mapped to clauses, not claimed.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/staffing-agencies"><span class="nav-row-title">SOC 2 readiness</span><span class="nav-row-desc">Criteria mapped; your auditor issues the report.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/campus"><span class="nav-row-title">Pen test support</span><span class="nav-row-desc">Scope, fixes and retest notes.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/talent-acquisition-teams/high-volume"><span class="nav-row-title">Procurement</span><span class="nav-row-desc">A named partner on the call.</span></a></li>
+          </ul>
+          <ul class="nav-audiences-list" data-audiences="education" hidden>
+            <li><a class="nav-row-link" href="/scheduling/higher-education/universities"><span class="nav-row-title">Data mapping</span><span class="nav-row-desc">Where personal data lives, and why.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/higher-education/schools"><span class="nav-row-title">Consent flow</span><span class="nav-row-desc">Notice, consent and withdrawal.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/higher-education/tutoring"><span class="nav-row-title">Retention rules</span><span class="nav-row-desc">Delete what the business does not need.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/higher-education/online-courses"><span class="nav-row-title">Breach runbook</span><span class="nav-row-desc">Who calls whom, in what order.</span></a></li>
+          </ul>
+          <ul class="nav-audiences-list" data-audiences="fitness" hidden>
+            <li><a class="nav-row-link" href="/scheduling/fitness/personal-trainers"><span class="nav-row-title">Prototype audit</span><span class="nav-row-desc">What works, what breaks under load.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/fitness/studios"><span class="nav-row-title">Rebuild the core</span><span class="nav-row-desc">Auth, data and deploy, built properly.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/fitness/gyms"><span class="nav-row-title">Keep the design</span><span class="nav-row-desc">Your UI stays; the foundation changes.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/fitness/yoga-pilates"><span class="nav-row-title">Launch plan</span><span class="nav-row-desc">Four weeks to a reviewed build.</span></a></li>
+          </ul>
+          <ul class="nav-audiences-list" data-audiences="beauty" hidden>
+            <li><a class="nav-row-link" href="/scheduling/beauty/salons"><span class="nav-row-title">Internal tools</span><span class="nav-row-desc">The spreadsheet, replaced.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/beauty/barbershops"><span class="nav-row-title">Integrations</span><span class="nav-row-desc">CRM, billing and support connected.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/beauty/spas"><span class="nav-row-title">AI workflows</span><span class="nav-row-desc">Draft, route and summarise the busywork.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/beauty/massage"><span class="nav-row-title">Runbooks</span><span class="nav-row-desc">Instructions for whoever runs it.</span></a></li>
+          </ul>
+          <ul class="nav-audiences-list" data-audiences="companyWide" hidden>
+            <li><a class="nav-row-link" href="/scheduling/c-suite"><span class="nav-row-title">Brand system</span><span class="nav-row-desc">Identity that survives a redesign.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/customer-support"><span class="nav-row-title">Marketing site</span><span class="nav-row-desc">Copy and build in one pass.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/marketing"><span class="nav-row-title">Product UI</span><span class="nav-row-desc">Screens your users can read.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/people-operations"><span class="nav-row-title">Launch assets</span><span class="nav-row-desc">Deck, site and social, in one voice.</span></a></li>
+            <li><a class="nav-row-link" href="/scheduling/software"><span class="nav-row-title">Design review</span><span class="nav-row-desc">A second pair of eyes before you ship.</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-industries-photo" aria-hidden="true">
+          <Image src={curationImg} alt="" width={240} height={308} data-industry-photo="healthcare" data-current="true" loading="lazy" decoding="async" />
+          <Image src={tippingImg} alt="" width={240} height={308} data-industry-photo="sales" data-current="false" loading="lazy" decoding="async" />
+          <Image src={y2kImg} alt="" width={240} height={308} data-industry-photo="recruiting" data-current="false" loading="lazy" decoding="async" />
+          <Image src={usersLangImg} alt="" width={240} height={308} data-industry-photo="education" data-current="false" loading="lazy" decoding="async" />
+          <Image src={worldClassImg} alt="" width={240} height={308} data-industry-photo="fitness" data-current="false" loading="lazy" decoding="async" />
+          <Image src={gravityImg} alt="" width={240} height={308} data-industry-photo="beauty" data-current="false" loading="lazy" decoding="async" />
+          <Image src={kitchenDanceImg} alt="" width={240} height={308} data-industry-photo="companyWide" data-current="false" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Evidence (AI) -->
+    <div id="nav-panel-ai" class="nav-dropdown" data-nav-panel="ai" data-open="false" inert>
+      <div class="nav-cols-wrap">
+        <div class="nav-col">
+          <section data-group="ai">
+            <p class="nav-group-label">In the pack</p>
+            <ul class="nav-row-list">
+              <li><a class="nav-row-link" href="/ai"><span class="nav-row-title">Data flow diagram</span><span class="nav-row-desc">Where data enters, moves and rests.</span></a></li>
+              <li><a class="nav-row-link" href="/agent"><span class="nav-row-title">Control mapping</span><span class="nav-row-desc">Each control, mapped to a clause.</span></a></li>
+              <li><a class="nav-row-link" href="/assistant"><span class="nav-row-title">Access model</span><span class="nav-row-desc">Who can read what, and why.</span></a></li>
+              <li><a class="nav-row-link" href="/mcp"><span class="nav-row-title">Threat model</span><span class="nav-row-desc">The attacks we designed against.</span></a></li>
+              <li><a class="nav-row-link" href="/grok-bot"><span class="nav-row-title">SBOM and scans</span><span class="nav-row-desc">Dependencies listed, findings attached.</span></a></li>
+              <li><a class="nav-row-link" href="/desktop"><span class="nav-row-title">Incident runbook</span><span class="nav-row-desc">Who calls whom, in what order.</span></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="nav-featured-col nav-featured-col-ai">
+          <p class="nav-group-label">Featured</p>
+          <div class="nav-featured-inner">
+            <a class="nav-card nav-featured-card-ai" href="/blog/how-to-connect-calcom-to-claude-using-mcp">
+              <div class="nav-ai-preview" aria-hidden="true">
+                <div class="nav-ai-preview-copy">
+                  <span class="nav-ai-preview-tag">Evidence pack</span>
+                  <span class="nav-ai-preview-headline">What buyers open first</span>
+                </div>
+                <ul class="nav-ai-preview-list">
+                  <li><span>01</span><span>Data flow</span></li>
+                  <li><span>02</span><span>Access model</span></li>
+                  <li><span>03</span><span>Control map</span></li>
+                  <li><span>04</span><span>SBOM &amp; scans</span></li>
+                </ul>
+              </div>
+              <span class="nav-card-title">How a buyer reads your pack</span>
+              <span class="nav-card-desc">What a security team opens first.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security (Features) -->
+    <div id="nav-panel-features" class="nav-dropdown" data-nav-panel="features" data-open="false" inert>
+      <div class="nav-cols-wrap">
+        <div class="nav-col">
+          <section data-group="scheduling">
+            <p class="nav-group-label">Build</p>
+            <ul class="nav-row-list">
+              <li><a class="nav-row-link" href="/features/recurring-events"><span class="nav-row-title">Scoped discovery</span><span class="nav-row-desc">Two weeks, one written scope.</span></a></li>
+              <li><a class="nav-row-link" href="/features/requires-confirmation"><span class="nav-row-title">Acceptance criteria</span><span class="nav-row-desc">Agreed before code.</span></a></li>
+              <li><a class="nav-row-link" href="/features/instant-meetings"><span class="nav-row-title">Phased delivery</span><span class="nav-row-desc">Each phase signed off.</span></a></li>
+              <li><a class="nav-row-link" href="/features/ooo"><span class="nav-row-title">Fixed price</span><span class="nav-row-desc">No hourly drift.</span></a></li>
+              <li><a class="nav-row-link" href="/features/dynamic-group-links"><span class="nav-row-title">Weekly demo</span><span class="nav-row-desc">See the build, not a deck.</span></a></li>
+              <li><a class="nav-row-link" href="/features/seats"><span class="nav-row-title">Code review</span><span class="nav-row-desc">A lead reads every merge.</span></a></li>
+              <li><a class="nav-row-link" href="/features/booking-questions"><span class="nav-row-title">QA pass</span><span class="nav-row-desc">Tested before handover.</span></a></li>
+              <li><a class="nav-row-link" href="/features/buffers-and-limits"><span class="nav-row-title">Rollback plan</span><span class="nav-row-desc">How to undo a bad deploy.</span></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="nav-col">
+          <section data-group="teamsRouting">
+            <p class="nav-group-label">Security</p>
+            <ul class="nav-row-list">
+              <li><a class="nav-row-link" href="/features/collective-events"><span class="nav-row-title">Role-based access</span><span class="nav-row-desc">Least privilege by default.</span></a></li>
+              <li><a class="nav-row-link" href="/features/round-robin"><span class="nav-row-title">Encryption at rest</span><span class="nav-row-desc">Keys you control.</span></a></li>
+              <li><a class="nav-row-link" href="/smart-routing"><span class="nav-row-title">Audit logging</span><span class="nav-row-desc">Every admin change recorded.</span></a></li>
+              <li><a class="nav-row-link" href="/features/managed-events"><span class="nav-row-title">Retention rules</span><span class="nav-row-desc">Delete what you don't need.</span></a></li>
+              <li><a class="nav-row-link" href="/teams"><span class="nav-row-title">Subprocessor list</span><span class="nav-row-desc">Named, with locations.</span></a></li>
+              <li><a class="nav-row-link" href="/features/insights"><span class="nav-row-title">Dependency scanning</span><span class="nav-row-desc">Run on every build.</span></a></li>
+              <li><a class="nav-row-link" href="/features/audit-logs"><span class="nav-row-title">Known limits</span><span class="nav-row-desc">Written, not implied.</span></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="nav-col">
+          <section data-group="automation">
+            <p class="nav-group-label">Handover</p>
+            <ul class="nav-row-list">
+              <li><a class="nav-row-link" href="/workflows"><span class="nav-row-title">Source code</span><span class="nav-row-desc">Your repository, your access.</span></a></li>
+              <li><a class="nav-row-link" href="/features/payments"><span class="nav-row-title">Cloud accounts</span><span class="nav-row-desc">In your name from day one.</span></a></li>
+              <li><a class="nav-row-link" href="/features/cal-video"><span class="nav-row-title">Domains and DNS</span><span class="nav-row-desc">Transferred, not rented.</span></a></li>
+              <li><a class="nav-row-link" href="/embed"><span class="nav-row-title">Credentials</span><span class="nav-row-desc">A vault you own.</span></a></li>
+              <li><a class="nav-row-link" href="/features/app-store"><span class="nav-row-title">Runbook</span><span class="nav-row-desc">What to do at 11pm.</span></a></li>
+              <li><a class="nav-row-link" href="/features/webhooks"><span class="nav-row-title">Documentation</span><span class="nav-row-desc">How it is built.</span></a></li>
+              <li><a class="nav-row-link" href="/app"><span class="nav-row-title">Retainer option</span><span class="nav-row-desc">Quoted at handover.</span></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="nav-featured-col">
+          <p class="nav-group-label">Featured</p>
+          <div class="nav-featured-inner">
+            <a class="nav-card" href="/workflows">
+              <div class="nav-featured-photo">
+                <Image src={tippingImg} alt="" width={464} height={348} loading="lazy" decoding="async" />
+              </div>
+              <span class="nav-card-title">No lock-in</span>
+              <span class="nav-card-desc">Source and accounts are yours on final payment.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div id="nav-panel-resources" class="nav-dropdown" data-nav-panel="resources" data-open="false" inert>
+      <div class="nav-cols-wrap">
+        <div class="nav-col">
+          <section data-group="developers">
+            <p class="nav-group-label">Developers</p>
+            <ul class="nav-row-list">
+              <li><a class="nav-row-link" href="/mcp"><span class="nav-row-title">Evidence pack sample</span><span class="nav-row-desc">The redacted pack, as a PDF.</span></a></li>
+              <li><a class="nav-row-link" href="/font"><span class="nav-row-title">Control mapping</span><span class="nav-row-desc">Controls mapped to clauses.</span></a></li>
+            </ul>
+          </section>
+          <section data-group="learn">
+            <p class="nav-group-label">Learn</p>
+            <ul class="nav-row-list">
+              <li><a class="nav-row-link" href="/blog"><span class="nav-row-title">Journal</span><span class="nav-row-desc">Shipping, security and the last 20%.</span></a></li>
+              <li><a class="nav-row-link" href="/customers"><span class="nav-row-title">Case studies</span><span class="nav-row-desc">Who we built for.</span></a></li>
+              <li><a class="nav-row-link" href="/calcom-vs-calendly"><span class="nav-row-title">SOC 2-ready vs certified</span><span class="nav-row-desc">What a studio can and cannot hand you.</span></a></li>
+              <li><a class="nav-row-link" href="/migrate"><span class="nav-row-title">DPDP checklist</span><span class="nav-row-desc">What to fix before 13 May 2027.</span></a></li>
+              <li><a class="nav-row-link" href="/changelog"><span class="nav-row-title">Diagnostic proposal</span><span class="nav-row-desc">What the first week produces.</span></a></li>
+              <li><a class="nav-row-link" href="/faq"><span class="nav-row-title">FAQ</span><span class="nav-row-desc">The short answers.</span></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="nav-col">
+          <section data-group="company">
+            <p class="nav-group-label">Company</p>
+            <ul class="nav-row-list">
+              <li><a class="nav-row-link" href="/about"><span class="nav-row-title">About</span><span class="nav-row-desc">Who we are and why.</span></a></li>
+              <li><a class="nav-row-link" href="/jobs"><span class="nav-row-title">Founders</span><span class="nav-row-desc">The people who sign.</span></a></li>
+              <li><a class="nav-row-link" href="/press-kit"><span class="nav-row-title">Press</span><span class="nav-row-desc">Coverage and press kit.</span></a></li>
+              <li><a class="nav-row-link" href="/open"><span class="nav-row-title">How we price</span><span class="nav-row-desc">Fixed price, per phase.</span></a></li>
+              <li><a class="nav-row-link" href="/brand"><span class="nav-row-title">Brand assets</span><span class="nav-row-desc">Logos, colours and usage.</span></a></li>
+              <li><a class="nav-row-link" href="/security"><span class="nav-row-title">Security &amp; compliance</span><span class="nav-row-desc">Controls, not certificates.</span></a></li>
+              <li><a class="nav-row-link" href="/contact"><span class="nav-row-title">Contact</span><span class="nav-row-desc">Sales, support and press.</span></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="nav-col">
+          <section data-group="offSite">
+            <p class="nav-group-label">Elsewhere</p>
+            <ul class="nav-row-list">
+              <li>
+                <a class="nav-row-link" href="https://cal.com/decbricks-team/meeting" target="_blank" rel="noopener">
+                  <span class="nav-row-title">
+                    <span>Book a call</span>
+                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                  </span>
+                  <span class="nav-row-desc">20 minutes, no deck.</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-row-link" href="mailto:hello@decbricks.com" target="_blank" rel="noopener">
+                  <span class="nav-row-title">
+                    <span>Email us</span>
+                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                  </span>
+                  <span class="nav-row-desc">hello@decbricks.com.</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-row-link" href="https://decbricks.com/" target="_blank" rel="noopener">
+                  <span class="nav-row-title">
+                    <span>LinkedIn</span>
+                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                  </span>
+                  <span class="nav-row-desc">Studio updates.</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-row-link" href="https://decbricks.com/" target="_blank" rel="noopener">
+                  <span class="nav-row-title">
+                    <span>Website</span>
+                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                  </span>
+                  <span class="nav-row-desc">The studio, in full.</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-row-link" href="#journal">
+                  <span class="nav-row-title">
+                    <span>Journal</span>
+                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                  </span>
+                  <span class="nav-row-desc">Field notes.</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-row-link" href="https://decbricks.com/" target="_blank" rel="noopener">
+                  <span class="nav-row-title">
+                    <span>Status</span>
+                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                  </span>
+                  <span class="nav-row-desc">Service status.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <div class="nav-featured-col">
+          <p class="nav-group-label">Featured</p>
+          <div class="nav-featured-inner">
+            <a class="nav-card" href="/customers/manifest-law">
+              <div class="nav-featured-photo">
+                <Image src={y2kImg} alt="" width={464} height={348} loading="lazy" decoding="async" />
+              </div>
+              <span class="nav-card-title">AI prototype rescue</span>
+              <span class="nav-card-desc">Keep the design, rebuild the foundation.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div
+  class="nav-mobile-sheet"
+  data-nav-mobile-sheet
+  data-nav-mobile="true"
+  data-slot="sheet-popup"
+  data-open="false"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation menu"
+  tabindex="-1"
+>
+  <div class="nav-sheet-header" data-slot="sheet-header">
+    <a class="nav-logo-link" href="/" aria-label="Decbricks home">
+      <img alt="Decbricks" width="83" height="18" class="nav-logo-img" src="/assets/nav/logo.svg" />
+    </a>
+    <button type="button" data-nav-mobile-close class="nav-sheet-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="nav-sheet-scroll" data-lenis-prevent="">
+    <div class="nav-sheet-panel" data-slot="sheet-panel">
+      <div class="nav-sheet-stage">
+        <div class="nav-sheet-level" data-sheet-level="root">
+          <ul class="nav-sheet-list">
+            <li>
+              <button class="nav-sheet-item nav-sheet-drill" data-drill="solutions" type="button">
+                <span>Services</span>
+                <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </li>
+            <li>
+              <button class="nav-sheet-item nav-sheet-drill" data-drill="use-cases" type="button">
+                <span>Who it's for</span>
+                <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </li>
+            <li>
+              <button class="nav-sheet-item nav-sheet-drill" data-drill="ai" type="button">
+                <span>Evidence</span>
+                <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </li>
+            <li>
+              <button class="nav-sheet-item nav-sheet-drill" data-drill="features" type="button">
+                <span>Security</span>
+                <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </li>
+            <li>
+              <button class="nav-sheet-item nav-sheet-drill" data-drill="resources" type="button">
+                <span>Resources</span>
+                <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </li>
+          </ul>
+
+          <ul class="nav-sheet-list nav-sheet-list-secondary">
+            <li><a class="nav-sheet-item" href="/enterprise">Enterprise</a></li>
+            <li><a class="nav-sheet-item" href="/pricing">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-sheet-level" data-sheet-level="detail" hidden>
+          <div class="nav-sheet-detail-head">
+            <button class="nav-sheet-back" data-sheet-back type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+              <span>Back</span>
+            </button>
+            <h2 class="nav-sheet-detail-title" data-sheet-detail-title tabindex="-1"></h2>
+          </div>
+          <div class="nav-sheet-detail-body" data-sheet-detail-body></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-sheet-footer" data-slot="sheet-footer">
+    <a class="nav-sheet-btn nav-sheet-btn-secondary" href="mailto:hello@decbricks.com">Email us</a>
+    <a class="nav-sheet-btn nav-sheet-btn-primary" href="https://cal.com/decbricks-team/meeting">Get a proposal</a>
+    <a class="nav-sheet-btn nav-sheet-btn-secondary" href="https://cal.com/decbricks-team/meeting">Book a call</a>
+  </div>
+</div>
 
 <script>
   import { initNav } from "../scripts/nav.js";

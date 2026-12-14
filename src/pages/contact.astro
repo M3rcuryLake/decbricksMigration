@@ -1,0 +1,22 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import ContactHero from "../components/ContactHero.astro";
+import CalBooking from "../components/CalBooking.astro";
+import Faqs from "../components/Faqs.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Contact — Decbricks"
+  description="Send a project brief, scope a rebuild, or ask about a buyer security review. A named partner replies within one working day."
+>
+  <Nav />
+  <main>
+    <ContactHero />
+    <CalBooking />
+    <Faqs />
+    <Footer />
+  </main>
+</Layout>

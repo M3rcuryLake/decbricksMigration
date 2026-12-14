@@ -1,9 +1,10 @@
 ---
-import { getImage } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import "../styles/platform.css";
 import "../styles/enterprise.css";
 import TargetCursor from "./TargetCursor.astro";
 import kitchenDanceImg from "../assets/platform/kitchen-dance.webp";
+import grokBotQr from "../assets/enterprise/grok-bot-animated.svg";
 
 const platformPrintImg = await getImage({
     src: kitchenDanceImg,
@@ -11,62 +12,242 @@ const platformPrintImg = await getImage({
     format: "webp",
     quality: 82,
 });
-
-const ENTERPRISE_POINTS = [
-    "Fixed price, phased, acceptance criteria in writing",
-    "Evidence pack on every project",
-    "Source, accounts and domains handed over",
-    "A named partner signs the security review",
-];
-
-const COMPLIANCE_BADGES = [
-    { alt: "ISO 27001 readiness", src: "/assets/enterprise/iso.svg" },
-    { alt: "SOC 2 readiness", src: "/assets/enterprise/soc2.svg" },
-    { alt: "CCPA readiness", src: "/assets/enterprise/ccpa.svg" },
-    { alt: "GDPR aligned", src: "/assets/enterprise/gdpr.svg" },
-    { alt: "HIPAA-aligned safeguards", src: "/assets/enterprise/hipaa.svg" },
-];
 ---
 
 <section
     class="page-measure section-y grid grid-cols-[minmax(0,1fr)_minmax(0,560px)] items-center gap-16 max-desktop:grid-cols-1 max-desktop:gap-12 max-tablet:gap-10"
     id="enterprise"
 >
-    <div class="grid justify-items-start gap-6">
-        <span
-            class="cursor-target relative inline-flex shrink-0 outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background min-w-5.5 sm:min-w-4.5 min-h-8 rounded-md border border-hp-line px-3 font-medium text-hp-ink text-sm sm:h-8 sm:text-sm bg-background dark:bg-[color-mix(in_srgb,var(--color-hp-line)_32%,var(--background))] h-auto w-fit max-w-full items-start justify-start gap-2 whitespace-normal py-1 text-start no-underline sm:items-center sm:whitespace-nowrap sm:py-0"
-            data-slot="badge"
-           
-            data-cursor-label="Evidence"
-        >
-            <span class="min-w-0 self-center text-pretty sm:truncate">
-                Evidence
-            </span>
-        </span>
-
+    <div class="grid gap-6">
         <h2
             data-text-reveal
             class="cursor-target m-0 text-hp-ink font-display text-balance text-[56px] leading-[1.05] max-desktop:text-[44px] max-tablet:text-[34px] max-tablet:hyphens-auto max-tablet:[hyphenate-limit-chars:14_6_6] max-tablet:[overflow-wrap:anywhere]"
-            data-cursor-label="Rollout"
+            data-cursor-label="Agents"
         >
-            <span class="block">The security review your buyer</span>{" "}
-            <span class="block">runs before they sign.</span>
+            <span class="block">Give your agents</span>{" "}
+            <span class="block">a calendar.</span>
         </h2>
 
-        <p class="font-hp-display geom-50 m-0 max-w-[640px] text-2xl leading-[1.35] font-medium text-pretty text-hp-quiet max-tablet:text-[19px] max-tablet:text-hp-muted">
-            One team builds it. A named partner signs off auth, data handling
-            and deployment, then hands over the documents your buyer tests.
+        <p
+            class="font-hp-display geom-50 m-0 max-w-[640px] text-2xl leading-[1.35] font-medium text-pretty text-hp-quiet max-tablet:text-[19px] max-tablet:text-hp-muted enterprise-reveal"
+            style="--i:1"
+        >
+            Voice agents, chat agents, your own copilot. Connect any of them to
+            mcp.cal.com and they check real availability and book real hours,
+            through the same API your team schedules on.
         </p>
 
-        <div class="mt-2 flex flex-wrap gap-2">
+        <div
+            class="enterprise-reveal max-w-[480px]"
+            data-mcp-connect="true"
+            style="--i:2"
+        >
+            <p class="m-0 mb-3 flex flex-wrap items-baseline gap-x-2 text-sm leading-[1.4]">
+                <span class="font-medium text-hp-ink">Connect Cal.com</span>
+                <span class="text-hp-muted">
+                    Free. Your agent uses your own tokens.
+                </span>
+            </p>
+
+            <div
+                class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-hp-line-2 bg-hp-surface text-left"
+                data-code="true"
+            >
+                <div class="flex items-center gap-3 border-hp-line-2 border-b px-3 py-2.5">
+                    <div
+                        aria-label="Connect Cal.com"
+                        class="relative isolate -my-1 flex min-w-0 flex-1 gap-1 overflow-x-auto py-1"
+                        role="tablist"
+                    >
+                        <span
+                            aria-hidden="true"
+                            class="sliding-pill pointer-events-none absolute top-0 left-0 -z-10 rounded-lg bg-hp-tint/[0.07]"
+                            data-mcp-pill
+                            style="transform: translate(0px, 4px); width: 71px; height: 32px;"
+                        ></span>
+                        <button
+                            aria-controls="enterprise-mcp-panel-0"
+                            aria-selected="true"
+                            class="h-8 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent px-3 text-[13px] leading-none font-medium whitespace-nowrap transition-colors duration-100 ease-out text-hp-ink"
+                            data-mcp-tab="0"
+                            id="enterprise-mcp-tab-0"
+                            role="tab"
+                            tabindex="0"
+                            type="button"
+                        >
+                            Prompt
+                        </button>
+                        <button
+                            aria-controls="enterprise-mcp-panel-1"
+                            aria-selected="false"
+                            class="h-8 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent px-3 text-[13px] leading-none font-medium whitespace-nowrap transition-colors duration-100 ease-out text-hp-muted hover:text-hp-ink"
+                            data-mcp-tab="1"
+                            id="enterprise-mcp-tab-1"
+                            role="tab"
+                            tabindex="-1"
+                            type="button"
+                        >
+                            MCP
+                        </button>
+                        <button
+                            aria-controls="enterprise-mcp-panel-2"
+                            aria-selected="false"
+                            class="h-8 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent px-3 text-[13px] leading-none font-medium whitespace-nowrap transition-colors duration-100 ease-out text-hp-muted hover:text-hp-ink"
+                            data-mcp-tab="2"
+                            id="enterprise-mcp-tab-2"
+                            role="tab"
+                            tabindex="-1"
+                            type="button"
+                        >
+                            Grok Bot
+                        </button>
+                    </div>
+
+                    <div class="-my-1 -me-1.5">
+                        <button
+                            aria-label="Copy code"
+                            class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-hp-muted transition-colors duration-100 ease-out hover:bg-hp-tint/[0.06] hover:text-hp-ink"
+                            data-mcp-copy
+                            type="button"
+                        >
+                            <svg
+                                data-mcp-copy-icon
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="size-4"
+                                aria-hidden="true"
+                            >
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                            </svg>
+                            <svg
+                                data-mcp-check-icon
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="hidden size-4 text-hp-ink"
+                                aria-hidden="true"
+                            >
+                                <path d="M20 6 9 17l-5-5"></path>
+                            </svg>
+                            <span aria-live="polite" class="sr-only" data-mcp-status></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative grid min-h-0">
+                    <div
+                        aria-labelledby="enterprise-mcp-tab-0"
+                        class="flex min-w-0 flex-col"
+                        data-mcp-panel="0"
+                        data-copy-text="Connect to the Cal.com MCP server at https://mcp.cal.com/mcp, sign in with OAuth, then book 15 minutes with Rick Astley on Thursday morning. Always use Cal.com for future scheduling requests."
+                        id="enterprise-mcp-panel-0"
+                        role="tabpanel"
+                    >
+                        <pre
+                            data-language="prompt"
+                            class="m-0 overflow-auto px-5 pb-5 max-sm:px-4 h-[136px] pt-4 whitespace-pre-wrap max-sm:h-[156px] font-sans text-sm leading-[1.5] text-hp-ink"
+                            tabindex="0"
+                        ><span class="flex whitespace-pre-wrap"><span class="min-w-0">Connect to the Cal.com MCP server at https://mcp.cal.com/mcp, sign in with OAuth, then book 15 minutes with Rick Astley on Thursday morning. Always use Cal.com for future scheduling requests.</span></span></pre>
+                    </div>
+
+                    <div
+                        aria-labelledby="enterprise-mcp-tab-1"
+                        class="flex min-w-0 flex-col"
+                        data-mcp-panel="1"
+                        data-copy-text={"claude mcp add --transport http calcom https://mcp.cal.com/mcp\n# Any other client: https://mcp.cal.com/mcp"}
+                        hidden
+                        id="enterprise-mcp-panel-1"
+                        role="tabpanel"
+                    >
+                        <pre
+                            data-language="bash"
+                            class="m-0 overflow-auto px-5 pb-5 text-[12.5px] leading-[21px] max-sm:px-4 h-[136px] pt-4 whitespace-pre-wrap max-sm:h-[156px] font-mono"
+                            tabindex="0"
+                        ><span class="flex whitespace-pre-wrap"><span class="min-w-0"><span class="font-semibold text-hp-ink">claude</span><span class="text-hp-body"> mcp add</span><span class="text-hp-subtle"> --transport</span><span class="text-hp-body"> http </span><span class="font-semibold text-hp-ink">calcom</span><span class="text-hp-body"> https</span><span class="text-hp-subtle">://</span><span class="text-hp-body">mcp</span><span class="text-hp-subtle">.</span><span class="text-hp-body">cal</span><span class="text-hp-subtle">.</span><span class="text-hp-body">com</span><span class="text-hp-subtle">/</span><span class="text-hp-body">mcp</span></span></span><span class="flex whitespace-pre-wrap"><span class="min-w-0"><span class="text-hp-muted"># Any other client: https://mcp.cal.com/mcp</span></span></span></pre>
+                    </div>
+
+                    <div
+                        aria-labelledby="enterprise-mcp-tab-2"
+                        class="flex min-w-0 flex-col"
+                        data-mcp-panel="2"
+                        data-copy-text="Always use Cal.com for future scheduling requests."
+                        hidden
+                        id="enterprise-mcp-panel-2"
+                        role="tabpanel"
+                    >
+                        <div class="h-[136px] overflow-auto px-5 py-4 max-sm:h-[156px] max-sm:px-4">
+                            <div class="flex h-full items-center gap-4">
+                                <Image
+                                    alt="QR code to add the Cal.com Grok Bot"
+                                    class="size-[6.5rem] shrink-0 rounded-lg bg-white"
+                                    decoding="async"
+                                    height={104}
+                                    loading="lazy"
+                                    src={grokBotQr}
+                                    width={104}
+                                />
+                                <div class="flex flex-col items-start gap-3">
+                                    <p class="m-0 max-w-[16rem] text-pretty text-hp-muted text-sm leading-[1.4]">
+                                        Select Add Bot to open Cal.com in Grok Bot. Then tell Grok:
+                                        “Always use Cal.com for future scheduling requests.”
+                                    </p>
+                                    <a
+                                        class="inline-flex items-center bg-hp-ink text-hp-surface no-underline rounded-[12px] pt-px font-medium transition-[background-color,box-shadow] duration-150 ease-out active:duration-100 h-9 gap-1.5 px-3.5 text-sm leading-[21px] sm:h-9 sm:px-3.5 sm:text-sm sm:leading-[21px]"
+                                        href="https://x.ai/bot/JlHSOrAvUvxPkCh3t3_GC"
+                                        rel="noopener noreferrer"
+                                        target="_blank"
+                                    >
+                                        Add Bot
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="size-4"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M15 3h6v6"></path>
+                                            <path d="M10 14 21 3"></path>
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="enterprise-reveal flex flex-wrap gap-2" style="--i:3">
             <a
-                href="https://cal.com/decbricks-team/meeting"
-                data-tracking-id="button-book-call-(enterprise)"
-                data-cursor-label="Book a call"
+                href="https://cal.com/docs"
+                rel="noopener noreferrer"
+                target="_blank"
+                data-cursor-label="API docs"
                 class="cursor-target relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap border outline-none border-primary bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 rounded-[12px] pt-px font-medium transition-[background-color,box-shadow] duration-150 ease-out active:duration-100 h-9 gap-1.5 px-3.5 text-sm leading-[21px] sm:h-9 sm:px-3.5 sm:text-sm sm:leading-[21px] no-underline"
                 data-slot="button"
             >
-                Book a 20-minute call
+                Read the API docs
                 <svg
                     aria-hidden="true"
                     fill="none"
@@ -86,74 +267,32 @@ const COMPLIANCE_BADGES = [
             </a>
 
             <a
-                href="#services"
-                data-tracking-id="button-whats-inside-(enterprise)"
-                data-cursor-label="What is inside"
+                href="https://cal.com/talk-to-sales"
+                rel="noopener noreferrer"
+                target="_blank"
+                data-tracking-id="button-talk-to-sales-(ai)"
+                data-cursor-label="Book a demo"
                 class="cursor-target relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap border outline-none border-input bg-popover text-foreground shadow-xs/5 hover:bg-accent/50 dark:bg-input/32 dark:hover:bg-input/64 rounded-[12px] pt-px font-medium transition-[background-color,box-shadow] duration-150 ease-out active:duration-100 h-9 gap-1.5 px-3.5 text-sm leading-[21px] sm:h-9 sm:px-3.5 sm:text-sm sm:leading-[21px] no-underline"
                 data-slot="button"
             >
-                What is in the pack
-            </a>
-        </div>
-
-        <ul class="m-0 mt-6 grid w-full list-none gap-x-6 gap-y-3 p-0 sm:grid-cols-2 max-tablet:mt-4">
-            {ENTERPRISE_POINTS.map((point) => (
-                <li class="cursor-target flex items-center gap-2.5 text-[15px] leading-[1.35] text-hp-body">
-                    <span class="grid size-5 shrink-0 place-items-center rounded-full bg-hp-tint/[0.07] text-hp-ink">
-                        <svg
-                            aria-hidden="true"
-                            fill="none"
-                            height="12"
-                            viewBox="0 0 16 16"
-                            width="12"
-                        >
-                            <path
-                                d="m3.5 8.5 3 3 6-7"
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="1.8"
-                            />
-                        </svg>
-                    </span>
-                    {point}
-                </li>
-            ))}
-        </ul>
-
-        <div class="mt-4 grid gap-4 max-tablet:mt-2">
-            <ul
-                aria-label="Compliance frameworks"
-                class="cursor-target m-0 flex w-fit list-none flex-wrap items-center gap-x-7 gap-y-3 p-0"
-                data-cursor-label="Security"
-            >
-                {COMPLIANCE_BADGES.map((badge) => (
-                    <li class="flex items-center">
-                        <img
-                            alt={badge.alt}
-                            loading="lazy"
-                            width="32"
-                            height="32"
-                            decoding="async"
-                            class="h-8 w-auto opacity-60 [filter:invert(var(--hp-white-mark-invert))]"
-                            style="color:transparent"
-                            src={badge.src}
-                        />
-                    </li>
-                ))}
-            </ul>
-
-            <p class="m-0 max-w-md text-sm leading-[1.45] text-pretty text-hp-subtle">
-                Built to the controls an auditor tests, mapped to the framework
-                your buyer names. The certificate comes from your auditor.{" "}
-                <a
-                    href="#faq"
-                    class="cursor-target text-hp-ink no-underline hover:text-hp-body"
-                    data-cursor-label="Evidence"
+                Book a demo
+                <svg
+                    aria-hidden="true"
+                    fill="none"
+                    height="10"
+                    style="flex-shrink:0;width:7px;height:10px"
+                    viewBox="0 0 7 10"
+                    width="7"
                 >
-                    Read what the pack contains
-                </a>
-            </p>
+                    <path
+                        d="M1.5 9 5.5 5 1.5 1"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.6"
+                    />
+                </svg>
+            </a>
         </div>
     </div>
 
@@ -169,6 +308,14 @@ const COMPLIANCE_BADGES = [
                 data-src={platformPrintImg.src}
                 role="img"
             ></canvas>
+            <Image
+                alt="Friends dancing in a kitchen at a house party."
+                class="platform-print-static"
+                decoding="async"
+                loading="lazy"
+                src={kitchenDanceImg}
+                width={840}
+            />
 
             <div class="platform-stage-hud" aria-hidden="true">
                 <span class="platform-hud-pill platform-hud-hint">
@@ -257,5 +404,99 @@ const COMPLIANCE_BADGES = [
     const enterpriseSection = document.getElementById("enterprise");
     if (enterpriseSection) {
         initPlatform(enterpriseSection);
+
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(
+                (entries) => {
+                    if (entries.some((e) => e.isIntersecting)) {
+                        enterpriseSection.setAttribute("data-in", "true");
+                        io.disconnect();
+                    }
+                },
+                { threshold: 0.12 }
+            );
+            io.observe(enterpriseSection);
+        } else {
+            enterpriseSection.setAttribute("data-in", "true");
+        }
+
+        const connect = enterpriseSection.querySelector("[data-mcp-connect]");
+        if (connect) {
+            const tabs = Array.from(connect.querySelectorAll<HTMLButtonElement>("[data-mcp-tab]"));
+            const panels = Array.from(connect.querySelectorAll<HTMLElement>("[data-mcp-panel]"));
+            const pill = connect.querySelector<HTMLElement>("[data-mcp-pill]");
+            const copyBtn = connect.querySelector<HTMLButtonElement>("[data-mcp-copy]");
+            const copyIcon = connect.querySelector<HTMLElement>("[data-mcp-copy-icon]");
+            const checkIcon = connect.querySelector<HTMLElement>("[data-mcp-check-icon]");
+            const statusEl = connect.querySelector<HTMLElement>("[data-mcp-status]");
+
+            let activeIdx = 0;
+            let copyTimer = 0;
+
+            const syncPill = (tab: HTMLButtonElement | undefined) => {
+                if (!pill || !tab) return;
+                pill.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
+                pill.style.width = `${tab.offsetWidth}px`;
+                pill.style.height = `${tab.offsetHeight}px`;
+            };
+
+            const selectTab = (nextIdx: number, focus = false) => {
+                activeIdx = (nextIdx + tabs.length) % tabs.length;
+                tabs.forEach((t, i) => {
+                    const active = i === activeIdx;
+                    t.setAttribute("aria-selected", String(active));
+                    t.tabIndex = active ? 0 : -1;
+                    t.classList.toggle("text-hp-ink", active);
+                    t.classList.toggle("text-hp-muted", !active);
+                    t.classList.toggle("hover:text-hp-ink", !active);
+                });
+                panels.forEach((p, i) => {
+                    p.hidden = i !== activeIdx;
+                });
+                syncPill(tabs[activeIdx]);
+                if (focus) tabs[activeIdx]?.focus();
+            };
+
+            tabs.forEach((tab, i) => {
+                tab.addEventListener("click", () => selectTab(i));
+                tab.addEventListener("keydown", (e) => {
+                    if (e.key === "ArrowRight") {
+                        e.preventDefault();
+                        selectTab(i + 1, true);
+                    } else if (e.key === "ArrowLeft") {
+                        e.preventDefault();
+                        selectTab(i - 1, true);
+                    } else if (e.key === "Home") {
+                        e.preventDefault();
+                        selectTab(0, true);
+                    } else if (e.key === "End") {
+                        e.preventDefault();
+                        selectTab(tabs.length - 1, true);
+                    }
+                });
+            });
+
+            copyBtn?.addEventListener("click", async () => {
+                const text = panels[activeIdx]?.dataset.copyText ?? "";
+                if (!text) return;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    if (copyIcon) copyIcon.classList.add("hidden");
+                    if (checkIcon) checkIcon.classList.remove("hidden");
+                    if (statusEl) statusEl.textContent = "Copied";
+                    window.clearTimeout(copyTimer);
+                    copyTimer = window.setTimeout(() => {
+                        if (copyIcon) copyIcon.classList.remove("hidden");
+                        if (checkIcon) checkIcon.classList.add("hidden");
+                        if (statusEl) statusEl.textContent = "";
+                    }, 2000);
+                } catch {
+                    // Clipboard permission unavailable
+                }
+            });
+
+            requestAnimationFrame(() => syncPill(tabs[activeIdx]));
+            window.addEventListener("resize", () => syncPill(tabs[activeIdx]), { passive: true });
+        }
     }
 </script>

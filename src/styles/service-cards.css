@@ -125,16 +125,34 @@
 
 @media (max-width: 768px) {
   .showcase-scroll-runway {
-    height: 420vh;
+    height: auto;
+  }
+
+  .showcase-sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+  }
+
+  .showcase-sticky > div {
+    padding-top: 52px;
+    padding-bottom: 40px;
   }
 
   .service-cards-wrapper {
-    justify-content: space-between;
-    padding-block: 4px;
+    justify-content: center;
+    padding-block: 8px 10px;
   }
 
   .service-cards-wrapper .title-container {
-    margin-bottom: 16px;
+    margin-bottom: 24px;
+    max-width: 310px;
+  }
+
+  .service-cards-wrapper .main-title {
+    font-size: clamp(1.75rem, 7.6vw, 2.25rem);
+    line-height: 1.06;
+    text-wrap: balance;
   }
 
   .service-cards-wrapper .cards-wrapper {
@@ -142,21 +160,11 @@
   }
 
   .service-cards-carousel {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex: 1 1 auto;
-    min-height: 470px;
-    max-height: 590px;
-  }
-
-  .depth-carousel__card .reflective-card__name {
-    font-size: 24px;
-  }
-
-  .depth-carousel__card .reflective-card__role {
-    font-size: 14px;
-  }
-
-  .depth-carousel__card .reflective-card__list li {
-    font-size: 13.5px;
+    height: auto;
+    min-height: 0;
   }
 }

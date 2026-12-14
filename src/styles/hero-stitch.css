@@ -116,8 +116,13 @@
 
 @media (max-width: 809px) {
   .hero-section {
-    padding-top: 112px;
-    padding-bottom: 40px;
+    min-height: calc(100dvh - 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: clamp(16px, 4dvh, 40px);
+    padding-bottom: clamp(20px, 4.5dvh, 44px);
   }
 
   .hero-title {
@@ -127,7 +132,7 @@
   }
 
   .hero-lead {
-    max-width: 300px;
+    max-width: 360px;
     margin-top: 20px;
   }
 
@@ -155,6 +160,31 @@
     margin-top: 0;
     overflow: hidden;
     pointer-events: none;
+  }
+}
+
+@media (max-width: 809px) and (max-height: 700px) {
+  .hero-pills {
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(32px, 5.2dvh, 39px);
+  }
+
+  .hero-lead {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .hero-section .search-root,
+  .hero-signup {
+    margin-top: 12px;
+  }
+
+  .search-field.prompt-bar__field {
+    height: 76px;
   }
 }
 

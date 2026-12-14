@@ -3,6 +3,7 @@ export function initNav(navBar) {
   const highlight = navBar.querySelector("[data-nav-highlight]");
   const triggers = Array.from(navBar.querySelectorAll("[data-nav-target]"));
   const dropdownTriggers = Array.from(navBar.querySelectorAll("[data-base-ui-navigation-menu-trigger]"));
+  const dropdownPanels = Array.from(navBar.querySelectorAll("[data-nav-panel]"));
   const salesWrap = navBar.querySelector(".nav-sales-wrap");
   const salesTrigger = navBar.querySelector('[data-tracking-id="nav-link-sales"]');
   const salesDialog = navBar.querySelector(".nav-sales-dialog");
@@ -20,9 +21,15 @@ export function initNav(navBar) {
   // Use cases industry switcher
   const industryTabs = Array.from(navBar.querySelectorAll(".nav-industry-tab"));
   const audienceLists = Array.from(navBar.querySelectorAll(".nav-audiences-list"));
+  const industryPhotos = Array.from(navBar.querySelectorAll("[data-industry-photo]"));
 
   let closeTimer = null;
+  let salesTimer = null;
+  let sheetCloseTimer = null;
   let lastPointerOpenAt = 0;
+  let activeTrigger = null;
+
+  const getPanel = (key) => navBar.querySelector(`[data-nav-panel="${key}"]`);
 
   function moveHighlight(target) {
     if (!highlight || !list || !target) return;
@@ -39,24 +46,48 @@ export function initNav(navBar) {
   }
 
   function closeAllDropdowns() {
+    activeTrigger = null;
     for (const btn of dropdownTriggers) {
       btn.setAttribute("aria-expanded", "false");
-      const panel = btn.parentElement?.querySelector(".nav-dropdown");
-      if (panel) panel.dataset.open = "false";
+    }
+    for (const panel of dropdownPanels) {
+      panel.dataset.open = "false";
+      panel.setAttribute("inert", "");
+    }
+    if (!list?.matches(":hover")) {
+      hideHighlight();
     }
   }
 
   function openDropdown(btn) {
     clearTimeout(closeTimer);
-    closeAllDropdowns();
-    const panel = btn.parentElement?.querySelector(".nav-dropdown");
+    const key = btn.dataset.navValue;
+    const panel = key ? getPanel(key) : null;
     if (!panel) return;
-    btn.setAttribute("aria-expanded", "true");
-    panel.dataset.open = "true";
+    for (const otherBtn of dropdownTriggers) {
+      otherBtn.setAttribute("aria-expanded", otherBtn === btn ? "true" : "false");
+    }
+    for (const otherPanel of dropdownPanels) {
+      const isTarget = otherPanel === panel;
+      otherPanel.dataset.open = String(isTarget);
+      if (isTarget) {
+        otherPanel.removeAttribute("inert");
+      } else {
+        otherPanel.setAttribute("inert", "");
+      }
+    }
+    activeTrigger = btn;
+    moveHighlight(btn);
   }
+
+  const scheduleClose = () => {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(closeAllDropdowns, 140);
+  };
 
   for (const el of triggers) {
     el.addEventListener("pointerenter", () => {
+      clearTimeout(closeTimer);
       moveHighlight(el);
       if (el.hasAttribute("data-base-ui-navigation-menu-trigger")) {
         lastPointerOpenAt = Date.now();
@@ -88,22 +119,36 @@ export function initNav(navBar) {
 
   if (list) {
     list.addEventListener("pointerleave", () => {
-      hideHighlight();
-      closeTimer = setTimeout(closeAllDropdowns, 140);
+      if (activeTrigger) {
+        moveHighlight(activeTrigger);
+      } else {
+        hideHighlight();
+      }
+      scheduleClose();
     });
     list.addEventListener("pointerenter", () => {
       clearTimeout(closeTimer);
     });
   }
 
+  for (const panel of dropdownPanels) {
+    panel.addEventListener("pointerenter", () => {
+      clearTimeout(closeTimer);
+      if (activeTrigger) moveHighlight(activeTrigger);
+    });
+    panel.addEventListener("pointerleave", scheduleClose);
+  }
+
   // Use cases industry hover/focus switcher
   function selectIndustry(key) {
     for (const tab of industryTabs) {
-      const active = tab.dataset.industry === key;
-      tab.setAttribute("aria-current", active ? "true" : "false");
+      tab.setAttribute("aria-current", String(tab.dataset.industry === key));
     }
     for (const ul of audienceLists) {
       ul.hidden = ul.dataset.audiences !== key;
+    }
+    for (const img of industryPhotos) {
+      img.dataset.current = String(img.dataset.industryPhoto === key);
     }
   }
 
@@ -115,7 +160,7 @@ export function initNav(navBar) {
 
   // Talk to sales popover
   if (salesWrap && salesTrigger && salesDialog) {
-    let salesTimer = null;
+    let lastSalesPointerOpenAt = 0;
 
     const setSalesOpen = (open) => {
       salesTrigger.setAttribute("aria-expanded", String(open));
@@ -130,6 +175,9 @@ export function initNav(navBar) {
 
     salesWrap.addEventListener("pointerenter", () => {
       clearTimeout(salesTimer);
+      if (salesDialog.dataset.open !== "true") {
+        lastSalesPointerOpenAt = Date.now();
+      }
       setSalesOpen(true);
     });
 
@@ -139,6 +187,10 @@ export function initNav(navBar) {
 
     salesTrigger.addEventListener("click", (e) => {
       e.preventDefault();
+      if (Date.now() - lastSalesPointerOpenAt < 350) {
+        setSalesOpen(true);
+        return;
+      }
       const isOpen = salesDialog.dataset.open === "true";
       setSalesOpen(!isOpen);
     });
@@ -152,8 +204,6 @@ export function initNav(navBar) {
     }
   }
 
-  let sheetCloseTimer = null;
-
   function showSheetRoot() {
     if (!sheetRoot || !sheetDetail) return;
     sheetDetail.hidden = true;
@@ -163,8 +213,7 @@ export function initNav(navBar) {
 
   function openMobileDrill(key, label) {
     if (!sheetRoot || !sheetDetail || !sheetDetailTitle || !sheetDetailBody) return;
-    const desktopTrigger = navBar.querySelector(`[data-nav-value="${key}"]`);
-    const panel = desktopTrigger?.parentElement?.querySelector(".nav-dropdown");
+    const panel = getPanel(key);
     if (!panel) return;
 
     sheetDetailTitle.textContent = label || "";
@@ -177,7 +226,7 @@ export function initNav(navBar) {
       tab.addEventListener("click", (e) => {
         e.preventDefault();
         const k = tab.dataset.industry;
-        for (const t of tabs) t.setAttribute("aria-current", t.dataset.industry === k ? "true" : "false");
+        for (const t of tabs) t.setAttribute("aria-current", String(t.dataset.industry === k));
         for (const ul of lists) ul.hidden = ul.dataset.audiences !== k;
       });
     }
@@ -261,6 +310,8 @@ export function initNav(navBar) {
 
   return () => {
     clearTimeout(closeTimer);
+    clearTimeout(salesTimer);
+    clearTimeout(sheetCloseTimer);
     document.removeEventListener("keydown", onKeyDown);
     document.removeEventListener("click", onDocClick);
   };

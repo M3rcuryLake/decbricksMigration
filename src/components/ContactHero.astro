@@ -1,0 +1,92 @@
+---
+import "../styles/contact.css";
+import ContactForm from "./ContactForm.astro";
+
+const CHECK_ITEMS = [
+  "Diagnostic proposal within 24 hours",
+  "Fixed price, written scope, and acceptance criteria",
+  "Source, credentials, and cloud accounts in your name",
+];
+---
+
+<section
+  class="bg-hp-page text-hp-text"
+  id="talk-to-sales"
+  aria-label="Contact"
+  data-contact-section
+  data-in="true"
+>
+  <div class="page-measure tts-grid">
+    <div class="tts-copy lg:mt-14">
+
+      <h1 class="tts-title font-display">Talk to a Decbricks partner</h1>
+
+      <p class="tts-lead">
+        Send a brief, scope a rebuild, or ask about a buyer security review. A
+        named partner reads every message and replies with concrete next steps.
+      </p>
+
+      <ul class="tts-checklist">
+        {
+          CHECK_ITEMS.map((item) => (
+            <li>
+              <span class="tts-check-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="tts-avatars-row">
+        <span class="tts-avatars" aria-hidden="true">
+          <img
+            src="/assets/nav/avatar-3.png"
+            alt=""
+            width="36"
+            height="36"
+            decoding="async"
+          />
+          <img
+            src="/assets/nav/avatar-4.png"
+            alt=""
+            width="36"
+            height="36"
+            decoding="async"
+          />
+          <img
+            src="/assets/wall/677a8e3d-efc9-4f85-a046-dddfea63dccd.png"
+            alt=""
+            width="36"
+            height="36"
+            decoding="async"
+          />
+        </span>
+        <p class="tts-avatars-caption">
+          You'll talk directly with a named partner.
+        </p>
+      </div>
+    </div>
+
+    <ContactForm />
+  </div>
+</section>
+
+<script>
+  import { initContact } from "../scripts/contact.js";
+
+  const contactEl = document.getElementById("talk-to-sales");
+  if (contactEl) {
+    initContact(contactEl);
+  }
+</script>

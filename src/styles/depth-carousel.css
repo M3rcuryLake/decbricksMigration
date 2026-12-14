@@ -57,6 +57,10 @@
   margin: 0 !important;
 }
 
+.depth-carousel__card .reflective-card__canvas {
+  display: none;
+}
+
 .depth-carousel__tint {
   position: absolute;
   inset: 0;

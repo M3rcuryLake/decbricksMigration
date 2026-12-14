@@ -1,27 +1,3 @@
-@font-face {
-  font-family: "Graphik";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/journal/fonts/Graphik-Regular-Web.C0YoM5Bw.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "SemiSqueezed";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/journal/fonts/SemiSqueezedMedium.DVwdXl-1.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/journal/fonts/PPNeueMontrealMono-Book.D9DlBA0F.woff2") format("woff2");
-}
-
 .journal-section,
 .journal-section * {
   box-sizing: border-box;
@@ -41,7 +17,7 @@
   padding: 24px 0 80px;
   background-color: var(--background);
   color: var(--color);
-  font-family: Graphik, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", sans-serif;
   font-size: 1.7vw;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -69,8 +45,10 @@
 }
 
 .journal-section h4 {
-  font-family: SemiSqueezed, sans-serif;
+  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
+  font-stretch: condensed;
+  letter-spacing: -0.04em;
   font-size: 6vw;
   line-height: 0.85;
   margin: 0;
@@ -90,9 +68,11 @@
 }
 
 .journal-section h5 {
-  font-family: SemiSqueezed, serif;
+  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
   font-size: 3vw;
   font-weight: 400;
+  font-stretch: condensed;
+  letter-spacing: -0.035em;
   line-height: 0.95;
   margin: 0;
 }
@@ -123,7 +103,7 @@
 }
 
 .journal-section .monospace {
-  font-family: Mono, monospace;
+  font-family: "BDO Grotesk", "Google Sans", sans-serif;
   font-size: 50%;
   font-weight: 400;
   letter-spacing: -0.05vw;
@@ -202,8 +182,15 @@
 }
 
 .journal-section .journal__list {
+  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
   opacity: 0;
   transition: opacity 0.25s ease;
+}
+
+.journal-section .journal__list p {
+  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
 }
 
 .journal-section .journal__list.is-ready {
@@ -368,7 +355,7 @@ body.journal-drawer-open {
   z-index: 1200;
   pointer-events: none;
   opacity: 0;
-  font-family: Graphik, sans-serif;
+  font-family: "BDO Grotesk", "Google Sans", sans-serif;
   font-size: 1.7vw;
   color: var(--bgcolor);
   -webkit-font-smoothing: antialiased;
@@ -641,7 +628,7 @@ body.journal-drawer-open {
 
 /* Typography & Layout inside Drawer */
 .journalDrawer .monospace {
-  font-family: Mono, monospace;
+  font-family: "BDO Grotesk", "Google Sans", sans-serif;
   font-size: 50%;
   font-weight: 400;
   letter-spacing: -0.05vw;
@@ -668,8 +655,10 @@ body.journal-drawer-open {
 .journalDrawer h3,
 .journalDrawer h4,
 .journalDrawer h5 {
-  font-family: SemiSqueezed, sans-serif !important;
+  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif !important;
   font-weight: 400 !important;
+  font-stretch: condensed;
+  letter-spacing: -0.035em;
 }
 
 .journalDrawer .journalArticle {
@@ -849,7 +838,10 @@ body.journal-drawer-open {
 }
 
 .journalDrawer .journalArticle__article > p.lead {
-  font-family: SemiSqueezed, serif;
+  font-family: "BDO Grotesk", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  font-stretch: condensed;
+  letter-spacing: -0.03em;
   font-size: 2.8vw;
   line-height: 1;
   margin: 0;

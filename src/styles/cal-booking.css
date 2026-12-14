@@ -1,0 +1,778 @@
+/* Cal.com inline booking bento section (2-plate layout) + mobile date/time bottom sheet */
+
+#cal-booking {
+  --page-max: 1320px;
+  --page-margin: 24px;
+  --page-gutter: 14px;
+  --color-hp-ink: #242424;
+  --color-hp-muted: #6a6e78;
+  --color-hp-subtle: #52555e;
+  --color-hp-line: rgba(15, 35, 75, 0.08);
+  --color-hp-line-2: rgba(15, 35, 75, 0.08);
+  --color-hp-plate: #f3f4f6;
+  --color-hp-surface: #ffffff;
+  --color-hp-stage: #f8f9fb;
+  --color-hp-page: #ffffff;
+  --color-hp-primary: #242424;
+  --color-hp-primary-fg: #ffffff;
+  --font-display: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+  z-index: 2;
+  scroll-margin-top: 88px;
+  background-color: var(--color-hp-page);
+  color: var(--color-hp-ink);
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark #cal-booking,
+.dark .cbm-sheet {
+  --color-hp-ink: #f2f2f2;
+  --color-hp-muted: #9c9c9c;
+  --color-hp-subtle: #a3a3a3;
+  --color-hp-line: rgba(255, 255, 255, 0.06);
+  --color-hp-line-2: rgba(255, 255, 255, 0.1);
+  --color-hp-plate: #161616;
+  --color-hp-surface: #1c1c1c;
+  --color-hp-stage: #141414;
+  --color-hp-page: #0f0f0f;
+  --color-hp-primary: #ebebeb;
+  --color-hp-primary-fg: #171717;
+}
+
+#cal-booking .cal-booking-inner {
+  width: calc(100% - 2 * var(--page-margin));
+  max-width: var(--page-max);
+  padding-inline: var(--page-gutter);
+  padding-block: 48px 80px;
+  margin-inline: auto;
+}
+
+#cal-booking .cal-booking-title {
+  margin: 0 0 2rem;
+  max-width: 18ch;
+  font-family: "FG Futurist", var(--font-display);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-hp-ink);
+  text-wrap: balance;
+}
+
+#cal-booking .cal-booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* Mobile-first order: booking card first, phone contacts card second */
+#cal-booking .cal-booking-plate--embed {
+  order: 1;
+}
+
+#cal-booking .cal-booking-plate--copy {
+  order: 2;
+}
+
+#cal-booking .cal-booking-plate {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 24px;
+  border: 1px solid var(--color-hp-line-2);
+  background-color: var(--color-hp-plate);
+  padding: 6px;
+}
+
+#cal-booking .cal-booking-stage {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--color-hp-line);
+  background-color: var(--color-hp-stage);
+}
+
+#cal-booking .cal-booking-stage--embed {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hide desktop iframe embed on mobile; show custom date picker */
+#cal-booking .cal-booking-mount {
+  display: none;
+  width: 100%;
+  min-height: 580px;
+  overflow: auto;
+}
+
+.cbm-picker {
+  padding: 20px 16px;
+}
+
+.cbm-picker-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cbm-picker-kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-hp-muted);
+}
+
+.cbm-picker-heading {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-hp-ink);
+}
+
+.cbm-durations {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--color-hp-surface);
+  border: 1px solid var(--color-hp-line-2);
+}
+
+.cbm-dur-btn {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-hp-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cbm-dur-btn[aria-pressed="true"] {
+  background-color: var(--color-hp-primary);
+  color: var(--color-hp-primary-fg);
+}
+
+.cbm-month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cbm-month-label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-hp-ink);
+}
+
+.cbm-month-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.cbm-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--color-hp-line-2);
+  background-color: var(--color-hp-surface);
+  color: var(--color-hp-ink);
+  cursor: pointer;
+}
+
+.cbm-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cbm-nav-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cbm-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-hp-muted);
+}
+
+.cbm-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cbm-day-spacer {
+  height: 44px;
+}
+
+.cbm-day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: color-mix(in oklab, var(--color-hp-muted) 65%, transparent);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+
+.cbm-day[data-available="true"] {
+  background-color: #242426;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-hp-ink);
+  cursor: pointer;
+}
+
+.cbm-day[data-available="true"]:active,
+.cbm-day[aria-pressed="true"] {
+  background-color: var(--color-hp-primary);
+  color: var(--color-hp-primary-fg);
+}
+
+.cbm-day[data-today="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+.cbm-picker-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--color-hp-muted);
+}
+
+/* Mobile bottom-sheet popup */
+body.cbm-sheet-open {
+  overflow: hidden;
+}
+
+.cbm-sheet,
+.cbm-sheet * {
+  box-sizing: border-box;
+}
+
+.cbm-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.cbm-sheet[hidden] {
+  display: none;
+}
+
+.cbm-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+.cbm-sheet[data-open="true"] .cbm-backdrop {
+  opacity: 1;
+}
+
+.cbm-panel {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 82dvh;
+  display: flex;
+  flex-direction: column;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border: 1px solid var(--color-hp-line-2);
+  border-bottom: 0;
+  background-color: var(--color-hp-surface);
+  color: var(--color-hp-ink);
+  transform: translateY(100%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.cbm-sheet[data-open="true"] .cbm-panel {
+  transform: translateY(0);
+}
+
+.cbm-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.22);
+  margin: 10px auto 4px;
+  flex-shrink: 0;
+}
+
+.cbm-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px 14px;
+  border-bottom: 1px solid var(--color-hp-line);
+  flex-shrink: 0;
+}
+
+.cbm-sheet-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-hp-ink);
+}
+
+.cbm-sheet-sub {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--color-hp-muted);
+}
+
+.cbm-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-hp-ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cbm-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cbm-sheet-body {
+  padding: 16px 20px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cbm-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cbm-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-hp-line-2);
+  background-color: #222225;
+  color: var(--color-hp-ink);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.cbm-slot:active {
+  background-color: var(--color-hp-primary);
+  color: var(--color-hp-primary-fg);
+}
+
+.cbm-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  margin-bottom: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--color-hp-muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cbm-back-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cbm-chosen {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-hp-ink);
+}
+
+.cbm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cbm-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-hp-ink);
+  margin-top: 4px;
+}
+
+.cbm-req {
+  color: #f87171;
+}
+
+.cbm-input,
+.cbm-textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--color-hp-line-2);
+  background-color: var(--color-hp-stage);
+  color: var(--color-hp-ink);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.cbm-input:focus,
+.cbm-textarea:focus {
+  border-color: var(--color-hp-ink);
+}
+
+.cbm-form-err {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #f87171;
+}
+
+.cbm-submit {
+  margin-top: 10px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-hp-primary);
+  color: var(--color-hp-primary-fg);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cbm-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.cbm-done-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-hp-ink);
+}
+
+.cbm-done-summary {
+  margin: 8px 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-hp-subtle);
+}
+
+.cbm-done-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding-inline: 16px;
+  border-radius: 12px;
+  background-color: var(--color-hp-primary);
+  color: var(--color-hp-primary-fg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Right card: compact contact list mockup + process summary */
+#cal-booking .cal-booking-stage--copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 24px;
+  padding: 20px 16px;
+}
+
+.cal-anim-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--color-hp-line-2);
+  background-color: var(--color-hp-surface);
+}
+
+.cal-anim-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  transition: background-color 0.15s ease-out;
+}
+
+.cal-anim-item + .cal-anim-item {
+  border-top: 1px solid var(--color-hp-line);
+}
+
+.cal-anim-item:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.cal-anim-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cal-anim-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cal-anim-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-hp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-anim-role {
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--color-hp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-anim-phone {
+  margin-top: 1px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-hp-subtle);
+}
+
+.cal-anim-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--color-hp-muted);
+}
+
+.cal-anim-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cal-process {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-hp-line);
+}
+
+.cal-process-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-hp-ink);
+}
+
+.cal-process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cal-process-steps li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-hp-subtle);
+}
+
+.cal-process-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.75;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-hp-muted);
+}
+
+#cal-booking .cal-booking-caption {
+  padding: 20px 18px 18px;
+}
+
+#cal-booking .cal-booking-caption-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-hp-ink);
+}
+
+#cal-booking .cal-booking-caption-desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-hp-subtle);
+  text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+  #cal-booking .cal-booking-inner {
+    padding-block: 64px 96px;
+  }
+
+  #cal-booking .cal-booking-title {
+    font-size: 56px;
+    margin-bottom: 2.5rem;
+  }
+
+  #cal-booking .cal-booking-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.72fr);
+    gap: 24px;
+  }
+
+  #cal-booking .cal-booking-stage--copy {
+    justify-content: center;
+    gap: 28px;
+    padding: 28px 20px;
+  }
+
+  #cal-booking .cal-booking-plate--embed {
+    order: 1;
+  }
+
+  #cal-booking .cal-booking-plate--copy {
+    order: 2;
+  }
+
+  /* Desktop shows official Cal.com inline embed, hides mobile picker */
+  #cal-booking .cal-booking-mount {
+    display: block;
+  }
+
+  .cbm-picker {
+    display: none;
+  }
+
+  #cal-booking .cal-booking-caption {
+    min-height: 108px;
+  }
+}
+
+/* Match FAQ card width on /contact to div.cal-booking-inner */
+#cal-booking ~ .faqs-section {
+  --page-max: 1320px;
+  --page-margin: 24px;
+}
+
+@media (max-width: 809px) {
+  #cal-booking {
+    --page-margin: 8px;
+  }
+
+  #cal-booking ~ .faqs-section {
+    --page-margin: 8px;
+  }
+
+  #cal-booking .cal-booking-inner {
+    padding-block: 36px 56px;
+  }
+
+  #cal-booking .cal-booking-title {
+    font-size: 32px;
+    margin-bottom: 1.5rem;
+  }
+
+  #cal-booking .cal-booking-plate {
+    border-radius: 20px;
+  }
+
+  #cal-booking .cal-booking-stage {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbm-backdrop,
+  .cbm-panel,
+  .cal-anim-item {
+    transition: none;
+  }
+}

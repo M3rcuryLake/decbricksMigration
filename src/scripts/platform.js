@@ -90,6 +90,7 @@ function initBayerFallback(canvas) {
 }
 
 function initPrintCanvases(root) {
+  if (window.matchMedia?.("(max-width: 809px)").matches) return () => {};
   const canvases = Array.from(root.querySelectorAll("canvas.platform-print"));
   const cleanups = [];
 

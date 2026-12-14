@@ -1,0 +1,280 @@
+---
+import { Image } from "astro:assets";
+import "../styles/cal-booking.css";
+import rep1 from "../assets/contact/rep-1.jpg";
+import rep2 from "../assets/contact/rep-2.jpg";
+import rep3 from "../assets/contact/rep-3.jpg";
+
+interface Props {
+  title?: string;
+  calLink?: string;
+}
+
+const {
+  title = "Book a call with the team.",
+  calLink = "decbricks-team/meeting",
+} = Astro.props;
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+const PHONE_CONTACTS = [
+  {
+    name: "Ananya Rao",
+    role: "Solutions lead",
+    phone: "+1 (555) 010-0142",
+    avatar: rep1,
+  },
+  {
+    name: "Kabir Mehta",
+    role: "Security review",
+    phone: "+1 (555) 010-0188",
+    avatar: rep2,
+  },
+  {
+    name: "Neha Kapoor",
+    role: "Delivery partner",
+    phone: "+1 (555) 010-0194",
+    avatar: rep3,
+  },
+];
+---
+
+<section id="cal-booking" aria-label={title}>
+  <div class="cal-booking-inner">
+    <h2 class="cal-booking-title">{title}</h2>
+
+    <div class="cal-booking-grid">
+      <!-- Wide card: live Cal.com embed on desktop, custom date picker on mobile -->
+      <article class="cal-booking-plate cal-booking-plate--embed">
+        <div class="cal-booking-stage cal-booking-stage--embed lg:px-5">
+          <div
+            id="my-cal-inline"
+            class="cal-booking-mount"
+            data-cal-link={calLink}
+          ></div>
+
+          <div class="cbm-picker" data-cbm-picker>
+            <div class="cbm-picker-top">
+              <div>
+                <p class="cbm-picker-kicker">Decbricks Team</p>
+                <p class="cbm-picker-heading">Have a talk with us.</p>
+              </div>
+              <div class="cbm-durations" role="group" aria-label="Call duration">
+                <button
+                  type="button"
+                  class="cbm-dur-btn"
+                  data-cbm-duration="15"
+                  aria-pressed="true"
+                >
+                  15m
+                </button>
+                <button
+                  type="button"
+                  class="cbm-dur-btn"
+                  data-cbm-duration="30"
+                  aria-pressed="false"
+                >
+                  30m
+                </button>
+              </div>
+            </div>
+
+            <div class="cbm-month-bar">
+              <p class="cbm-month-label" data-cbm-month></p>
+              <div class="cbm-month-nav">
+                <button
+                  type="button"
+                  class="cbm-nav-btn"
+                  data-cbm-prev
+                  aria-label="Previous month"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="cbm-nav-btn"
+                  data-cbm-next
+                  aria-label="Next month"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="cbm-weekdays" aria-hidden="true">
+              {WEEKDAYS.map((day) => <span>{day}</span>)}
+            </div>
+
+            <div class="cbm-days" data-cbm-days></div>
+
+            <div class="cbm-picker-meta">
+              <span class="cbm-note" data-cbm-note>Loading available dates...</span>
+              <span class="cbm-tz" data-cbm-tz></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-booking-caption">
+          <h3 class="cal-booking-caption-title">Booking page</h3>
+          <p class="cal-booking-caption-desc">
+            Pick an open slot on our calendar. Confirmation lands in both inboxes.
+          </p>
+        </div>
+      </article>
+
+      <!-- Narrow card: Talk to sales + contact list mockup -->
+      <article class="cal-booking-plate cal-booking-plate--copy">
+        <div class="cal-booking-stage cal-booking-stage--copy">
+          <ul
+            class="cal-anim-list"
+            aria-label="Direct sales contacts (sample numbers)"
+          >
+            {
+              PHONE_CONTACTS.map((person) => (
+                <li class="cal-anim-item">
+                  <Image
+                    src={person.avatar}
+                    alt=""
+                    width={72}
+                    height={72}
+                    class="cal-anim-avatar"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="cal-anim-info">
+                    <span class="cal-anim-name">{person.name}</span>
+                    <span class="cal-anim-role">{person.role}</span>
+                    <span class="cal-anim-phone">{person.phone}</span>
+                  </div>
+                  <span class="cal-anim-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="cal-process">
+            <p class="cal-process-label">The process...</p>
+            <ol class="cal-process-steps">
+              <li>
+                <span class="cal-process-num">01</span>
+                <span>A 20-minute call with a partner who signs off on the work.</span>
+              </li>
+              <li>
+                <span class="cal-process-num">02</span>
+                <span>A diagnostic proposal in your inbox within 24 hours.</span>
+              </li>
+              <li>
+                <span class="cal-process-num">03</span>
+                <span>A five-day review ending with a findings call and fixed-price scope.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="cal-booking-caption">
+          <h3 class="cal-booking-caption-title">Talk to sales</h3>
+          <p class="cal-booking-caption-desc">
+            Hop on a call with our sales team who can help provide information
+            and determine the solution that's best for you.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile bottom-sheet popup for available times & booking confirmation -->
+<div
+  class="cbm-sheet"
+  data-cbm-sheet
+  data-open="false"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cbm-sheet-title"
+>
+  <div class="cbm-backdrop" data-cbm-backdrop></div>
+  <div class="cbm-panel">
+    <div class="cbm-handle" aria-hidden="true"></div>
+    <div class="cbm-sheet-head">
+      <div>
+        <h3 id="cbm-sheet-title" class="cbm-sheet-title" data-cbm-sheet-date></h3>
+        <p class="cbm-sheet-sub" data-cbm-sheet-sub></p>
+      </div>
+      <button
+        type="button"
+        class="cbm-close"
+        data-cbm-close
+        aria-label="Close time selector"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cbm-sheet-body" data-lenis-prevent="">
+      <div data-cbm-step="slots">
+        <div class="cbm-slots-grid" data-cbm-slots></div>
+      </div>
+
+      <div data-cbm-step="form" hidden>
+        <button type="button" class="cbm-back-btn" data-cbm-back>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span>Change time</span>
+        </button>
+        <p class="cbm-chosen" data-cbm-chosen></p>
+
+        <form class="cbm-form" data-cbm-form novalidate>
+          <label class="cbm-label" for="cbm-name">
+            Your name <span class="cbm-req" aria-hidden="true">*</span>
+          </label>
+          <input id="cbm-name" name="name" type="text" autocomplete="name" required placeholder="Priya Nair" class="cbm-input" />
+
+          <label class="cbm-label" for="cbm-email">
+            Email address <span class="cbm-req" aria-hidden="true">*</span>
+          </label>
+          <input id="cbm-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="priya@company.example" class="cbm-input" />
+
+          <label class="cbm-label" for="cbm-notes">Notes (optional)</label>
+          <textarea id="cbm-notes" name="notes" rows="2" placeholder="Timeline or topic" class="cbm-textarea"></textarea>
+
+          <p class="cbm-form-err" data-cbm-form-err hidden role="alert"></p>
+          <button type="submit" class="cbm-submit" data-cbm-submit>
+            Confirm booking
+          </button>
+        </form>
+      </div>
+
+      <div data-cbm-step="done" hidden>
+        <p class="cbm-done-title">You're booked</p>
+        <p class="cbm-done-summary" data-cbm-done-summary></p>
+        <a class="cbm-done-link" data-cbm-done-meet href={`https://cal.com/${calLink}`} target="_blank" rel="noopener" hidden>
+          Open Google Meet link
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initCalBooking } from "../scripts/cal-booking.js";
+  const section = document.getElementById("cal-booking");
+  if (section) initCalBooking(section);
+</script>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cal.com One Link — Cloned Component</title>
+    <link rel="stylesheet" href="./cal-one-link.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #ffffff;
+      }
+      html.dark,
+      html.dark body {
+        background: #0f0f0f;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="ol-section" data-cal-one-link>
+      <div class="ol-root" data-state="thread">
+        <div class="ol-grid">
+          <div class="ol-left">
+            <h2 class="ol-heading">
+              <span>Finding a time took a week of emails.</span>
+              <span>Now it's one link.</span>
+            </h2>
+
+            <div class="ol-steps-wrap">
+              <ol class="ol-steps">
+                <li class="ol-step" aria-current="step">
+                  <span aria-hidden="true" class="ol-ring-wrap">
+                    <svg aria-hidden="true" class="ol-ring-svg">
+                      <defs>
+                        <clipPath id="ol-clip-0-r"><rect x="0" y="0" width="0" height="0" /></clipPath>
+                        <clipPath id="ol-clip-0-l"><rect x="0" y="0" width="0" height="0" /></clipPath>
+                      </defs>
+                      <path class="ol-ring-path" clip-path="url(#ol-clip-0-r)" pathLength="1" />
+                      <path class="ol-ring-path" clip-path="url(#ol-clip-0-l)" pathLength="1" />
+                    </svg>
+                  </span>
+                  <button class="ol-step-btn" type="button">
+                    <span class="ol-step-title">Stop chasing a time over email</span>
+                    <span class="ol-step-body">
+                      <span class="ol-step-body-inner">
+                        <span class="ol-step-desc">
+                          Four people, three time zones, eleven emails and still no slot.
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                </li>
+
+                <li class="ol-step">
+                  <span aria-hidden="true" class="ol-ring-wrap">
+                    <svg aria-hidden="true" class="ol-ring-svg">
+                      <defs>
+                        <clipPath id="ol-clip-1-r"><rect x="0" y="0" width="0" height="0" /></clipPath>
+                        <clipPath id="ol-clip-1-l"><rect x="0" y="0" width="0" height="0" /></clipPath>
+                      </defs>
+                      <path class="ol-ring-path" clip-path="url(#ol-clip-1-r)" pathLength="1" />
+                      <path class="ol-ring-path" clip-path="url(#ol-clip-1-l)" pathLength="1" />
+                    </svg>
+                  </span>
+                  <button class="ol-step-btn" type="button">
+                    <span class="ol-step-title">Send one link with your free hours</span>
+                    <span class="ol-step-body">
+                      <span class="ol-step-body-inner">
+                        <span class="ol-step-desc">
+                          It only shows the times you can actually meet.
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                </li>
+
+                <li class="ol-step">
+                  <span aria-hidden="true" class="ol-ring-wrap">
+                    <svg aria-hidden="true" class="ol-ring-svg">
+                      <defs>
+                        <clipPath id="ol-clip-2-r"><rect x="0" y="0" width="0" height="0" /></clipPath>
+                        <clipPath id="ol-clip-2-l"><rect x="0" y="0" width="0" height="0" /></clipPath>
+                      </defs>
+                      <path class="ol-ring-path" clip-path="url(#ol-clip-2-r)" pathLength="1" />
+                      <path class="ol-ring-path" clip-path="url(#ol-clip-2-l)" pathLength="1" />
+                    </svg>
+                  </span>
+                  <button class="ol-step-btn" type="button">
+                    <span class="ol-step-title">Let them pick the time</span>
+                    <span class="ol-step-body">
+                      <span class="ol-step-body-inner">
+                        <span class="ol-step-desc">
+                          It lands in everyone's calendar, no reply needed.
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+
+            <p class="ol-stat">
+              <b>Deel</b> spends 35% less time scheduling across support, sales and ops, and gets back more than 6,000 hours a week.
+            </p>
+          </div>
+
+          <figure class="ol-figure">
+            <canvas
+              aria-label="Friends dancing in a kitchen at a house party."
+              class="ol-bg-canvas ol-bg-canvas--thread"
+              data-src="./assets/kitchen-dance.webp"
+              role="img"
+              width="614"
+              height="768"
+            ></canvas>
+            <canvas
+              aria-label="Ocean waves along the coast at Baker Beach."
+              class="ol-bg-canvas ol-bg-canvas--calm"
+              data-src="./assets/baker-beach-waves-golden-gate.webp"
+              role="img"
+              width="614"
+              height="768"
+            ></canvas>
+
+            <div class="ol-card">
+              <section class="ol-face" data-face="thread" aria-label="Inbox">
+                <header class="ol-inbox-head">
+                  <strong>Inbox</strong>
+                  <span class="ol-inbox-count">3 unread</span>
+                </header>
+                <ul class="ol-inbox-list">
+                  <li class="ol-mail" data-unread="true" style="--slot: 0;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-1.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Clara Voss</b><time class="ol-mail-time">11:03</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Re: Re: Intro call?</span> Thursday at 10 then? I'll send an invite.</span><span aria-hidden="true" class="ol-dot"></span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" data-unread="true" style="--slot: 1;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-2.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Felix Moreau</b><time class="ol-mail-time">09:52</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Re: Intro call?</span> Sure. Thursday morning works for me.</span><span aria-hidden="true" class="ol-dot"></span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" data-unread="true" style="--slot: 2;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-1.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Clara Voss</b><time class="ol-mail-time">09:14</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Intro call?</span> Hi both, could we find 30 minutes this week?</span><span aria-hidden="true" class="ol-dot"></span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 3;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-3.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">me</b><time class="ol-mail-time">13:40</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Re: does Thursday still work?</span> 10am my time, so 4am for Felix?</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 4;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-2.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Felix Moreau</b><time class="ol-mail-time">16:22</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Re: sorry, that's 3am for me</span> Could we do afternoon? I'm in Lisbon this week.</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 5;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-1.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Clara Voss</b><time class="ol-mail-time">08:05</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Fwd: adding Ida</span> Looping in Ida, she should join too.</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 6;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-4.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Ida Lund</b><time class="ol-mail-time">08:31</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Re: Fwd: adding Ida</span> Thanks! I'm out Thursday though.</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 7;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-3.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">me</b><time class="ol-mail-time">10:17</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Re: what about next week</span> Monday or Tuesday, anyone?</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 8;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-2.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Felix Moreau</b><time class="ol-mail-time">14:56</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Re: Re: what about next week</span> Tuesday after 2pm is free.</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 9;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-4.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Ida Lund</b><time class="ol-mail-time">09:02</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Re: I'm out Monday</span> Tuesday 2pm is 8am for me, ok.</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 10;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-1.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Clara Voss</b><time class="ol-mail-time">17:48</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Re: a call to confirm the call?</span> Honestly, should we just jump on a call?</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 11;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-1.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Lena Brandt</b><time class="ol-mail-time">Mon</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Q3 planning notes</span> Notes from Monday are in the doc.</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 12;">
+                    <span aria-hidden="true" class="ol-avatar">O</span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Office</b><time class="ol-mail-time">Mon</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Office closed Friday</span> The building is closed for maintenance.</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 13;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-3.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Reilly Barry</b><time class="ol-mail-time">Sun</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Slides for the offsite</span> First draft attached, comments welcome.</span></span>
+                    </span>
+                  </li>
+                  <li class="ol-mail" style="--slot: 14;">
+                    <span aria-hidden="true" class="ol-avatar"><img src="./assets/avatar-4.png" alt="" /></span>
+                    <span class="ol-mail-body">
+                      <span class="ol-mail-top"><b class="ol-mail-sender">Daniel Roth</b><time class="ol-mail-time">Sat</time></span>
+                      <span class="ol-mail-line"><span class="ol-mail-snippet"><span class="ol-mail-subject">Lunch on Wednesday?</span> The new place on the corner?</span></span>
+                    </span>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="ol-face" data-face="link" aria-label="Cal.com link">
+                <div class="ol-agent">
+                  <div class="ol-agent-head">
+                    <svg class="ol-agent-orb" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor">
+                      <circle cx="11.1" cy="13.6" r="0.75" opacity="0.77" />
+                      <circle cx="4.8" cy="12.1" r="0.75" opacity="0.74" />
+                      <circle cx="14.6" cy="10.8" r="1.09" opacity="0.83" />
+                      <circle cx="8.6" cy="10.5" r="1.18" opacity="0.81" />
+                      <circle cx="15.7" cy="7.5" r="0.82" opacity="0.84" />
+                      <circle cx="3.3" cy="8.1" r="0.75" opacity="0.75" />
+                      <circle cx="12.4" cy="7.8" r="1.68" opacity="0.88" />
+                      <circle cx="6.7" cy="6.3" r="1.33" opacity="0.83" />
+                      <circle cx="13.2" cy="4.6" r="1.5" opacity="0.9" />
+                      <circle cx="5.0" cy="3.8" r="0.75" opacity="0.8" />
+                      <circle cx="9.4" cy="3.3" r="1.47" opacity="0.88" />
+                      <circle cx="9" cy="2.3" r="1.03" opacity="0.86" />
+                    </svg>
+                    <span>Intro call link</span>
+                  </div>
+                  <div class="ol-agent-body">
+                    <div class="ol-msg">
+                      <p class="ol-bubble">Create a 30-min intro call link for Clara, Felix and Ida</p>
+                    </div>
+                    <div class="ol-msg">
+                      <span class="ol-completed">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        Completed 1 step
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m9 18 6-6-6-6" />
+                        </svg>
+                      </span>
+                      <p class="ol-reply">
+                        Intro call is ready: <strong>cal.com/acme/intro</strong>. It only offers times all four of you are free, each in their own time zone.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ol-face" data-face="booked" aria-label="Intro call">
+                <div class="ol-agent">
+                  <div class="ol-agent-head">
+                    <svg class="ol-agent-orb" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor">
+                      <circle cx="11.1" cy="13.6" r="0.75" opacity="0.77" />
+                      <circle cx="4.8" cy="12.1" r="0.75" opacity="0.74" />
+                      <circle cx="14.6" cy="10.8" r="1.09" opacity="0.83" />
+                      <circle cx="8.6" cy="10.5" r="1.18" opacity="0.81" />
+                      <circle cx="15.7" cy="7.5" r="0.82" opacity="0.84" />
+                      <circle cx="3.3" cy="8.1" r="0.75" opacity="0.75" />
+                      <circle cx="12.4" cy="7.8" r="1.68" opacity="0.88" />
+                      <circle cx="6.7" cy="6.3" r="1.33" opacity="0.83" />
+                      <circle cx="13.2" cy="4.6" r="1.5" opacity="0.9" />
+                      <circle cx="5.0" cy="3.8" r="0.75" opacity="0.8" />
+                      <circle cx="9.4" cy="3.3" r="1.47" opacity="0.88" />
+                      <circle cx="9" cy="2.3" r="1.03" opacity="0.86" />
+                    </svg>
+                    <span>Intro call</span>
+                  </div>
+                  <div class="ol-agent-body">
+                    <div class="ol-msg">
+                      <p class="ol-bubble">Did they book the intro call?</p>
+                    </div>
+                    <div class="ol-msg">
+                      <span class="ol-completed">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        Completed 1 step
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m9 18 6-6-6-6" />
+                        </svg>
+                      </span>
+                      <p class="ol-reply">
+                        Yes. Clara picked <strong>Thursday at 10:00</strong>, and it's in all four calendars.
+                      </p>
+                      <div class="ol-event-card">
+                        <div class="ol-event-row">
+                          <span class="ol-event-title">Intro call between Pieter Smit and Clara Voss</span>
+                          <span class="ol-event-time">Nov 12, 10:00 AM</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <script type="module">
+      import { initCalOneLink } from "./cal-one-link.js";
+      const el = document.querySelector("[data-cal-one-link]");
+      if (el) initCalOneLink(el);
+    </script>
+  </body>
+</html>

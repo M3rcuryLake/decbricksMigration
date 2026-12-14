@@ -15,11 +15,11 @@
   --color-hp-quiet: #6a6e78;
   --color-hp-muted: #6a6e78;
   --color-hp-hairline: rgba(15, 35, 75, 0.08);
-  --font-display: "Display", "Display Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Google Sans", ui-sans-serif, system-ui, sans-serif;
   position: relative;
   z-index: 2;
   background-color: var(--background);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 .dark [aria-label="Wall of love"] {
@@ -41,8 +41,8 @@
   left: 0;
   width: 100vw;
   margin-inline: calc(50% - 50vw);
-  height: 88px;
-  margin-bottom: -88px;
+  height: 56px;
+  margin-bottom: -56px;
   transform: none;
   z-index: 3;
 }
@@ -50,8 +50,14 @@
 @media (max-width: 768px) {
   [aria-label="Wall of love"] .topOverlay__section {
     top: 72px;
-    height: 120px;
-    margin-bottom: -120px;
+    height: 48px;
+    margin-bottom: -48px;
+  }
+}
+
+@media (max-width: 639px) {
+  [aria-label="Wall of love"] .topOverlay__section {
+    top: 56px;
   }
 }
 
@@ -73,14 +79,14 @@
 }
 
 [aria-label="Wall of love"] .font-display {
-  font-family: var(--font-display);
+  font-family: "FG Futurist", "Google Sans", sans-serif;
   font-variation-settings: "GEOM" 50;
   letter-spacing: -0.01em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 [aria-label="Wall of love"] .font-hp-display.geom-50 {
-  font-family: var(--font-display);
+  font-family: "Google Sans", var(--font-display);
   font-variation-settings: "GEOM" 50;
 }
 

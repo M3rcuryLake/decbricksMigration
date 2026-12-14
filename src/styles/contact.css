@@ -1,6 +1,6 @@
-/* Contact section — Cal.com side-text + plate-framed contact form */
+/* Contact section & /contact hero — Cal.com side-text + plate-framed contact form */
 
-#contact {
+:is(#contact, #talk-to-sales) {
   --page-max: 1320px;
   --page-margin: 24px;
   --page-gutter: 14px;
@@ -8,11 +8,14 @@
   --color-hp-body: #374151;
   --color-hp-muted: #6a6e78;
   --color-hp-quiet: #858993;
+  --color-hp-subtle: #52555e;
   --color-hp-line: #e5e7eb;
   --color-hp-line-2: #dee1e6;
   --color-hp-surface: #ffffff;
   --color-hp-plate: #f3f4f6;
   --color-hp-tint: #0f234b;
+  --color-hp-page: #ffffff;
+  --color-hp-text: #242424;
   --hp-shadow-plate: inset 0 0 0 1px rgba(15, 35, 75, 0.05);
   --background: #ffffff;
   --foreground: #242424;
@@ -26,22 +29,25 @@
   --destructive: #dc2626;
   --destructive-foreground: #dc2626;
   --ease-hp: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-display: "Display", "Display Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Google Sans", ui-sans-serif, system-ui, sans-serif;
   position: relative;
   z-index: 2;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
-.dark #contact {
+:is(.dark #contact, .dark #talk-to-sales) {
   --color-hp-ink: #f2f2f2;
   --color-hp-body: #d4d5d8;
   --color-hp-muted: #9c9c9c;
   --color-hp-quiet: #9c9c9c;
+  --color-hp-subtle: #a3a3a3;
   --color-hp-line: #282828;
   --color-hp-line-2: #2e2e2e;
   --color-hp-surface: #1c1c1c;
   --color-hp-plate: #181818;
   --color-hp-tint: #f2f2f2;
+  --color-hp-page: #0f0f0f;
+  --color-hp-text: #f2f2f2;
   --hp-shadow-plate: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   --background: #0f0f0f;
   --foreground: #fafafa;
@@ -56,7 +62,8 @@
   --destructive-foreground: #f87171;
 }
 
-#contact.page-measure {
+:is(#contact, #talk-to-sales) .page-measure,
+:is(#contact, #talk-to-sales).page-measure {
   width: calc(100% - 2 * var(--page-margin));
   max-width: var(--page-max);
   padding-inline: var(--page-gutter);
@@ -74,14 +81,14 @@
   gap: 4rem;
 }
 
-#contact .font-display {
+:is(#contact, #talk-to-sales) .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
   font-weight: 500;
 }
 
 #contact h2.font-display {
-  font-family: "FG Futurist", "Display", ui-sans-serif, system-ui, sans-serif;
+  font-family: "FG Futurist", "Google Sans", sans-serif;
 }
 
 #contact .font-hp-display.geom-50 {
@@ -89,15 +96,15 @@
   font-variation-settings: "GEOM" 50;
 }
 
-#contact .text-hp-ink {
+:is(#contact, #talk-to-sales) .text-hp-ink {
   color: var(--color-hp-ink);
 }
 
-#contact .text-hp-quiet {
+:is(#contact, #talk-to-sales) .text-hp-quiet {
   color: var(--color-hp-quiet);
 }
 
-#contact .text-hp-muted {
+:is(#contact, #talk-to-sales) .text-hp-muted {
   color: var(--color-hp-muted);
 }
 
@@ -110,13 +117,211 @@
   transition-delay: calc(var(--i, 0) * 60ms);
 }
 
-#contact[data-in="true"] .contact-reveal {
+#contact[data-in="true"] .contact-reveal,
+#talk-to-sales .contact-reveal {
   transform: translateY(0);
   opacity: 1;
 }
 
+/* /contact hero (Cal.com section#talk-to-sales parity) */
+#talk-to-sales {
+  background-color: var(--color-hp-page);
+  color: var(--color-hp-text);
+}
+
+#talk-to-sales .tts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 3rem;
+  padding-block: 4rem;
+}
+
+#talk-to-sales .tts-copy {
+  min-width: 0;
+  max-width: 42rem;
+}
+
+#talk-to-sales .tts-badge-wrap {
+  margin-bottom: 1.5rem;
+}
+
+#talk-to-sales .tts-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--color-hp-line);
+  background-color: var(--background);
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-hp-ink);
+}
+
+.dark #talk-to-sales .tts-badge {
+  background-color: color-mix(in srgb, var(--color-hp-line) 32%, var(--background));
+}
+
+#talk-to-sales .tts-title {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.02;
+  color: var(--color-hp-ink);
+  text-wrap: balance;
+}
+
+#talk-to-sales .tts-lead {
+  margin: 1.5rem 0 0;
+  max-width: 36rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--color-hp-subtle);
+  text-wrap: pretty;
+}
+
+#talk-to-sales .tts-checklist {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+#talk-to-sales .tts-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--color-hp-body);
+}
+
+#talk-to-sales .tts-check-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--color-hp-tint) 7%, transparent);
+  color: var(--color-hp-ink);
+}
+
+#talk-to-sales .tts-check-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+#talk-to-sales .tts-avatars-row {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#talk-to-sales .tts-avatars {
+  display: flex;
+  flex-shrink: 0;
+}
+
+#talk-to-sales .tts-avatars img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--color-hp-page);
+}
+
+#talk-to-sales .tts-avatars img + img {
+  margin-left: -0.5rem;
+}
+
+#talk-to-sales .tts-avatars-caption {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--color-hp-body);
+}
+
+#talk-to-sales .tts-logos-kicker {
+  margin: 3rem 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--color-hp-muted);
+}
+
+#talk-to-sales .tts-logos {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+#talk-to-sales .tts-logo-item {
+  display: flex;
+  align-items: center;
+}
+
+#talk-to-sales .tts-logo-item img {
+  display: block;
+  height: 28px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  opacity: 0.6;
+  filter: brightness(0);
+}
+
+.dark #talk-to-sales .tts-logo-item img {
+  filter: brightness(0) invert(1);
+}
+
+@media (min-width: 640px) {
+  #talk-to-sales .tts-logos {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  #talk-to-sales .tts-grid {
+    padding-block: 6rem;
+  }
+
+  #talk-to-sales .tts-title {
+    font-size: 72px;
+  }
+
+  #talk-to-sales .tts-lead {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  #talk-to-sales .tts-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    gap: 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  #talk-to-sales .tts-logos {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    column-gap: 1.5rem;
+  }
+}
+
 /* Shared button tokens matching Enterprise */
-#contact .contact-btn {
+:is(#contact, #talk-to-sales) .contact-btn {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
@@ -141,32 +346,32 @@
     box-shadow 0.15s ease-out;
 }
 
-#contact .contact-btn--primary {
+:is(#contact, #talk-to-sales) .contact-btn--primary {
   border-color: var(--primary);
   background-color: var(--primary);
   color: var(--primary-foreground);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
-#contact .contact-btn--primary:hover {
+:is(#contact, #talk-to-sales) .contact-btn--primary:hover {
   background-color: color-mix(in oklab, var(--primary) 90%, transparent);
 }
 
-#contact .contact-btn--secondary {
+:is(#contact, #talk-to-sales) .contact-btn--secondary {
   border-color: var(--input);
   background-color: var(--popover);
   color: var(--foreground);
 }
 
-.dark #contact .contact-btn--secondary {
+:is(.dark #contact, .dark #talk-to-sales) .contact-btn--secondary {
   background-color: color-mix(in oklab, var(--input) 32%, transparent);
 }
 
-#contact .contact-btn--secondary:hover {
+:is(#contact, #talk-to-sales) .contact-btn--secondary:hover {
   background-color: color-mix(in oklab, var(--accent) 70%, transparent);
 }
 
-#contact .contact-btn--ghost {
+:is(#contact, #talk-to-sales) .contact-btn--ghost {
   border-color: transparent;
   background-color: transparent;
   color: var(--foreground);
@@ -175,22 +380,22 @@
   border-radius: 0.5rem;
 }
 
-#contact .contact-btn--ghost:hover {
+:is(#contact, #talk-to-sales) .contact-btn--ghost:hover {
   background-color: var(--accent);
 }
 
-#contact .contact-btn--submit {
+:is(#contact, #talk-to-sales) .contact-btn--submit {
   height: 34px;
   padding-inline: 0.875rem;
   border-radius: 0.5rem;
 }
 
-#contact .contact-btn:focus-visible {
+:is(#contact, #talk-to-sales) .contact-btn:focus-visible {
   box-shadow: 0 0 0 2px var(--ring);
 }
 
 /* Right plate & form card */
-#contact .contact-plate {
+:is(#contact, #talk-to-sales) .contact-plate {
   display: grid;
   gap: 0;
   border-radius: 28px;
@@ -199,7 +404,7 @@
   box-shadow: var(--hp-shadow-plate);
 }
 
-#contact .contact-form-surface {
+:is(#contact, #talk-to-sales) .contact-form-surface {
   height: 100%;
   border-radius: 28px;
   border: 1px solid var(--color-hp-line-2);
@@ -207,7 +412,7 @@
   padding: 2.25rem;
 }
 
-#contact .contact-field {
+:is(#contact, #talk-to-sales) .contact-field {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -215,7 +420,7 @@
   margin-bottom: 1rem;
 }
 
-#contact .contact-label {
+:is(#contact, #talk-to-sales) .contact-label {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -225,11 +430,11 @@
   color: var(--foreground);
 }
 
-#contact .contact-required {
+:is(#contact, #talk-to-sales) .contact-required {
   color: var(--destructive-foreground);
 }
 
-#contact .contact-control {
+:is(#contact, #talk-to-sales) .contact-control {
   position: relative;
   display: inline-flex;
   width: 100%;
@@ -244,28 +449,28 @@
     box-shadow 0.15s ease;
 }
 
-.dark #contact .contact-control {
+:is(.dark #contact, .dark #talk-to-sales) .contact-control {
   background: linear-gradient(145deg, #161619, #1b1b1f);
   box-shadow:
     inset 2px 2px 4px rgba(0, 0, 0, 0.42),
     inset -1px -1px 3px rgba(255, 255, 255, 0.025);
 }
 
-#contact .contact-control:focus-within {
+:is(#contact, #talk-to-sales) .contact-control:focus-within {
   border-color: var(--color-hp-ink);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-hp-tint) 14%, transparent);
 }
 
-#contact .contact-field[data-invalid="true"] .contact-control {
+:is(#contact, #talk-to-sales) .contact-field[data-invalid="true"] .contact-control {
   border-color: color-mix(in oklab, var(--destructive) 55%, transparent);
 }
 
-#contact .contact-field[data-invalid="true"] .contact-control:focus-within {
+:is(#contact, #talk-to-sales) .contact-field[data-invalid="true"] .contact-control:focus-within {
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 18%, transparent);
 }
 
-#contact .contact-input,
-#contact .contact-textarea {
+:is(#contact, #talk-to-sales) .contact-input,
+:is(#contact, #talk-to-sales) .contact-textarea {
   width: 100%;
   min-width: 0;
   border: 0;
@@ -277,36 +482,36 @@
   outline: none;
 }
 
-#contact .contact-input {
+:is(#contact, #talk-to-sales) .contact-input {
   height: 2.125rem;
   padding-inline: 0.75rem;
   line-height: 2.125rem;
 }
 
-#contact .contact-textarea {
+:is(#contact, #talk-to-sales) .contact-textarea {
   min-height: 4.75rem;
   padding: 0.5rem 0.75rem;
   line-height: 1.45;
   resize: vertical;
 }
 
-#contact .contact-input::placeholder,
-#contact .contact-textarea::placeholder {
+:is(#contact, #talk-to-sales) .contact-input::placeholder,
+:is(#contact, #talk-to-sales) .contact-textarea::placeholder {
   color: color-mix(in oklab, var(--muted-foreground) 72%, transparent);
 }
 
-#contact .contact-error {
+:is(#contact, #talk-to-sales) .contact-error {
   display: none;
   font-size: 0.75rem;
   line-height: 1.2;
   color: var(--destructive-foreground);
 }
 
-#contact .contact-field[data-invalid="true"] .contact-error {
+:is(#contact, #talk-to-sales) .contact-field[data-invalid="true"] .contact-error {
   display: block;
 }
 
-#contact .contact-guest-toggle {
+:is(#contact, #talk-to-sales) .contact-guest-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -320,35 +525,35 @@
   text-underline-offset: 4px;
 }
 
-#contact .contact-guest-toggle:hover {
+:is(#contact, #talk-to-sales) .contact-guest-toggle:hover {
   text-decoration: underline;
 }
 
-#contact .contact-privacy {
+:is(#contact, #talk-to-sales) .contact-privacy {
   margin: 0.75rem 0 1.25rem;
   font-size: 0.75rem;
   line-height: 1.45;
   color: var(--muted-foreground);
 }
 
-#contact .contact-privacy a {
+:is(#contact, #talk-to-sales) .contact-privacy a {
   color: var(--foreground);
   text-decoration: none;
   text-underline-offset: 4px;
 }
 
-#contact .contact-privacy a:hover {
+:is(#contact, #talk-to-sales) .contact-privacy a:hover {
   text-decoration: underline;
 }
 
-#contact .contact-actions {
+:is(#contact, #talk-to-sales) .contact-actions {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
   padding-top: 0.25rem;
 }
 
-#contact .contact-status {
+:is(#contact, #talk-to-sales) .contact-status {
   margin-top: 0.875rem;
   padding: 0.75rem 0.875rem;
   border-radius: 0.5rem;
@@ -359,7 +564,7 @@
   color: var(--color-hp-ink);
 }
 
-#contact .contact-status[hidden] {
+:is(#contact, #talk-to-sales) .contact-status[hidden] {
   display: none;
 }
 
@@ -375,7 +580,7 @@
 }
 
 @media not all and (min-width: 810px) {
-  #contact {
+  :is(#contact, #talk-to-sales) {
     --page-margin: 8px;
   }
 
@@ -391,25 +596,25 @@
     font-size: 19px;
   }
 
-  #contact .contact-plate {
+  :is(#contact, #talk-to-sales) .contact-plate {
     border-radius: 22px;
     padding: 0;
   }
 
-  #contact .contact-form-surface {
+  :is(#contact, #talk-to-sales) .contact-form-surface {
     border-radius: 22px;
     padding: 1rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #contact .contact-reveal {
+  :is(#contact, #talk-to-sales) .contact-reveal {
     transform: none;
     opacity: 1;
     transition: none;
   }
 
-  #contact .contact-btn {
+  :is(#contact, #talk-to-sales) .contact-btn {
     transition: none;
   }
 }

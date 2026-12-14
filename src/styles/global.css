@@ -33,10 +33,30 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Google Sans";
+  src: url("../assets/Fonts/GoogleSans-Latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BDO Grotesk";
+  src: url("../assets/Fonts/BDOGrotesk-VF.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+p:not(.monospace__p) {
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
 h1,
 h2,
 h4 {
-  font-family: "FG Futurist", "Display", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: "FG Futurist", "Google Sans", sans-serif !important;
 }
 
 h1 {

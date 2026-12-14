@@ -96,7 +96,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-family: Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "BDO Grotesk", "Google Sans", sans-serif;
   font-size: 12px;
   letter-spacing: 0.05em;
   line-height: 1.2;
@@ -213,7 +213,7 @@
 
 .reflective-card__label {
   color: var(--rc-muted);
-  font-family: Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "BDO Grotesk", "Google Sans", sans-serif;
   font-size: 11px;
   letter-spacing: 0.08em;
   line-height: 1.25;
@@ -223,7 +223,7 @@
 .reflective-card__value {
   overflow: hidden;
   color: var(--rc-ink);
-  font-family: Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "BDO Grotesk", "Google Sans", sans-serif;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
