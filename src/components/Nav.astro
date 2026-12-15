@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 import "../styles/nav.css";
 import kitchenDanceImg from "../assets/platform/kitchen-dance.webp";
 import brandLogo from "../assets/nav/logo.webp";
+import avatar3 from "../assets/nav/avatar-3.png";
+import avatar4 from "../assets/nav/avatar-4.png";
 import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
 import halloweenImg from "../assets/hero/halloween-house-party.jpg";
 import curationImg from "../assets/journal/thumb/curation.webp";
@@ -157,10 +159,10 @@ import y2kImg from "../assets/journal/thumb/y2k-translucent-aesthetic.webp";
       >
         <span class="nav-avatars">
           <span class="nav-avatar nav-avatar-front">
-            <img alt="" width="24" height="24" decoding="async" src="/assets/nav/avatar-3.png" />
+            <Image alt="" width={24} height={24} decoding="async" src={avatar3} />
           </span>
           <span class="nav-avatar nav-avatar-masked">
-            <img alt="" width="24" height="24" decoding="async" src="/assets/nav/avatar-4.png" />
+            <Image alt="" width={24} height={24} decoding="async" src={avatar4} />
           </span>
         </span>
         <span>Book a call</span>
