@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import "../styles/contact.css";
 import ContactForm from "./ContactForm.astro";
+import avatar3 from "../assets/nav/avatar-3.png";
+import avatar4 from "../assets/nav/avatar-4.png";
 
 const CHECK_ITEMS = [
   "Diagnostic proposal within 24 hours",
@@ -50,18 +53,18 @@ const CHECK_ITEMS = [
 
       <div class="tts-avatars-row">
         <span class="tts-avatars" aria-hidden="true">
-          <img
-            src="/assets/nav/avatar-3.png"
+          <Image
+            src={avatar3}
             alt=""
-            width="36"
-            height="36"
+            width={36}
+            height={36}
             decoding="async"
           />
-          <img
-            src="/assets/nav/avatar-4.png"
+          <Image
+            src={avatar4}
             alt=""
-            width="36"
-            height="36"
+            width={36}
+            height={36}
             decoding="async"
           />
           <img

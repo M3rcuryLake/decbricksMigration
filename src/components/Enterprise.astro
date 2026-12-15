@@ -5,6 +5,7 @@ import "../styles/enterprise.css";
 import TargetCursor from "./TargetCursor.astro";
 import kitchenDanceImg from "../assets/platform/kitchen-dance.webp";
 import grokBotQr from "../assets/enterprise/grok-bot-animated.svg";
+import pmAvatar from "../assets/enterprise/pm-avatar.webp";
 
 const platformPrintImg = await getImage({
     src: kitchenDanceImg,
@@ -239,11 +240,11 @@ const platformPrintImg = await getImage({
                                 aria-hidden="true"
                                 class="platform-orb-wrap"
                             >
-                                <img
-                                    src="/images/pm-avatar.webp"
+                                <Image
+                                    src={pmAvatar}
                                     alt=""
-                                    width="96"
-                                    height="96"
+                                    width={96}
+                                    height={96}
                                     class="platform-orb-canvas"
                                     loading="lazy"
                                     decoding="async"
