@@ -42,111 +42,10 @@ const platformPrintImg = await getImage({
             data-mcp-connect="true"
             style="--i:2"
         >
-            <p class="m-0 mb-3 flex flex-wrap items-baseline gap-x-2 text-sm leading-[1.4]">
-                <span class="font-medium text-hp-ink">Connect Cal.com</span>
-                <span class="text-hp-muted">
-                    Free. Your agent uses your own tokens.
-                </span>
-            </p>
-
             <div
                 class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-hp-line-2 bg-hp-surface text-left"
                 data-code="true"
             >
-                <div class="flex items-center gap-3 border-hp-line-2 border-b px-3 py-2.5">
-                    <div
-                        aria-label="Connect Cal.com"
-                        class="relative isolate -my-1 flex min-w-0 flex-1 gap-1 overflow-x-auto py-1"
-                        role="tablist"
-                    >
-                        <span
-                            aria-hidden="true"
-                            class="sliding-pill pointer-events-none absolute top-0 left-0 -z-10 rounded-lg bg-hp-tint/[0.07]"
-                            data-mcp-pill
-                            style="transform: translate(0px, 4px); width: 71px; height: 32px;"
-                        ></span>
-                        <button
-                            aria-controls="enterprise-mcp-panel-0"
-                            aria-selected="true"
-                            class="h-8 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent px-3 text-[13px] leading-none font-medium whitespace-nowrap transition-colors duration-100 ease-out text-hp-ink"
-                            data-mcp-tab="0"
-                            id="enterprise-mcp-tab-0"
-                            role="tab"
-                            tabindex="0"
-                            type="button"
-                        >
-                            Prompt
-                        </button>
-                        <button
-                            aria-controls="enterprise-mcp-panel-1"
-                            aria-selected="false"
-                            class="h-8 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent px-3 text-[13px] leading-none font-medium whitespace-nowrap transition-colors duration-100 ease-out text-hp-muted hover:text-hp-ink"
-                            data-mcp-tab="1"
-                            id="enterprise-mcp-tab-1"
-                            role="tab"
-                            tabindex="-1"
-                            type="button"
-                        >
-                            MCP
-                        </button>
-                        <button
-                            aria-controls="enterprise-mcp-panel-2"
-                            aria-selected="false"
-                            class="h-8 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent px-3 text-[13px] leading-none font-medium whitespace-nowrap transition-colors duration-100 ease-out text-hp-muted hover:text-hp-ink"
-                            data-mcp-tab="2"
-                            id="enterprise-mcp-tab-2"
-                            role="tab"
-                            tabindex="-1"
-                            type="button"
-                        >
-                            Grok Bot
-                        </button>
-                    </div>
-
-                    <div class="-my-1 -me-1.5">
-                        <button
-                            aria-label="Copy code"
-                            class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-hp-muted transition-colors duration-100 ease-out hover:bg-hp-tint/[0.06] hover:text-hp-ink"
-                            data-mcp-copy
-                            type="button"
-                        >
-                            <svg
-                                data-mcp-copy-icon
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="size-4"
-                                aria-hidden="true"
-                            >
-                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-                            </svg>
-                            <svg
-                                data-mcp-check-icon
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="hidden size-4 text-hp-ink"
-                                aria-hidden="true"
-                            >
-                                <path d="M20 6 9 17l-5-5"></path>
-                            </svg>
-                            <span aria-live="polite" class="sr-only" data-mcp-status></span>
-                        </button>
-                    </div>
-                </div>
 
                 <div class="relative grid min-h-0">
                     <div
@@ -316,13 +215,6 @@ const platformPrintImg = await getImage({
                 src={kitchenDanceImg}
                 width={840}
             />
-
-            <div class="platform-stage-hud" aria-hidden="true">
-                <span class="platform-hud-pill platform-hud-hint">
-                    Hover or click print
-                </span>
-            </div>
-
             <div
                 class="platform-card cursor-target"
                 data-cursor-label="Delivery lead"

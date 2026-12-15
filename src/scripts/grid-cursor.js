@@ -1,5 +1,4 @@
-// Cloned from https://pxpush.com/ (REA MCP evidence ev_670da9a18edea1bd1edd49b3ccc570e0137b2b1323ce3844920fbb1da0890e83)
-// Gooey pixel-grid mouse trail using mix-blend-mode: difference + SVG #gooey filter.
+// Gooey pixel-grid mouse trail using mix-blend-mode: difference + SVG #grid-gooey filter.
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const DEFAULT_DISABLED_SELECTOR = ".cursor_disabled, .hover_effect, .button";
@@ -9,12 +8,12 @@ function isFirefox() {
 }
 
 function ensureGooeyFilter() {
-  if (document.getElementById("px-gooey")) return;
+  if (document.getElementById("grid-gooey")) return;
   const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("class", "px-cursor__defs");
+  svg.setAttribute("class", "grid-cursor__defs");
   svg.setAttribute("aria-hidden", "true");
   svg.innerHTML =
-    '<defs><filter id="px-gooey">' +
+    '<defs><filter id="grid-gooey">' +
     '<feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="3.2"></feGaussianBlur>' +
     '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -7" result="goo"></feColorMatrix>' +
     '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>' +
@@ -22,7 +21,7 @@ function ensureGooeyFilter() {
   document.body.prepend(svg);
 }
 
-export function initPxPushCursor(el, options = {}) {
+export function initGridCursor(el, options = {}) {
   if (!el) return () => {};
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   if (reduced) return () => {};
@@ -38,16 +37,16 @@ export function initPxPushCursor(el, options = {}) {
         .filter(Boolean)
     : [];
 
-  let inner = el.querySelector(".px-cursor__inner");
+  let inner = el.querySelector(".grid-cursor__inner");
   if (!inner) {
     inner = document.createElement("div");
-    inner.className = "px-cursor__inner";
+    inner.className = "grid-cursor__inner";
     el.appendChild(inner);
   }
 
   ensureGooeyFilter();
   if (!isFirefox()) {
-    inner.style.filter = "url(#px-gooey)";
+    inner.style.filter = "url(#grid-gooey)";
   }
 
   let columns = 20;
@@ -69,7 +68,7 @@ export function initPxPushCursor(el, options = {}) {
     const frag = document.createDocumentFragment();
     for (let i = 0; i < cellsTotal; i++) {
       const box = document.createElement("div");
-      box.className = "px-cursor__inner-box";
+      box.className = "grid-cursor__inner-box";
       if (customColors.length) {
         const scale = (0.5 + Math.random() * 1.5).toFixed(3);
         const color = customColors[Math.floor(Math.random() * customColors.length)];

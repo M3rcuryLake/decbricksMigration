@@ -1,0 +1,129 @@
+---
+import { Image } from "astro:assets";
+import "../styles/about-hero.css";
+import HeroMatrixBg from "./HeroMatrixBg.astro";
+import polar08 from "../assets/about/polar/08.jpg";
+import polar12 from "../assets/about/polar/12.jpg";
+import polar43 from "../assets/about/polar/43.jpg";
+import polar63 from "../assets/about/polar/63.jpg";
+import polar82 from "../assets/about/polar/82.jpg";
+import brandLogo from "../assets/nav/logo.webp";
+
+const POLAR_SLIDES = [
+  { src: polar12, alt: "Engineering team collaborating together" },
+  { src: polar08, alt: "Team working around a laptop" },
+  { src: polar43, alt: "Product team discussion" },
+  { src: polar63, alt: "Builders reviewing work together" },
+  { src: polar82, alt: "Team gathering at an offsite" },
+];
+---
+
+<section class="about-hero" aria-label="About Decbricks">
+  <HeroMatrixBg />
+  <div class="page-measure">
+    <div class="about-hero-grid">
+      <div class="about-hero-copy">
+        <h1 class="about-hero-title">
+          One team for the build and the proof behind it.
+        </h1>
+        <p class="about-hero-lead">
+          Decbricks builds web and SaaS products at a fixed price and hands over
+          the source, cloud accounts, credentials, and security evidence pack
+          your buyers ask for from day one.
+        </p>
+        <div class="about-hero-actions">
+          <a
+            href="https://cal.com/decbricks-team/meeting"
+            class="about-btn about-btn-primary"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Book a call
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="10"
+              width="7"
+              viewBox="0 0 7 10"
+              style="flex-shrink:0;width:7px;height:10px"
+            >
+              <path
+                d="M1.5 9 5.5 5 1.5 1"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+              ></path>
+            </svg>
+          </a>
+          <a href="/contact" class="about-btn about-btn-outline">
+            Contact
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="10"
+              width="7"
+              viewBox="0 0 7 10"
+              style="flex-shrink:0;width:7px;height:10px"
+            >
+              <path
+                d="M1.5 9 5.5 5 1.5 1"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+              ></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="about-polar-wrap" data-polar-stack>
+        <div class="about-polar-stage">
+          {
+            POLAR_SLIDES.map((slide, index) => (
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                width={1000}
+                class="about-polar-slide"
+                data-active={index === 0 ? "true" : "false"}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : undefined}
+                decoding="async"
+                format="webp"
+                quality={82}
+              />
+            ))
+          }
+          <Image
+            src={brandLogo}
+            alt=""
+            width={140}
+            class="about-polar-logo"
+            loading="eager"
+            decoding="async"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAboutPolarStack } from "../scripts/about-hero.js";
+
+  const stackCleanups: Array<() => void> = [];
+  document.querySelectorAll("[data-polar-stack]").forEach((el) => {
+    stackCleanups.push(initAboutPolarStack(el, { intervalMs: 4000 }));
+  });
+
+  window.addEventListener(
+    "pagehide",
+    () => {
+      stackCleanups.forEach((fn) => fn());
+    },
+    { once: true },
+  );
+</script>

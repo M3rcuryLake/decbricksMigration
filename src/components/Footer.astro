@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import "../styles/footer.css";
+import brandLogo from "../assets/nav/logo.webp";
 
 interface FooterLink {
     label: string;
@@ -152,14 +154,14 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     <div class="page-measure pt-24 max-tablet:pt-14">
         <div class="grid grid-cols-[1.3fr_repeat(6,1fr)] gap-x-8 gap-y-12 max-desktop:grid-cols-3 max-tablet:grid-cols-2 max-tablet:gap-y-10">
             <div class="grid content-start justify-items-start gap-5 max-desktop:col-span-full [&_img]:block">
-                <img
+                <Image
                     alt="Decbricks"
                     loading="lazy"
-                    width="101"
-                    height="22"
+                    width={39}
+                    height={36}
                     decoding="async"
                     class="footer-logo-white"
-                    src="/assets/nav/logo.svg"
+                    src={brandLogo}
                 />
 
                 <p class="m-0 max-w-[300px] text-pretty leading-[1.5]">

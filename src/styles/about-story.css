@@ -1,0 +1,201 @@
+/* AboutStory — cloned from cal.com/about section#story */
+
+.about-story-wrap {
+  --page-max: 1320px;
+  --page-margin: 24px;
+  --page-gutter: 14px;
+  position: relative;
+  z-index: 1;
+  background: #0f0f0f;
+  color: #f2f2f2;
+  padding-block: 128px;
+  scroll-margin-top: 80px;
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.about-story-measure {
+  width: calc(100% - 2 * var(--page-margin));
+  max-width: var(--page-max);
+  padding-inline: var(--page-gutter);
+  margin-inline: auto;
+}
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 80px;
+  align-items: start;
+}
+
+.about-story-title {
+  margin: 0;
+  color: #f2f2f2;
+  font-family: "FG Futurist", "Google Sans", sans-serif;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.about-story-lead {
+  margin: 32px 0 0;
+  max-width: 520px;
+  color: #9c9c9c;
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "GEOM" 50;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.about-story-list {
+  margin: 0;
+  padding: 20px 16px 8px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12px;
+  align-items: start;
+}
+
+.about-story-item {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about-story-item--left {
+  z-index: 1;
+  transform: translateY(10px);
+}
+
+.about-story-item--center {
+  z-index: 3;
+  transform: translateY(-16px);
+}
+
+.about-story-item--right {
+  z-index: 2;
+  transform: translateY(14px);
+}
+
+.about-story-polaroid {
+  margin: 0;
+  width: calc(100% + 28px);
+  max-width: 260px;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+  user-select: none;
+}
+
+.about-story-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: transparent;
+}
+
+.about-story-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  filter: brightness(0.9);
+}
+
+.about-story-name {
+  margin: 28px 0 0;
+  color: #f2f2f2;
+  font-family: "FG Futurist", "Google Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.about-story-role {
+  margin: 4px 0 0;
+  color: #9c9c9c;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1280px) {
+  .about-story-wrap {
+    padding-block: 96px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .about-story-grid {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-story-wrap {
+    padding-block: 72px;
+  }
+
+  .about-story-title {
+    font-size: 32px;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .about-story-lead {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 639px) {
+  .about-story-list {
+    padding: 16px 8px 4px;
+    column-gap: 10px;
+  }
+
+  .about-story-polaroid {
+    width: calc(100% + 14px);
+    border-radius: 10px;
+    box-shadow: none;
+  }
+
+  .about-story-frame {
+    border-radius: 10px;
+  }
+
+  .about-story-item--left {
+    transform: translateY(6px);
+  }
+
+  .about-story-item--center {
+    transform: translateY(-10px);
+  }
+
+  .about-story-item--right {
+    transform: translateY(8px);
+  }
+
+  .about-story-name {
+    font-size: 13px;
+    margin-top: 22px;
+    line-height: 1.25;
+  }
+
+  .about-story-role {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+}

@@ -1,5 +1,5 @@
 /**
- * Anon.black hero matrix — blue flank-framed clouds with click ripple.
+ * Hero glyph matrix background — blue flank-framed clouds with click ripple.
  * Locked 60fps pipeline:
  * - Pre-rendered offscreen Canvas2D sprite atlas (all 12 glyph/color variants) -> GPU drawImage blits
  * - Zero vector stroke/arc tessellation or heap allocations per frame
@@ -102,16 +102,16 @@ function buildGlyphAtlas(size, dpr) {
   return atlas;
 }
 
-export function initAnonHeroBg(container) {
+export function initHeroMatrixBg(container) {
   if (!container) return () => {};
 
-  const canvas = container.querySelector(".anon-hero-bg-canvas");
+  const canvas = container.querySelector(".hero-matrix-bg-canvas");
   if (!canvas) return () => {};
 
   const ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx) return () => {};
 
-  const grainEl = container.querySelector(".anon-hero-bg-grain");
+  const grainEl = container.querySelector(".hero-matrix-bg-grain");
   if (grainEl) {
     const url = getGrainDataUrl();
     if (url) grainEl.style.backgroundImage = `url("${url}")`;
@@ -391,11 +391,17 @@ export function initAnonHeroBg(container) {
   resize();
   render(6000);
 
+  let lastWidth = window.innerWidth;
   const onResize = () => {
+    const nextWidth = window.innerWidth;
+    if (nextWidth === lastWidth) return;
+    lastWidth = nextWidth;
     resize();
     render(performance.now());
   };
-  const onScroll = () => updateRect();
+  const onScroll = () => {
+    cachedRect = null;
+  };
 
   window.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });

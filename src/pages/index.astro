@@ -14,7 +14,7 @@ import Footer from "../components/Footer.astro";
 import GradualBlur from "../components/GradualBlur.astro";
 import "../styles/hero-stitch.css";
 import "../styles/text-reveal.css";
-import "../styles/pxpush-cursor.css";
+import "../styles/grid-cursor.css";
 ---
 
 <Layout>
@@ -41,19 +41,19 @@ import "../styles/pxpush-cursor.css";
     tint="rgba(15, 15, 15, 0.65)"
     autoHide
   />
-  <div class="px-cursor" data-ttl="0.2" aria-hidden="true">
-    <div class="px-cursor__inner"></div>
+  <div class="grid-cursor" data-ttl="0.2" aria-hidden="true">
+    <div class="grid-cursor__inner"></div>
   </div>
 </Layout>
 
 <script>
   import { initTextReveal } from "../scripts/text-reveal.js";
-  import { initPxPushCursor } from "../scripts/pxpush-cursor.js";
+  import { initGridCursor } from "../scripts/grid-cursor.js";
 
   initTextReveal(document);
-  const pxCursorEl = document.querySelector(".px-cursor");
-  if (pxCursorEl instanceof HTMLElement) {
-    initPxPushCursor(pxCursorEl, {
+  const gridCursorEl = document.querySelector(".grid-cursor");
+  if (gridCursorEl instanceof HTMLElement) {
+    initGridCursor(gridCursorEl, {
       activeSelector: ".journal-section, .faqs-section",
       disabledSelector: ".journalDrawer, .cursor_disabled, .hover_effect, .button",
     });

@@ -1,0 +1,15 @@
+---
+import "../styles/hero-matrix-bg.css";
+---
+
+<div class="hero-matrix-bg" data-hero-matrix-bg aria-hidden="true">
+  <canvas class="hero-matrix-bg-layer hero-matrix-bg-canvas"></canvas>
+  <i class="hero-matrix-bg-layer hero-matrix-bg-grain"></i>
+</div>
+
+<script>
+  import { initHeroMatrixBg } from "../scripts/hero-matrix-bg.js";
+  document.querySelectorAll("[data-hero-matrix-bg]").forEach((el) => {
+    initHeroMatrixBg(el);
+  });
+</script>

@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import AboutHero from "../components/AboutHero.astro";
+import AboutContent from "../components/AboutContent.astro";
+import AboutStory from "../components/AboutStory.astro";
+import AboutMission from "../components/AboutMission.astro";
+import Faqs from "../components/Faqs.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/text-reveal.css";
+---
+
+<Layout
+  title="About — Decbricks"
+  description="Who we are, how we ship product and security evidence together, and the partners behind every build."
+>
+  <Nav />
+  <main>
+    <AboutHero />
+    <AboutContent />
+    <AboutStory />
+    <AboutMission />
+    <Faqs />
+    <Footer />
+  </main>
+</Layout>
+
+<script>
+  import { initTextReveal } from "../scripts/text-reveal.js";
+  initTextReveal(document);
+</script>

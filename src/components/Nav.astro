@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import "../styles/nav.css";
 import kitchenDanceImg from "../assets/platform/kitchen-dance.webp";
+import brandLogo from "../assets/nav/logo.webp";
 import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
 import halloweenImg from "../assets/hero/halloween-house-party.jpg";
 import curationImg from "../assets/journal/thumb/curation.webp";
@@ -15,13 +16,14 @@ import y2kImg from "../assets/journal/thumb/y2k-translucent-aesthetic.webp";
 <nav aria-label="Main" class="nav-bar" data-nav-bar="true">
   <div class="nav-logo-wrap">
     <a class="nav-logo-link" aria-label="Decbricks home" data-tracking-id="nav-link-logo" href="/">
-      <img
+      <Image
         alt="Decbricks"
-        width="101"
-        height="22"
+        width={30}
+        height={28}
         decoding="async"
+        loading="eager"
         class="nav-logo-img"
-        src="/assets/nav/logo.svg"
+        src={brandLogo}
       />
     </a>
   </div>
@@ -634,7 +636,7 @@ import y2kImg from "../assets/journal/thumb/y2k-translucent-aesthetic.webp";
 >
   <div class="nav-sheet-header" data-slot="sheet-header">
     <a class="nav-logo-link" href="/" aria-label="Decbricks home">
-      <img alt="Decbricks" width="83" height="18" class="nav-logo-img" src="/assets/nav/logo.svg" />
+      <Image alt="Decbricks" width={26} height={24} class="nav-logo-img" src={brandLogo} decoding="async" />
     </a>
     <button type="button" data-nav-mobile-close class="nav-sheet-close" aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

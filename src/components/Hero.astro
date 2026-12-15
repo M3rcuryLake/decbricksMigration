@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import "../styles/hero.css";
-import AnonHeroBg from "./AnonHeroBg.astro";
+import HeroMatrixBg from "./HeroMatrixBg.astro";
 import Search from "./Search.astro";
 import halloweenImg from "../assets/hero/halloween-house-party.jpg";
 import kitchenImg from "../assets/hero/kitchen-dance.jpg";
@@ -9,7 +9,7 @@ import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
 ---
 
 <section class="hero-section" data-step="person">
-    <AnonHeroBg />
+    <HeroMatrixBg />
     <h1
         aria-label="Build, secure and grow your product with one team."
         class="hero-title"
@@ -245,7 +245,7 @@ import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
 
 <script>
     import { initHero } from "../scripts/hero.js";
-    import { initTextIntro } from "../scripts/bleibtgleich-intro.js";
+    import { initTextIntro } from "../scripts/text-intro.js";
     const hero = document.querySelector("section[data-step]");
     if (hero) initHero(hero);
     initTextIntro(document.querySelector(".hero-title"));

@@ -1,6 +1,6 @@
 /* PX PUSH gooey pixel-grid mouse hover cursor effect */
 
-.px-cursor {
+.grid-cursor {
   --columns: 20;
   --size: calc(100vw / var(--columns));
   position: fixed;
@@ -13,16 +13,16 @@
   z-index: 35;
 }
 
-.px-cursor:not([data-active="true"]) {
+.grid-cursor:not([data-active="true"]) {
   display: none;
 }
 
-.px-cursor__inner {
+.grid-cursor__inner {
   display: grid;
   grid-template-columns: repeat(var(--columns), var(--size));
 }
 
-.px-cursor__inner-box {
+.grid-cursor__inner-box {
   width: var(--size);
   height: var(--size);
   background: #ffffff;
@@ -30,7 +30,7 @@
   opacity: 0;
 }
 
-.px-cursor__defs {
+.grid-cursor__defs {
   position: absolute;
   width: 0;
   height: 0;
@@ -39,13 +39,13 @@
 }
 
 @media screen and (max-width: 1300px) {
-  .px-cursor {
+  .grid-cursor {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .px-cursor {
+  .grid-cursor {
     display: none;
   }
 }

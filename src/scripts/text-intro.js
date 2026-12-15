@@ -102,7 +102,7 @@ function splitLines(el) {
 const matrixVal = (amp, off) =>
   `1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${amp.toFixed(3)} ${off.toFixed(3)}`;
 
-// Ported from __components/bleibtgleich-intro: split-line goo reveal.
+// Split-line goo reveal.
 export function initTextIntro(el, baseDelay = 0.2) {
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
   if (!el) return () => {};

@@ -13,7 +13,7 @@
   transition: padding-top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-section > *:not(.anon-hero-bg) {
+.hero-section > *:not(.hero-matrix-bg) {
   position: relative;
   z-index: 1;
 }
@@ -107,7 +107,7 @@
 
 @media (max-width: 809px) {
   .hero-section {
-    min-height: calc(100dvh - 72px);
+    min-height: calc(100svh - 72px);
     display: flex;
     flex-direction: column;
     justify-content: center;

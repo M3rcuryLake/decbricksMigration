@@ -51,7 +51,9 @@ export function initServiceCarousel(root, options = {}) {
   let progressRaf = 0;
   let dragging = false;
   let dragStartX = 0;
+  let dragStartY = 0;
   let dragStartPos = 0;
+  let dragAxis = null;
   let dragMoved = false;
   let dragLastX = 0;
   let dragLastT = 0;
@@ -62,10 +64,10 @@ export function initServiceCarousel(root, options = {}) {
   const lastSlideZ = new Array(count).fill(-1);
   const lastSlideVis = new Array(count).fill("");
 
-  const DRAG_GAIN = 1.65;
-  const INERTIA_PROJECTION = 0.28;
-  const FLICK_VEL_THRESHOLD = 0.35;
-  const FLICK_PX_THRESHOLD = 14;
+  const DRAG_GAIN = 1;
+  const INERTIA_PROJECTION = 0.15;
+  const FLICK_VEL_THRESHOLD = 0.75;
+  const FLICK_PX_THRESHOLD = 48;
   const MAX_RELEASE_VEL = 10;
 
   const renderSlides = () => {
@@ -204,27 +206,48 @@ export function initServiceCarousel(root, options = {}) {
     return () => slide.removeEventListener("click", fn);
   });
 
+  const LOCK_PX = 8;
+
   const onPointerDown = (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
     dragging = true;
     dragMoved = false;
+    dragAxis = null;
     dragStartX = e.clientX;
+    dragStartY = e.clientY;
     dragStartPos = pos;
     dragLastX = e.clientX;
     dragLastT = performance.now();
     dragVel = 0;
     vel = 0;
-    viewport.setAttribute("data-dragging", "true");
-    try {
-      viewport.setPointerCapture(e.pointerId);
-    } catch {}
-    stopAutoplay();
   };
 
   const onPointerMove = (e) => {
     if (!dragging) return;
     const now = performance.now();
     const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+
+    if (dragAxis === null) {
+      const adx = Math.abs(dx);
+      const ady = Math.abs(dy);
+      if (adx < LOCK_PX && ady < LOCK_PX) return;
+      if (adx > ady * 1.25) {
+        dragAxis = "x";
+        viewport.setAttribute("data-dragging", "true");
+        try {
+          viewport.setPointerCapture(e.pointerId);
+        } catch {}
+        dragLastX = e.clientX;
+        dragLastT = now;
+        stopAutoplay();
+      } else {
+        dragAxis = "y";
+        dragging = false;
+        return;
+      }
+    }
+
     if (Math.abs(dx) > 4) dragMoved = true;
 
     const dt = (now - dragLastT) / 1000;
@@ -242,7 +265,10 @@ export function initServiceCarousel(root, options = {}) {
 
   const onPointerUp = (e) => {
     if (!dragging) return;
+    const wasHorizontal = dragAxis === "x";
     dragging = false;
+    dragAxis = null;
+    if (!wasHorizontal) return;
     viewport.removeAttribute("data-dragging");
 
     const now = performance.now();

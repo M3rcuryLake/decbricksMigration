@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { initTextIntro } from "./bleibtgleich-intro.js";
+import { initTextIntro } from "./text-intro.js";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -697,7 +697,7 @@ export function initJournal(section) {
       drawerController.onResize();
     }, 150);
   };
-  window.addEventListener("resize", onResize);
+  window.addEventListener("resize", onResize, { passive: true });
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(runSplitAndReveal);

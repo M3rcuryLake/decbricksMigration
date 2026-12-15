@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import "../styles/about-story.css";
+import peerImg from "../assets/about/story/peer-richelsen.png";
+import baileyImg from "../assets/about/story/bailey-pumfleet.png";
+
+const FOUNDERS = [
+  {
+    name: "Peer Richelsen",
+    role: "Co-founder and Chairman",
+    img: peerImg,
+    alt: "Peer Richelsen",
+    className: "about-story-item about-story-item--left",
+    rotate: "-5deg",
+  },
+  {
+    name: "Bailey Pumfleet",
+    role: "Co-founder and CEO",
+    img: baileyImg,
+    alt: "Bailey Pumfleet",
+    className: "about-story-item about-story-item--center",
+    rotate: "-1deg",
+  },
+  {
+    name: "Peer Richelsen",
+    role: "Product and Engineering",
+    img: peerImg,
+    alt: "Peer Richelsen",
+    className: "about-story-item about-story-item--right",
+    rotate: "5deg",
+  },
+];
+---
+
+<section class="about-story-wrap" id="story" aria-labelledby="about-story-heading">
+  <div class="about-story-measure">
+    <div class="about-story-grid">
+      <div>
+        <h2 id="about-story-heading" class="about-story-title">
+          From Calendso to Cal.com
+        </h2>
+        <p class="about-story-lead">
+          Calendso launched in 2021 as a Calendly alternative and became Cal.com
+          later that year when the company acquired the domain. Cal.com, Inc. is
+          backed by investors including Seven Seven Six and OSS Capital. The same
+          team builds coss.com, a developer platform for email, SMS, scheduling
+          and other APIs.
+        </p>
+      </div>
+
+      <ul class="about-story-list">
+        {
+          FOUNDERS.map((founder) => (
+            <li class={founder.className}>
+              <figure
+                class="about-story-polaroid"
+                style={`rotate:${founder.rotate}`}
+              >
+                <span class="about-story-frame">
+                  <Image
+                    src={founder.img}
+                    alt={founder.alt}
+                    width={480}
+                    height={480}
+                    class="about-story-photo"
+                    loading="lazy"
+                    decoding="async"
+                    format="webp"
+                    quality={82}
+                  />
+                </span>
+              </figure>
+              <h3 class="about-story-name">{founder.name}</h3>
+              <p class="about-story-role">{founder.role}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

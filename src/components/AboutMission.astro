@@ -1,0 +1,164 @@
+---
+---
+
+<section
+  class="about-mission-wrap"
+  id="mission"
+  aria-labelledby="about-mission-heading"
+>
+  <div class="about-mission-measure">
+    <div class="about-mission-grid">
+      <div>
+        <h2 id="about-mission-heading" class="about-mission-title">
+          Make shipping verifiable, not a scramble.
+        </h2>
+        <p class="about-mission-sub">
+          Teams should not lose weeks between finishing a product and passing a
+          buyer review. Every Decbricks project is scoped in writing, built
+          directly with a named partner, and handed over with the source code,
+          cloud accounts, credentials, and security evidence pack assembled
+          during the build.
+        </p>
+      </div>
+
+      <div class="about-mission-body">
+        <p class="about-mission-lead">
+          We build software and the proof behind it in the same sprint, at a
+          fixed price, with written acceptance criteria.
+        </p>
+        <p class="about-mission-text">
+          Product engineering and security prep run together under one
+          accountable partner from kickoff to handover. You never have to bridge
+          two vendors or rebuild documentation the week before launch.
+        </p>
+        <p class="about-mission-text">
+          Source code, cloud accounts, and credentials live in your name from
+          the first commit. Data flow diagrams, access matrices, dependency
+          scans, and incident runbooks are assembled as the software is written,
+          so your buyer's security reviewer can clear the release in one call.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-mission-wrap {
+    --page-max: 1320px;
+    --page-margin: 24px;
+    --page-gutter: 14px;
+    position: relative;
+    z-index: 1;
+    background: #0f0f0f;
+    color: #f2f2f2;
+    padding-block: 112px;
+    scroll-margin-top: 80px;
+    font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .about-mission-measure {
+    width: calc(100% - 2 * var(--page-margin));
+    max-width: var(--page-max);
+    padding-inline: var(--page-gutter);
+    margin-inline: auto;
+  }
+
+  .about-mission-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-mission-label {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #9c9c9c;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .about-mission-title {
+    margin: 0;
+    color: #f2f2f2;
+    font-family: "FG Futurist", "Google Sans", sans-serif;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .about-mission-sub {
+    margin: 40px 0 0;
+    max-width: 420px;
+    color: #9c9c9c;
+    font-size: 24px;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .about-mission-body {
+    display: grid;
+    gap: 24px;
+    padding-top: 32px;
+    font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .about-mission-body p {
+    font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .about-mission-lead {
+    margin: 0;
+    max-width: 640px;
+    color: #f2f2f2;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .about-mission-text {
+    margin: 0;
+    max-width: 640px;
+    color: #9c9c9c;
+    font-size: 17px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 1280px) {
+    .about-mission-wrap {
+      padding-block: 88px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .about-mission-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-mission-body {
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .about-mission-wrap {
+      padding-block: 64px;
+    }
+
+    .about-mission-title {
+      font-size: 32px;
+    }
+
+    .about-mission-sub,
+    .about-mission-lead {
+      font-size: 19px;
+    }
+  }
+</style>

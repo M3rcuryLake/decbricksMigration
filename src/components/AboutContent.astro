@@ -1,0 +1,210 @@
+---
+import { Image } from "astro:assets";
+import "../styles/about-content.css";
+import card1 from "../assets/about/contra/card-1.png";
+import card2 from "../assets/about/contra/card-2.png";
+import card3 from "../assets/about/contra/card-3.png";
+import card4 from "../assets/about/contra/card-4.png";
+import card5 from "../assets/about/contra/card-5.png";
+import card6 from "../assets/about/contra/card-6.png";
+import glowBg from "../assets/about/contra/glow-bg.png";
+import splineIcon from "../assets/about/contra/spline.svg";
+import riveIcon from "../assets/about/contra/rive.svg";
+import framerIcon from "../assets/about/contra/framer.svg";
+
+const COLLAGE_COLUMNS = [
+  {
+    className: "about-collage-col about-collage-col--1",
+    cards: [
+      {
+        src: card1,
+        alt: "Product specialist portrait",
+        badge: {
+          label: "SPLINE EXPERT",
+          icon: splineIcon,
+          iconWidth: 18,
+          iconHeight: 18,
+          className: "about-expert-badge about-expert-badge--spline",
+        },
+      },
+      { src: card2, alt: "Creative developer portrait", badge: null },
+    ],
+  },
+  {
+    className: "about-collage-col about-collage-col--2",
+    cards: [
+      { src: card3, alt: "Frontend engineer portrait", badge: null },
+      {
+        src: card4,
+        alt: "Motion designer portrait",
+        badge: {
+          label: "RIVE EXPERT",
+          icon: riveIcon,
+          iconWidth: 20,
+          iconHeight: 20,
+          className: "about-expert-badge about-expert-badge--rive",
+        },
+      },
+    ],
+  },
+  {
+    className: "about-collage-col about-collage-col--3",
+    cards: [
+      {
+        src: card5,
+        alt: "Design engineer portrait",
+        badge: {
+          label: "FRAMER EXPERT",
+          icon: framerIcon,
+          iconWidth: 14,
+          iconHeight: 20,
+          className: "about-expert-badge about-expert-badge--framer",
+        },
+      },
+      { src: card6, alt: "Systems architect portrait", badge: null },
+    ],
+  },
+];
+
+const DELIVERY_POINTS = [
+  "Fixed price, written scope, and clear acceptance criteria before work starts.",
+  "Data flow diagram, auth matrix, scan outputs, and incident runbook assembled during the build.",
+  "Direct access to a named partner who reads every brief and signs off on delivery.",
+];
+---
+
+<section class="about-content-wrap" aria-label="How we work">
+  <div class="about-content">
+    <div class="about-collage" aria-hidden="true">
+      <Image
+        src={glowBg}
+        alt=""
+        class="about-collage-glow"
+        width={1200}
+        loading="lazy"
+        decoding="async"
+        format="webp"
+        quality={70}
+      />
+      <div class="about-collage-grid">
+        {
+          COLLAGE_COLUMNS.map((col) => (
+            <div class={col.className}>
+              {col.cards.map((card) => (
+                <div class="about-collage-card">
+                  {card.badge && (
+                    <div class={card.badge.className} aria-hidden="true">
+                      <Image
+                        src={card.badge.icon}
+                        alt=""
+                        width={card.badge.iconWidth}
+                        height={card.badge.iconHeight}
+                        class="about-expert-badge-icon"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="about-expert-badge-text">{card.badge.label}</span>
+                    </div>
+                  )}
+                  <Image
+                    src={card.src}
+                    alt={card.alt}
+                    width={517}
+                    class="about-collage-img"
+                    loading="lazy"
+                    decoding="async"
+                    format="webp"
+                    quality={80}
+                  />
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="about-content-text">
+      <h2 data-text-reveal class="about-content-title">
+        <span class="block">Built in the open,</span>
+        <span class="block">handed over complete.</span>
+      </h2>
+
+      <p class="about-content-lead">
+        Most agencies leave security questionnaires, docs, and deployment wiring
+        for the week before launch. We assemble that evidence alongside the
+        product so your buyer review moves in one call.
+      </p>
+
+      <div class="about-content-card">
+        <ul class="about-content-list">
+          {
+            DELIVERY_POINTS.map((point) => (
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="about-content-actions">
+        <a
+          href="/contact"
+          class="about-btn about-btn-primary"
+        >
+          Talk to a partner
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="10"
+            width="7"
+            viewBox="0 0 7 10"
+            style="flex-shrink:0;width:7px;height:10px"
+          >
+            <path
+              d="M1.5 9 5.5 5 1.5 1"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+            ></path>
+          </svg>
+        </a>
+        <a
+          href="/#enterprise"
+          class="about-btn about-btn-outline"
+        >
+          See our work
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="10"
+            width="7"
+            viewBox="0 0 7 10"
+            style="flex-shrink:0;width:7px;height:10px"
+          >
+            <path
+              d="M1.5 9 5.5 5 1.5 1"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

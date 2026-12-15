@@ -1,6 +1,6 @@
-/* Anon.black hero matrix fading seamlessly into #0f0f0f by the end of the Hero stage */
+/* Hero glyph matrix fading seamlessly into #0f0f0f by the end of the Hero stage */
 
-.anon-hero-bg {
+.hero-matrix-bg {
   position: absolute;
   top: -88px;
   bottom: 0;
@@ -13,7 +13,7 @@
   pointer-events: none;
 }
 
-.anon-hero-bg::after {
+.hero-matrix-bg::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -26,19 +26,19 @@
   );
 }
 
-.anon-hero-bg-layer {
+.hero-matrix-bg-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.anon-hero-bg-canvas {
+.hero-matrix-bg-canvas {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-.anon-hero-bg-grain {
+.hero-matrix-bg-grain {
   opacity: 0.06;
   background-repeat: repeat;
   background-size: 160px 160px;
