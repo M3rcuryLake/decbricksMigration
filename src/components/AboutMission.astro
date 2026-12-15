@@ -7,36 +7,42 @@
   aria-labelledby="about-mission-heading"
 >
   <div class="about-mission-measure">
-    <div class="about-mission-grid">
-      <div>
-        <h2 id="about-mission-heading" class="about-mission-title">
-          Make shipping verifiable, not a scramble.
-        </h2>
-        <p class="about-mission-sub">
-          Teams should not lose weeks between finishing a product and passing a
-          buyer review. Every Decbricks project is scoped in writing, built
-          directly with a named partner, and handed over with the source code,
-          cloud accounts, credentials, and security evidence pack assembled
-          during the build.
-        </p>
-      </div>
+    <div class="about-mission-plate">
+      <div class="about-mission-stage">
+        <div class="about-mission-grid">
+          <div>
+            <span class="about-mission-label">Mission</span>
+            <h2 id="about-mission-heading" class="about-mission-title">
+              Ship fast. Grow steady. Stay secure by design.
+            </h2>
+            <p class="about-mission-sub">
+              We are a Growth, Strategy and Development community of more than
+              100 professionals. Security and compliance sit inside the
+              architecture from kickoff, so your team can focus on building the
+              product and winning the market.
+            </p>
+          </div>
 
-      <div class="about-mission-body">
-        <p class="about-mission-lead">
-          We build software and the proof behind it in the same sprint, at a
-          fixed price, with written acceptance criteria.
-        </p>
-        <p class="about-mission-text">
-          Product engineering and security prep run together under one
-          accountable partner from kickoff to handover. You never have to bridge
-          two vendors or rebuild documentation the week before launch.
-        </p>
-        <p class="about-mission-text">
-          Source code, cloud accounts, and credentials live in your name from
-          the first commit. Data flow diagrams, access matrices, dependency
-          scans, and incident runbooks are assembled as the software is written,
-          so your buyer's security reviewer can clear the release in one call.
-        </p>
+          <div class="about-mission-body">
+            <p class="about-mission-lead">
+              From a startup's first MVP to active enterprise development, one
+              community covers product engineering, growth strategy and
+              continuous security.
+            </p>
+            <p class="about-mission-text">
+              An in-house PMO and QA team reviews every release and analyzes the
+              effective surface before you ever need to calculate the affected
+              surface. Source code, cloud accounts and credentials stay in your
+              name from the first commit.
+            </p>
+            <p class="about-mission-text">
+              Alongside engineering, dedicated in-house circles handle
+              marketing, content creation, production, outreach and growth
+              strategy. Product delivery and go-to-market move on the same
+              calendar under one accountable team.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -45,13 +51,13 @@
 <style>
   .about-mission-wrap {
     --page-max: 1320px;
-    --page-margin: 24px;
+    --page-margin: 0px;
     --page-gutter: 14px;
     position: relative;
     z-index: 1;
     background: #0f0f0f;
     color: #f2f2f2;
-    padding-block: 112px;
+    padding-block: 72px 112px;
     scroll-margin-top: 80px;
     font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
   }
@@ -61,6 +67,21 @@
     max-width: var(--page-max);
     padding-inline: var(--page-gutter);
     margin-inline: auto;
+  }
+
+  /* Matches CalBooking.astro plate + recessed stage pattern */
+  .about-mission-plate {
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #161616;
+    padding: 6px;
+  }
+
+  .about-mission-stage {
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background-color: #141414;
+    padding: 56px;
   }
 
   .about-mission-grid {
@@ -132,11 +153,19 @@
 
   @media (max-width: 1280px) {
     .about-mission-wrap {
-      padding-block: 88px;
+      padding-block: 56px 88px;
+    }
+
+    .about-mission-stage {
+      padding: 44px;
     }
   }
 
   @media (max-width: 1023px) {
+    .about-mission-stage {
+      padding: 40px 32px;
+    }
+
     .about-mission-grid {
       grid-template-columns: 1fr;
       gap: 40px;
@@ -149,7 +178,16 @@
 
   @media (max-width: 767px) {
     .about-mission-wrap {
-      padding-block: 64px;
+      padding-block: 40px 64px;
+    }
+
+    .about-mission-plate {
+      border-radius: 20px;
+    }
+
+    .about-mission-stage {
+      border-radius: 14px;
+      padding: 28px 22px;
     }
 
     .about-mission-title {

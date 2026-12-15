@@ -8,6 +8,13 @@ import ovalSticker from "../assets/faq-stickers/sticker-oval.webp";
 import suitcaseSticker from "../assets/faq-stickers/sticker-suitcase.webp";
 import globeSticker from "../assets/faq-stickers/sticker-globe.webp";
 
+interface Props {
+  page?: "home" | "about" | "contact";
+}
+
+const { page = "home" } = Astro.props;
+const visibleCategories = faqCategories.filter((cat) => cat.page === page);
+
 const fmtNum = (n: number) => String(n + 1).padStart(3, "0");
 ---
 
@@ -93,7 +100,7 @@ const fmtNum = (n: number) => String(n + 1).padStart(3, "0");
       </div>
     </div>
 
-    {faqCategories.map((cat, catIdx) => (
+    {visibleCategories.map((cat, catIdx) => (
       <section class="section no__p">
         <div class="layout">
           <div class="layout__third"></div>

@@ -1,46 +1,99 @@
 [
   {
+    "page": "home",
     "category": "Common questions",
     "items": [
       {
-        "question": "What does Decbricks build?",
-        "answer": "Web products, mobile apps and end-to-end SaaS, plus the automations around them. Fixed price, phased, with acceptance criteria written before work starts."
+        "question": "What does Decbricks do?",
+        "answer": "We are a Growth, Strategy and Development community of 100+ professionals. We build and market first MVPs for startups, and partner with industry leaders and enterprises on active development, growth strategy and continuous security."
       },
       {
-        "question": "Who is Decbricks for?",
-        "answer": "Seed to Series A software teams without a security hire, and Indian SaaS or MSME teams facing the DPDP deadline. If a buyer's security team will review your product, this is built for that."
+        "question": "Who do you work with?",
+        "answer": "Startups launching their first MVP, growing product teams, and enterprises that want active engineering, growth strategy and continuous security coordinated under one roof."
       },
       {
-        "question": "How does a project start?",
-        "answer": "A 20-minute call, then a diagnostic proposal within 24 hours. The diagnostic takes five working days and ends with a findings call and a scoped build proposal."
+        "question": "What happens after our MVP is built?",
+        "answer": "Our in-house marketing, content creation, production, outreach and strategy circles run launch and growth alongside engineering, so you move from shipping to acquiring users on one calendar."
       },
       {
-        "question": "How long does a build take?",
-        "answer": "Four to ten weeks for a team of two to fifteen people. Larger scope is split into phases, and each phase has its own acceptance criteria and fixed price."
+        "question": "How do you keep products secure without slowing delivery?",
+        "answer": "Security and compliance are built into the architecture from the first sprint. Every build carries continuous security practices instead of pausing at launch to patch gaps."
       },
       {
-        "question": "What is in the evidence pack?",
-        "answer": "Data flow diagram. Control mapping matrix. Auth and access model. Encryption and key management. Logging and retention. Subprocessor list. SBOM and scan reports. Threat model. Incident runbook. A written list of known limitations."
+        "question": "What do your PMO and QA teams check before release?",
+        "answer": "Our in-house PMO and QA team reviews scope, quality and the effective surface before launch, catching exposure early so you never have to calculate the affected surface later."
+      },
+      {
+        "question": "Who owns the code, accounts and creative assets?",
+        "answer": "You do. Source code, credentials, domains, cloud accounts and launch assets transfer on final payment, and that clause is written into the contract."
       },
       {
         "question": "Are you SOC 2 certified?",
-        "answer": "No. We can't issue a certificate. We deliver SOC 2-ready controls mapped to the criteria, and your auditor issues the report."
-      },
-      {
-        "question": "Who owns the code and the accounts?",
-        "answer": "You do. Source, credentials, domains and cloud accounts transfer on final payment, and that clause is written into the contract."
-      },
-      {
-        "question": "Who actually does the work?",
-        "answer": "About three contributors per project, reviewed by a lead and run by one project manager. A named partner signs off auth, data handling and deployment, and signs the evidence pack."
-      },
-      {
-        "question": "What happens after launch?",
-        "answer": "A retainer proposal at handover: a monthly window for fixes, patches and monitoring review. Month to month, with scope agreed before each month starts."
+        "answer": "No. We cannot issue a certificate. We build security and compliance controls into the architecture and prepare the supporting documentation; your external auditor issues the report."
       },
       {
         "question": "What do you not take on?",
-        "answer": "Core authentication, payments, safety-critical systems and anything that needs a certified firm. We decline or refer those out."
+        "answer": "Core authentication products, payments infrastructure, safety-critical systems and work requiring a certified firm. We decline or refer those out."
+      }
+    ]
+  },
+  {
+    "page": "about",
+    "category": "How we work",
+    "items": [
+      {
+        "question": "Why a community of 100+ professionals instead of a small agency?",
+        "answer": "Shipping a product takes more than one skillset. A community of 100+ specialists lets us staff the exact mix of engineering, design, PMO, QA and growth talent your stage needs without forcing a one-size team."
+      },
+      {
+        "question": "How are the in-house growth circles organized?",
+        "answer": "Five dedicated circles cover marketing, content creation, production, outreach and strategy. They plug into the same roadmap and review cycle as the product squad."
+      },
+      {
+        "question": "What does effective surface before affected surface mean?",
+        "answer": "We analyze what your product actually exposes during architecture, PMO and QA reviews before release. That cuts risk up front instead of measuring damage after an incident."
+      },
+      {
+        "question": "How do engineering and marketing stay aligned?",
+        "answer": "Both sit inside the same community under shared milestones managed by our PMO. Messaging, launch assets and outreach are prepared while features are still being built."
+      },
+      {
+        "question": "Do you support long-term enterprise partnerships?",
+        "answer": "Yes. Beyond startup MVPs, we partner with industry leaders and enterprises on active development, ongoing growth strategies and continuous security across releases."
+      },
+      {
+        "question": "Who reviews work before it reaches production?",
+        "answer": "Engineering leads review code and architecture, while our in-house PMO and QA team signs off on acceptance criteria, testing and effective surface before release."
+      }
+    ]
+  },
+  {
+    "page": "contact",
+    "category": "Before you reach out",
+    "items": [
+      {
+        "question": "What happens after I send a brief or book a call?",
+        "answer": "A named partner reads your message and replies within one working day with concrete next steps. On the call, we align on goals, stage and which circles fit your scope."
+      },
+      {
+        "question": "How do you price MVPs versus enterprise partnerships?",
+        "answer": "First MVPs and defined builds are scoped with written deliverables and fixed pricing. Ongoing active development, growth circles and continuous security run as phased partnerships."
+      },
+      {
+        "question": "What should I include in my first message?",
+        "answer": "Share what you are building, your stage (first MVP, growth, or enterprise), target timeline, and whether you need engineering, growth circles, or both."
+      },
+      {
+        "question": "Can product and marketing stakeholders join the first call?",
+        "answer": "Yes. Use the Add collaborators option in the form to invite co-founders, technical leads or marketing owners so everyone hears the plan together."
+      },
+      {
+        "question": "Can you work alongside our existing engineering team?",
+        "answer": "Yes. Our developers, QA, PMO and growth circles can own a project end to end or plug directly into active enterprise teams and roadmaps."
+      },
+      {
+        "question": "Do you sign an NDA before we share project details?",
+        "answer": "Yes. Mention it in your brief or email hello@decbricks.com and we will complete a mutual NDA before reviewing private docs or repositories."
       }
     ]
   }

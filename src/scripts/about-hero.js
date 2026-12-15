@@ -10,7 +10,7 @@ export function initAboutPolarStack(root, options = {}) {
   const slides = Array.from(root.querySelectorAll(".about-polar-slide"));
   if (slides.length <= 1) return () => {};
 
-  const intervalMs = options.intervalMs ?? 4000;
+  const intervalMs = options.intervalMs ?? 800;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let index = Math.max(

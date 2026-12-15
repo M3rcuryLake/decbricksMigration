@@ -162,40 +162,37 @@
 
 @media (max-width: 639px) {
   .about-story-list {
-    padding: 16px 8px 4px;
-    column-gap: 10px;
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+    padding: 0;
+  }
+
+  .about-story-item--left,
+  .about-story-item--center,
+  .about-story-item--right {
+    transform: none;
   }
 
   .about-story-polaroid {
-    width: calc(100% + 14px);
-    border-radius: 10px;
+    width: 100%;
+    max-width: 260px;
+    border-radius: 14px;
     box-shadow: none;
+    rotate: 0deg !important;
   }
 
   .about-story-frame {
-    border-radius: 10px;
-  }
-
-  .about-story-item--left {
-    transform: translateY(6px);
-  }
-
-  .about-story-item--center {
-    transform: translateY(-10px);
-  }
-
-  .about-story-item--right {
-    transform: translateY(8px);
+    border-radius: 14px;
   }
 
   .about-story-name {
-    font-size: 13px;
-    margin-top: 22px;
+    font-size: 18px;
+    margin-top: 16px;
     line-height: 1.25;
   }
 
   .about-story-role {
-    font-size: 11px;
-    line-height: 1.3;
+    font-size: 14px;
+    line-height: 1.4;
   }
 }

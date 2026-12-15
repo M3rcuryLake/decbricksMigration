@@ -24,12 +24,13 @@ const POLAR_SLIDES = [
     <div class="about-hero-grid">
       <div class="about-hero-copy">
         <h1 class="about-hero-title">
-          One team for the build and the proof behind it.
+          Growth, strategy and development under one roof.
         </h1>
         <p class="about-hero-lead">
-          Decbricks builds web and SaaS products at a fixed price and hands over
-          the source, cloud accounts, credentials, and security evidence pack
-          your buyers ask for from day one.
+          Decbricks is a community of 100+ professionals that builds security
+          and compliance into the architecture from day one. We take startups
+          from first MVP to launch and partner with enterprises on active
+          development, growth strategy and continuous security.
         </p>
         <div class="about-hero-actions">
           <a
@@ -100,6 +101,8 @@ const POLAR_SLIDES = [
             src={brandLogo}
             alt=""
             width={140}
+            densities={[1, 2, 3]}
+            quality={95}
             class="about-polar-logo"
             loading="eager"
             decoding="async"
@@ -116,7 +119,7 @@ const POLAR_SLIDES = [
 
   const stackCleanups: Array<() => void> = [];
   document.querySelectorAll("[data-polar-stack]").forEach((el) => {
-    stackCleanups.push(initAboutPolarStack(el, { intervalMs: 4000 }));
+    stackCleanups.push(initAboutPolarStack(el, { intervalMs: 500 }));
   });
 
   window.addEventListener(

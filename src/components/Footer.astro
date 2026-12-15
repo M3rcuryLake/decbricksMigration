@@ -21,22 +21,32 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     {
         groups: [
             {
-                title: "Services",
+                title: "Development",
                 links: [
-                    { label: "Scoped build", href: "#services" },
-                    { label: "Evidence pack", href: "#services" },
-                    { label: "Security baseline", href: "#services" },
-                    { label: "Handover", href: "#services" },
-                    { label: "Maintenance retainer", href: "#services" },
-                    { label: "Diagnostic", href: "#services" },
-                    { label: "Rescue and rebuild", href: "#services" },
-                    { label: "SaaS build", href: "#services" },
-                    { label: "Web build", href: "#services" },
-                    { label: "Mobile app", href: "#services" },
+                    { label: "First MVP build", href: "#services" },
+                    { label: "Active development", href: "#services" },
+                    { label: "Web & SaaS builds", href: "#services" },
+                    { label: "Mobile apps", href: "#services" },
                     { label: "AI and automation", href: "#services" },
-                    { label: "Design and brand", href: "#services" },
-                    { label: "DPDP readiness", href: "#services" },
-                    { label: "SOC 2 readiness", href: "#services" },
+                    { label: "Legacy rebuilds", href: "#services" },
+                    { label: "Design systems", href: "#services" },
+                    { label: "Maintenance retainer", href: "#services" },
+                ],
+            },
+        ],
+    },
+    {
+        groups: [
+            {
+                title: "Growth circles",
+                links: [
+                    { label: "Marketing circle", href: "#services" },
+                    { label: "Content creation", href: "#services" },
+                    { label: "Production circle", href: "#services" },
+                    { label: "Outreach circle", href: "#services" },
+                    { label: "Strategy circle", href: "#services" },
+                    { label: "MVP launch marketing", href: "#services" },
+                    { label: "Growth strategy", href: "#enterprise" },
                 ],
             },
         ],
@@ -46,14 +56,11 @@ const FOOTER_COLUMNS: FooterColumn[] = [
             {
                 title: "Who it's for",
                 links: [
-                    { label: "For teams", href: "#enterprise" },
+                    { label: "Startups & first MVP", href: "#enterprise" },
                     { label: "Seed to Series A", href: "#enterprise" },
-                    { label: "Enterprise review", href: "#enterprise" },
-                    { label: "Indian MSME", href: "#enterprise" },
-                    { label: "Security questionnaire help", href: "#enterprise" },
-                    { label: "Pen test coordination", href: "#enterprise" },
-                    { label: "Subprocessor list", href: "#enterprise" },
-                    { label: "Vendor review support", href: "#enterprise" },
+                    { label: "Industry leaders", href: "#enterprise" },
+                    { label: "Enterprise partners", href: "#enterprise" },
+                    { label: "Product teams", href: "#enterprise" },
                 ],
             },
         ],
@@ -61,13 +68,15 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     {
         groups: [
             {
-                title: "Use cases",
+                title: "PMO, QA & Security",
                 links: [
-                    { label: "New product build", href: "#services" },
-                    { label: "AI prototype rescue", href: "#services" },
-                    { label: "DPDP deadline", href: "#faq" },
-                    { label: "Vendor security review", href: "#enterprise" },
-                    { label: "Post-launch maintenance", href: "#services" },
+                    { label: "In-house PMO", href: "#services" },
+                    { label: "In-house QA team", href: "#services" },
+                    { label: "Effective surface review", href: "#services" },
+                    { label: "Security in architecture", href: "#services" },
+                    { label: "Continuous security", href: "#services" },
+                    { label: "Compliance mapping", href: "#faq" },
+                    { label: "Threat modeling", href: "#faq" },
                 ],
             },
         ],
@@ -77,44 +86,11 @@ const FOOTER_COLUMNS: FooterColumn[] = [
             {
                 title: "Resources",
                 links: [
-                    { label: "Evidence pack sample", href: "#services" },
-                    { label: "Control mapping matrix", href: "#services" },
-                    { label: "Data flow template", href: "#services" },
-                    { label: "Known limits list", href: "#services" },
-                    { label: "Threat model guide", href: "#services" },
-                    { label: "SBOM checklist", href: "#services" },
-                    { label: "Incident runbook", href: "#services" },
-                    { label: "Security questionnaire answers", href: "#faq" },
-                    { label: "SOC 2 readiness guide", href: "#faq" },
-                    { label: "ISO 27001 mapping", href: "#faq" },
-                    { label: "DPDP checklist", href: "#faq" },
-                    { label: "Pricing", href: "#services" },
                     { label: "Journal", href: "#journal" },
                     { label: "FAQ", href: "#faq" },
-                    { label: "Diagnostic proposal", href: "#services" },
-                    { label: "Case studies", href: "#wall" },
-                    { label: "Brand assets", href: "/" },
-                    { label: "Status", href: "https://decbricks.com/" },
-                ],
-            },
-        ],
-    },
-    {
-        groups: [
-            {
-                title: "Engagements",
-                links: [
-                    { label: "Fixed-price build", href: "#services" },
-                    { label: "Diagnostic sprint", href: "#services" },
-                    { label: "Retainer", href: "#services" },
-                    { label: "Audit prep", href: "#services" },
-                    { label: "Vendor review support", href: "#enterprise" },
-                    { label: "Rescue audit", href: "#services" },
-                    { label: "Architecture review", href: "#services" },
-                    { label: "Code review", href: "#services" },
-                    { label: "Design sprint", href: "#services" },
-                    { label: "Automation build", href: "#services" },
-                    { label: "Referral", href: "mailto:hello@decbricks.com" },
+                    { label: "How we work", href: "#enterprise" },
+                    { label: "Case notes", href: "#wall" },
+                    { label: "Book a call", href: "https://cal.com/decbricks-team/meeting" },
                 ],
             },
         ],
@@ -124,9 +100,9 @@ const FOOTER_COLUMNS: FooterColumn[] = [
             {
                 title: "Company",
                 links: [
-                    { label: "About", href: "/" },
-                    { label: "Founders", href: "/" },
-                    { label: "Jobs", href: "/" },
+                    { label: "About", href: "/about" },
+                    { label: "Community", href: "/about#story" },
+                    { label: "Contact", href: "/contact" },
                     { label: "Terms and conditions", href: "/" },
                     { label: "Privacy policy", href: "/" },
                 ],
@@ -134,7 +110,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
             {
                 title: "Contact",
                 links: [
-                    { label: "Contact support", href: "mailto:hello@decbricks.com" },
+                    { label: "hello@decbricks.com", href: "mailto:hello@decbricks.com" },
                 ],
             },
         ],
@@ -159,15 +135,17 @@ const FOOTER_COLUMNS: FooterColumn[] = [
                     loading="lazy"
                     width={39}
                     height={36}
+                    densities={[1, 2, 3]}
+                    quality={95}
                     decoding="async"
                     class="footer-logo-white"
                     src={brandLogo}
                 />
 
                 <p class="m-0 max-w-[300px] text-pretty leading-[1.5]">
-                    Fixed-price web and SaaS builds with the evidence your
-                    buyer's security team asks for. Source and accounts are
-                    yours on day one.
+                    A Growth, Strategy and Development community of 100+
+                    professionals building secure products and growth engines
+                    from first MVP to enterprise scale.
                 </p>
 
                 <div class="grid gap-1.5 leading-[1.5]">
