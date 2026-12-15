@@ -1,4 +1,7 @@
 ---
+import googleSansUrl from "../assets/Fonts/GoogleSans-Latin.woff2?url";
+import fgFuturistMediumUrl from "../assets/Fonts/FG_FuturistTRIAL-Medium.woff2?url";
+
 interface Props {
   title?: string;
   description?: string;
@@ -15,6 +18,20 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      href={googleSansUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={fgFuturistMediumUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <meta name="description" content={description} />

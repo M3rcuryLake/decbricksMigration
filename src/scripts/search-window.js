@@ -492,7 +492,7 @@ export function initSearchWindow(root, options = {}) {
   resetBtn?.addEventListener("click", reset);
   field.addEventListener("click", onFieldClick);
   document.addEventListener("pointerdown", onDocPointerDown);
-  window.addEventListener("resize", onResize);
+  window.addEventListener("resize", onResize, { passive: true });
 
   return () => {
     abortActive();
