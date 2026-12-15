@@ -70,7 +70,10 @@ export function initSectionTransition(root = document) {
           (entries) => {
             for (const entry of entries) {
               const st = overlayStates.find((o) => o.el === entry.target);
-              if (st) st.visible = entry.isIntersecting;
+              if (st) {
+                st.visible = entry.isIntersecting;
+                if (st.visible) scheduleUpdate();
+              }
             }
           },
           { rootMargin: "100% 0px" }
@@ -99,8 +102,8 @@ export function initSectionTransition(root = document) {
     for (const state of overlayStates) {
       if (!state.visible) continue;
       const rect = state.el.getBoundingClientRect();
-      const totalDist = vh * 0.8;
-      const raw = clamp(-rect.top / totalDist, 0, 1);
+      const totalDist = vh * 0.55;
+      const raw = clamp((vh * 1.05 - rect.bottom) / totalDist, 0, 1);
       const reveal = Math.pow(raw, 1.15);
       if (Math.abs(reveal - state.prevReveal) < 0.002) continue;
       state.prevReveal = reveal;

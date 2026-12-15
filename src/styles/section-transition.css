@@ -70,6 +70,7 @@ html.dark {
   place-content: end stretch;
   height: 100vh;
   height: 100svh;
+  max-height: 100%;
   overflow: hidden;
   pointer-events: none;
   position: absolute;

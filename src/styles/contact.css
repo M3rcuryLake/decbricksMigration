@@ -125,11 +125,14 @@
 
 /* /contact hero (Cal.com section#talk-to-sales parity) */
 #talk-to-sales {
+  overflow-x: clip;
   background-color: var(--color-hp-page);
   color: var(--color-hp-text);
 }
 
 #talk-to-sales .tts-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;

@@ -29,6 +29,7 @@
 }
 
 .hero-lead {
+  max-width: 640px;
   margin-top: 24px;
   margin-inline: auto;
   transform-origin: center top;

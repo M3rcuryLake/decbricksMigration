@@ -119,7 +119,7 @@ export function initServiceCards(wrapper) {
         maxWidth: 314,
         minWidth: 256,
         cardHeight: 408,
-        autoplayDelay: 2800,
+        autoplayDelay: 1800,
         loop: true,
         autoplay: true,
       });
