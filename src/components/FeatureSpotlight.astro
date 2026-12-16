@@ -1,0 +1,265 @@
+---
+import { Image } from "astro:assets";
+import "../styles/about-content.css";
+import discoverUiImg from "../assets/contributers/discover-ui.png";
+
+const BENEFITS = [
+  {
+    icon: "opportunity",
+    text: "Join a squad of about three contributors guided by an experienced Lead and Executive Project Manager",
+  },
+  {
+    icon: "job",
+    text: "Get paid for your work, share in what each project earns and leave with shipped client work",
+  },
+  {
+    icon: "verified",
+    text: "Every build goes through QA, security and compliance review to meet international client standards",
+  },
+] as const;
+---
+
+<section
+  class="feature-spotlight"
+  aria-labelledby="feature-spotlight-heading"
+>
+  <div class="feature-spotlight-measure">
+    <div class="feature-spotlight-grid">
+      <div class="feature-spotlight-media">
+        <div class="feature-spotlight-frame">
+          <Image
+            src={discoverUiImg}
+            alt="Project showcase and squad delivery interface"
+            width={1200}
+            class="feature-spotlight-img"
+            loading="lazy"
+            decoding="async"
+            format="webp"
+            quality={85}
+          />
+        </div>
+      </div>
+
+      <div class="feature-spotlight-copy">
+        <h2 id="feature-spotlight-heading" class="feature-spotlight-title">
+          Production experience beyond a junior seat
+        </h2>
+        <p class="feature-spotlight-lead">
+          If you are one to three years into your career, work remote and
+          project-based alongside your current commitments and build a credible
+          portfolio.
+        </p>
+
+        <div class="about-content-card">
+          <ul class="about-content-list">
+            {
+              BENEFITS.map((item) => (
+                <li>
+                  {item.icon === "opportunity" && (
+                    <svg
+                      width="16"
+                      height="17"
+                      viewBox="0 0 16 17"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M16 8.383a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-8 7a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM4.5 6.879c0-1.109.9-2.008 2.008-2.008h1.666l.27-1.488.984.178-.237 1.31h1.973v1H9.009l-.365 2.017h.937a2.008 2.008 0 0 1 0 4.016H7.916l-.27 1.49-.984-.179.237-1.31H4.926v-1H7.08l.365-2.017h-.938c-1.109 0-2.008-.9-2.008-2.009Zm3.127 1.009.366-2.017H6.508a1.008 1.008 0 0 0 0 2.017h1.12Zm.835 1-.365 2.016H9.58a1.008 1.008 0 0 0 0-2.016H8.462Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  )}
+                  {item.icon === "job" && (
+                    <svg
+                      width="16"
+                      height="17"
+                      viewBox="0 0 16 17"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M10 6.883a1.961 1.961 0 0 1-1.667-1.667h-.666A1.961 1.961 0 0 1 6 6.883v.666a1.961 1.961 0 0 1 1.667 1.667h.666A1.961 1.961 0 0 1 10 7.549v-.666Z"
+                        fill="currentColor"
+                      />
+                      <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M4.544 2.59a1.833 1.833 0 0 1 1.723-1.207h3.466c.77 0 1.46.482 1.723 1.206l.288.794h.643c.356 0 .653 0 .896.02.253.02.491.065.716.18.345.175.625.456.801.8.115.225.16.463.18.716.02.243.02.54.02.897v6.107c0 .356 0 .653-.02.896-.02.253-.065.491-.18.716a1.833 1.833 0 0 1-.801.801c-.225.115-.463.16-.716.18-.243.02-.54.02-.896.02H3.613c-.356 0-.653 0-.896-.02a1.874 1.874 0 0 1-.716-.18 1.834 1.834 0 0 1-.801-.801 1.873 1.873 0 0 1-.18-.716c-.02-.243-.02-.54-.02-.896V5.996c0-.356 0-.654.02-.897.02-.253.065-.49.18-.715.176-.345.456-.626.801-.802a1.89 1.89 0 0 1 .716-.18c.243-.02.54-.02.896-.02h.643l.288-.793Zm5.972.341.164.452H5.32l.164-.452a.833.833 0 0 1 .783-.548h3.466c.35 0 .663.219.783.548ZM14 6.383v-.367c0-.382 0-.638-.016-.835-.016-.192-.044-.283-.075-.343a.833.833 0 0 0-.364-.365c-.06-.03-.152-.058-.343-.074a11.454 11.454 0 0 0-.835-.016H3.633c-.381 0-.637 0-.835.016-.191.016-.283.044-.343.074a.833.833 0 0 0-.364.365c-.03.06-.059.151-.074.343C2 5.378 2 5.634 2 6.016v.367c0 .861.008 1.157.1 1.396a1.5 1.5 0 0 0 .472.638c.202.16.482.254 1.305.507l3.329 1.024c.366.113.492.15.615.165.12.014.239.014.358 0 .123-.015.249-.052.615-.165l3.329-1.024c.823-.253 1.103-.348 1.305-.507a1.5 1.5 0 0 0 .471-.638c.093-.24.101-.535.101-1.396ZM2 9.238v2.845c0 .381 0 .637.017.835.015.191.043.283.074.343.08.157.207.284.364.364.06.03.152.059.343.074.198.017.454.017.835.017h8.734c.381 0 .637 0 .835-.017.191-.015.283-.043.343-.074a.833.833 0 0 0 .364-.364c.031-.06.059-.152.075-.343.016-.198.016-.454.016-.835V9.238c-.361.267-.826.41-1.489.613l-3.463 1.066c-.311.095-.527.162-.75.189a2.503 2.503 0 0 1-.596 0c-.223-.027-.439-.094-.75-.19L3.49 9.852c-.664-.205-1.13-.347-1.49-.614Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  )}
+                  {item.icon === "verified" && (
+                    <svg
+                      width="16"
+                      height="17"
+                      viewBox="0 0 16 17"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m11.687 6.736-.708-.707-3.646 3.646L5.686 8.03l-.707.707 2.354 2.354 4.354-4.354Z"
+                        fill="currentColor"
+                      />
+                      <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="m12.64 2.213.398 1.97 1.894.674c.355.126.535.52.398.87L14.598 7.6l1.23 1.591a.667.667 0 0 1-.136.948l-1.628 1.18.174 2.003a.667.667 0 0 1-.627.723l-2.007.113-.936 1.779a.667.667 0 0 1-.919.27L8 15.215l-1.749.99a.667.667 0 0 1-.918-.27l-.937-1.778-2.007-.113a.667.667 0 0 1-.627-.723l.174-2.003-1.627-1.18A.667.667 0 0 1 .17 9.19L1.4 7.6.668 5.727a.667.667 0 0 1 .398-.87l1.894-.675.397-1.97a.667.667 0 0 1 .806-.518l1.957.458L7.52.708a.667.667 0 0 1 .957 0l1.4 1.444 1.957-.458a.667.667 0 0 1 .806.518ZM9.555 3.255l2.174-.508.441 2.189 2.104.748-.812 2.08 1.365 1.767-1.808 1.31.194 2.225-2.23.125-1.04 1.976L8 14.067l-1.944 1.1-1.04-1.976-2.229-.125.194-2.225-1.808-1.31 1.365-1.767-.812-2.08 2.104-.748.44-2.189 2.175.508L8 1.652l1.554 1.603Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  )}
+                  <span>{item.text}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-spotlight {
+    --color-hp-ink: #f2f2f2;
+    --color-hp-body: #d4d5d8;
+    --color-hp-line-2: #2e2e2e;
+    --color-hp-surface: #1c1c1c;
+    background: #0f0f0f;
+    color: #f2f2f2;
+    font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+    padding-block: 104px;
+    overflow-x: clip;
+  }
+
+  .feature-spotlight-measure {
+    width: 100%;
+    max-width: 1440px;
+    padding-inline: 0;
+    margin-inline: auto;
+  }
+
+  .feature-spotlight-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .feature-spotlight-media {
+    width: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+  }
+
+  .feature-spotlight-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: inherit;
+    overflow: hidden;
+  }
+
+  .feature-spotlight-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .feature-spotlight-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .feature-spotlight-title {
+    margin: 0;
+    max-width: 900px;
+    color: #f5f5f5;
+    font-family: "FG Futurist", "Google Sans", sans-serif;
+    font-size: 72px;
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .feature-spotlight-lead {
+    margin: 28px 0 0;
+    max-width: 600px;
+    color: rgba(242, 242, 242, 0.78);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .feature-spotlight :global(.about-content-card) {
+    margin-top: 28px;
+    width: 100%;
+  }
+
+  @media (max-width: 1280px) {
+    .feature-spotlight-measure {
+      width: calc(100% - 48px);
+      padding-inline: 14px;
+    }
+
+    .feature-spotlight-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .feature-spotlight-media {
+      max-width: 40rem;
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .feature-spotlight {
+      padding-block: 72px;
+    }
+
+    .feature-spotlight-measure {
+      width: calc(100% - 32px);
+      padding-inline: 12px;
+    }
+
+    .feature-spotlight-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .feature-spotlight-copy {
+      order: 0;
+    }
+
+    .feature-spotlight-title {
+      font-size: 40px;
+    }
+
+    .feature-spotlight-lead {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+
+    .feature-spotlight :global(.about-content-card) {
+      margin-top: 24px;
+    }
+
+    .feature-spotlight-media {
+      order: 1;
+      width: calc(100% + 24px);
+      max-width: none;
+      margin-inline: -12px;
+      border-radius: 15px;
+    }
+  }
+</style>

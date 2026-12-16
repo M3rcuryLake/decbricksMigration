@@ -1,0 +1,116 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import CollageHero from "../components/CollageHero.astro";
+import FeatureSpotlight from "../components/FeatureSpotlight.astro";
+import MetricPlate from "../components/MetricPlate.astro";
+import StackMarquee from "../components/StackMarquee.astro";
+import Wall, { type Testimonial } from "../components/Wall.astro";
+import Faqs from "../components/Faqs.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/text-reveal.css";
+
+const CONTRIBUTOR_REVIEWS: Testimonial[] = [
+  {
+    id: "c1",
+    quote: "Joining a three-person squad gave me real ownership of production features from week one, far beyond typical junior tickets.",
+    author: "Frontend contributor",
+    sourceLabel: "remote client project",
+    href: "#case-study",
+    avatar: "/assets/wall/854ab96c-3d72-4427-a21d-423b1332b590.svg",
+  },
+  {
+    id: "c2",
+    quote: "Working directly with an experienced Lead and an Executive Project Manager kept the build focused and helped me ship faster.",
+    author: "Full-stack developer",
+    sourceLabel: "remote client project",
+    href: "#case-study",
+    avatar: "/assets/wall/e1631b19-fec8-4792-8f27-cf846ac6f9fb.jpg",
+  },
+  {
+    id: "c3",
+    quote: "Every PR went through QA, security and compliance review, which taught me how to ship to international client standards.",
+    author: "Backend contributor",
+    sourceLabel: "remote client project",
+    href: "#case-study",
+    avatar: "/assets/wall/d66db8ba-919d-4b07-a71f-20cb4b0d0839.jpg",
+  },
+  {
+    id: "c4",
+    quote: "Being paid and sharing in what the project earned made it feel like real skin in the game from day one.",
+    author: "Product designer",
+    sourceLabel: "remote client project",
+    href: "#case-study",
+    avatar: "/assets/wall/f092230d-08b0-4d0d-aa58-ae2cfd37e43e.png",
+  },
+  {
+    id: "c5",
+    quote: "The remote, project-based setup let me take on real client work alongside my existing commitments.",
+    author: "UI/UX designer",
+    sourceLabel: "remote client project",
+    href: "#case-study",
+    avatar: "/assets/wall/677a8e3d-efc9-4f85-a046-dddfea63dccd.png",
+  },
+  {
+    id: "c6",
+    quote: "I walked away with shipped client work in my portfolio and connections across industries and time zones.",
+    author: "Software engineer",
+    sourceLabel: "remote client project",
+    href: "#case-study",
+    avatar: "/assets/wall/4ee028df-ab06-44cf-a812-658f80734ab6.jpg",
+  },
+  {
+    id: "c7",
+    quote: "Selected through an interview, paired with peers from top Indian engineering and design schools, and trusted with real scope.",
+    author: "Systems contributor",
+    sourceLabel: "remote client project",
+    href: "#case-study",
+    avatar: "/assets/wall/10fa236a-bf8f-4461-8f3c-7de538396d59.jpg",
+    itemClass: "max-tablet:hidden",
+  },
+  {
+    id: "c8",
+    quote: "Our Executive Project Manager handled client alignment and cadence, so contributors could focus on shipping clean code.",
+    author: "Platform developer",
+    sourceLabel: "remote client project",
+    href: "#case-study",
+    avatar: "/assets/wall/c35ae6eb-18e0-423a-acfd-bbbd34b82fd7.jpg",
+    itemClass: "max-tablet:hidden",
+  },
+  {
+    id: "c9",
+    quote: "Two years into my career, this gave me the production reps and security discipline I wanted.",
+    author: "Design engineer",
+    sourceLabel: "remote client project",
+    href: "#case-study",
+    avatar: "/assets/wall/af88a803-f363-44bd-b771-31ffe5c4b495.jpg",
+    itemClass: "max-tablet:hidden",
+  },
+];
+---
+
+<Layout
+  title="Contributors — Decbricks"
+  description="Decbricks is a global network of early-career developers and designers from India's top institutions shipping remote, paid client projects with QA and security review."
+>
+  <Nav />
+  <main style="overflow-x: clip;">
+    <CollageHero />
+    <FeatureSpotlight />
+    <MetricPlate />
+    <StackMarquee />
+    <Wall
+      heading="What project contributors say after shipping with us."
+      subheading="Early-career developers and designers share what they built, learned and took away from remote client squads."
+      reviews={CONTRIBUTOR_REVIEWS}
+    />
+    <Faqs page="about" />
+    <Footer />
+  </main>
+</Layout>
+
+<script>
+  import { initTextReveal } from "../scripts/text-reveal.js";
+  initTextReveal(document);
+</script>

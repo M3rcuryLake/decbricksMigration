@@ -1,0 +1,409 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+const partnerIconModules = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/contributers/partners/*",
+  { eager: true },
+);
+const techIconModules = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/contributers/tech/*",
+  { eager: true },
+);
+
+const toSlugMap = (mods: Record<string, { default: ImageMetadata }>) =>
+  Object.fromEntries(
+    Object.entries(mods).map(([filePath, mod]) => {
+      const file = filePath.split("/").pop() ?? "";
+      return [file.replace(/\.[^.]+$/, ""), mod.default];
+    }),
+  );
+
+const partnerIcons = toSlugMap(partnerIconModules);
+const techIcons = toSlugMap(techIconModules);
+
+interface GalleryItem {
+  name: string;
+  slug: string;
+  href?: string;
+  icon: ImageMetadata | undefined;
+}
+
+const PARTNER_ITEMS: GalleryItem[] = [
+  { name: "Framer", slug: "framer", href: "https://contra.com/framer", icon: partnerIcons["framer"] },
+  { name: "Anything", slug: "anything", href: "https://contra.com/anything", icon: partnerIcons["anything"] },
+  { name: "Base44", slug: "base44", href: "https://contra.com/base44?view=people", icon: partnerIcons["base44"] },
+  { name: "Flutterflow", slug: "flutterflow", href: "https://contra.com/flutterflow", icon: partnerIcons["flutterflow"] },
+  { name: "Replit", slug: "replit", href: "https://contra.com/replit", icon: partnerIcons["replit"] },
+  { name: "Bolt", slug: "bolt", href: "https://contra.com/bolt", icon: partnerIcons["bolt"] },
+  { name: "Capcut", slug: "capcut", href: "https://contra.com/community/topic/capcut", icon: partnerIcons["capcut"] },
+  { name: "Kajabi", slug: "kajabi", href: "https://contra.com/kajabi", icon: partnerIcons["kajabi"] },
+  { name: "Webflow", slug: "webflow", href: "https://contra.com/webflow", icon: partnerIcons["webflow"] },
+  { name: "Retool", slug: "retool", href: "https://contra.com/retool", icon: partnerIcons["retool"] },
+  { name: "Ideogram", slug: "ideogram", href: "https://contra.com/ideogram", icon: partnerIcons["ideogram"] },
+  { name: "Flora", slug: "flora", href: "https://contra.com/flora", icon: partnerIcons["flora"] },
+  { name: "Agent.so", slug: "agent-so", href: "https://contra.com/agent", icon: partnerIcons["agent-so"] },
+  { name: "Bubble", slug: "bubble", href: "https://contra.com/bubble", icon: partnerIcons["bubble"] },
+  { name: "Buildship", slug: "buildship", href: "https://contra.com/buildship", icon: partnerIcons["buildship"] },
+  { name: "Framer Commerce", slug: "framer-commerce", href: "https://contra.com/framercommerce", icon: partnerIcons["framer-commerce"] },
+  { name: "Frameship", slug: "frameship", href: "https://contra.com/frameship", icon: partnerIcons["frameship"] },
+  { name: "Glorify", slug: "glorify", href: "https://contra.com/glorify", icon: partnerIcons["glorify"] },
+  { name: "General Assembly", slug: "general-assembly", href: "https://contra.com/generalassembly", icon: partnerIcons["general-assembly"] },
+  { name: "Instant", slug: "instant", href: "https://contra.com/instant", icon: partnerIcons["instant"] },
+  { name: "Jitter", slug: "jitter", href: "https://contra.com/jitter", icon: partnerIcons["jitter"] },
+  { name: "Kittl", slug: "kittl", href: "https://contra.com/kittl", icon: partnerIcons["kittl"] },
+  { name: "Lummi", slug: "lummi", href: "https://contra.com/lummi", icon: partnerIcons["lummi"] },
+  { name: "Lovable", slug: "lovable", href: "https://contra.com/lovable", icon: partnerIcons["lovable"] },
+  { name: "MagicPath", slug: "magicpath", href: "https://contra.com/magicpath", icon: partnerIcons["magicpath"] },
+  { name: "Pagedeck", slug: "pagedeck", href: "https://contra.com/pagedeck", icon: partnerIcons["pagedeck"] },
+  { name: "Relume", slug: "relume", href: "https://contra.com/relume", icon: partnerIcons["relume"] },
+  { name: "Replo", slug: "replo", href: "https://contra.com/replo", icon: partnerIcons["replo"] },
+  { name: "Rive", slug: "rive", href: "https://contra.com/rive", icon: partnerIcons["rive"] },
+  { name: "Spline", slug: "spline", href: "https://contra.com/spline", icon: partnerIcons["spline"] },
+  { name: "Tempo Labs", slug: "tempo-labs", href: "https://contra.com/tempo", icon: partnerIcons["tempo-labs"] },
+  { name: "Unicorn Studio", slug: "unicorn-studio", href: "https://contra.com/unicornstudio", icon: partnerIcons["unicorn-studio"] },
+  { name: "Webstudio", slug: "webstudio", href: "https://contra.com/webstudio", icon: partnerIcons["webstudio"] },
+];
+
+const TECH_SPECS: Array<[string, string]> = [
+  ["JavaScript", "javascript"], ["TypeScript", "typescript"], ["Python", "python"],
+  ["Go", "go"], ["Rust", "rust"], ["C", "c"], ["C++", "cplusplus"],
+  ["Java", "openjdk"], ["Kotlin", "kotlin"], ["Swift", "swift"], ["Ruby", "ruby"],
+  ["PHP", "php"], ["Dart", "dart"], ["Scala", "scala"], ["Elixir", "elixir"],
+  ["Haskell", "haskell"], ["Lua", "lua"], ["R", "r"], ["Bash / Shell", "gnubash"],
+  ["HTML5", "html5"], ["CSS", "css"], ["Markdown", "markdown"], ["JSON", "json"],
+  ["GraphQL", "graphql"], ["WebAssembly", "webassembly"],
+  ["Node.js", "nodedotjs"], ["Deno", "deno"], ["Bun", "bun"], ["React", "react"],
+  ["Next.js", "nextdotjs"], ["Vue.js", "vuedotjs"], ["Nuxt", "nuxt"],
+  ["Svelte", "svelte"], ["Astro", "astro"], ["Angular", "angular"],
+  ["Tailwind CSS", "tailwindcss"], ["Express", "express"], ["Django", "django"],
+  ["Flask", "flask"], ["FastAPI", "fastapi"], ["Spring", "spring"], ["Laravel", "laravel"],
+  ["npm", "npm"], ["pnpm", "pnpm"], ["Yarn", "yarn"], ["Vite", "vite"],
+  ["Webpack", "webpack"], ["esbuild", "esbuild"], ["Babel", "babel"],
+  ["ESLint", "eslint"], ["Prettier", "prettier"],
+  ["Git", "git"], ["GitHub", "github"], ["GitLab", "gitlab"], ["Docker", "docker"],
+  ["Kubernetes", "kubernetes"], ["Terraform", "terraform"], ["Vim", "vim"],
+  ["Neovim", "neovim"], ["Linux", "linux"], ["Ubuntu", "ubuntu"], ["Postman", "postman"],
+  ["PostgreSQL", "postgresql"], ["MySQL", "mysql"], ["SQLite", "sqlite"],
+  ["MongoDB", "mongodb"], ["Redis", "redis"], ["Supabase", "supabase"],
+  ["Firebase", "firebase"], ["Google Cloud", "googlecloud"], ["Cloudflare", "cloudflare"],
+  ["Vercel", "vercel"], ["Netlify", "netlify"],
+];
+
+const TECH_ITEMS: GalleryItem[] = TECH_SPECS.map(([name, slug]) => ({
+  name,
+  slug,
+  icon: techIcons[slug],
+}));
+
+function seededShuffle<T>(arr: T[], seed = 20261217): T[] {
+  const out = [...arr];
+  let s = seed;
+  for (let i = out.length - 1; i > 0; i--) {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    const j = s % (i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+const ALL_ITEMS = seededShuffle([...PARTNER_ITEMS, ...TECH_ITEMS]);
+const ROW_COUNT = 7;
+const ROWS = Array.from({ length: ROW_COUNT }, (_, r) =>
+  ALL_ITEMS.filter((_, idx) => idx % ROW_COUNT === r),
+);
+const MARQUEE_COPIES = [false, true];
+---
+
+<section
+  class="stack-marquee-wrap"
+  aria-labelledby="stack-marquee-heading"
+>
+  <div class="stack-marquee-container">
+    <div
+      class="stack-marquee-panel"
+      aria-label="Tools and technology stack"
+    >
+      {
+        ROWS.map((rowItems, rowIdx) => (
+          <div class="stack-marquee-row">
+            <div
+              class="stack-marquee-track"
+              style={`--marquee-dur:${32 + (rowIdx % 3) * 6}s`}
+            >
+              {MARQUEE_COPIES.map((isClone) => (
+                <div
+                  class="stack-marquee-grid"
+                  aria-hidden={isClone ? "true" : undefined}
+                >
+                  {rowItems.map((item) =>
+                    item.href ? (
+                      <a
+                        class="stack-marquee-pill"
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabindex={isClone ? -1 : undefined}
+                      >
+                        {item.icon && (
+                          <span class="stack-marquee-icon" aria-hidden="true">
+                            <Image
+                              src={item.icon}
+                              alt=""
+                              width={32}
+                              height={32}
+                              loading="lazy"
+                              decoding="async"
+                              class="stack-marquee-img"
+                            />
+                          </span>
+                        )}
+                        <span class="stack-marquee-label">{item.name}</span>
+                      </a>
+                    ) : (
+                      <span class="stack-marquee-pill">
+                        {item.icon && (
+                          <span class="stack-marquee-icon" aria-hidden="true">
+                            <Image
+                              src={item.icon}
+                              alt=""
+                              width={32}
+                              height={32}
+                              loading="lazy"
+                              decoding="async"
+                              class="stack-marquee-img"
+                            />
+                          </span>
+                        )}
+                        <span class="stack-marquee-label">{item.name}</span>
+                      </span>
+                    ),
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="stack-marquee-text">
+      <h2 id="stack-marquee-heading" class="stack-marquee-title">
+        Build across stacks, industries and time zones
+      </h2>
+      <p class="stack-marquee-lead">
+        Contributors work remotely on client builds spanning modern languages,
+        frameworks and cloud infrastructure, leaving with shipped work and a
+        global network.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack-marquee-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #0f0f0f;
+    color: #f2f2f2;
+    padding: 60px 24px 100px;
+    font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .stack-marquee-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 60px;
+    width: 100%;
+    max-width: 1300px;
+  }
+
+  .stack-marquee-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    flex: 1 1 620px;
+    max-width: 620px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 12%,
+      #000 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 12%,
+      #000 88%,
+      transparent 100%
+    );
+  }
+
+  .stack-marquee-row {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .stack-marquee-track {
+    display: flex;
+    flex-direction: row;
+    width: max-content;
+    animation: stack-marquee-x var(--marquee-dur, 36s) linear infinite;
+    will-change: transform;
+  }
+
+  .stack-marquee-panel:hover .stack-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes stack-marquee-x {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .stack-marquee-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding-right: 10px;
+    width: max-content;
+  }
+
+  .stack-marquee-pill {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 28px;
+    padding: 6px 10px 6px 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.28);
+    text-decoration: none;
+    transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  a.stack-marquee-pill:hover {
+    transform: translateY(-1px);
+    background-color: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .stack-marquee-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .stack-marquee-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .stack-marquee-label {
+    color: #e4e4e7;
+    font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .stack-marquee-text {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    flex: 1 1 515px;
+    max-width: 515px;
+  }
+
+  .stack-marquee-title {
+    margin: 0;
+    color: #f5f5f5;
+    font-family: "FG Futurist", "Google Sans", sans-serif;
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .stack-marquee-lead {
+    margin: 0;
+    color: #9c9c9c;
+    font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 28px;
+    letter-spacing: 0.02em;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 1023px) {
+    .stack-marquee-container {
+      flex-direction: column-reverse;
+      gap: 40px;
+    }
+
+    .stack-marquee-panel,
+    .stack-marquee-text {
+      flex: none;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .stack-marquee-text {
+      text-align: center;
+      align-items: center;
+    }
+
+    .stack-marquee-title {
+      font-size: 40px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .stack-marquee-wrap {
+      padding: 48px 16px 72px;
+    }
+
+    .stack-marquee-title {
+      font-size: 32px;
+    }
+
+    .stack-marquee-lead {
+      font-size: 18px;
+      line-height: 26px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack-marquee-track {
+      animation: none;
+    }
+  }
+</style>

@@ -2,7 +2,7 @@
 import "../styles/wall.css";
 import "../styles/masonry.css";
 
-interface Testimonial {
+export interface Testimonial {
     id: string;
     quote: string;
     author: string;
@@ -12,7 +12,13 @@ interface Testimonial {
     itemClass?: string;
 }
 
-const REVIEWS: Testimonial[] = [
+interface Props {
+    heading?: string;
+    subheading?: string;
+    reviews?: Testimonial[];
+}
+
+const DEFAULT_REVIEWS: Testimonial[] = [
     {
         id: "mickey",
         quote: "Fixed price, written scope, acceptance criteria before work starts. A change gets its own phase and its own price.",
@@ -110,6 +116,12 @@ const REVIEWS: Testimonial[] = [
         avatar: "/assets/wall/0d4630d5-d78d-42dc-98dc-a20632255fb7.jpg", itemClass: "max-tablet:hidden",
     },
 ];
+
+const {
+    heading = "Built to ship. Built to grow.",
+    subheading = "How our community connects engineering, growth circles, PMO, QA and secure architecture from day one.",
+    reviews = DEFAULT_REVIEWS,
+} = Astro.props;
 ---
 
 <section
@@ -122,21 +134,20 @@ const REVIEWS: Testimonial[] = [
     <div class="wall-inner">
         <header class="grid max-w-[760px] justify-items-start gap-6">
             <h2 data-text-reveal class="m-0 text-hp-ink font-display text-balance text-[56px] leading-[1.05] max-desktop:text-[44px] max-tablet:text-[34px] max-tablet:hyphens-auto max-tablet:[hyphenate-limit-chars:14_6_6] max-tablet:[overflow-wrap:anywhere]">
-                <span class="block">Built to ship. Built to grow.</span>
+                <span class="block">{heading}</span>
             </h2>
             <p
                 class="font-hp-display geom-50 m-0 max-w-[640px] text-2xl leading-[1.35] font-medium text-pretty text-hp-quiet max-tablet:text-[19px] max-tablet:text-hp-muted translate-y-6 opacity-0 transition-[opacity,transform] duration-600 ease-hp motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none"
                 data-reveal
                 style="--i:1"
             >
-                How our community connects engineering, growth circles, PMO, QA
-                and secure architecture from day one.
+                {subheading}
             </p>
         </header>
 
         <div class="mt-12 max-tablet:mt-10">
             <div class="masonry text-left" data-masonry data-hover="tilt">
-                {REVIEWS.map((item) => (
+                {reviews.map((item) => (
                     <div
                         class={`masonry__item ${item.itemClass || ""}`}
                         data-masonry-item
