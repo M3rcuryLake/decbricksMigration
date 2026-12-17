@@ -1,0 +1,23 @@
+---
+import LandingPage from "../../components/LandingPage.astro";
+import posts from "../../data/journal.json";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: (typeof posts)[number];
+}
+
+const { post } = Astro.props;
+---
+
+<LandingPage
+  title={`${post.title} — Decbricks`}
+  description={post.excerpt}
+  initialJournalSlug={post.slug}
+/>

@@ -9,7 +9,7 @@
   position: relative;
   z-index: 1;
   padding-top: clamp(112px, 22vh, 200px);
-  padding-bottom: 48px;
+  padding-bottom: clamp(96px, 12vh, 144px);
   transition: padding-top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -114,7 +114,7 @@
     justify-content: center;
     align-items: center;
     padding-top: clamp(16px, 4dvh, 40px);
-    padding-bottom: clamp(20px, 4.5dvh, 44px);
+    padding-bottom: 24px;
   }
 
   .hero-title {

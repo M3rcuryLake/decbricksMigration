@@ -17,7 +17,7 @@
   z-index: 1;
   background: #0f0f0f;
   color: #f2f2f2;
-  padding: 120px 24px 96px;
+  padding: 136px 24px 112px;
   overflow-x: clip;
   font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
 }
@@ -26,9 +26,9 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(20px, 1fr));
   align-items: center;
-  gap: 56px;
+  gap: 72px;
   width: 100%;
-  max-width: 1440px;
+  max-width: 1520px;
   margin-inline: auto;
   position: relative;
 }
@@ -38,6 +38,12 @@
   position: relative;
   width: 100%;
   padding-inline: 16px;
+}
+
+.about-collage--compact {
+  max-width: 450px;
+  justify-self: center;
+  margin-inline: auto;
 }
 
 .about-collage-glow {
@@ -170,31 +176,31 @@
   color: var(--color-hp-ink);
   font-family: "FG Futurist", "Google Sans", sans-serif;
   font-variation-settings: "GEOM" 50;
-  font-size: 56px;
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 .about-content-lead {
   margin: 0;
-  max-width: 640px;
+  max-width: 680px;
   color: var(--color-hp-quiet);
   font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
   font-variation-settings: "GEOM" 50;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 500;
   line-height: 1.35;
   text-wrap: pretty;
 }
 
 .about-content-card {
-  max-width: 480px;
+  max-width: 560px;
   border-radius: 16px;
   border: 1px solid var(--color-hp-line-2);
   background: var(--color-hp-surface);
-  padding: 20px;
+  padding: 24px;
   display: grid;
   gap: 14px;
 }
@@ -212,7 +218,8 @@
   grid-template-columns: 18px minmax(0, 1fr);
   gap: 10px;
   align-items: start;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--color-hp-body);
 }
@@ -236,7 +243,7 @@
   }
 
   .about-content-title {
-    font-size: 44px;
+    font-size: 56px;
   }
 }
 
@@ -302,11 +309,11 @@
   }
 
   .about-content-title {
-    font-size: 34px;
+    font-size: 42px;
   }
 
   .about-content-lead {
-    font-size: 19px;
+    font-size: 20px;
     color: var(--color-hp-muted);
   }
 }

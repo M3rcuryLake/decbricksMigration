@@ -391,6 +391,20 @@ function initJournalDrawer(section) {
   let closeTimer = null;
   let lastFocused = null;
   let stopTitleIntro = null;
+  const initialPathname = window.location.pathname;
+  let returnUrl = initialPathname.startsWith("/journal/")
+    ? "/"
+    : `${initialPathname}${window.location.search}${window.location.hash}`;
+
+  const getSlugFromPath = (pathname) => {
+    const match = pathname.match(/^\/journal\/([^/]+)\/?$/);
+    return match ? decodeURIComponent(match[1]) : null;
+  };
+
+  const syncUrl = (nextPath) => {
+    if (window.location.pathname === nextPath) return;
+    window.history.pushState({ journalPath: nextPath }, "", nextPath);
+  };
 
   const getNextPost = (slug) => {
     const idx = posts.findIndex((p) => p.slug === slug);
@@ -466,11 +480,15 @@ function initJournalDrawer(section) {
     }
   };
 
-  const openDrawer = (slug, triggerEl) => {
+  const openDrawer = (slug, triggerEl, { pushHistory = true } = {}) => {
     if (isTransitioning) return;
     clearTimeout(closeTimer);
     lastFocused = triggerEl || document.activeElement;
     isOpen = true;
+
+    if (!window.location.pathname.startsWith("/journal/")) {
+      returnUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    }
 
     drawer.hidden = false;
     drawer.setAttribute("aria-hidden", "false");
@@ -479,6 +497,9 @@ function initJournalDrawer(section) {
 
     if (scrollEl) scrollEl.scrollTop = 0;
     renderPost(slug);
+    if (pushHistory) {
+      syncUrl(`/journal/${currentSlug}`);
+    }
 
     requestAnimationFrame(() => {
       drawer.classList.add("is-open");
@@ -488,11 +509,14 @@ function initJournalDrawer(section) {
     });
   };
 
-  const closeDrawer = () => {
+  const closeDrawer = ({ pushHistory = true } = {}) => {
     if (!isOpen || isTransitioning) return;
     isOpen = false;
     drawer.classList.remove("is-open");
     closeCurrentBtn?.classList.remove("is-revealing");
+    if (pushHistory && window.location.pathname.startsWith("/journal/")) {
+      syncUrl(returnUrl || "/");
+    }
 
     const finishClose = () => {
       if (isOpen) return;
@@ -547,6 +571,7 @@ function initJournalDrawer(section) {
     nextBar?.classList.add("is-visible");
     if (articleSlot) gsap.set(articleSlot, { opacity: 0 });
     renderPost(nextPost.slug);
+    syncUrl(`/journal/${nextPost.slug}`);
     scrollEl.scrollTop = 0;
 
     contentEl?.classList.remove("is-transitioning");
@@ -573,6 +598,7 @@ function initJournalDrawer(section) {
 
   const list = section.querySelector(".journal__list");
   const onListClick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const item = e.target.closest?.(".journal__list--item");
     if (!item) return;
     e.preventDefault();
@@ -614,6 +640,27 @@ function initJournalDrawer(section) {
   };
   window.addEventListener("keydown", onKeyDown);
 
+  const onPopState = () => {
+    const slug = getSlugFromPath(window.location.pathname);
+    if (slug && posts.some((p) => p.slug === slug)) {
+      if (!isOpen) {
+        openDrawer(slug, null, { pushHistory: false });
+      } else if (currentSlug !== slug) {
+        renderPost(slug);
+        if (scrollEl) scrollEl.scrollTop = 0;
+        animateArticleReveal();
+      }
+    } else if (isOpen) {
+      closeDrawer({ pushHistory: false });
+    }
+  };
+  window.addEventListener("popstate", onPopState);
+
+  const initialSlug = section.dataset.initialSlug || getSlugFromPath(window.location.pathname);
+  if (initialSlug && posts.some((p) => p.slug === initialSlug)) {
+    openDrawer(initialSlug, null, { pushHistory: false });
+  }
+
   return {
     onResize: () => {
       if (!isOpen) return;
@@ -629,6 +676,7 @@ function initJournalDrawer(section) {
       nextPanel?.removeEventListener("click", onNextClick);
       nextPanel?.removeEventListener("keydown", onNextKeydown);
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("popstate", onPopState);
       document.body.classList.remove("journal-drawer-open");
       if (drawer.parentElement === document.body) {
         drawer.remove();

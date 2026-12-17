@@ -5,7 +5,7 @@
   z-index: 1;
   width: 100%;
   margin: 0 0 20px;
-  padding: 20px 0 36px;
+  padding: 72px 0 36px;
   overflow: hidden;
   overflow: clip;
 }
@@ -147,7 +147,7 @@
 @media not all and (min-width: 810px) {
   .logo-loop-section {
     margin-bottom: 16px;
-    padding: 30px 0 34px;
+    padding: 56px 0 34px;
   }
 
   .logo-loop-inner {

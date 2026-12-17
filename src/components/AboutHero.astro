@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import "../styles/platform.css";
 import "../styles/about-hero.css";
 import HeroMatrixBg from "./HeroMatrixBg.astro";
 import polar08 from "../assets/about/team/08.jpg";
@@ -8,6 +9,15 @@ import polar43 from "../assets/about/team/43.jpg";
 import polar63 from "../assets/about/team/63.jpg";
 import polar82 from "../assets/about/team/82.jpg";
 import brandLogo from "../assets/nav/logo.webp";
+import pmAvatar from "../assets/enterprise/pm-avatar.webp";
+
+interface Props {
+  variant?: "about" | "landing";
+  id?: string;
+}
+
+const { variant = "about", id } = Astro.props;
+const isLanding = variant === "landing";
 
 const POLAR_SLIDES = [
   { src: polar12, alt: "Engineering team collaborating together" },
@@ -18,14 +28,26 @@ const POLAR_SLIDES = [
 ];
 ---
 
-<section class="about-hero" aria-label="About Decbricks">
-  <HeroMatrixBg />
+<section
+  class:list={["about-hero", { "about-hero--landing": isLanding }]}
+  id={id}
+  aria-label={isLanding ? "Community overview" : "About Decbricks"}
+>
+  {!isLanding && <HeroMatrixBg />}
   <div class="page-measure">
     <div class="about-hero-grid">
       <div class="about-hero-copy">
-        <h1 class="about-hero-title">
-          Growth, strategy and development under one roof.
-        </h1>
+        {
+          isLanding ? (
+            <h2 class="about-hero-title">
+              Growth, strategy and development under one roof.
+            </h2>
+          ) : (
+            <h1 class="about-hero-title">
+              Growth, strategy and development under one roof.
+            </h1>
+          )
+        }
         <p class="about-hero-lead">
           Decbricks is a community of 100+ professionals that builds security
           and compliance into the architecture from day one. We take startups
@@ -109,6 +131,49 @@ const POLAR_SLIDES = [
             aria-hidden="true"
           />
         </div>
+        {
+          isLanding && (
+            <section
+              aria-hidden="false"
+              aria-label="Delivery lead"
+              class="platform-panel about-polar-panel"
+              data-active="true"
+              data-panel="link"
+            >
+              <div class="platform-agent-face" data-agent-face="link">
+                <div class="platform-agent-header">
+                  <span aria-hidden="true" class="platform-orb-wrap">
+                    <Image
+                      src={pmAvatar}
+                      alt=""
+                      width={96}
+                      height={96}
+                      class="platform-orb-canvas"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span class="platform-agent-title">Delivery lead</span>
+                </div>
+                <div class="platform-agent-body">
+                  <div class="platform-turn" data-shown="true">
+                    <p class="platform-user-msg">
+                      What do we need signed off before the pilot ships, and what can wait?
+                    </p>
+                  </div>
+                  <div class="platform-turn" data-shown="true">
+                    <div class="platform-agent-text">
+                      <p>
+                        Role-based access, encryption at rest and a privacy note for the pilot.
+                        The full SOC 2 Type II observation window can start after launch.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )
+        }
       </div>
     </div>
   </div>

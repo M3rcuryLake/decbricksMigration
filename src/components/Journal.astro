@@ -27,12 +27,19 @@ const initialNextPost = resolvedPosts[1] || resolvedPosts[0];
 const serializedPosts = JSON.stringify(
     resolvedPosts.map(({ thumbMeta: _meta, ...rest }) => rest),
 ).replace(/<\/script>/gi, "<\\/script>");
+
+interface Props {
+    initialSlug?: string;
+}
+
+const { initialSlug } = Astro.props;
 ---
 
 <section
     class="section section__grey journal-section"
     aria-label="Journal"
     id="journal"
+    data-initial-slug={initialSlug}
 >
     <div class="topOverlay topOverlay__section" aria-hidden="true"></div>
     <div class="journal__intro layout">
@@ -56,7 +63,7 @@ const serializedPosts = JSON.stringify(
         {resolvedPosts.map((post) => (
             <div class="journal__list--item" data-slug={post.slug}>
                 <a
-                    href={`#journal-${post.slug}`}
+                    href={`/journal/${post.slug}`}
                     class="layout menu__item"
                     data-img={post.thumb}
                     data-slug={post.slug}

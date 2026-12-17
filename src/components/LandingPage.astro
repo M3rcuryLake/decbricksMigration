@@ -1,0 +1,71 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import Nav from "./Nav.astro";
+import Hero from "./Hero.astro";
+import AboutHero from "./AboutHero.astro";
+import LogoLoop from "./LogoLoop.astro";
+import AboutContent from "./AboutContent.astro";
+import RoundedSection from "./RoundedSection.astro";
+import Journal from "./Journal.astro";
+import Wall from "./Wall.astro";
+import Faqs from "./Faqs.astro";
+import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
+import GradualBlur from "./GradualBlur.astro";
+import "../styles/hero-stitch.css";
+import "../styles/text-reveal.css";
+import "../styles/grid-cursor.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  initialJournalSlug?: string;
+}
+
+const { title, description, initialJournalSlug } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <Nav />
+  <main class="hero-stage">
+    <Hero />
+    <AboutHero variant="landing" id="enterprise" />
+    <LogoLoop />
+    <AboutContent collageCount={4} />
+    <RoundedSection />
+    <Journal initialSlug={initialJournalSlug} />
+    <Wall />
+    <Faqs />
+    <Contact />
+    <Footer />
+  </main>
+  <GradualBlur
+    target="page"
+    position="bottom"
+    height="6rem"
+    strength={2}
+    layers={2}
+    curve="linear"
+    exponential
+    tint="rgba(15, 15, 15, 0.65)"
+    autoHide
+  />
+  <div class="grid-cursor" data-ttl="0.2" aria-hidden="true">
+    <div class="grid-cursor__inner"></div>
+  </div>
+</Layout>
+
+<script>
+  import { initTextReveal } from "../scripts/text-reveal.js";
+  import { initGridCursor } from "../scripts/grid-cursor.js";
+
+  initTextReveal(document);
+  const gridCursorEl = document.querySelector(".grid-cursor");
+  if (gridCursorEl instanceof HTMLElement) {
+    initGridCursor(gridCursorEl, {
+      activeSelector: ".journal-section, .faqs-section",
+      disabledSelector: ".journalDrawer, .cursor_disabled, .hover_effect, .button",
+    });
+  }
+</script>

@@ -71,11 +71,18 @@ const DELIVERY_POINTS = [
   "In-house marketing, content creation, production, outreach and strategy circles.",
   "Security and compliance built into the architecture from the first sprint.",
 ];
+
+interface Props {
+  collageCount?: 4 | 6;
+}
+
+const { collageCount = 6 } = Astro.props;
+const columns = collageCount === 4 ? COLLAGE_COLUMNS.slice(0, 2) : COLLAGE_COLUMNS;
 ---
 
 <section class="about-content-wrap" aria-label="How we work">
   <div class="about-content">
-    <div class="about-collage" aria-hidden="true">
+    <div class:list={["about-collage", { "about-collage--compact": collageCount === 4 }]} aria-hidden="true">
       <Image
         src={glowBg}
         alt=""
@@ -88,7 +95,7 @@ const DELIVERY_POINTS = [
       />
       <div class="about-collage-grid">
         {
-          COLLAGE_COLUMNS.map((col) => (
+          columns.map((col) => (
             <div class={col.className}>
               {col.cards.map((card) => (
                 <div class="about-collage-card">

@@ -13,6 +13,32 @@
   font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
+.about-hero--landing {
+  --page-max: 1520px;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.about-hero--landing .about-hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: 72px;
+  padding-top: 112px;
+  padding-bottom: 104px;
+}
+
+.about-hero--landing .about-hero-title {
+  max-width: 960px;
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-hero--landing .about-hero-lead {
+  max-width: 680px;
+  font-size: 23px;
+  font-weight: 500;
+}
+
 .about-hero .page-measure {
   width: calc(100% - 2 * var(--page-margin));
   max-width: var(--page-max);
@@ -35,6 +61,7 @@
 .about-hero-copy {
   position: relative;
   z-index: 10;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -133,18 +160,31 @@
 
 /* Polar 3:2 rounded photo crossfade stack (div.xsaa4mr.x1lliihq.xb3r6kr) */
 .about-polar-wrap {
+  position: relative;
   width: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #000;
 }
 
 .about-polar-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 2;
+  border-radius: 12px;
   overflow: hidden;
   background: #000;
+}
+
+.about-polar-wrap .about-polar-panel {
+  position: absolute;
+  left: -16px;
+  bottom: -16px;
+  z-index: 3;
+  width: min(340px, calc(100% - 16px));
+  border-radius: 16px;
+  border: 0;
+  background-color: var(--color-hp-raised, #141417);
+  color: var(--color-hp-ink, #f4f4f5);
+  box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
 }
 
 .about-polar-slide {
@@ -174,10 +214,25 @@
   filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.45));
 }
 
+.about-hero--landing .about-polar-logo {
+  top: 16px;
+  right: 16px;
+  left: auto;
+  transform: none;
+  width: 32px;
+  max-width: 32px;
+  opacity: 1;
+}
+
 @media (max-width: 1280px) {
-  .about-hero-grid {
-    grid-template-columns: 1fr;
+  .about-hero-grid,
+  .about-hero--landing .about-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
+  }
+
+  .about-hero--landing .about-hero-title {
+    font-size: 64px;
   }
 
   .about-polar-wrap {
@@ -187,23 +242,61 @@
 }
 
 @media (max-width: 767px) {
+  .about-hero--landing .page-measure {
+    padding-inline: 0;
+  }
+
   .about-hero-grid {
     padding-top: 56px;
     padding-bottom: 56px;
     gap: 40px;
   }
 
+  .about-hero--landing .about-hero-grid {
+    padding-top: 32px;
+  }
+
   .about-hero-title {
     font-size: 44px;
   }
 
-  .about-hero-lead {
-    font-size: 18px;
+  .about-hero--landing .about-hero-title {
+    font-size: 42px;
+  }
+
+  .about-hero-lead,
+  .about-hero--landing .about-hero-lead {
+    font-size: 19px;
     margin-top: 20px;
   }
 
   .about-hero-actions {
     margin-top: 28px;
+  }
+
+  .about-hero--landing .about-polar-stage {
+    min-height: 280px;
+  }
+
+  .about-polar-wrap .about-polar-panel {
+    left: -6px;
+    bottom: -16px;
+    width: min(300px, calc(100% - 12px));
+  }
+
+  .about-polar-wrap .about-polar-panel .platform-agent-header {
+    padding: 8px 12px;
+  }
+
+  .about-polar-wrap .about-polar-panel .platform-agent-body {
+    gap: 8px;
+    padding: 10px 12px 12px;
+  }
+
+  .about-polar-wrap .about-polar-panel .platform-user-msg,
+  .about-polar-wrap .about-polar-panel .platform-agent-text p {
+    font-size: 12.5px;
+    line-height: 1.4;
   }
 }
 
