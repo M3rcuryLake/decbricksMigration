@@ -97,6 +97,7 @@
   display: flex;
   width: max-content;
   will-change: transform;
+  filter: brightness(0) invert(1);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -138,7 +139,6 @@
   width: auto;
   height: calc(var(--item-h-ratio, 1) * var(--logoloop-logoHeight));
   object-fit: contain;
-  filter: brightness(0) invert(1);
   image-rendering: -webkit-optimize-contrast;
   -webkit-user-drag: none;
   pointer-events: none;

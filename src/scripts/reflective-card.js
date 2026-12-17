@@ -337,6 +337,7 @@ function mountReflectiveCard(root, options = {}) {
   let touchId = null;
   let raf = 0;
   let last = 0;
+  let lastDraw = 0;
   let visible = false;
   let pageVisible = document.visibilityState !== "hidden";
   let dirty = true;
@@ -354,7 +355,7 @@ function mountReflectiveCard(root, options = {}) {
   const syncSize = () => {
     size.width = body.offsetWidth;
     size.height = body.offsetHeight;
-    size.scale = Math.min(window.devicePixelRatio || 1, 2);
+    size.scale = 0.5;
     const w = Math.max(1, Math.round(size.width * size.scale));
     const h = Math.max(1, Math.round(size.height * size.scale));
     if (canvas.width !== w || canvas.height !== h) {
@@ -368,7 +369,6 @@ function mountReflectiveCard(root, options = {}) {
     raf = 0;
     if (!visible || !pageVisible) return;
 
-    syncSize();
     const dt = Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
 
@@ -407,9 +407,12 @@ function mountReflectiveCard(root, options = {}) {
       presence = 1;
     }
 
-    writeVars();
+    syncSize();
+  writeVars();
 
-    if ((dirty || moving) && renderer && ctx && size.width > 0 && size.height > 0) {
+    const shouldDraw = dirty || (moving && (!slow || now - lastDraw >= 32));
+    if (shouldDraw && renderer && ctx && size.width > 0 && size.height > 0) {
+      lastDraw = now;
       const angle = (settings.enableTilt && !reduced ? settings.tiltStrength : 0) * (Math.PI / 180);
       renderer.drawTo(canvas, ctx, {
         width: size.width,
@@ -521,6 +524,7 @@ function mountReflectiveCard(root, options = {}) {
   };
   document.addEventListener("visibilitychange", onVis);
 
+  syncSize();
   writeVars();
 
   return () => {
