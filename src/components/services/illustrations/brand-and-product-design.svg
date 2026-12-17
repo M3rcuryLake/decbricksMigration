@@ -1,0 +1,21 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Proportional brand and product design system</title>
+  <desc>A harmonic compass arc sweeps nested proportional frames onto a shared baseline grid.</desc>
+  <style>
+    .il-bpd-arc { stroke-dasharray: 1; animation: il-bpd-a 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-bpd-box { stroke-dasharray: 1; animation: il-bpd-b 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-bpd-a { 0%,10% { stroke-dashoffset: 1; } 52%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-bpd-b { 0%,24% { stroke-dashoffset: 1; } 62%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <line class="hl-g hl-dash" x1="48" y1="234" x2="352" y2="234" />
+    <rect class="hl-s il-bpd-box" pathLength="1" x="76" y="66" width="248" height="168" rx="8" />
+    <line class="hl-g" x1="230" y1="66" x2="230" y2="234" />
+    <line class="hl-g" x1="230" y1="168" x2="324" y2="168" />
+    <line class="hl-g" x1="268" y1="168" x2="268" y2="234" />
+    <path class="hl-a il-bpd-arc" pathLength="1" d="M76 234 A154 154 0 0 1 230 80 A94 94 0 0 1 324 174 A60 60 0 0 1 264 234" />
+    <circle class="hl-dot-a" cx="230" cy="80" r="2.5" />
+    <circle class="hl-dot" cx="268" cy="168" r="2" />
+    <text class="hl-label" x="314" y="260">04/DES</text>
+  </g>
+</svg>

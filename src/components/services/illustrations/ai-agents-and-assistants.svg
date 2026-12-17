@@ -1,0 +1,24 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Scoped AI agent tool calling</title>
+  <desc>A central agent octagon extends radial probes to three bounded tools while stopping cleanly at an outer guardrail ring.</desc>
+  <style>
+    .il-agt-p { stroke-dasharray: 1; animation: il-agt-r 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-agt-c { animation: il-agt-o 8s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 200px 150px; }
+    @keyframes il-agt-r { 0%,12% { stroke-dashoffset: 1; } 52%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-agt-o { 0%,14% { transform: scale(.92); } 42%,84% { transform: scale(1); } 100% { transform: scale(.92); } }
+  </style>
+  <g aria-hidden="true">
+    <circle class="hl-g hl-dash" cx="200" cy="150" r="106" />
+    <line class="hl-a il-agt-p" pathLength="1" x1="200" y1="122" x2="200" y2="76" />
+    <line class="hl-a il-agt-p" pathLength="1" x1="224" y1="164" x2="266" y2="188" />
+    <line class="hl-s il-agt-p" pathLength="1" x1="176" y1="164" x2="134" y2="188" />
+    <circle class="hl-p" cx="200" cy="64" r="12" />
+    <circle class="hl-p" cx="276" cy="194" r="12" />
+    <circle class="hl-s" cx="124" cy="194" r="12" />
+    <g class="il-agt-c">
+      <polygon class="hl-p" points="188,122 212,122 228,138 228,162 212,178 188,178 172,162 172,138" />
+      <circle class="hl-dot-a" cx="200" cy="150" r="3" />
+    </g>
+    <text class="hl-label" x="276" y="254">GUARDRAIL</text>
+  </g>
+</svg>

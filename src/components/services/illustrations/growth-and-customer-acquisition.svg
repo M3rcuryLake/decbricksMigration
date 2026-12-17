@@ -1,0 +1,20 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Calibrated growth and acquisition funnel</title>
+  <desc>Wide incoming telemetry ticks compress through calibrated baffles into a steady measurable output stream.</desc>
+  <style>
+    .il-grw-flow { stroke-dasharray: 1; animation: il-grw-f 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-grw-dot { animation: il-grw-d 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-grw-f { 0%,10% { stroke-dashoffset: 1; } 56%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-grw-d { 0%,44% { transform: translateY(-14px); opacity: 0; } 64%,86% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+  </style>
+  <g aria-hidden="true">
+    <path class="hl-p" d="M78 62 L322 62 L244 172 L244 236 L156 236 L156 172 Z" />
+    <line class="hl-g hl-dash" x1="112" y1="110" x2="288" y2="110" />
+    <line class="hl-g hl-dash" x1="142" y1="152" x2="258" y2="152" />
+    <path class="hl-s il-grw-flow" pathLength="1" d="M126 42 L126 62 L180 172 L180 236" />
+    <path class="hl-a il-grw-flow" pathLength="1" d="M200 42 L200 246" />
+    <path class="hl-s il-grw-flow" pathLength="1" d="M274 42 L274 62 L220 172 L220 236" />
+    <circle class="hl-dot-a il-grw-dot" cx="200" cy="248" r="3" />
+    <text class="hl-label" x="314" y="264">05/GRW</text>
+  </g>
+</svg>

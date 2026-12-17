@@ -1,0 +1,30 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Deterministic AI workflow pipeline</title>
+  <desc>Scattered input signals converge through a central decision gate into evenly spaced deterministic outputs.</desc>
+  <style>
+    .il-ai-in { stroke-dasharray: 1; animation: il-ai-i 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-ai-out { stroke-dasharray: 1; animation: il-ai-o 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-ai-gate { animation: il-ai-g 8s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 200px 150px; }
+    @keyframes il-ai-i { 0%,8% { stroke-dashoffset: 1; } 38%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-ai-o { 0%,34% { stroke-dashoffset: 1; } 64%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-ai-g { 0%,28% { transform: scale(.92); } 44%,84% { transform: scale(1); } 100% { transform: scale(.92); } }
+  </style>
+  <g aria-hidden="true">
+    <path class="hl-s il-ai-in" pathLength="1" d="M54 78 C110 78 124 134 170 150" />
+    <path class="hl-s il-ai-in" pathLength="1" d="M46 150 L170 150" />
+    <path class="hl-s il-ai-in" pathLength="1" d="M62 222 C114 222 128 166 170 150" />
+    <circle class="hl-dot" cx="54" cy="78" r="2.2" />
+    <circle class="hl-dot" cx="46" cy="150" r="2.2" />
+    <circle class="hl-dot" cx="62" cy="222" r="2.2" />
+    <g class="il-ai-gate">
+      <polygon class="hl-p" points="200,114 236,150 200,186 164,150" />
+      <polygon class="hl-g" points="200,126 224,150 200,174 176,150" />
+      <circle class="hl-dot-a" cx="200" cy="150" r="3" />
+    </g>
+    <line class="hl-a il-ai-out" pathLength="1" x1="236" y1="150" x2="342" y2="150" />
+    <line class="hl-s il-ai-out" pathLength="1" x1="274" y1="138" x2="274" y2="162" />
+    <line class="hl-s il-ai-out" pathLength="1" x1="304" y1="138" x2="304" y2="162" />
+    <line class="hl-a il-ai-out" pathLength="1" x1="334" y1="138" x2="334" y2="162" />
+    <text class="hl-label" x="318" y="264">03/AI</text>
+  </g>
+</svg>

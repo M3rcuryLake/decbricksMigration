@@ -1,0 +1,37 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Modular web and software architecture</title>
+  <desc>Three architectural tiers unfold vertically and lock onto a shared datum plumb-line.</desc>
+  <style>
+    .il-wse-t1 { animation: il-wse-1 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-wse-t2 { animation: il-wse-2 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-wse-t3 { animation: il-wse-3 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-wse-axis { stroke-dasharray: 1; animation: il-wse-ax 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-wse-1 { 0%,12% { transform: translateY(18px); opacity: .35; } 34%,84% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(18px); opacity: .35; } }
+    @keyframes il-wse-2 { 0%,18% { transform: translateY(9px); opacity: .45; } 40%,84% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(9px); opacity: .45; } }
+    @keyframes il-wse-3 { 0%,24% { transform: translateY(-10px); opacity: .45; } 46%,84% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-10px); opacity: .45; } }
+    @keyframes il-wse-ax { 0%,10% { stroke-dashoffset: 1; } 44%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <line class="hl-g hl-dash" x1="64" y1="244" x2="336" y2="244" />
+    <line class="hl-a il-wse-axis" pathLength="1" x1="200" y1="36" x2="200" y2="254" />
+    <g class="il-wse-t1">
+      <rect class="hl-p" x="116" y="54" width="168" height="44" rx="10" />
+      <line class="hl-s" x1="132" y1="72" x2="188" y2="72" />
+      <line class="hl-g" x1="132" y1="82" x2="246" y2="82" />
+      <circle class="hl-dot-a" cx="200" cy="54" r="2.5" />
+    </g>
+    <g class="il-wse-t2">
+      <rect class="hl-s" x="92" y="122" width="216" height="46" rx="10" />
+      <rect class="hl-g" x="108" y="134" width="58" height="22" rx="6" />
+      <rect class="hl-g" x="176" y="134" width="58" height="22" rx="6" />
+      <rect class="hl-g" x="244" y="134" width="48" height="22" rx="6" />
+      <circle class="hl-dot" cx="200" cy="122" r="2" />
+    </g>
+    <g class="il-wse-t3">
+      <rect class="hl-p" x="72" y="192" width="256" height="40" rx="10" />
+      <line class="hl-s" x1="92" y1="212" x2="308" y2="212" />
+      <circle class="hl-dot-a" cx="200" cy="212" r="2.5" />
+    </g>
+    <text class="hl-label" x="316" y="262">01/ENG</text>
+  </g>
+</svg>

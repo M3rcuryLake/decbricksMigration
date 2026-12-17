@@ -1,0 +1,25 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Native iOS SwiftUI precision</title>
+  <desc>An iOS device outline with Dynamic Island smoothly raises a native modal sheet from its bottom edge.</desc>
+  <style>
+    .il-ios-sheet { animation: il-ios-s 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-ios-isl { animation: il-ios-i 7.5s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 200px 56px; }
+    @keyframes il-ios-s { 0%,14% { transform: translateY(44px); opacity: .25; } 44%,82% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(44px); opacity: .25; } }
+    @keyframes il-ios-i { 0%,18% { transform: scaleX(.75); } 44%,82% { transform: scaleX(1.15); } 100% { transform: scaleX(.75); } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-p" x="142" y="38" width="116" height="224" rx="22" />
+    <rect class="hl-a il-ios-isl" x="180" y="51" width="40" height="10" rx="9" />
+    <line class="hl-g" x1="160" y1="88" x2="226" y2="88" />
+    <line class="hl-g" x1="160" y1="100" x2="210" y2="100" />
+    <g class="il-ios-sheet">
+      <rect class="hl-a" x="152" y="138" width="96" height="104" rx="14" />
+      <line class="hl-s" x1="186" y1="148" x2="214" y2="148" />
+      <line class="hl-s" x1="168" y1="172" x2="232" y2="172" />
+      <line class="hl-g" x1="168" y1="186" x2="220" y2="186" />
+      <circle class="hl-dot-a" cx="200" cy="216" r="3" />
+    </g>
+    <line class="hl-g" x1="180" y1="252" x2="220" y2="252" />
+    <text class="hl-label" x="278" y="252">SWIFTUI</text>
+  </g>
+</svg>

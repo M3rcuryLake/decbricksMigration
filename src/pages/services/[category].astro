@@ -1,0 +1,168 @@
+---
+import "../../styles/global.css";
+import "../../styles/services-tokens.css";
+import "../../styles/services.css";
+import "../../styles/masonry.css";
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import MatrixBackdrop from "../../components/MatrixBackdrop.astro";
+import WorkShowcase from "../../components/WorkShowcase.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+import CrumbPill from "../../components/services/CrumbPill.astro";
+import CapabilityDiagram from "../../components/services/CapabilityDiagram.astro";
+import OfferingsTablet from "../../components/services/OfferingsTablet.astro";
+import ProcessTimeline from "../../components/ProcessTimeline.astro";
+import CommandPalette from "../../components/services/CommandPalette.astro";
+import { SERVICE_CATEGORIES, type ServiceCategory } from "../../data/services";
+
+export function getStaticPaths() {
+  return SERVICE_CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: ServiceCategory;
+}
+
+const { category } = Astro.props;
+const siblingCategories = SERVICE_CATEGORIES.filter((c) => c.slug !== category.slug);
+---
+
+<Layout
+  title={`${category.title} — Services — Decbricks`}
+  description={category.summary}
+>
+  <Nav />
+  <main class="svc-page">
+    <section class="svc-section svc-section--hero" aria-labelledby="cat-hero-title">
+      <MatrixBackdrop />
+      <div class="svc-container">
+        <CrumbPill
+          items={[
+            { label: "Services", href: "/services" },
+            { label: category.title },
+          ]}
+          currentLabel="services/"
+        />
+
+        <div class="svc-hero-grid">
+          <div class="svc-hero-copy">
+            <h1 id="cat-hero-title" class="svc-h1">{category.title}</h1>
+            <p class="svc-lead">{category.summary}</p>
+
+            <div class="svc-actions">
+              <a
+                class="svc-btn svc-btn--primary"
+                href="https://cal.com/decbricks-team/meeting"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Book a discovery call
+              </a>
+              <button type="button" class="svc-btn svc-btn--secondary" data-open-service-finder>
+                <span>Jump to a service</span>
+                <kbd class="svc-kbd">⌘K</kbd>
+              </button>
+            </div>
+          </div>
+
+          <CapabilityDiagram
+            slug={category.slug}
+            label={`${category.title} hairline illustration`}
+          />
+        </div>
+      </div>
+    </section>
+
+    <WorkShowcase />
+
+    <section class="svc-section" aria-labelledby="cat-bento-heading">
+      <div class="svc-container">
+        <h2 id="cat-bento-heading" class="svc-h2 svc-h2--display" style="margin-bottom: var(--svc-s-8);">
+          How this practice operates
+        </h2>
+
+        <div class="svc-op-grid">
+          {category.spotlightHighlights.map((item, idx) => (
+            <article class:list={["svc-op-plate", idx === 0 && "svc-op-plate--wide"]}>
+              <div class="svc-op-stage">
+                <div class="svc-op-stage-head">
+                  <span class="svc-mono" style="color: var(--svc-accent);">0{idx + 1}</span>
+                  <span class="svc-op-chip">{item.meta}</span>
+                </div>
+                <p class="svc-op-stage-body">{item.detail}</p>
+              </div>
+              <div class="svc-op-caption">
+                <h3 class="svc-op-caption-title">{item.title}</h3>
+                <p class="svc-op-caption-desc">{category.shortTitle} practice standard</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <OfferingsTablet category={category} />
+
+    <ProcessTimeline
+      id="delivery-sequence"
+      headingId="cat-phases-heading"
+      heading="Delivery sequence"
+      subtext="Every engagement runs on four fixed stages — written scope before code, weekly staging demos, and full repository handover at launch."
+      phases={category.phases}
+      categorySlug={category.slug}
+      ctaLabel=""
+    />
+
+    <section class="svc-section" aria-labelledby="other-practices-heading">
+      <div class="svc-container">
+        <h2 id="other-practices-heading" class="svc-h2" style="margin-bottom: var(--svc-s-8);">
+          Other practice areas
+        </h2>
+        <div class="masonry svc-masonry svc-masonry--slim" data-svc-masonry data-masonry-max-cols="4">
+          {siblingCategories.map((sib) => (
+            <div class="masonry__item" data-masonry-item>
+              <a class="masonry__card svc-op-plate svc-masonry-slim" href={`/services/${sib.slug}`}>
+                <div class="svc-op-stage">
+                  <p class="svc-op-stage-body">{sib.tagline}</p>
+                </div>
+                <div class="svc-op-caption">
+                  <h3 class="svc-op-caption-title">{sib.title}</h3>
+                  <p class="svc-op-caption-desc">
+                    {sib.services.slice(0, 2).map((s) => s.shortTitle).join(" · ")}
+                  </p>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+    <Footer />
+  </main>
+
+  <CommandPalette />
+  <script>
+    import { initMasonry } from "../../scripts/masonry.js";
+
+    const instances: Array<{ destroy: () => void }> = [];
+    document.querySelectorAll<HTMLElement>("[data-svc-masonry]").forEach((root) => {
+      const maxCols = Number(root.dataset.masonryMaxCols || 3);
+      instances.push(
+        initMasonry(root, {
+          gap: 20,
+          maxCols,
+          hoverEffect: "tilt",
+          blurToFocus: true,
+          draggable: false,
+        }),
+      );
+    });
+    window.addEventListener("pagehide", () => instances.forEach((i) => i.destroy()), { once: true });
+  </script>
+</Layout>

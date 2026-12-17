@@ -1,0 +1,25 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Zero-drop CRM and operations automation</title>
+  <desc>Inbound records roll down a sloped routing rail and sort cleanly into three horizontal operational buckets.</desc>
+  <style>
+    .il-crm-path { stroke-dasharray: 1; animation: il-crm-p 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-crm-b { animation: il-crm-s 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-crm-p { 0%,8% { stroke-dashoffset: 1; } 52%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-crm-s { 0%,44% { opacity: .35; } 64%,86% { opacity: 1; } 100% { opacity: .35; } }
+  </style>
+  <g aria-hidden="true">
+    <path class="hl-s il-crm-path" pathLength="1" d="M58 76 L156 124 L236 86" />
+    <path class="hl-a il-crm-path" pathLength="1" d="M58 76 L156 124 L236 150" />
+    <path class="hl-s il-crm-path" pathLength="1" d="M58 76 L156 124 L236 214" />
+    <circle class="hl-dot-a" cx="58" cy="76" r="3" />
+    <circle class="hl-dot" cx="156" cy="124" r="2.5" />
+    <g class="il-crm-b">
+      <rect class="hl-s" x="236" y="68" width="106" height="36" rx="10" />
+      <rect class="hl-a" x="236" y="132" width="106" height="36" rx="10" />
+      <rect class="hl-s" x="236" y="196" width="106" height="36" rx="10" />
+    </g>
+    <text class="hl-label" x="252" y="90">ROUTE</text>
+    <text class="hl-label" x="252" y="154">INVOICE</text>
+    <text class="hl-label" x="252" y="218">ONBOARD</text>
+  </g>
+</svg>

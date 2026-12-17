@@ -1,0 +1,104 @@
+---
+import type { ServiceCategory } from "../../data/services";
+
+interface Props {
+  categories: ServiceCategory[];
+}
+
+const { categories } = Astro.props;
+
+// Render bottom-to-top in SVG painter order so plate 01 sits visually on top
+const plates = [...categories].reverse().map((cat, revIdx) => {
+  const visualIndex = categories.length - 1 - revIdx;
+  const baseY = 236 - revIdx * 36;
+  return {
+    slug: cat.slug,
+    index: cat.index,
+    title: cat.title,
+    shortTitle: cat.shortTitle,
+    count: cat.services.length,
+    visualIndex,
+    baseY,
+  };
+});
+---
+
+<aside class="svc-blueprint" data-blueprint-figure aria-label="Interactive architecture stack of five practice areas">
+  <div class="svc-blueprint__head">
+    <span class="svc-meta">Practice architecture</span>
+    <span class="svc-mono" style="color: var(--svc-ink-muted);">5 layers / 33 services</span>
+  </div>
+
+  <div class="svc-blueprint__stage">
+    <svg
+      class="svc-blueprint__svg"
+      viewBox="0 0 420 310"
+      role="img"
+      aria-label="Isometric five-layer stack representing Decbricks service practices"
+    >
+      {/* Subtle architectural guide axis */}
+      <line
+        x1="210"
+        y1="16"
+        x2="210"
+        y2="294"
+        stroke="var(--svc-line)"
+        stroke-width="1"
+        stroke-dasharray="3 4"
+      />
+
+      {plates.map((plate) => {
+        const y = plate.baseY;
+        const depth = 11;
+        // Isometric diamond: center (210, y), rx=142, ry=48
+        const topPoints = `210,${y - 48} 352,${y} 210,${y + 48} 68,${y}`;
+        const leftSide = `68,${y} 210,${y + 48} 210,${y + 48 + depth} 68,${y + depth}`;
+        const rightSide = `352,${y} 210,${y + 48} 210,${y + 48 + depth} 352,${y + depth}`;
+        return (
+          <g
+            class="svc-bp-plate"
+            data-bp-plate={plate.slug}
+            data-bp-title={plate.title}
+            data-bp-count={`${plate.count} services`}
+            data-bp-href={`/services/${plate.slug}`}
+            data-active={plate.visualIndex === 0 ? "true" : "false"}
+            tabindex="0"
+            role="link"
+            aria-label={`${plate.title}, ${plate.count} services`}
+          >
+            <polygon class="svc-bp-plate__side" points={leftSide} />
+            <polygon class="svc-bp-plate__side" points={rightSide} />
+            <polygon class="svc-bp-plate__top" points={topPoints} />
+            {/* Minimal isometric interior crease for architectural clarity */}
+            <line
+              class="svc-bp-plate__tick"
+              x1="139"
+              y1={y - 24}
+              x2="281"
+              y2={y + 24}
+              stroke-dasharray="2 4"
+            />
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+
+  <div class="svc-blueprint__readout" aria-live="polite">
+    <span class="svc-blueprint__title" data-bp-readout-title>
+      {categories[0]?.title}
+    </span>
+    <span class="svc-blueprint__count" data-bp-readout-count>
+      {categories[0]?.services.length} services
+    </span>
+  </div>
+</aside>
+
+<script>
+  import { initBlueprintFigure } from "../../scripts/services-blueprint.js";
+
+  const root = document.querySelector("[data-blueprint-figure]");
+  if (root instanceof HTMLElement) {
+    initBlueprintFigure(root);
+  }
+</script>

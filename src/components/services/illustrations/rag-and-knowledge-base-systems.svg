@@ -1,0 +1,30 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Cited RAG knowledge retrieval</title>
+  <desc>A query lifts two matching document passages from a knowledge stack and draws citation lines into an answer bar.</desc>
+  <style>
+    .il-rag-lift { animation: il-rag-l 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-rag-cite { stroke-dasharray: 1; animation: il-rag-c 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-rag-l { 0%,14% { transform: translateX(0); } 44%,84% { transform: translateX(18px); } 100% { transform: translateX(0); } }
+    @keyframes il-rag-c { 0%,34% { stroke-dashoffset: 1; } 64%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-g" x="56" y="58" width="112" height="32" rx="8" />
+    <g class="il-rag-lift">
+      <rect class="hl-a" x="56" y="104" width="112" height="32" rx="8" />
+      <line class="hl-s" x1="70" y1="120" x2="144" y2="120" />
+    </g>
+    <rect class="hl-g" x="56" y="150" width="112" height="32" rx="8" />
+    <g class="il-rag-lift">
+      <rect class="hl-a" x="56" y="196" width="112" height="32" rx="8" />
+      <line class="hl-s" x1="70" y1="212" x2="138" y2="212" />
+    </g>
+    <path class="hl-a il-rag-cite" pathLength="1" d="M186 120 C222 120 226 146 254 146" />
+    <path class="hl-a il-rag-cite" pathLength="1" d="M186 212 C222 212 226 164 254 164" />
+    <rect class="hl-p" x="254" y="114" width="96" height="82" rx="12" />
+    <line class="hl-s" x1="270" y1="138" x2="334" y2="138" />
+    <line class="hl-s" x1="270" y1="154" x2="326" y2="154" />
+    <line class="hl-g" x1="270" y1="170" x2="314" y2="170" />
+    <circle class="hl-dot-a" cx="334" cy="170" r="2.5" />
+    <text class="hl-label" x="272" y="218">[1] [2] CITED</text>
+  </g>
+</svg>

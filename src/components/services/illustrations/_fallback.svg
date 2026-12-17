@@ -1,0 +1,15 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Scoped engineering blueprint</title>
+  <desc>A calibrated architectural grid resolving around a central scope node.</desc>
+  <style>
+    .il-fb-r { stroke-dasharray: 1; animation: il-fb-draw 7s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-fb-draw { 0%,12% { stroke-dashoffset: 1; } 50%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-g" x="88" y="64" width="224" height="172" rx="12" />
+    <line class="hl-g hl-dash" x1="200" y1="44" x2="200" y2="256" />
+    <line class="hl-g hl-dash" x1="68" y1="150" x2="332" y2="150" />
+    <circle class="hl-a il-fb-r" pathLength="1" cx="200" cy="150" r="46" />
+    <circle class="hl-dot-a" cx="200" cy="150" r="3" />
+  </g>
+</svg>

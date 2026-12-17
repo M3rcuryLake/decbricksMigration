@@ -1,0 +1,24 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Idempotent ecommerce checkout flow</title>
+  <desc>An order packet advances cleanly across bag, payment verification, and receipt confirmation.</desc>
+  <style>
+    .il-ecm-p { animation: il-ecm-move 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-ecm-t { stroke-dasharray: 1; animation: il-ecm-tick 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-ecm-move { 0%,10% { transform: translateX(0); } 36% { transform: translateX(112px); } 62%,88% { transform: translateX(224px); } 100% { transform: translateX(0); } }
+    @keyframes il-ecm-tick { 0%,60% { stroke-dashoffset: 1; opacity: 0; } 72%,88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+  </style>
+  <g aria-hidden="true">
+    <line class="hl-g hl-dash" x1="88" y1="150" x2="312" y2="150" />
+    <rect class="hl-s" x="58" y="120" width="60" height="60" rx="12" />
+    <path class="hl-g" d="M78 134 V126 A10 10 0 0 1 98 126 V134" />
+    <rect class="hl-s" x="170" y="120" width="60" height="60" rx="12" />
+    <line class="hl-g" x1="184" y1="146" x2="216" y2="146" />
+    <line class="hl-g" x1="184" y1="158" x2="206" y2="158" />
+    <rect class="hl-p" x="282" y="120" width="60" height="60" rx="12" />
+    <path class="hl-a il-ecm-t" pathLength="1" d="M302 150 L309 157 L323 143" />
+    <circle class="hl-dot-a il-ecm-p" cx="88" cy="100" r="3.5" />
+    <text class="hl-label" x="76" y="198">CART</text>
+    <text class="hl-label" x="184" y="198">VERIFY</text>
+    <text class="hl-label" x="292" y="198">RECEIPT</text>
+  </g>
+</svg>

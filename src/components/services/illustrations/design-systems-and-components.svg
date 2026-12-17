@@ -1,0 +1,26 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Design system token inheritance</title>
+  <desc>One master token broadcasts synchronized updates down hairline links to three reusable UI primitives.</desc>
+  <style>
+    .il-ds-link { stroke-dasharray: 1; animation: il-ds-l 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-ds-prim { animation: il-ds-p 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-ds-l { 0%,10% { stroke-dashoffset: 1; } 46%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-ds-p { 0%,38% { opacity: .4; transform: translateY(5px); } 56%,86% { opacity: 1; transform: translateY(0); } 100% { opacity: .4; transform: translateY(5px); } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-a" x="164" y="48" width="72" height="34" rx="12" />
+    <circle class="hl-dot-a" cx="200" cy="65" r="3" />
+    <path class="hl-a il-ds-link" pathLength="1" d="M200 82 V126 H94 V166" />
+    <path class="hl-a il-ds-link" pathLength="1" d="M200 82 V166" />
+    <path class="hl-a il-ds-link" pathLength="1" d="M200 82 V126 H306 V166" />
+    <g class="il-ds-prim">
+      <rect class="hl-p" x="58" y="166" width="72" height="34" rx="12" />
+      <rect class="hl-p" x="158" y="166" width="84" height="62" rx="12" />
+      <line class="hl-g" x1="172" y1="186" x2="228" y2="186" />
+      <line class="hl-g" x1="172" y1="200" x2="216" y2="200" />
+      <rect class="hl-p" x="270" y="166" width="72" height="34" rx="17" />
+      <circle class="hl-dot-a" cx="324" cy="183" r="4" />
+    </g>
+    <text class="hl-label" x="168" y="258">1 TOKEN / N UI</text>
+  </g>
+</svg>

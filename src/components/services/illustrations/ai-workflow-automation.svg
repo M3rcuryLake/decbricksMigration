@@ -1,0 +1,22 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Observable AI workflow DAG</title>
+  <desc>Five orthogonal workflow nodes illuminate in sequence along a branching schematic with a human-review checkpoint.</desc>
+  <style>
+    .il-dag-p1 { stroke-dasharray: 1; animation: il-dag-1 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-dag-p2 { stroke-dasharray: 1; animation: il-dag-2 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-dag-1 { 0%,8% { stroke-dashoffset: 1; } 44%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-dag-2 { 0%,34% { stroke-dashoffset: 1; } 68%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <path class="hl-a il-dag-p1" pathLength="1" d="M84 150 H156 V96 H224" />
+    <path class="hl-s il-dag-p1" pathLength="1" d="M156 150 V204 H224" />
+    <path class="hl-a il-dag-p2" pathLength="1" d="M268 96 H312 V150 H332" />
+    <path class="hl-g il-dag-p2" pathLength="1" d="M268 204 H312 V150" />
+    <rect class="hl-p" x="48" y="134" width="36" height="32" rx="10" />
+    <rect class="hl-p" x="224" y="80" width="44" height="32" rx="10" />
+    <rect class="hl-s" x="224" y="188" width="44" height="32" rx="10" />
+    <circle class="hl-p" cx="344" cy="150" r="12" />
+    <circle class="hl-dot-a" cx="344" cy="150" r="3" />
+    <text class="hl-label" x="218" y="238">REVIEW GATE</text>
+  </g>
+</svg>

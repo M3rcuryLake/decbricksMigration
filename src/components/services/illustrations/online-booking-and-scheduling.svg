@@ -1,0 +1,30 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Timezone-safe online booking slot lock</title>
+  <desc>A calendar grid scans open dates, isolates one available slot, and locks a confirmation ring around it.</desc>
+  <style>
+    .il-obs-cur { animation: il-obs-c 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-obs-chk { stroke-dasharray: 1; animation: il-obs-k 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-obs-c {
+      0%,10% { transform: translate(0px, 0px); }
+      26% { transform: translate(76px, 0px); }
+      44% { transform: translate(114px, 40px); }
+      56%,88% { transform: translate(114px, 40px); }
+      100% { transform: translate(0px, 0px); }
+    }
+    @keyframes il-obs-k { 0%,52% { stroke-dashoffset: 1; opacity: 0; } 66%,88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-p" x="72" y="52" width="256" height="196" rx="12" />
+    <line class="hl-g" x1="72" y1="88" x2="328" y2="88" />
+    <text class="hl-label" x="88" y="74">UTC+00 / LIVE SLOTS</text>
+    <g class="hl-g">
+      <line x1="110" y1="104" x2="110" y2="232" /><line x1="148" y1="104" x2="148" y2="232" />
+      <line x1="186" y1="104" x2="186" y2="232" /><line x1="224" y1="104" x2="224" y2="232" />
+      <line x1="262" y1="104" x2="262" y2="232" /><line x1="300" y1="104" x2="300" y2="232" />
+      <line x1="88" y1="136" x2="312" y2="136" /><line x1="88" y1="176" x2="312" y2="176" />
+      <line x1="88" y1="216" x2="312" y2="216" />
+    </g>
+    <rect class="hl-a il-obs-cur" x="114" y="100" width="30" height="30" rx="9" />
+    <path class="hl-a il-obs-chk" pathLength="1" d="M236 155 L241 160 L251 150" />
+  </g>
+</svg>

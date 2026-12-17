@@ -1,0 +1,22 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Analytics and clean attribution setup</title>
+  <desc>Four acquisition channel signals converge through an attribution prism onto a single verified timeline.</desc>
+  <style>
+    .il-ana-in { stroke-dasharray: 1; animation: il-ana-i 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-ana-out { stroke-dasharray: 1; animation: il-ana-o 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-ana-i { 0%,8% { stroke-dashoffset: 1; } 44%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-ana-o { 0%,38% { stroke-dashoffset: 1; } 68%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <line class="hl-s il-ana-in" pathLength="1" x1="58" y1="76" x2="174" y2="144" />
+    <line class="hl-s il-ana-in" pathLength="1" x1="58" y1="124" x2="174" y2="148" />
+    <line class="hl-s il-ana-in" pathLength="1" x1="58" y1="176" x2="174" y2="152" />
+    <line class="hl-s il-ana-in" pathLength="1" x1="58" y1="224" x2="174" y2="156" />
+    <polygon class="hl-p" points="200,116 232,174 168,174" />
+    <line class="hl-a il-ana-out" pathLength="1" x1="226" y1="150" x2="342" y2="150" />
+    <circle class="hl-dot-a" cx="268" cy="150" r="2.5" />
+    <circle class="hl-dot-a" cx="304" cy="150" r="2.5" />
+    <circle class="hl-dot-a" cx="342" cy="150" r="3" />
+    <text class="hl-label" x="256" y="182">UTM -> CRM</text>
+  </g>
+</svg>

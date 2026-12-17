@@ -1,0 +1,123 @@
+/* Hairline Service Illustrations — crisp non-scaling strokes with layered depth */
+
+.svc-illus-plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid var(--svc-line-strong);
+  border-radius: 24px;
+  background-color: var(--svc-surface-raised);
+  padding: 6px;
+  color: var(--svc-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -24px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.svc-illus-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  padding: var(--svc-s-2);
+  border-radius: 18px;
+  border: 1px solid var(--svc-line);
+  background-color: var(--svc-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.svc-illus-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--svc-ink);
+  overflow: visible;
+}
+
+/* Crisp non-scaling strokes with clear hierarchy and depth */
+.svc-illus-svg :is(path, line, rect, circle, ellipse, polyline, polygon) {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-width: 1.65px;
+}
+
+/* Chromium/WebKit bug: vector-effect: non-scaling-stroke breaks pathLength="1" dash math.
+   Disabling non-scaling-stroke on pathLength-animated strokes guarantees 100% complete draw-on. */
+.svc-illus-svg [pathLength] {
+  vector-effect: none;
+}
+
+/* Primary strokes — strong foreground weight + subtle elevation shadow */
+.svc-illus-svg .hl-p {
+  stroke: currentColor;
+  stroke-opacity: 0.96;
+  stroke-width: 1.85px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+/* Secondary strokes — mid-plane structure */
+.svc-illus-svg .hl-s {
+  stroke: currentColor;
+  stroke-opacity: 0.65;
+  stroke-width: 1.5px;
+}
+
+/* Construction guides — recessed background plane */
+.svc-illus-svg .hl-g {
+  stroke: currentColor;
+  stroke-opacity: 0.28;
+  stroke-width: 1.25px;
+}
+
+/* Cobalt signal accent — highest visual plane */
+.svc-illus-svg .hl-a {
+  stroke: var(--svc-accent);
+  stroke-opacity: 1;
+  stroke-width: 2px;
+  filter: drop-shadow(0 2px 5px rgba(59, 130, 246, 0.28));
+}
+
+.svc-illus-svg .hl-dash {
+  stroke-dasharray: 4 4;
+}
+
+/* Solid accent nodes */
+.svc-illus-svg .hl-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.svc-illus-svg .hl-dot-a {
+  fill: var(--svc-accent);
+  stroke: none;
+  filter: drop-shadow(0 1px 3px rgba(59, 130, 246, 0.35));
+}
+
+.svc-illus-svg .hl-label {
+  fill: currentColor;
+  fill-opacity: 0.62;
+  stroke: none;
+  font-family: var(--svc-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pause all keyframe animations when offscreen; play only when data-inview="true" */
+.svc-illus-plate:not([data-inview="true"]) .svc-illus-svg * {
+  animation-play-state: paused !important;
+}
+
+/* Reduced motion: static resolved final frame, zero movement */
+@media (prefers-reduced-motion: reduce) {
+  .svc-illus-plate .svc-illus-svg * {
+    animation: none !important;
+    transition: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

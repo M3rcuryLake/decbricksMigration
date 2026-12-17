@@ -1,0 +1,91 @@
+---
+interface Props {
+  fits: string[];
+  notAFit: string[];
+  framingNote?: string;
+}
+
+const { fits, notAFit, framingNote } = Astro.props;
+---
+
+<section
+  class="svc-plate-wrap"
+  id="scope-boundaries"
+  aria-labelledby="scope-boundary-heading"
+>
+  <div class="svc-plate-measure">
+    <div class="svc-plate-frame">
+      <div class="svc-plate-stage">
+        <div class="svc-plate-content">
+          <div class="svc-plate-top">
+            <div class="svc-plate-columns">
+              <div class="svc-plate-col-left">
+                <h2 id="scope-boundary-heading" class="svc-plate-title">
+                  Scope boundaries and fit
+                </h2>
+              </div>
+
+              <div class="svc-plate-col-right">
+                <p class="svc-plate-statement">
+                  {framingNote ??
+                    "Clear boundaries save time before kickoff. Every engagement ships with written acceptance criteria, in-house QA, and full client IP ownership."}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-plate-split">
+            <div class="svc-plate-panel">
+              <p class="svc-plate-panel-head">Built for</p>
+              <ul class="svc-plate-list svc-plate-list--fit">
+                {fits.map((item) => (
+                  <li>
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="svc-plate-panel svc-plate-panel--muted">
+              <p class="svc-plate-panel-head">Not the right fit</p>
+              <ul class="svc-plate-list">
+                {notAFit.map((item) => (
+                  <li>
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

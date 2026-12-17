@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import "../styles/platform.css";
 import "../styles/about-hero.css";
-import HeroMatrixBg from "./HeroMatrixBg.astro";
+import MatrixBackdrop from "./MatrixBackdrop.astro";
 import polar08 from "../assets/about/team/08.jpg";
 import polar12 from "../assets/about/team/12.jpg";
 import polar43 from "../assets/about/team/43.jpg";
@@ -33,7 +33,7 @@ const POLAR_SLIDES = [
   id={id}
   aria-label={isLanding ? "Community overview" : "About Decbricks"}
 >
-  {!isLanding && <HeroMatrixBg />}
+  {!isLanding && <MatrixBackdrop />}
   <div class="page-measure">
     <div class="about-hero-grid">
       <div class="about-hero-copy">

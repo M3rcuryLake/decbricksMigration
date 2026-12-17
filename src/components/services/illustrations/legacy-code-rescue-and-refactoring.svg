@@ -1,0 +1,25 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Legacy code rescue and untangling</title>
+  <desc>Tangled dependency lines give way to three clean, parallel refactored paths.</desc>
+  <style>
+    .il-lcr-bad { animation: il-lcr-b 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-lcr-good { stroke-dasharray: 1; animation: il-lcr-g 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-lcr-b { 0%,18% { opacity: .85; } 44%,82% { opacity: .12; } 100% { opacity: .85; } }
+    @keyframes il-lcr-g { 0%,24% { stroke-dashoffset: 1; opacity: 0; } 56%,86% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+  </style>
+  <g aria-hidden="true">
+    <g class="il-lcr-bad">
+      <path class="hl-s" d="M62 96 L124 188 L194 82 L262 204 L338 112" />
+      <path class="hl-g" d="M62 198 L142 94 L214 210 L282 98 L338 188" />
+      <path class="hl-g" d="M62 150 L156 176 L228 116 L296 178 L338 150" />
+    </g>
+    <g class="il-lcr-good">
+      <line class="hl-p" pathLength="1" x1="62" y1="104" x2="338" y2="104" />
+      <line class="hl-a" pathLength="1" x1="62" y1="150" x2="338" y2="150" />
+      <line class="hl-p" pathLength="1" x1="62" y1="196" x2="338" y2="196" />
+    </g>
+    <circle class="hl-dot" cx="62" cy="104" r="2.2" /><circle class="hl-dot-a" cx="62" cy="150" r="2.5" /><circle class="hl-dot" cx="62" cy="196" r="2.2" />
+    <circle class="hl-dot" cx="338" cy="104" r="2.2" /><circle class="hl-dot-a" cx="338" cy="150" r="2.5" /><circle class="hl-dot" cx="338" cy="196" r="2.2" />
+    <text class="hl-label" x="164" y="246">REFACTORED</text>
+  </g>
+</svg>

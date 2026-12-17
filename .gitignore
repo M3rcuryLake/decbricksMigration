@@ -157,6 +157,10 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 # Local tooling and generated artifacts
+.agents/
+.claude/
+astryx.config.mjs
+skills-lock.json
 .playwright-mcp/
 .taste-skill/
 shots/

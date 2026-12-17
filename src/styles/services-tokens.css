@@ -1,0 +1,113 @@
+/* Hallmark v2.0.0 | theme: architectural-blueprint-ledger (custom) | genre: modern-minimal | signature: interactive-isometric-blueprint-stack + stage-router */
+/* Critique: All surfaces, inks, hairlines, and fonts flow strictly through tokens; zero hue gradients, zero eyebrows, zero tracked uppercase labels. */
+
+:root {
+  /* Neutral surface ramp (light mode parity) */
+  --svc-bg: #f8f9fb;
+  --svc-surface: #ffffff;
+  --svc-surface-raised: #f2f4f8;
+  --svc-surface-active: #e9edf5;
+  --svc-surface-inverse: #111318;
+
+  /* Ink hierarchy (3 roles) */
+  --svc-ink: #111318;
+  --svc-ink-secondary: #434956;
+  --svc-ink-muted: #666e7d;
+  --svc-ink-inverse: #f5f6f8;
+
+  /* Hairline alpha borders */
+  --svc-line: rgba(15, 23, 42, 0.1);
+  --svc-line-strong: rgba(15, 23, 42, 0.2);
+
+  /* Single Cobalt Signal accent */
+  --svc-accent: #1d4ed8;
+  --svc-accent-hover: #1e40af;
+  --svc-accent-soft: rgba(29, 78, 216, 0.08);
+  --svc-accent-line: rgba(29, 78, 216, 0.34);
+  --svc-accent-ink: #ffffff;
+
+  /* Hairline isometric figure strokes */
+  --svc-fig-sil: rgba(15, 23, 42, 0.56);
+  --svc-fig-crease: rgba(15, 23, 42, 0.22);
+  --svc-fig-fill: #ffffff;
+  --svc-fig-hi: #1d4ed8;
+  --svc-fig-hi-fill: rgba(29, 78, 216, 0.06);
+
+  /* Overlay scrim & subtle shadow (light mode only) */
+  --svc-scrim: rgba(15, 23, 42, 0.44);
+  --svc-shadow-dialog: 0 24px 64px rgba(15, 23, 42, 0.18);
+
+  /* Typography */
+  --svc-font-display: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --svc-font-sans: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --svc-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing scale (4px grid) */
+  --svc-s-1: 4px;
+  --svc-s-2: 8px;
+  --svc-s-3: 12px;
+  --svc-s-4: 16px;
+  --svc-s-5: 20px;
+  --svc-s-6: 24px;
+  --svc-s-8: 32px;
+  --svc-s-10: 40px;
+  --svc-s-12: 48px;
+  --svc-s-16: 64px;
+  --svc-s-20: 80px;
+  --svc-s-24: 96px;
+
+  /* Container & nested radii */
+  --svc-max: 1320px;
+  --svc-margin: 24px;
+  --svc-r-panel: 22px;
+  --svc-r-card: 16px;
+  --svc-r-control: 12px;
+  --svc-r-keycap: 7px;
+
+  /* Motion */
+  --svc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --svc-dur-fast: 160ms;
+  --svc-dur-base: 260ms;
+}
+
+html.dark {
+  /* Neutral surface ramp (Decbricks dark canvas) */
+  --svc-bg: #0f0f0f;
+  --svc-surface: #141416;
+  --svc-surface-raised: #1a1a1d;
+  --svc-surface-active: #222227;
+  --svc-surface-inverse: #f4f4f5;
+
+  /* Ink hierarchy */
+  --svc-ink: #f4f4f5;
+  --svc-ink-secondary: #b4b6be;
+  --svc-ink-muted: #828590;
+  --svc-ink-inverse: #111113;
+
+  /* Hairline alpha borders */
+  --svc-line: rgba(255, 255, 255, 0.08);
+  --svc-line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Single Cobalt Signal accent */
+  --svc-accent: #3b82f6;
+  --svc-accent-hover: #60a5fa;
+  --svc-accent-soft: rgba(59, 130, 246, 0.12);
+  --svc-accent-line: rgba(59, 130, 246, 0.44);
+  --svc-accent-ink: #ffffff;
+
+  /* Hairline isometric figure strokes */
+  --svc-fig-sil: rgba(244, 244, 245, 0.54);
+  --svc-fig-crease: rgba(244, 244, 245, 0.18);
+  --svc-fig-fill: #141416;
+  --svc-fig-hi: #3b82f6;
+  --svc-fig-hi-fill: rgba(59, 130, 246, 0.11);
+
+  /* Overlay scrim & dialog depth (hairlines over shadows) */
+  --svc-scrim: rgba(0, 0, 0, 0.68);
+  --svc-shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.52);
+}
+
+html,
+body {
+  overflow-x: clip;
+}

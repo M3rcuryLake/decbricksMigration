@@ -1,0 +1,22 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Inline streaming AI integration</title>
+  <desc>An existing application frame opens a quiet side panel where streaming AI tokens draw cleanly line by line.</desc>
+  <style>
+    .il-int-l1 { stroke-dasharray: 1; animation: il-int-d 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-int-l2 { stroke-dasharray: 1; animation: il-int-d 7.5s cubic-bezier(.22,1,.36,1) .35s infinite; }
+    .il-int-l3 { stroke-dasharray: 1; animation: il-int-d 7.5s cubic-bezier(.22,1,.36,1) .7s infinite; }
+    @keyframes il-int-d { 0%,12% { stroke-dashoffset: 1; } 52%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-p" x="56" y="54" width="288" height="192" rx="12" />
+    <line class="hl-g" x1="56" y1="84" x2="344" y2="84" />
+    <line class="hl-s" x1="236" y1="84" x2="236" y2="246" />
+    <rect class="hl-g" x="74" y="102" width="144" height="52" rx="8" />
+    <rect class="hl-g" x="74" y="166" width="144" height="60" rx="8" />
+    <line class="hl-a il-int-l1" pathLength="1" x1="252" y1="112" x2="326" y2="112" />
+    <line class="hl-a il-int-l2" pathLength="1" x1="252" y1="130" x2="318" y2="130" />
+    <line class="hl-s il-int-l3" pathLength="1" x1="252" y1="148" x2="306" y2="148" />
+    <circle class="hl-dot-a" cx="252" cy="222" r="2.5" />
+    <text class="hl-label" x="262" y="225">SSE STREAM</text>
+  </g>
+</svg>

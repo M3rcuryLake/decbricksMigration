@@ -1,0 +1,30 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Multi-tenant web application state</title>
+  <desc>A central data hub syncs bidirectional request arcs to three isolated tenant workspaces.</desc>
+  <style>
+    .il-wad-arc { stroke-dasharray: 1; animation: il-wad-a 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-wad-hub { animation: il-wad-h 8s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 200px 150px; }
+    @keyframes il-wad-a { 0%,10% { stroke-dashoffset: 1; } 50%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-wad-h { 0%,24% { transform: scale(.9); } 44%,84% { transform: scale(1); } 100% { transform: scale(.9); } }
+  </style>
+  <g aria-hidden="true">
+    <path class="hl-a il-wad-arc" pathLength="1" d="M200 118 Q200 84 122 84" />
+    <path class="hl-s il-wad-arc" pathLength="1" d="M232 150 Q276 150 296 108" />
+    <path class="hl-s il-wad-arc" pathLength="1" d="M200 182 Q200 220 278 220" />
+    <rect class="hl-p" x="56" y="58" width="66" height="52" rx="10" />
+    <line class="hl-g" x1="68" y1="76" x2="108" y2="76" />
+    <line class="hl-g" x1="68" y1="88" x2="98" y2="88" />
+    <rect class="hl-p" x="278" y="58" width="66" height="52" rx="10" />
+    <line class="hl-g" x1="290" y1="76" x2="330" y2="76" />
+    <line class="hl-g" x1="290" y1="88" x2="320" y2="88" />
+    <rect class="hl-p" x="278" y="194" width="66" height="52" rx="10" />
+    <line class="hl-g" x1="290" y1="212" x2="330" y2="212" />
+    <line class="hl-g" x1="290" y1="224" x2="320" y2="224" />
+    <g class="il-wad-hub">
+      <circle class="hl-p" cx="200" cy="150" r="32" />
+      <circle class="hl-g hl-dash" cx="200" cy="150" r="22" />
+      <circle class="hl-dot-a" cx="200" cy="150" r="3" />
+    </g>
+    <text class="hl-label" x="62" y="244">RBAC / TENANTS</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Simplified UI/UX user flow</title>
+  <desc>A noisy detour-filled path dims away as one direct horizontal user journey with three clear steps emerges.</desc>
+  <style>
+    .il-ux-detour { animation: il-ux-d 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-ux-clean { stroke-dasharray: 1; animation: il-ux-c 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-ux-d { 0%,18% { opacity: .8; } 44%,84% { opacity: .12; } 100% { opacity: .8; } }
+    @keyframes il-ux-c { 0%,24% { stroke-dashoffset: 1; } 58%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <path class="hl-s hl-dash il-ux-detour" d="M64 150 C96 72 140 232 184 92 C220 220 268 78 336 150" />
+    <line class="hl-a il-ux-clean" pathLength="1" x1="64" y1="150" x2="336" y2="150" />
+    <circle class="hl-p" cx="64" cy="150" r="8" />
+    <circle class="hl-p" cx="200" cy="150" r="8" />
+    <circle class="hl-a" cx="336" cy="150" r="8" />
+    <circle class="hl-dot-a" cx="336" cy="150" r="3" />
+    <text class="hl-label" x="50" y="182">START</text>
+    <text class="hl-label" x="184" y="182">TASK</text>
+    <text class="hl-label" x="322" y="182">DONE</text>
+  </g>
+</svg>

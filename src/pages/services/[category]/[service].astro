@@ -1,0 +1,176 @@
+---
+import "../../../styles/global.css";
+import "../../../styles/services-tokens.css";
+import "../../../styles/services.css";
+import "../../../styles/masonry.css";
+import Layout from "../../../layouts/Layout.astro";
+import Nav from "../../../components/Nav.astro";
+import MatrixBackdrop from "../../../components/MatrixBackdrop.astro";
+import WorkShowcase from "../../../components/WorkShowcase.astro";
+import Contact from "../../../components/Contact.astro";
+import Footer from "../../../components/Footer.astro";
+import CrumbPill from "../../../components/services/CrumbPill.astro";
+import CapabilityDiagram from "../../../components/services/CapabilityDiagram.astro";
+import ScopeTablet from "../../../components/services/ScopeTablet.astro";
+import ScopeBoundary from "../../../components/services/ScopeBoundary.astro";
+import CommandPalette from "../../../components/services/CommandPalette.astro";
+import {
+  SERVICE_CATEGORIES,
+  getRelatedServices,
+  type ServiceCategory,
+  type ServiceItem,
+} from "../../../data/services";
+
+export function getStaticPaths() {
+  return SERVICE_CATEGORIES.flatMap((category) =>
+    category.services.map((service) => ({
+      params: { category: category.slug, service: service.slug },
+      props: { category, service },
+    })),
+  );
+}
+
+interface Props {
+  category: ServiceCategory;
+  service: ServiceItem;
+}
+
+const { category, service } = Astro.props;
+const related = getRelatedServices(service);
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: service.title,
+  description: service.summary,
+  serviceType: category.title,
+  provider: {
+    "@type": "Organization",
+    name: "Decbricks LLP",
+  },
+};
+---
+
+<Layout
+  title={`${service.title} — ${category.shortTitle} — Decbricks`}
+  description={service.summary}
+>
+  <Nav />
+  <main class="svc-page">
+    <section class="svc-section svc-section--hero" aria-labelledby="svc-hero-title">
+      <MatrixBackdrop />
+      <div class="svc-container">
+        <CrumbPill
+          items={[
+            { label: "Services", href: "/services" },
+            { label: category.shortTitle, href: `/services/${category.slug}` },
+            { label: service.title },
+          ]}
+          currentLabel={`services/${category.slug}/`}
+        />
+
+        <div class="svc-hero-grid">
+          <div class="svc-hero-copy">
+            <h1 id="svc-hero-title" class="svc-h1">{service.title}</h1>
+            <p class="svc-lead">{service.summary}</p>
+
+            <div class="svc-actions">
+              <a
+                class="svc-btn svc-btn--primary"
+                href="https://cal.com/decbricks-team/meeting"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Book a discovery call
+              </a>
+              <a class="svc-btn svc-btn--secondary" href="#deliverables">
+                See deliverables
+              </a>
+            </div>
+          </div>
+
+          <CapabilityDiagram
+            slug={service.slug}
+            label={`${service.title} hairline illustration`}
+          />
+        </div>
+      </div>
+    </section>
+
+    <WorkShowcase />
+
+    <ScopeBoundary
+      fits={service.fits}
+      notAFit={service.notAFit}
+      framingNote={service.framingNote}
+    />
+
+    <ScopeTablet
+      serviceTitle={service.title}
+      deliverables={service.deliverables}
+      phases={service.phases}
+      faqs={service.faqs}
+    />
+
+    {related.length > 0 && (
+      <section class="svc-section" aria-labelledby="svc-related-heading">
+        <div class="svc-container">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--svc-s-4); margin-bottom: var(--svc-s-6);">
+            <h2 id="svc-related-heading" class="svc-h2">Related services</h2>
+            <button type="button" class="svc-btn svc-btn--secondary" data-open-service-finder>
+              <span>Browse all 33 services</span>
+              <kbd class="svc-kbd">⌘K</kbd>
+            </button>
+          </div>
+
+          <div
+            class="masonry svc-masonry svc-masonry--slim"
+            data-svc-masonry
+            data-masonry-max-cols={String(Math.min(Math.max(related.length, 1), 4))}
+          >
+            {related.map((entry) => (
+              <div class="masonry__item" data-masonry-item>
+                <a
+                  class="masonry__card svc-op-plate svc-masonry-slim"
+                  href={`/services/${entry.category.slug}/${entry.service.slug}`}
+                >
+                  <div class="svc-op-stage">
+                    <p class="svc-op-stage-body">{entry.service.tagline}</p>
+                  </div>
+                  <div class="svc-op-caption">
+                    <h3 class="svc-op-caption-title">{entry.service.title}</h3>
+                    <p class="svc-op-caption-desc">{entry.service.typicalCadence}</p>
+                  </div>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <Contact />
+    <Footer />
+  </main>
+
+  <CommandPalette />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script>
+    import { initMasonry } from "../../../scripts/masonry.js";
+
+    const instances: Array<{ destroy: () => void }> = [];
+    document.querySelectorAll<HTMLElement>("[data-svc-masonry]").forEach((root) => {
+      const maxCols = Number(root.dataset.masonryMaxCols || 3);
+      instances.push(
+        initMasonry(root, {
+          gap: 20,
+          maxCols,
+          hoverEffect: "tilt",
+          blurToFocus: true,
+          draggable: false,
+        }),
+      );
+    });
+    window.addEventListener("pagehide", () => instances.forEach((i) => i.destroy()), { once: true });
+  </script>
+</Layout>

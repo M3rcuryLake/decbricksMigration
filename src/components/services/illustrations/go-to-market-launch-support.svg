@@ -1,0 +1,26 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Synchronized go-to-market launch calendar</title>
+  <desc>Three parallel tracks for code, assets, and channels advance together and align on a single launch meridian.</desc>
+  <style>
+    .il-gtm-t1 { stroke-dasharray: 1; animation: il-gtm-d 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-gtm-t2 { stroke-dasharray: 1; animation: il-gtm-d 8s cubic-bezier(.22,1,.36,1) .25s infinite; }
+    .il-gtm-t3 { stroke-dasharray: 1; animation: il-gtm-d 8s cubic-bezier(.22,1,.36,1) .5s infinite; }
+    @keyframes il-gtm-d { 0%,10% { stroke-dashoffset: 1; } 56%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <line class="hl-a hl-dash" x1="296" y1="48" x2="296" y2="252" />
+    <line class="hl-g" x1="64" y1="96" x2="296" y2="96" />
+    <line class="hl-g" x1="64" y1="150" x2="296" y2="150" />
+    <line class="hl-g" x1="64" y1="204" x2="296" y2="204" />
+    <line class="hl-p il-gtm-t1" pathLength="1" x1="64" y1="96" x2="296" y2="96" />
+    <line class="hl-a il-gtm-t2" pathLength="1" x1="64" y1="150" x2="296" y2="150" />
+    <line class="hl-p il-gtm-t3" pathLength="1" x1="64" y1="204" x2="296" y2="204" />
+    <circle class="hl-dot" cx="296" cy="96" r="2.8" />
+    <circle class="hl-dot-a" cx="296" cy="150" r="3.2" />
+    <circle class="hl-dot" cx="296" cy="204" r="2.8" />
+    <text class="hl-label" x="64" y="84">CODE</text>
+    <text class="hl-label" x="64" y="138">ASSETS</text>
+    <text class="hl-label" x="64" y="192">CHANNELS</text>
+    <text class="hl-label" x="306" y="64">T-0</text>
+  </g>
+</svg>

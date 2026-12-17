@@ -1,0 +1,23 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>UX and usability friction audit</title>
+  <desc>An inspection reticle scans misaligned form rows and nudges them cleanly onto the vertical grid line.</desc>
+  <style>
+    .il-aud-fix1 { animation: il-aud-1 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-aud-fix2 { animation: il-aud-2 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-aud-lens { animation: il-aud-l 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-aud-1 { 0%,24% { transform: translateX(16px); } 48%,86% { transform: translateX(0); } 100% { transform: translateX(16px); } }
+    @keyframes il-aud-2 { 0%,44% { transform: translateX(-14px); } 68%,86% { transform: translateX(0); } 100% { transform: translateX(-14px); } }
+    @keyframes il-aud-l { 0%,14% { transform: translateY(0); } 48% { transform: translateY(58px); } 74%,88% { transform: translateY(116px); } 100% { transform: translateY(0); } }
+  </style>
+  <g aria-hidden="true">
+    <line class="hl-a hl-dash" x1="104" y1="48" x2="104" y2="252" />
+    <rect class="hl-s" x="104" y="68" width="184" height="32" rx="9" />
+    <rect class="hl-p il-aud-fix1" x="104" y="126" width="184" height="32" rx="9" />
+    <rect class="hl-p il-aud-fix2" x="104" y="184" width="184" height="32" rx="9" />
+    <g class="il-aud-lens">
+      <circle class="hl-a" cx="104" cy="84" r="14" />
+      <circle class="hl-dot-a" cx="104" cy="84" r="2.5" />
+    </g>
+    <text class="hl-label" x="234" y="248">ALIGNED</text>
+  </g>
+</svg>

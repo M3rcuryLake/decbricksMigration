@@ -1,0 +1,20 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Intent-segmented paid ad campaigns</title>
+  <desc>An audience radar isolates one high-intent quadrant while dimming broad untargeted noise.</desc>
+  <style>
+    .il-ads-wedge { stroke-dasharray: 1; animation: il-ads-w 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-ads-dot { animation: il-ads-d 7.5s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 244px 106px; }
+    @keyframes il-ads-w { 0%,14% { stroke-dashoffset: 1; } 52%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-ads-d { 0%,44% { transform: scale(.5); opacity: 0; } 60%,88% { transform: scale(1); opacity: 1; } 100% { transform: scale(.5); opacity: 0; } }
+  </style>
+  <g aria-hidden="true">
+    <circle class="hl-g" cx="200" cy="150" r="96" />
+    <circle class="hl-g hl-dash" cx="200" cy="150" r="64" />
+    <circle class="hl-g" cx="200" cy="150" r="32" />
+    <line class="hl-g" x1="88" y1="150" x2="312" y2="150" />
+    <line class="hl-g" x1="200" y1="42" x2="200" y2="258" />
+    <path class="hl-a il-ads-wedge" pathLength="1" d="M200 150 L200 54 A96 96 0 0 1 296 150 Z" />
+    <circle class="hl-dot-a il-ads-dot" cx="244" cy="106" r="3.5" />
+    <text class="hl-label" x="284" y="68">HIGH INTENT</text>
+  </g>
+</svg>

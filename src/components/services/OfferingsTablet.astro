@@ -1,0 +1,140 @@
+---
+import { Image } from "astro:assets";
+import "../../styles/faqs.css";
+import passportSticker from "../../assets/faq-stickers/sticker-passport.webp";
+import coordsSticker from "../../assets/faq-stickers/sticker-coords.webp";
+import ovalSticker from "../../assets/faq-stickers/sticker-oval.webp";
+import suitcaseSticker from "../../assets/faq-stickers/sticker-suitcase.webp";
+import globeSticker from "../../assets/faq-stickers/sticker-globe.webp";
+import type { ServiceCategory } from "../../data/services";
+
+interface Props {
+  category: ServiceCategory;
+}
+
+const { category } = Astro.props;
+---
+
+<section
+  class="faqs-section svc-tablet-section"
+  aria-label={`Services in ${category.shortTitle}`}
+  id="services-list"
+>
+  <div class="faqs">
+    <div class="faqs-heading">
+      <div class="faqs-copy">
+        <h2>
+          <span class="block">Services in</span>
+          <span class="block">{category.shortTitle}.</span>
+        </h2>
+        <p>
+          Select any offering below to inspect deliverables, fit boundaries, and full scope.
+        </p>
+        <div class="faqs-actions">
+          <a
+            href="https://cal.com/decbricks-team/meeting"
+            target="_blank"
+            rel="noreferrer"
+            class="faqs-btn faqs-btn--primary"
+          >
+            Book a call
+            <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
+              <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+            </svg>
+          </a>
+          <button type="button" class="faqs-btn faqs-btn--secondary" data-open-service-finder>
+            Jump to a service
+          </button>
+        </div>
+      </div>
+
+      <div class="faqs-stickers" aria-hidden="true">
+        <Image
+          src={passportSticker}
+          alt=""
+          width={480}
+          class="faq-sticker faq-sticker--passport"
+          data-paper-color="#e8e8d8"
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          src={coordsSticker}
+          alt=""
+          width={220}
+          class="faq-sticker faq-sticker--coords"
+          data-paper-color="#88d8e8"
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          src={ovalSticker}
+          alt=""
+          width={360}
+          class="faq-sticker faq-sticker--oval"
+          data-paper-color="#98b8c8"
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          src={suitcaseSticker}
+          alt=""
+          width={360}
+          class="faq-sticker faq-sticker--suitcase"
+          data-paper-color="#d8d8d8"
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          src={globeSticker}
+          alt=""
+          width={360}
+          class="faq-sticker faq-sticker--globe"
+          data-paper-color="#c8d8d8"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <div class="page-entry-skills svc-skills" data-svc-skills>
+      {category.services.map((service, idx) => (
+        <a
+          href={`/services/${category.slug}/${service.slug}`}
+          class="page-entry-skill-row is-visible"
+          style={`--skill-row-delay: ${(idx * 0.06).toFixed(2)}s;`}
+        >
+          <span class="page-entry-skill-hover-bar" aria-hidden="true"></span>
+          <div class="svc-skill-col svc-skill-col--title">
+            <h3 class="page-entry-skill-title">{service.title}</h3>
+            <svg
+              class="svc-skill-arrow"
+              data-slot="icon"
+              fill="none"
+              stroke-width="1.5"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path>
+            </svg>
+          </div>
+          <div class="svc-skill-col svc-skill-col--copy">
+            <p class="page-entry-skill-copy">{service.summary}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initDitherVeil } from "../../scripts/dither-veil.js";
+
+  if (!window.matchMedia("(max-width: 809px)").matches) {
+    document.querySelectorAll("#services-list .faqs-stickers img.faq-sticker").forEach((img) => {
+      initDitherVeil(img);
+    });
+  }
+</script>

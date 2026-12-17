@@ -1,0 +1,19 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Mobile thumb-zone UI/UX ergonomics</title>
+  <desc>Concentric thumb-reach arcs radiate from the bottom-right corner of a phone frame to highlight the comfortable tap zone.</desc>
+  <style>
+    .il-mux-a1 { stroke-dasharray: 1; animation: il-mux-arc 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-mux-a2 { stroke-dasharray: 1; animation: il-mux-arc 7.5s cubic-bezier(.22,1,.36,1) .4s infinite; }
+    .il-mux-a3 { stroke-dasharray: 1; animation: il-mux-arc 7.5s cubic-bezier(.22,1,.36,1) .8s infinite; }
+    @keyframes il-mux-arc { 0%,8% { stroke-dashoffset: 1; } 50%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-p" x="140" y="38" width="120" height="224" rx="22" />
+    <path class="hl-g il-mux-a3" pathLength="1" d="M150 132 A110 110 0 0 1 256 238" />
+    <path class="hl-s il-mux-a2" pathLength="1" d="M174 166 A82 82 0 0 1 256 248" />
+    <path class="hl-a il-mux-a1" pathLength="1" d="M198 200 A54 54 0 0 1 252 254" />
+    <circle class="hl-dot-a" cx="246" cy="244" r="3" />
+    <rect class="hl-s" x="160" y="216" width="68" height="22" rx="10" />
+    <text class="hl-label" x="278" y="246">REACH ARC</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Conversion rate funnel leak sealing</title>
+  <desc>Side-leak gaps along a four-stage conversion funnel seal shut sequentially so flow reaches the final action bar.</desc>
+  <style>
+    .il-cro-seal { stroke-dasharray: 1; animation: il-cro-s 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-cro-flow { stroke-dasharray: 1; animation: il-cro-f 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-cro-s { 0%,12% { stroke-dashoffset: 1; } 44%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-cro-f { 0%,28% { stroke-dashoffset: 1; } 66%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <line class="hl-s" x1="88" y1="68" x2="312" y2="68" />
+    <line class="hl-g hl-dash" x1="112" y1="116" x2="288" y2="116" />
+    <line class="hl-g hl-dash" x1="136" y1="164" x2="264" y2="164" />
+    <line class="hl-a il-cro-seal" pathLength="1" x1="88" y1="68" x2="156" y2="216" />
+    <line class="hl-a il-cro-seal" pathLength="1" x1="312" y1="68" x2="244" y2="216" />
+    <line class="hl-a il-cro-flow" pathLength="1" x1="200" y1="54" x2="200" y2="236" />
+    <rect class="hl-p" x="156" y="216" width="88" height="28" rx="10" />
+    <circle class="hl-dot-a" cx="200" cy="230" r="3" />
+    <text class="hl-label" x="260" y="234">ACTION</text>
+  </g>
+</svg>

@@ -1,0 +1,349 @@
+---
+import { Image } from "astro:assets";
+import "../styles/process-timeline.css";
+import scheduleBoard from "../assets/process/schedule-board-close-up.webp";
+import houseParty from "../assets/process/halloween-house-party.webp";
+import redCurtain from "../assets/process/red-curtain-venue.webp";
+import barSnap from "../assets/process/snapping-back-at-the-bar.webp";
+import confGaze from "../assets/process/conference-room-gaze.webp";
+import mirrorSelfie from "../assets/process/mirror-selfie-with-film-camera.webp";
+import reilly from "../assets/process/reilly.webp";
+import { getPhaseIllustration } from "../lib/phase-illustrations";
+
+export interface DeliveryPhase {
+  step: string;
+  title: string;
+  detail: string;
+}
+
+interface Props {
+  id?: string;
+  headingId?: string;
+  heading?: string;
+  subtext?: string;
+  phases?: DeliveryPhase[];
+  categorySlug?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  id = "how",
+  headingId,
+  heading = "30 seconds to a plan.",
+  subtext,
+  phases,
+  categorySlug,
+  ctaLabel = "Make your event page",
+  ctaHref = "https://app.cal.com/events/signup",
+} = Astro.props;
+
+const PHASE_TILTS = [
+  { rot: "-1.2deg", tilt: "5deg" },
+  { rot: "0.9deg", tilt: "-4deg" },
+  { rot: "-0.8deg", tilt: "4deg" },
+  { rot: "1.1deg", tilt: "-5deg" },
+];
+const PHASE_PIECES = [
+  {
+    eyebrow: "Artifact",
+    title: "Architecture brief",
+    row1Label: "Scope",
+    row1Val: "Written & signed",
+    row2Label: "Owner",
+    row2Val: "Named partner",
+  },
+  {
+    eyebrow: "Environment",
+    title: "Repo & QA baseline",
+    row1Label: "Accounts",
+    row1Val: "In your name",
+    row2Label: "Checks",
+    row2Val: "CI + access rules",
+  },
+  {
+    eyebrow: "Cadence",
+    title: "Weekly staging build",
+    row1Label: "Review",
+    row1Val: "Live demo link",
+    row2Label: "Quality",
+    row2Val: "In-house QA pass",
+  },
+  {
+    eyebrow: "Handover",
+    title: "Production transfer",
+    row1Label: "Ownership",
+    row1Val: "100% client IP",
+    row2Label: "Docs",
+    row2Val: "Runbooks included",
+  },
+];
+
+const isExternalCta = ctaHref.startsWith("http");
+---
+
+<section
+  class="ev-how-section page-measure section-y pt-16 max-md:pt-12"
+  id={id}
+  aria-labelledby={headingId}
+>
+  <h2 id={headingId} class="ev-how-heading">{heading}</h2>
+  {subtext && <p class="ev-how-subtext">{subtext}</p>}
+
+  {phases && phases.length > 0 ? (
+    <ol class:list={["ev-tickets", phases.length === 4 && "ev-tickets--4"]}>
+      {phases.map((phase, idx) => {
+        const angle = PHASE_TILTS[idx % PHASE_TILTS.length];
+        const piece = PHASE_PIECES[idx % PHASE_PIECES.length];
+        const hairlineSvg = getPhaseIllustration(categorySlug, phase.step);
+        return (
+          <li
+            class="ev-ticket"
+            data-paper="true"
+            style={`--ev-rot:${angle.rot};--ev-tilt:${angle.tilt}`}
+          >
+            <div class="ev-ticket-photo ev-ticket-photo--hairline">
+              <div class="ev-polaroid ev-polaroid--hairline" data-service-illustration data-inview="false">
+                <div class="ev-photo ev-photo--hairline" set:html={hairlineSvg} />
+              </div>
+            </div>
+
+            <div class="ev-ticket-stub">
+              <div class="ev-stub ev-paper-sheet">
+                <div class="ev-stub-num-col ev-stub-num-col--center">
+                  <span class="ev-stub-num">{phase.step}</span>
+                </div>
+                <div class="ev-perforation" aria-hidden="true"></div>
+                <div class="ev-stub-copy">
+                  <h3 class="ev-stub-title">{phase.title}</h3>
+                  <p class="ev-stub-desc">{phase.detail}</p>
+                </div>
+              </div>
+            </div>
+
+            <div aria-hidden="true" class="ev-ticket-piece">
+              <div class="ev-piece-card ev-piece-card--make">
+                <p class="ev-piece-eyebrow">{piece.eyebrow}</p>
+                <p class="ev-piece-title">{piece.title}</p>
+                <dl class="ev-piece-dl">
+                  <div class="ev-piece-row">
+                    <dt>{piece.row1Label}</dt>
+                    <dd>{piece.row1Val}</dd>
+                  </div>
+                  <div class="ev-piece-row">
+                    <dt>{piece.row2Label}</dt>
+                    <dd>{piece.row2Val}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  ) : (
+    <ol class="ev-tickets">
+      <!-- Ticket 01 -->
+      <li class="ev-ticket" data-paper="true" data-step="make" style="--ev-rot:-1.5deg;--ev-tilt:5deg">
+        <div aria-hidden="true" class="ev-ticket-photo">
+          <div class="ev-polaroid" data-paper="true">
+            <div class="ev-photo">
+              <Image src={scheduleBoard} alt="" width={132} height={132} />
+            </div>
+          </div>
+        </div>
+
+        <div class="ev-ticket-stub">
+          <div class="ev-stub ev-paper-sheet">
+            <div class="ev-stub-num-col">
+              <span class="ev-stub-num">01</span>
+              <span class="ev-mono ev-admit">Admit one</span>
+            </div>
+            <div class="ev-perforation" aria-hidden="true"></div>
+            <div class="ev-stub-copy">
+              <h3 class="ev-stub-title">Make the page</h3>
+              <p class="ev-stub-desc">
+                Name it, date it, pick a place. Public for the whole city or private for twelve friends.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div aria-hidden="true" class="ev-ticket-piece">
+          <div class="ev-piece-card ev-piece-card--make">
+            <p class="ev-piece-eyebrow">New event</p>
+            <p class="ev-piece-title">Rooftop dinner</p>
+            <dl class="ev-piece-dl">
+              <div class="ev-piece-row">
+                <dt>When</dt>
+                <dd>Fri, Nov 7, 19:00</dd>
+              </div>
+              <div class="ev-piece-row">
+                <dt>Where</dt>
+                <dd class="ev-piece-placeholder">
+                  Add a place<span class="ev-piece-caret"></span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </li>
+
+      <!-- Ticket 02 -->
+      <li class="ev-ticket" data-paper="true" data-step="share" style="--ev-rot:1deg;--ev-tilt:-4deg">
+        <div aria-hidden="true" class="ev-ticket-photo">
+          <div class="ev-polaroid" data-paper="true">
+            <div class="ev-photo">
+              <Image src={houseParty} alt="" width={132} height={132} />
+            </div>
+          </div>
+        </div>
+
+        <div class="ev-ticket-stub">
+          <div class="ev-stub ev-paper-sheet">
+            <div class="ev-stub-num-col">
+              <span class="ev-stub-num">02</span>
+              <span class="ev-mono ev-admit">Admit one</span>
+            </div>
+            <div class="ev-perforation" aria-hidden="true"></div>
+            <div class="ev-stub-copy">
+              <h3 class="ev-stub-title">Share one link</h3>
+              <p class="ev-stub-desc">
+                Text it, post it, print it on a flyer. Nobody needs an account to say yes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div aria-hidden="true" class="ev-ticket-piece">
+          <div class="ev-piece-card ev-piece-card--share">
+            <div class="ev-bubble-out">
+              <p>Saturday, who's in?</p>
+              <p class="ev-bubble-link">cal.com/e/rooftop-dinner</p>
+            </div>
+            <div class="ev-bubble-in-wrap">
+              <span aria-hidden="true" class="ev-face ev-face--sm">
+                <Image
+                  src={barSnap}
+                  alt=""
+                  width={80}
+                  height={54}
+                  style="width:400%;left:59%;top:46%;transform:translate(-59%,-46%)"
+                />
+              </span>
+              <p class="ev-bubble-in">I'm in, bringing Felix</p>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Ticket 03 -->
+      <li class="ev-ticket" data-paper="true" data-step="show" style="--ev-rot:-0.8deg;--ev-tilt:6deg">
+        <div aria-hidden="true" class="ev-ticket-photo">
+          <div class="ev-polaroid" data-paper="true">
+            <div class="ev-photo">
+              <Image src={redCurtain} alt="" width={132} height={132} />
+            </div>
+          </div>
+        </div>
+
+        <div class="ev-ticket-stub">
+          <div class="ev-stub ev-paper-sheet">
+            <div class="ev-stub-num-col">
+              <span class="ev-stub-num">03</span>
+              <span class="ev-mono ev-admit">Admit one</span>
+            </div>
+            <div class="ev-perforation" aria-hidden="true"></div>
+            <div class="ev-stub-copy">
+              <h3 class="ev-stub-title">See who's in</h3>
+              <p class="ev-stub-desc">
+                Guests land on your list and on their own calendar. You get a headcount, not a group chat.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div aria-hidden="true" class="ev-ticket-piece">
+          <div class="ev-piece-card ev-piece-card--show">
+            <div class="ev-show-head">
+              <p class="ev-show-count">24 going</p>
+              <p class="ev-show-wait">3 on the waitlist</p>
+            </div>
+            <div class="ev-avatars">
+              <span class="ev-face-ring">
+                <span aria-hidden="true" class="ev-face ev-face--md">
+                  <Image
+                    src={confGaze}
+                    alt=""
+                    width={100}
+                    height={67}
+                    style="width:420%;left:73%;top:40%;transform:translate(-73%,-40%)"
+                  />
+                </span>
+              </span>
+              <span class="ev-face-ring">
+                <span aria-hidden="true" class="ev-face ev-face--md">
+                  <Image
+                    src={barSnap}
+                    alt=""
+                    width={100}
+                    height={67}
+                    style="width:400%;left:59%;top:46%;transform:translate(-59%,-46%)"
+                  />
+                </span>
+              </span>
+              <span class="ev-face-ring">
+                <span aria-hidden="true" class="ev-face ev-face--md">
+                  <Image
+                    src={mirrorSelfie}
+                    alt=""
+                    width={100}
+                    height={67}
+                    style="width:320%;left:25%;top:50%;transform:translate(-25%,-50%)"
+                  />
+                </span>
+              </span>
+              <span class="ev-face-ring">
+                <span aria-hidden="true" class="ev-face ev-face--md">
+                  <Image
+                    src={reilly}
+                    alt=""
+                    width={100}
+                    height={67}
+                    style="width:500%;left:15%;top:40%;transform:translate(-15%,-40%)"
+                  />
+                </span>
+              </span>
+              <span class="ev-face-ring">
+                <span aria-hidden="true" class="ev-face ev-face--md">
+                  <Image
+                    src={mirrorSelfie}
+                    alt=""
+                    width={100}
+                    height={67}
+                    style="width:440%;left:25%;top:50%;transform:translate(-25%,-50%)"
+                  />
+                </span>
+              </span>
+              <span class="ev-avatars-more">+19</span>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  )}
+
+  {ctaLabel && (
+    <a
+      href={ctaHref}
+      class="ev-how-cta"
+      target={isExternalCta ? "_blank" : undefined}
+      rel={isExternalCta ? "noreferrer" : undefined}
+    >
+      {ctaLabel}
+      <svg aria-hidden="true" fill="none" width="7" height="10" viewBox="0 0 7 10">
+        <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+      </svg>
+    </a>
+  )}
+</section>

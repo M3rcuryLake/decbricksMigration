@@ -1,0 +1,30 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Buyer-intent BOFU comparison matrix</title>
+  <desc>A structured three-column comparison table populates verification marks and highlights the buyer decision row.</desc>
+  <style>
+    .il-bofu-hi { stroke-dasharray: 1; animation: il-bofu-h 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-bofu-row { animation: il-bofu-r 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-bofu-h { 0%,24% { stroke-dashoffset: 1; } 60%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-bofu-r { 0%,14% { opacity: .3; } 44%,88% { opacity: 1; } 100% { opacity: .3; } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-p" x="64" y="58" width="272" height="184" rx="12" />
+    <line class="hl-g" x1="64" y1="98" x2="336" y2="98" />
+    <line class="hl-g" x1="64" y1="146" x2="336" y2="146" />
+    <line class="hl-g" x1="64" y1="194" x2="336" y2="194" />
+    <line class="hl-g" x1="176" y1="58" x2="176" y2="242" />
+    <line class="hl-g" x1="256" y1="58" x2="256" y2="242" />
+    <g class="il-bofu-row">
+      <line class="hl-s" x1="84" y1="122" x2="152" y2="122" />
+      <line class="hl-s" x1="84" y1="170" x2="144" y2="170" />
+      <line class="hl-s" x1="208" y1="122" x2="224" y2="122" />
+      <circle class="hl-dot" cx="296" cy="122" r="2.5" />
+      <line class="hl-s" x1="208" y1="170" x2="224" y2="170" />
+      <circle class="hl-dot" cx="296" cy="170" r="2.5" />
+    </g>
+    <rect class="hl-a il-bofu-hi" pathLength="1" x="72" y="200" width="256" height="34" rx="9" />
+    <circle class="hl-dot-a" cx="296" cy="217" r="3" />
+    <text class="hl-label" x="84" y="82">CRITERIA</text>
+    <text class="hl-label" x="278" y="82">BOFU</text>
+  </g>
+</svg>

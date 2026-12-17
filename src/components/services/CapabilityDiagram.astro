@@ -1,0 +1,35 @@
+---
+import "../../styles/service-illustrations.css";
+
+interface Props {
+  slug: string;
+  label: string;
+}
+
+const { slug, label } = Astro.props;
+
+const svgModules = import.meta.glob<string>("./illustrations/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+const rawSvg =
+  svgModules[`./illustrations/${slug}.svg`] ??
+  svgModules["./illustrations/_fallback.svg"] ??
+  "";
+---
+
+<aside
+  class="svc-illus-plate"
+  data-service-illustration={slug}
+  data-inview="true"
+  aria-label={label}
+>
+  <div class="svc-illus-stage" set:html={rawSvg} />
+</aside>
+
+<script>
+  import { initServiceIllustrations } from "../../scripts/service-illustrations.js";
+  initServiceIllustrations(document);
+</script>

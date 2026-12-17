@@ -1,0 +1,104 @@
+---
+import { buildServiceSearchIndex } from "../../data/services";
+
+const searchItems = buildServiceSearchIndex();
+---
+
+<dialog
+  class="svc-cmd-dialog"
+  data-service-cmd-dialog
+  data-lenis-prevent=""
+  aria-label="Jump to a service"
+>
+  <div class="svc-cmd-header">
+    <svg
+      class="svc-cmd-search-icon"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+    <input
+      type="text"
+      class="svc-cmd-input"
+      placeholder="Search services, stack, or stage"
+      autocomplete="off"
+      spellcheck="false"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="svc-cmd-listbox"
+      aria-autocomplete="list"
+      aria-activedescendant=""
+      data-cmd-input
+      aria-label="Filter services"
+    />
+    <button
+      type="button"
+      class="svc-cmd-clear"
+      data-cmd-clear
+      aria-label="Clear search"
+      hidden
+    >
+      Clear
+    </button>
+    <button
+      type="button"
+      class="svc-kbd svc-cmd-close"
+      data-cmd-close
+      aria-label="Close service finder"
+    >
+      Esc
+    </button>
+  </div>
+
+  <div class="svc-cmd-body">
+    <div
+      class="svc-cmd-list"
+      id="svc-cmd-listbox"
+      role="listbox"
+      aria-label="Matching services"
+      data-cmd-list
+      data-lenis-prevent=""
+    ></div>
+    <div class="svc-cmd-preview" data-cmd-preview data-lenis-prevent="" aria-live="polite">
+      <div class="svc-cmd-preview-main">
+        <span class="svc-mono svc-cmd-preview-code" data-cmd-preview-code></span>
+        <h3 class="svc-h3 svc-cmd-preview-title" data-cmd-preview-title></h3>
+        <p class="svc-body svc-cmd-preview-sub" data-cmd-preview-sub></p>
+        <ul class="svc-cmd-preview-tags" data-cmd-preview-tags aria-label="Capabilities and stack"></ul>
+      </div>
+      <div class="svc-cmd-preview-footer" data-cmd-preview-footer>
+        <div class="svc-meta" data-cmd-preview-cat></div>
+        <div class="svc-mono svc-cmd-preview-meta" data-cmd-preview-meta></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="svc-cmd-footer">
+    <div class="svc-cmd-hints">
+      <span><kbd class="svc-kbd">↑</kbd> <kbd class="svc-kbd">↓</kbd> navigate</span>
+      <span><kbd class="svc-kbd">↵</kbd> open</span>
+    </div>
+    <span class="svc-mono" data-cmd-count>{searchItems.length} results</span>
+  </div>
+
+  <script type="application/json" data-cmd-index set:html={JSON.stringify(searchItems)}></script>
+</dialog>
+
+<script>
+  import { initServiceCommandPalette } from "../../scripts/services-command-palette.js";
+
+  const dialog = document.querySelector("[data-service-cmd-dialog]");
+  if (dialog instanceof HTMLDialogElement) {
+    const cleanup = initServiceCommandPalette(dialog);
+    window.addEventListener("pagehide", cleanup, { once: true });
+  }
+</script>

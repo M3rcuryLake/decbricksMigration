@@ -1,0 +1,28 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Structural website redesign</title>
+  <desc>A vertical wipe bar glides across a cluttered legacy wireframe, revealing a calm aligned editorial layout.</desc>
+  <style>
+    .il-red-bar { animation: il-red-b 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-red-new { animation: il-red-n 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-red-b { 0%,12% { transform: translateX(-86px); } 52%,86% { transform: translateX(0); } 100% { transform: translateX(-86px); } }
+    @keyframes il-red-n { 0%,20% { opacity: .25; } 56%,86% { opacity: 1; } 100% { opacity: .25; } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-g" x="58" y="54" width="284" height="192" rx="12" />
+    <g transform="rotate(-3 116 140)">
+      <rect class="hl-g hl-dash" x="74" y="78" width="76" height="40" rx="6" />
+      <rect class="hl-g hl-dash" x="82" y="132" width="64" height="44" rx="6" />
+      <rect class="hl-g hl-dash" x="72" y="188" width="74" height="32" rx="6" />
+    </g>
+    <g class="il-red-new">
+      <rect class="hl-p" x="202" y="76" width="122" height="54" rx="9" />
+      <rect class="hl-s" x="202" y="142" width="56" height="82" rx="9" />
+      <rect class="hl-s" x="268" y="142" width="56" height="82" rx="9" />
+    </g>
+    <g class="il-red-bar">
+      <line class="hl-a" x1="184" y1="42" x2="184" y2="258" />
+      <circle class="hl-dot-a" cx="184" cy="150" r="3.5" />
+    </g>
+    <text class="hl-label" x="262" y="264">BEFORE / AFTER</text>
+  </g>
+</svg>

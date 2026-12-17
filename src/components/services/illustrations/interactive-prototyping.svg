@@ -1,0 +1,27 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Clickable interactive prototyping</title>
+  <desc>A focus reticle hops across three wired artboards to demonstrate an interactive clickable prototype.</desc>
+  <style>
+    .il-pro-wire { stroke-dasharray: 1; animation: il-pro-w 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-pro-ret { animation: il-pro-r 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-pro-w { 0%,10% { stroke-dashoffset: 1; } 52%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-pro-r {
+      0%,14% { transform: translate(0, 0); }
+      40% { transform: translate(116px, -24px); }
+      68%,88% { transform: translate(232px, 12px); }
+      100% { transform: translate(0, 0); }
+    }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-p" x="48" y="96" width="72" height="108" rx="10" />
+    <rect class="hl-p" x="164" y="72" width="72" height="108" rx="10" />
+    <rect class="hl-p" x="280" y="108" width="72" height="108" rx="10" />
+    <path class="hl-a il-pro-wire" pathLength="1" d="M104 162 C136 162 132 138 164 138" />
+    <path class="hl-a il-pro-wire" pathLength="1" d="M220 138 C252 138 248 174 280 174" />
+    <g class="il-pro-ret">
+      <circle class="hl-a" cx="84" cy="162" r="9" />
+      <circle class="hl-dot-a" cx="84" cy="162" r="2.5" />
+    </g>
+    <text class="hl-label" x="166" y="246">CLICKABLE FLOW</text>
+  </g>
+</svg>

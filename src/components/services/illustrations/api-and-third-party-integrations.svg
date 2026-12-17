@@ -1,0 +1,24 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Resilient API and webhook bridge</title>
+  <desc>Two system endpoints exchange verified packets over a bridged bus with a retry checkpoint loop.</desc>
+  <style>
+    .il-api-top { stroke-dasharray: 1; animation: il-api-t 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-api-bot { stroke-dasharray: 1; animation: il-api-b 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-api-t { 0%,8% { stroke-dashoffset: 1; } 44%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-api-b { 0%,34% { stroke-dashoffset: 1; } 70%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-p" x="52" y="98" width="76" height="104" rx="12" />
+    <line class="hl-g" x1="68" y1="126" x2="112" y2="126" />
+    <line class="hl-g" x1="68" y1="142" x2="104" y2="142" />
+    <rect class="hl-p" x="272" y="98" width="76" height="104" rx="12" />
+    <line class="hl-g" x1="288" y1="126" x2="332" y2="126" />
+    <line class="hl-g" x1="288" y1="142" x2="324" y2="142" />
+    <path class="hl-a il-api-top" pathLength="1" d="M128 132 H272" />
+    <path class="hl-s il-api-bot" pathLength="1" d="M272 168 H128" />
+    <circle class="hl-g hl-dash" cx="200" cy="150" r="24" />
+    <circle class="hl-dot-a" cx="200" cy="132" r="2.8" />
+    <circle class="hl-dot" cx="200" cy="168" r="2.2" />
+    <text class="hl-label" x="174" y="206">200 / SYNC</text>
+  </g>
+</svg>

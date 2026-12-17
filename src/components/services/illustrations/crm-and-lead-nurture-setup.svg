@@ -1,0 +1,21 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Auto-pausing CRM lead nurture sequence</title>
+  <desc>A stepped follow-up cadence advances cleanly across three beats and halts immediately when a prospect replies.</desc>
+  <style>
+    .il-nur-wave { stroke-dasharray: 1; animation: il-nur-w 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-nur-stop { animation: il-nur-s 8s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 274px 150px; }
+    @keyframes il-nur-w { 0%,10% { stroke-dashoffset: 1; } 52%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-nur-s { 0%,44% { transform: scale(.6); opacity: .2; } 60%,88% { transform: scale(1); opacity: 1; } 100% { transform: scale(.6); opacity: .2; } }
+  </style>
+  <g aria-hidden="true">
+    <line class="hl-g hl-dash" x1="56" y1="150" x2="344" y2="150" />
+    <path class="hl-a il-nur-wave" pathLength="1" d="M58 150 H102 V112 H142 V150 H188 V112 H228 V150 H274" />
+    <line class="hl-g" x1="296" y1="150" x2="342" y2="150" />
+    <g class="il-nur-stop">
+      <circle class="hl-a" cx="274" cy="150" r="14" />
+      <line class="hl-a" x1="270" y1="144" x2="270" y2="156" />
+      <line class="hl-a" x1="278" y1="144" x2="278" y2="156" />
+    </g>
+    <text class="hl-label" x="248" y="186">AUTO-PAUSE</text>
+  </g>
+</svg>

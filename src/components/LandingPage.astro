@@ -3,9 +3,9 @@ import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import Nav from "./Nav.astro";
 import Hero from "./Hero.astro";
-import AboutHero from "./AboutHero.astro";
+import TeamBanner from "./TeamBanner.astro";
 import LogoLoop from "./LogoLoop.astro";
-import AboutContent from "./AboutContent.astro";
+import WorkShowcase from "./WorkShowcase.astro";
 import RoundedSection from "./RoundedSection.astro";
 import Journal from "./Journal.astro";
 import Wall from "./Wall.astro";
@@ -30,9 +30,9 @@ const { title, description, initialJournalSlug } = Astro.props;
   <Nav />
   <main class="hero-stage">
     <Hero />
-    <AboutHero variant="landing" id="enterprise" />
+    <TeamBanner variant="landing" id="enterprise" />
     <LogoLoop />
-    <AboutContent collageCount={4} />
+    <WorkShowcase collageCount={4} />
     <RoundedSection />
     <Journal initialSlug={initialJournalSlug} />
     <Wall />

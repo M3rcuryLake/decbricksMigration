@@ -1,0 +1,23 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Isolated cold email domain warmup</title>
+  <desc>Three secondary sending domains climb a gradual warmup staircase while the primary corporate domain stays shielded.</desc>
+  <style>
+    .il-eml-step { stroke-dasharray: 1; animation: il-eml-s 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-eml-env { animation: il-eml-e 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-eml-s { 0%,10% { stroke-dashoffset: 1; } 54%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-eml-e { 0%,38% { opacity: .35; transform: translateY(6px); } 58%,86% { opacity: 1; transform: translateY(0); } 100% { opacity: .35; transform: translateY(6px); } }
+  </style>
+  <g aria-hidden="true">
+    <path class="hl-p" d="M84 96 L112 108 V142 C112 164 98 178 84 184 C70 178 56 164 56 142 V108 Z" />
+    <line class="hl-g hl-dash" x1="138" y1="54" x2="138" y2="246" />
+    <path class="hl-a il-eml-step" pathLength="1" d="M162 214 H214 V168 H266 V122 H334" />
+    <g class="il-eml-env">
+      <rect class="hl-s" x="166" y="182" width="34" height="22" rx="6" />
+      <rect class="hl-s" x="218" y="136" width="34" height="22" rx="6" />
+      <rect class="hl-a" x="284" y="90" width="40" height="26" rx="6" />
+      <path class="hl-a" d="M284 92 L304 106 L324 92" />
+    </g>
+    <text class="hl-label" x="56" y="210">PRIMARY</text>
+    <text class="hl-label" x="258" y="236">DKIM / WARMUP</text>
+  </g>
+</svg>

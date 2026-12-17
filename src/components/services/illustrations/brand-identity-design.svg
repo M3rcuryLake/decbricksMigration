@@ -1,0 +1,22 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Geometric brand identity construction</title>
+  <desc>Tangent construction circles draw out and soften to reveal a clean architectural brand mark.</desc>
+  <style>
+    .il-bid-guide { animation: il-bid-g 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-bid-mark { stroke-dasharray: 1; animation: il-bid-m 8s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-bid-g { 0%,24% { opacity: .85; } 52%,86% { opacity: .2; } 100% { opacity: .85; } }
+    @keyframes il-bid-m { 0%,20% { stroke-dashoffset: 1; } 58%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  </style>
+  <g aria-hidden="true">
+    <g class="il-bid-guide">
+      <circle class="hl-g hl-dash" cx="176" cy="150" r="68" />
+      <circle class="hl-g hl-dash" cx="224" cy="150" r="68" />
+      <line class="hl-g" x1="86" y1="82" x2="314" y2="218" />
+      <line class="hl-g" x1="86" y1="218" x2="314" y2="82" />
+    </g>
+    <path class="hl-a il-bid-mark" pathLength="1" d="M162 96 H208 A54 54 0 0 1 208 204 H162 Z" />
+    <path class="hl-p il-bid-mark" pathLength="1" d="M182 120 H204 A30 30 0 0 1 204 180 H182 Z" />
+    <circle class="hl-dot-a" cx="162" cy="96" r="2.5" />
+    <text class="hl-label" x="288" y="256">MARK GRID</text>
+  </g>
+</svg>

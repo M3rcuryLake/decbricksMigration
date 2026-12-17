@@ -237,6 +237,51 @@
   gap: 8px;
 }
 
+.about-content-actions .about-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 1px 14px 0;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out;
+}
+
+.about-content-actions .about-btn:focus-visible {
+  outline: 2px solid #f2f2f2;
+  outline-offset: 2px;
+}
+
+.about-content-actions .about-btn-primary {
+  background: #ebebeb;
+  border-color: #ebebeb;
+  color: #171717;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.about-content-actions .about-btn-primary:hover {
+  background: #d8d8d8;
+  border-color: #d8d8d8;
+}
+
+.about-content-actions .about-btn-outline {
+  background: rgba(28, 28, 28, 0.75);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fafafa;
+}
+
+.about-content-actions .about-btn-outline:hover {
+  background: rgba(46, 46, 46, 0.9);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
 @media (max-width: 1199px) {
   .about-content-wrap {
     padding: 88px 24px 72px;

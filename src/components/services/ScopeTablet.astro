@@ -1,0 +1,178 @@
+---
+import { Image } from "astro:assets";
+import "../../styles/faqs.css";
+import passportSticker from "../../assets/faq-stickers/sticker-passport.webp";
+import coordsSticker from "../../assets/faq-stickers/sticker-coords.webp";
+import ovalSticker from "../../assets/faq-stickers/sticker-oval.webp";
+import suitcaseSticker from "../../assets/faq-stickers/sticker-suitcase.webp";
+import globeSticker from "../../assets/faq-stickers/sticker-globe.webp";
+import type { ServiceDeliverable, ServiceFaq, ServicePhase } from "../../data/services";
+
+interface Props {
+  serviceTitle: string;
+  deliverables: ServiceDeliverable[];
+  phases: ServicePhase[];
+  faqs: ServiceFaq[];
+}
+
+const { serviceTitle, deliverables, phases, faqs } = Astro.props;
+
+const fmtNum = (n: number) => String(n + 1).padStart(3, "0");
+
+const groups = [
+  {
+    category: "What gets built",
+    items: deliverables.map((d) => ({
+      question: d.title,
+      answer: `${d.detail} Deliverable artifact: ${d.artifact}.`,
+    })),
+  },
+  {
+    category: "Delivery sequence",
+    items: phases.map((p) => ({
+      question: p.title,
+      answer: p.detail,
+    })),
+  },
+  {
+    category: "Common questions",
+    items: faqs.map((f) => ({
+      question: f.question,
+      answer: f.answer,
+    })),
+  },
+];
+---
+
+<section class="faqs-section svc-tablet-section" aria-label="Deliverables, process, and FAQ" id="deliverables">
+  <div class="faqs">
+    <div class="faqs-heading">
+      <div class="faqs-copy">
+        <h2>
+          <span class="block">What gets built,</span>
+          <span class="block">process and FAQ.</span>
+        </h2>
+        <p>
+          Deliverables, delivery phases, and common questions for {serviceTitle}.
+        </p>
+        <div class="faqs-actions">
+          <a
+            href="https://cal.com/decbricks-team/meeting"
+            target="_blank"
+            rel="noreferrer"
+            class="faqs-btn faqs-btn--primary"
+          >
+            Book a call
+            <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
+              <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+            </svg>
+          </a>
+          <a
+            href="mailto:hello@decbricks.com"
+            class="faqs-btn faqs-btn--secondary"
+          >
+            Email us
+            <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
+              <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="faqs-stickers" aria-hidden="true">
+        <Image
+          src={passportSticker}
+          alt=""
+          width={480}
+          class="faq-sticker faq-sticker--passport"
+          data-paper-color="#e8e8d8"
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          src={coordsSticker}
+          alt=""
+          width={220}
+          class="faq-sticker faq-sticker--coords"
+          data-paper-color="#88d8e8"
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          src={ovalSticker}
+          alt=""
+          width={360}
+          class="faq-sticker faq-sticker--oval"
+          data-paper-color="#98b8c8"
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          src={suitcaseSticker}
+          alt=""
+          width={360}
+          class="faq-sticker faq-sticker--suitcase"
+          data-paper-color="#d8d8d8"
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          src={globeSticker}
+          alt=""
+          width={360}
+          class="faq-sticker faq-sticker--globe"
+          data-paper-color="#c8d8d8"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    {groups.map((group, groupIdx) => (
+      <section class="section no__p">
+        <div class="layout">
+          <div class="layout__third"></div>
+          <div class="layout__second">
+            <p class="monospace">{fmtNum(groupIdx)} {group.category}</p>
+          </div>
+        </div>
+        <ol class="accordion">
+          {group.items.map((item, itemIdx) => (
+            <li class="faqs__list">
+              <div class="layout">
+                <div class="layout__third monospace opacity__50">
+                  {" "}Nº{fmtNum(itemIdx)}
+                </div>
+                <div class="layout__second">
+                  <button type="button" class="faq-trigger" aria-expanded="false">
+                    <p class="faqs__q">{item.question}</p>
+                  </button>
+                  <span class="more" aria-hidden="true">+</span>
+                  <div class="accordion__content">
+                    <p class="faqs__a monospace monospace__p">{item.answer}</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+  </div>
+</section>
+
+<script>
+  import { initFaqs } from "../../scripts/faqs.js";
+  import { initDitherVeil } from "../../scripts/dither-veil.js";
+
+  document.querySelectorAll(".svc-tablet-section").forEach((el) => {
+    initFaqs(el);
+  });
+
+  if (!window.matchMedia("(max-width: 809px)").matches) {
+    document.querySelectorAll(".svc-tablet-section .faqs-stickers img.faq-sticker").forEach((img) => {
+      initDitherVeil(img);
+    });
+  }
+</script>

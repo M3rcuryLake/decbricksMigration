@@ -1,0 +1,24 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Structured technical SEO and GEO crawl</title>
+  <desc>A crawler sweep illuminates a clean hierarchical site tree and structured schema root.</desc>
+  <style>
+    .il-seo-tree { stroke-dasharray: 1; animation: il-seo-t 8s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-seo-root { animation: il-seo-r 8s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 200px 66px; }
+    @keyframes il-seo-t { 0%,10% { stroke-dashoffset: 1; } 54%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-seo-r { 0%,14% { transform: scale(.88); } 44%,86% { transform: scale(1); } 100% { transform: scale(.88); } }
+  </style>
+  <g aria-hidden="true">
+    <g class="il-seo-root">
+      <rect class="hl-a" x="164" y="50" width="72" height="32" rx="10" />
+      <circle class="hl-dot-a" cx="200" cy="66" r="2.8" />
+    </g>
+    <path class="hl-a il-seo-tree" pathLength="1" d="M200 82 V114 H108 V144 M200 114 V144 M200 114 H292 V144" />
+    <path class="hl-s il-seo-tree" pathLength="1" d="M108 172 V204 H76 V222 M108 204 H140 V222 M292 172 V204 H260 V222 M292 204 H324 V222" />
+    <rect class="hl-p" x="84" y="144" width="48" height="28" rx="8" />
+    <rect class="hl-p" x="176" y="144" width="48" height="28" rx="8" />
+    <rect class="hl-p" x="268" y="144" width="48" height="28" rx="8" />
+    <circle class="hl-dot" cx="76" cy="222" r="2.2" /><circle class="hl-dot" cx="140" cy="222" r="2.2" />
+    <circle class="hl-dot" cx="260" cy="222" r="2.2" /><circle class="hl-dot-a" cx="324" cy="222" r="2.5" />
+    <text class="hl-label" x="158" y="256">SCHEMA / LLMS.TXT</text>
+  </g>
+</svg>

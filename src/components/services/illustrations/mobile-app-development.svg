@@ -1,0 +1,29 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Dual-device mobile parity</title>
+  <desc>Two handheld device frames mirror a synchronized gesture wave across both viewports.</desc>
+  <style>
+    .il-mob-w { stroke-dasharray: 1; animation: il-mob-wave 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-mob-p { animation: il-mob-pulse 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-mob-wave { 0%,12% { stroke-dashoffset: 1; opacity: .2; } 46%,82% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 1; opacity: .2; } }
+    @keyframes il-mob-pulse { 0%,38% { transform: scale(.7); opacity: 0; } 52%,80% { transform: scale(1); opacity: 1; } 100% { transform: scale(.7); opacity: 0; } }
+  </style>
+  <g aria-hidden="true">
+    <line class="hl-g hl-dash" x1="48" y1="150" x2="352" y2="150" />
+    <g transform="translate(96,52) rotate(-5 46 98)">
+      <rect class="hl-p" x="0" y="0" width="92" height="186" rx="16" />
+      <line class="hl-s" x1="34" y1="14" x2="58" y2="14" />
+      <rect class="hl-g" x="12" y="34" width="68" height="44" rx="9" />
+      <path class="hl-a il-mob-w" pathLength="1" d="M18 118 Q46 92 74 118 T74 146" />
+      <line class="hl-g" x1="28" y1="172" x2="64" y2="172" />
+    </g>
+    <g transform="translate(212,62) rotate(5 46 98)">
+      <rect class="hl-p" x="0" y="0" width="92" height="186" rx="14" />
+      <circle class="hl-s" cx="46" cy="14" r="3" />
+      <rect class="hl-g" x="12" y="34" width="68" height="44" rx="9" />
+      <path class="hl-a il-mob-w" pathLength="1" d="M18 118 Q46 92 74 118 T74 146" />
+      <line class="hl-g" x1="32" y1="172" x2="60" y2="172" />
+    </g>
+    <circle class="hl-dot-a il-mob-p" cx="200" cy="150" r="3" style="transform-origin:200px 150px" />
+    <text class="hl-label" x="316" y="268">02/MOB</text>
+  </g>
+</svg>

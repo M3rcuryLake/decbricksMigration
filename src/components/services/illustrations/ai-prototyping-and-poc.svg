@@ -1,0 +1,23 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Fast AI vertical-slice proof of concept</title>
+  <desc>A single narrow evaluation slice drops through input, model, and threshold benchmark verification.</desc>
+  <style>
+    .il-poc-drop { stroke-dasharray: 1; animation: il-poc-d 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-poc-mark { animation: il-poc-m 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    @keyframes il-poc-d { 0%,10% { stroke-dashoffset: 1; } 54%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-poc-m { 0%,48% { opacity: 0; transform: translateX(-10px); } 64%,86% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(-10px); } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-g hl-dash" x="156" y="42" width="88" height="216" rx="12" />
+    <line class="hl-a il-poc-drop" pathLength="1" x1="200" y1="56" x2="200" y2="236" />
+    <rect class="hl-s" x="168" y="64" width="64" height="28" rx="9" />
+    <rect class="hl-p" x="168" y="132" width="64" height="36" rx="9" />
+    <line class="hl-g" x1="94" y1="216" x2="306" y2="216" />
+    <g class="il-poc-mark">
+      <circle class="hl-dot-a" cx="200" cy="216" r="3.5" />
+      <text class="hl-label" x="256" y="219">EVAL PASS</text>
+    </g>
+    <text class="hl-label" x="256" y="81">SAMPLE</text>
+    <text class="hl-label" x="256" y="153">MODEL</text>
+  </g>
+</svg>

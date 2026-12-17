@@ -1,0 +1,19 @@
+<svg class="svc-illus-svg" viewBox="0 0 400 300" role="img">
+  <title>Mobile MVP core user loop</title>
+  <desc>Inside a compact device frame, a closed three-node retention loop traces cleanly and resolves.</desc>
+  <style>
+    .il-mmvp-loop { stroke-dasharray: 1; animation: il-mmvp-l 7.5s cubic-bezier(.22,1,.36,1) infinite; }
+    .il-mmvp-dot { animation: il-mmvp-d 7.5s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 200px 104px; }
+    @keyframes il-mmvp-l { 0%,10% { stroke-dashoffset: 1; } 58%,86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes il-mmvp-d { 0%,54% { transform: scale(.6); opacity: .3; } 68%,88% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(.6); opacity: .3; } }
+  </style>
+  <g aria-hidden="true">
+    <rect class="hl-p" x="136" y="42" width="128" height="216" rx="20" />
+    <circle class="hl-g hl-dash" cx="200" cy="150" r="46" />
+    <path class="hl-a il-mmvp-loop" pathLength="1" d="M200 104 A46 46 0 1 1 199.9 104 Z" />
+    <circle class="hl-dot-a il-mmvp-dot" cx="200" cy="104" r="3.5" />
+    <circle class="hl-dot" cx="240" cy="173" r="2.8" />
+    <circle class="hl-dot" cx="160" cy="173" r="2.8" />
+    <text class="hl-label" x="178" y="242">V1 LOOP</text>
+  </g>
+</svg>

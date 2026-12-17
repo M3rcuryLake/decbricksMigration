@@ -1,9 +1,9 @@
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-function getColumnCount() {
+function getColumnCount(maxCols = 3) {
   const vw = window.innerWidth;
-  if (vw >= 1200) return 3;
-  if (vw >= 810) return 2;
+  if (vw >= 1200) return maxCols;
+  if (vw >= 810) return Math.min(2, maxCols);
   return 1;
 }
 
@@ -66,6 +66,7 @@ export function initMasonry(root, options = {}) {
   root.dataset.masonryReady = "true";
 
   const gap = options.gap ?? 16;
+  const maxCols = Math.max(1, options.maxCols ?? 3);
   const duration = Math.max(0.05, options.duration ?? 0.62);
   const stagger = Math.max(0, options.stagger ?? 0.045);
   const bounce = clamp(options.bounce ?? 0.16, 0, 0.9);
@@ -216,7 +217,7 @@ export function initMasonry(root, options = {}) {
   const relayout = () => {
     const width = Math.round(root.getBoundingClientRect().width);
     if (!width) return;
-    const cols = getColumnCount();
+    const cols = getColumnCount(maxCols);
     activeWidth = width;
     activeCols = cols;
     const colW = (width - gap * (cols - 1)) / cols;
