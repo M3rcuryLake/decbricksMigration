@@ -691,99 +691,6 @@ html.dark .svc-crumb {
   color: var(--svc-ink-secondary);
 }
 
-/* Hairline Isometric Figure Plate (replaces spec sheet on /services/x and /services/x/y) */
-.svc-hairline-plate {
-  position: relative;
-  border: 1px solid var(--svc-line);
-  border-radius: var(--svc-r-panel);
-  background-color: var(--svc-surface);
-  padding: var(--svc-s-5);
-  --hairline-plate: var(--svc-surface);
-  --hairline-hi: var(--svc-accent);
-  --hairline-stroke: 1.05;
-}
-
-.svc-hairline-plate__head,
-.svc-hairline-plate__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--svc-s-3);
-}
-
-.svc-hairline-plate__head {
-  padding-bottom: var(--svc-s-3);
-  border-bottom: 1px solid var(--svc-line);
-}
-
-.svc-hairline-plate__stage {
-  width: 100%;
-  margin-block: var(--svc-s-2);
-  cursor: crosshair;
-}
-
-.svc-hairline-plate__foot {
-  padding-top: var(--svc-s-3);
-  border-top: 1px solid var(--svc-line);
-}
-
-.svc-hairline-plate__read {
-  color: var(--svc-accent);
-}
-
-/* Asymmetric Scope Bento (Vercel 04-section adaptation) */
-.svc-bento {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  gap: var(--svc-s-4);
-}
-
-.svc-bento__cell {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--svc-s-6);
-  padding: var(--svc-s-6);
-  border: 1px solid var(--svc-line);
-  border-radius: var(--svc-r-panel);
-  background-color: var(--svc-surface);
-}
-
-.svc-bento__cell--tall {
-  grid-row: span 2;
-}
-
-/* Deliverables Ledger */
-.svc-ledger {
-  border-top: 1px solid var(--svc-line);
-}
-
-.svc-ledger-row {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 260px);
-  gap: var(--svc-s-6);
-  padding-block: var(--svc-s-6);
-  border-bottom: 1px solid var(--svc-line);
-  align-items: start;
-}
-
-.svc-ledger-row__num {
-  font-family: var(--svc-font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.875rem;
-  color: var(--svc-accent);
-  padding-top: 2px;
-}
-
-.svc-ledger-row__artifact {
-  font-family: var(--svc-font-mono);
-  font-size: 0.8125rem;
-  color: var(--svc-ink-muted);
-  text-align: right;
-  padding-top: 2px;
-}
-
 /* Scope Boundaries & Fit Plate (MetricPlate double-bezel architecture) */
 .svc-plate-wrap {
   position: relative;
@@ -1295,138 +1202,6 @@ html.dark [aria-labelledby="cat-bento-heading"] .svc-op-plate::after {
   font-weight: 500;
 }
 
-/* Fit / Not-a-fit Boundary Grid (Linear 05-section adaptation) */
-.svc-boundary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid var(--svc-line);
-  border-radius: var(--svc-r-panel);
-  background-color: var(--svc-surface);
-  overflow: hidden;
-}
-
-.svc-boundary-col {
-  padding: var(--svc-s-8);
-}
-
-.svc-boundary-col + .svc-boundary-col {
-  border-left: 1px solid var(--svc-line);
-  background-color: var(--svc-bg);
-}
-
-.svc-check-list {
-  list-style: none;
-  margin: var(--svc-s-5) 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--svc-s-3);
-}
-
-.svc-check-list li {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  gap: var(--svc-s-3);
-  align-items: start;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--svc-ink-secondary);
-}
-
-.svc-check-list svg {
-  margin-top: 3px;
-  color: var(--svc-ink-muted);
-}
-
-.svc-check-list--fit svg {
-  color: var(--svc-accent);
-}
-
-/* 4-Phase Delivery Sequence */
-.svc-phases {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--svc-line);
-  border-bottom: 1px solid var(--svc-line);
-}
-
-.svc-phase {
-  display: flex;
-  flex-direction: column;
-  gap: var(--svc-s-2);
-  padding: var(--svc-s-6);
-  border-right: 1px solid var(--svc-line);
-}
-
-.svc-phase:last-child {
-  border-right: 0;
-}
-
-/* Stack tags — quiet, sentence-case, untracked */
-.svc-stack-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--svc-s-2);
-  margin-top: var(--svc-s-6);
-}
-
-.svc-tag {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 0 var(--svc-s-3);
-  border: 1px solid var(--svc-line);
-  border-radius: var(--svc-r-control);
-  background-color: var(--svc-surface);
-  font-size: 0.875rem;
-  color: var(--svc-ink-secondary);
-}
-
-/* Native <details> FAQ Accordion (zero JS) */
-.svc-faq-list {
-  border-top: 1px solid var(--svc-line);
-}
-
-.svc-faq-item {
-  border-bottom: 1px solid var(--svc-line);
-}
-
-.svc-faq-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--svc-s-4);
-  padding: var(--svc-s-5) 0;
-  list-style: none;
-  cursor: pointer;
-  font-size: 1.0625rem;
-  font-weight: 500;
-  color: var(--svc-ink);
-}
-
-.svc-faq-summary::-webkit-details-marker {
-  display: none;
-}
-
-.svc-faq-icon {
-  flex-shrink: 0;
-  color: var(--svc-ink-muted);
-  transition: transform var(--svc-dur-fast) var(--svc-ease);
-}
-
-.svc-faq-item[open] .svc-faq-icon {
-  transform: rotate(45deg);
-  color: var(--svc-accent);
-}
-
-.svc-faq-answer {
-  margin: 0;
-  padding-bottom: var(--svc-s-5);
-  max-width: 68ch;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--svc-ink-secondary);
-}
 
 /* Related Services / Sibling Bar */
 .svc-related-grid {
@@ -1812,28 +1587,11 @@ html.dark [aria-labelledby="cat-bento-heading"] .svc-op-plate::after {
   .svc-hero-grid,
   .svc-pillar-row,
   .svc-stage-panel,
-  .svc-bento,
   .svc-op-grid,
   .svc-plate-columns,
   .svc-plate-split {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--svc-s-8);
-  }
-
-  .svc-bento__cell--tall {
-    grid-row: auto;
-  }
-
-  .svc-phases {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .svc-phase:nth-child(2n) {
-    border-right: 0;
-  }
-
-  .svc-phase:nth-child(n + 3) {
-    border-top: 1px solid var(--svc-line);
   }
 
   .svc-assurance-grid,
@@ -1862,6 +1620,10 @@ html.dark [aria-labelledby="cat-bento-heading"] .svc-op-plate::after {
     padding-block: var(--svc-s-12);
   }
 
+  .svc-crumb {
+    margin-bottom: var(--svc-s-6);
+  }
+
   .svc-plate-stage {
     padding: 0;
   }
@@ -1878,35 +1640,8 @@ html.dark [aria-labelledby="cat-bento-heading"] .svc-op-plate::after {
     border-radius: 14px;
   }
 
-  .svc-stage-links,
-  .svc-boundary-grid,
-  .svc-phases {
+  .svc-stage-links {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .svc-boundary-col + .svc-boundary-col {
-    border-left: 0;
-    border-top: 1px solid var(--svc-line);
-  }
-
-  .svc-phase {
-    border-right: 0;
-    border-top: 1px solid var(--svc-line);
-    padding-inline: 0;
-  }
-
-  .svc-phase:first-child {
-    border-top: 0;
-  }
-
-  .svc-ledger-row {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: var(--svc-s-3);
-  }
-
-  .svc-ledger-row__artifact {
-    grid-column: 2;
-    text-align: left;
   }
 
   .svc-cmd-dialog {
