@@ -12,7 +12,6 @@ import Wall from "./Wall.astro";
 import Faqs from "./Faqs.astro";
 import Contact from "./Contact.astro";
 import Footer from "./Footer.astro";
-import GradualBlur from "./GradualBlur.astro";
 import "../styles/hero-stitch.css";
 import "../styles/text-reveal.css";
 import "../styles/grid-cursor.css";
@@ -40,17 +39,6 @@ const { title, description, initialJournalSlug } = Astro.props;
     <Contact />
     <Footer />
   </main>
-  <GradualBlur
-    target="page"
-    position="bottom"
-    height="6rem"
-    strength={2}
-    layers={2}
-    curve="linear"
-    exponential
-    tint="rgba(15, 15, 15, 0.65)"
-    autoHide
-  />
   <div class="grid-cursor" data-ttl="0.2" aria-hidden="true">
     <div class="grid-cursor__inner"></div>
   </div>

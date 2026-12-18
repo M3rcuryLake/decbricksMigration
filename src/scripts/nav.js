@@ -33,10 +33,18 @@ export function initNav(navBar) {
 
   function moveHighlight(target) {
     if (!highlight || !list || !target) return;
-    const listRect = list.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    highlight.style.transform = `translateX(${Math.round(targetRect.left - listRect.left)}px)`;
-    highlight.style.width = `${Math.round(targetRect.width)}px`;
+    const firstReveal = highlight.dataset.visible !== "true";
+    if (firstReveal) {
+      highlight.style.transitionProperty = "none";
+    }
+    const x = Math.round(target.getBoundingClientRect().left - list.getBoundingClientRect().left);
+    const w = Math.round(target.getBoundingClientRect().width);
+    highlight.style.transform = `translateX(${x}px)`;
+    highlight.style.width = `${w}px`;
+    if (firstReveal) {
+      highlight.getBoundingClientRect();
+      highlight.style.transitionProperty = "";
+    }
     highlight.dataset.visible = "true";
   }
 
@@ -45,7 +53,7 @@ export function initNav(navBar) {
     highlight.dataset.visible = "false";
   }
 
-  function closeAllDropdowns() {
+  function closeAllDropdowns(preserveHighlight = false) {
     activeTrigger = null;
     for (const btn of dropdownTriggers) {
       btn.setAttribute("aria-expanded", "false");
@@ -54,8 +62,13 @@ export function initNav(navBar) {
       panel.dataset.open = "false";
       panel.setAttribute("inert", "");
     }
-    if (!list?.matches(":hover")) {
-      hideHighlight();
+    if (!preserveHighlight) {
+      const hoveredTarget = triggers.find((t) => t.matches(":hover"));
+      if (hoveredTarget) {
+        moveHighlight(hoveredTarget);
+      } else {
+        hideHighlight();
+      }
     }
   }
 
@@ -93,12 +106,37 @@ export function initNav(navBar) {
         lastPointerOpenAt = Date.now();
         openDropdown(el);
       } else {
-        closeAllDropdowns();
+        closeAllDropdowns(true);
       }
     });
 
     el.addEventListener("focus", () => {
       moveHighlight(el);
+    });
+
+    el.addEventListener("keydown", (e) => {
+      const idx = triggers.indexOf(el);
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const next = triggers[(idx + 1) % triggers.length];
+        next?.focus();
+        if (activeTrigger && next?.hasAttribute("data-base-ui-navigation-menu-trigger")) {
+          openDropdown(next);
+        }
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prev = triggers[(idx - 1 + triggers.length) % triggers.length];
+        prev?.focus();
+        if (activeTrigger && prev?.hasAttribute("data-base-ui-navigation-menu-trigger")) {
+          openDropdown(prev);
+        }
+      } else if (e.key === "ArrowDown" && el.hasAttribute("data-base-ui-navigation-menu-trigger")) {
+        e.preventDefault();
+        openDropdown(el);
+        const panel = getPanel(el.dataset.navValue);
+        const firstLink = panel?.querySelector("a[href], button:not([disabled])");
+        firstLink?.focus();
+      }
     });
 
     if (el.hasAttribute("data-base-ui-navigation-menu-trigger")) {
@@ -118,7 +156,16 @@ export function initNav(navBar) {
   }
 
   if (list) {
-    list.addEventListener("pointerleave", () => {
+    list.addEventListener("pointerleave", (e) => {
+      const rect = list.getBoundingClientRect();
+      if (
+        e.clientX > rect.left &&
+        e.clientX < rect.right &&
+        e.clientY > rect.top &&
+        e.clientY < rect.bottom
+      ) {
+        return;
+      }
       if (activeTrigger) {
         moveHighlight(activeTrigger);
       } else {
@@ -130,6 +177,12 @@ export function initNav(navBar) {
       clearTimeout(closeTimer);
     });
   }
+
+  navBar.addEventListener("focusout", (e) => {
+    if (e.relatedTarget && !navBar.contains(e.relatedTarget)) {
+      closeAllDropdowns();
+    }
+  });
 
   for (const panel of dropdownPanels) {
     panel.addEventListener("pointerenter", () => {
@@ -200,15 +253,93 @@ export function initNav(navBar) {
       choice.addEventListener("click", () => {
         for (const c of choices) c.setAttribute("aria-pressed", "false");
         choice.setAttribute("aria-pressed", "true");
+        const size = choice.textContent?.trim() || "";
+        const url = `https://cal.com/decbricks-team/meeting?notes=${encodeURIComponent(`Team size: ${size}`)}`;
+        setSalesOpen(false);
+        window.open(url, "_blank", "noopener,noreferrer");
       });
     }
+
+    salesWrap.addEventListener("focusout", (e) => {
+      if (e.relatedTarget && !salesWrap.contains(e.relatedTarget)) {
+        setSalesOpen(false);
+      }
+    });
   }
 
-  function showSheetRoot() {
+  let sheetBackAction = null;
+
+  function playSheetAnim(el, dir) {
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const anim of el.getAnimations()) anim.cancel();
+    const x = dir === "back" ? -16 : 16;
+    el.animate(
+      [
+        { opacity: 0, transform: `translate3d(${x}px, 0, 0)` },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+      ],
+      { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" },
+    );
+  }
+
+  function showSheetRoot(animate = false) {
     if (!sheetRoot || !sheetDetail) return;
+    sheetBackAction = null;
     sheetDetail.hidden = true;
     sheetRoot.hidden = false;
+    if (animate) playSheetAnim(sheetRoot, "back");
     if (sheetScroll) sheetScroll.scrollTop = 0;
+  }
+
+  function openMobileUseCasesLevel2(panel, label, dir = "forward") {
+    sheetBackAction = () => showSheetRoot(true);
+    sheetDetailTitle.textContent = label || "Who it's for";
+    const tabs = Array.from(panel.querySelectorAll(".nav-industry-tab"));
+
+    const ul = document.createElement("ul");
+    ul.className = "nav-sheet-drill-list";
+
+    for (const tab of tabs) {
+      const k = tab.dataset.industry || "";
+      const title = tab.textContent?.trim() || "";
+      const desc = tab.dataset.desc || "";
+
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "nav-sheet-drill-row";
+      btn.innerHTML = `
+        <span class="nav-sheet-drill-copy">
+          <span class="nav-row-title"></span>
+          <span class="nav-row-desc"></span>
+        </span>
+        <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      `;
+      btn.querySelector(".nav-row-title").textContent = title;
+      btn.querySelector(".nav-row-desc").textContent = desc;
+      btn.addEventListener("click", () => {
+        const list = panel.querySelector(`.nav-audiences-list[data-audiences="${k}"]`);
+        if (!list) return;
+        sheetBackAction = () => openMobileUseCasesLevel2(panel, label, "back");
+        sheetDetailTitle.textContent = title;
+        sheetDetailBody.innerHTML = `<ul class="nav-audiences-list">${list.innerHTML}</ul>`;
+        playSheetAnim(sheetDetail, "forward");
+        if (sheetScroll) sheetScroll.scrollTop = 0;
+        sheetDetailTitle.focus({ preventScroll: true });
+      });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    }
+
+    sheetDetailBody.innerHTML = "";
+    sheetDetailBody.appendChild(ul);
+    sheetRoot.hidden = true;
+    sheetDetail.hidden = false;
+    playSheetAnim(sheetDetail, dir);
+    if (sheetScroll) sheetScroll.scrollTop = 0;
+    sheetDetailTitle.focus({ preventScroll: true });
   }
 
   function openMobileDrill(key, label) {
@@ -216,23 +347,18 @@ export function initNav(navBar) {
     const panel = getPanel(key);
     if (!panel) return;
 
+    if (key === "use-cases") {
+      openMobileUseCasesLevel2(panel, label, "forward");
+      return;
+    }
+
+    sheetBackAction = () => showSheetRoot(true);
     sheetDetailTitle.textContent = label || "";
     sheetDetailBody.innerHTML = panel.innerHTML;
 
-    // Wire industry pill switcher inside cloned "Who it's for" panel
-    const tabs = Array.from(sheetDetailBody.querySelectorAll(".nav-industry-tab"));
-    const lists = Array.from(sheetDetailBody.querySelectorAll(".nav-audiences-list"));
-    for (const tab of tabs) {
-      tab.addEventListener("click", (e) => {
-        e.preventDefault();
-        const k = tab.dataset.industry;
-        for (const t of tabs) t.setAttribute("aria-current", String(t.dataset.industry === k));
-        for (const ul of lists) ul.hidden = ul.dataset.audiences !== k;
-      });
-    }
-
     sheetRoot.hidden = true;
     sheetDetail.hidden = false;
+    playSheetAnim(sheetDetail, "forward");
     if (sheetScroll) sheetScroll.scrollTop = 0;
     sheetDetailTitle.focus({ preventScroll: true });
   }
@@ -282,7 +408,13 @@ export function initNav(navBar) {
       openMobileDrill(btn.dataset.drill, btn.textContent?.trim());
     });
   }
-  sheetBack?.addEventListener("click", showSheetRoot);
+  sheetBack?.addEventListener("click", () => {
+    if (sheetBackAction) {
+      sheetBackAction();
+    } else {
+      showSheetRoot();
+    }
+  });
 
   const onKeyDown = (e) => {
     if (e.key === "Escape") {

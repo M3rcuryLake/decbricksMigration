@@ -10,15 +10,30 @@ import type { ServiceCategory } from "../../data/services";
 
 interface Props {
   category: ServiceCategory;
+  id?: string;
+  showActions?: boolean;
 }
 
-const { category } = Astro.props;
+const { category, id = "services-list", showActions = true } = Astro.props;
+
+const stickers = [
+  { src: passportSticker, width: 480, cls: "faq-sticker--passport", paperColor: "#e8e8d8" },
+  { src: coordsSticker, width: 220, cls: "faq-sticker--coords", paperColor: "#88d8e8" },
+  { src: ovalSticker, width: 360, cls: "faq-sticker--oval", paperColor: "#98b8c8" },
+  { src: suitcaseSticker, width: 360, cls: "faq-sticker--suitcase", paperColor: "#d8d8d8" },
+  { src: globeSticker, width: 360, cls: "faq-sticker--globe", paperColor: "#c8d8d8" },
+];
+for (let i = stickers.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [stickers[i], stickers[j]] = [stickers[j], stickers[i]];
+}
 ---
 
 <section
   class="faqs-section svc-tablet-section"
   aria-label={`Services in ${category.shortTitle}`}
-  id="services-list"
+  id={id}
+  data-offerings-tablet
 >
   <div class="faqs">
     <div class="faqs-heading">
@@ -30,70 +45,47 @@ const { category } = Astro.props;
         <p>
           Select any offering below to inspect deliverables, fit boundaries, and full scope.
         </p>
-        <div class="faqs-actions">
-          <a
-            href="https://cal.com/decbricks-team/meeting"
-            target="_blank"
-            rel="noreferrer"
-            class="faqs-btn faqs-btn--primary"
-          >
-            Book a call
-            <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
-              <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
-            </svg>
-          </a>
-          <button type="button" class="faqs-btn faqs-btn--secondary" data-open-service-finder>
-            Jump to a service
-          </button>
-        </div>
+        {showActions ? (
+          <div class="faqs-actions">
+            <a
+              href="https://cal.com/decbricks-team/meeting"
+              target="_blank"
+              rel="noreferrer"
+              class="faqs-btn faqs-btn--primary"
+            >
+              Book a call
+              <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
+                <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+              </svg>
+            </a>
+            <button type="button" class="faqs-btn faqs-btn--secondary" data-open-service-finder>
+              Jump to a service
+            </button>
+          </div>
+        ) : (
+          <div class="faqs-actions">
+            <a href={`/services/${category.slug}`} class="faqs-btn faqs-btn--primary">
+              Explore {category.shortTitle}
+              <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
+                <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+              </svg>
+            </a>
+          </div>
+        )}
       </div>
 
       <div class="faqs-stickers" aria-hidden="true">
-        <Image
-          src={passportSticker}
-          alt=""
-          width={480}
-          class="faq-sticker faq-sticker--passport"
-          data-paper-color="#e8e8d8"
-          loading="lazy"
-          decoding="async"
-        />
-        <Image
-          src={coordsSticker}
-          alt=""
-          width={220}
-          class="faq-sticker faq-sticker--coords"
-          data-paper-color="#88d8e8"
-          loading="lazy"
-          decoding="async"
-        />
-        <Image
-          src={ovalSticker}
-          alt=""
-          width={360}
-          class="faq-sticker faq-sticker--oval"
-          data-paper-color="#98b8c8"
-          loading="lazy"
-          decoding="async"
-        />
-        <Image
-          src={suitcaseSticker}
-          alt=""
-          width={360}
-          class="faq-sticker faq-sticker--suitcase"
-          data-paper-color="#d8d8d8"
-          loading="lazy"
-          decoding="async"
-        />
-        <Image
-          src={globeSticker}
-          alt=""
-          width={360}
-          class="faq-sticker faq-sticker--globe"
-          data-paper-color="#c8d8d8"
-          loading="lazy"
-          decoding="async"
-        />
+        {stickers.map((s) => (
+          <Image
+            src={s.src}
+            alt=""
+            width={s.width}
+            class:list={["faq-sticker", s.cls]}
+            data-paper-color={s.paperColor}
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
       </div>
     </div>
 
@@ -133,7 +125,7 @@ const { category } = Astro.props;
   import { initDitherVeil } from "../../scripts/dither-veil.js";
 
   if (!window.matchMedia("(max-width: 809px)").matches) {
-    document.querySelectorAll("#services-list .faqs-stickers img.faq-sticker").forEach((img) => {
+    document.querySelectorAll("[data-offerings-tablet] .faqs-stickers img.faq-sticker").forEach((img) => {
       initDitherVeil(img);
     });
   }

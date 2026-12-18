@@ -42,6 +42,48 @@ function appendHighlighted(container, text, tokens) {
   }
 }
 
+function createIconSvg(type) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("viewBox", "0 0 20 20");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.5");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute(
+    "d",
+    type === "category"
+      ? "M3 5.5A1.5 1.5 0 0 1 4.5 4h4l1.5 2h5.5A1.5 1.5 0 0 1 17 7.5v7A1.5 1.5 0 0 1 15.5 16h-11A1.5 1.5 0 0 1 3 14.5v-9Z"
+      : "M8 4 6 16M14 4l-2 12M4 8h13M3 13h13",
+  );
+  svg.appendChild(path);
+  return svg;
+}
+
+function createChevronSvg() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "svc-cmd-item__chevron");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("viewBox", "0 0 20 20");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.6");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "m7.5 5 5 5-5 5");
+  svg.appendChild(path);
+  return svg;
+}
+
 export function initServiceCommandPalette(dialog) {
   const input = dialog.querySelector("[data-cmd-input]");
   const listEl = dialog.querySelector("[data-cmd-list]");
@@ -49,13 +91,6 @@ export function initServiceCommandPalette(dialog) {
   const closeBtn = dialog.querySelector("[data-cmd-close]");
   const countEl = dialog.querySelector("[data-cmd-count]");
   const indexScript = dialog.querySelector("[data-cmd-index]");
-  const previewCode = dialog.querySelector("[data-cmd-preview-code]");
-  const previewTitle = dialog.querySelector("[data-cmd-preview-title]");
-  const previewSub = dialog.querySelector("[data-cmd-preview-sub]");
-  const previewTags = dialog.querySelector("[data-cmd-preview-tags]");
-  const previewFooter = dialog.querySelector("[data-cmd-preview-footer]");
-  const previewCat = dialog.querySelector("[data-cmd-preview-cat]");
-  const previewMeta = dialog.querySelector("[data-cmd-preview-meta]");
 
   if (!(input instanceof HTMLInputElement) || !(listEl instanceof HTMLElement)) {
     return () => {};
@@ -80,42 +115,6 @@ export function initServiceCommandPalette(dialog) {
       clearBtn.hidden = input.value.length === 0;
     }
   };
-
-  function updatePreview(item) {
-    if (!item) {
-      if (previewCode) previewCode.textContent = "";
-      if (previewTitle) previewTitle.textContent = "No matching service";
-      if (previewSub) previewSub.textContent = "Try searching by capability such as Astro, Swift, RAG, SEO, or MVP";
-      if (previewTags instanceof HTMLElement) {
-        previewTags.textContent = "";
-        previewTags.hidden = true;
-      }
-      if (previewFooter instanceof HTMLElement) previewFooter.hidden = true;
-      if (previewCat) previewCat.textContent = "";
-      if (previewMeta) previewMeta.textContent = "";
-      return;
-    }
-
-    if (previewCode) previewCode.textContent = item.code;
-    if (previewTitle) previewTitle.textContent = item.title;
-    if (previewSub) previewSub.textContent = item.subtitle;
-
-    if (previewTags instanceof HTMLElement) {
-      previewTags.textContent = "";
-      const highlights = Array.isArray(item.highlights) ? item.highlights : [];
-      highlights.forEach((tag) => {
-        const li = document.createElement("li");
-        li.className = "svc-cmd-preview-tag";
-        li.textContent = tag;
-        previewTags.appendChild(li);
-      });
-      previewTags.hidden = highlights.length === 0;
-    }
-
-    if (previewFooter instanceof HTMLElement) previewFooter.hidden = false;
-    if (previewCat) previewCat.textContent = item.categoryTitle;
-    if (previewMeta) previewMeta.textContent = item.meta;
-  }
 
   function resetSearch() {
     input.value = "";
@@ -149,24 +148,36 @@ export function initServiceCommandPalette(dialog) {
       listEl.appendChild(emptyWrap);
 
       if (countEl) countEl.textContent = formatCount(0);
-      updatePreview(null);
       return;
     }
 
-    const categories = filtered.filter((item) => item.type === "category");
-    const services = filtered.filter((item) => item.type === "service");
-    const ordered = [...categories, ...services];
+    const groups = new Map();
+    for (const item of filtered) {
+      const groupName = item.categoryTitle || "Services";
+      if (!groups.has(groupName)) groups.set(groupName, []);
+      groups.get(groupName).push(item);
+    }
+
+    const ordered = [];
+    for (const groupItems of groups.values()) {
+      groupItems.sort((a, b) => (a.type === b.type ? 0 : a.type === "category" ? -1 : 1));
+      ordered.push(...groupItems);
+    }
     filtered = ordered;
     selectedIndex = Math.min(Math.max(selectedIndex, 0), ordered.length - 1);
 
     let runningIdx = 0;
-    const appendGroup = (label, groupItems) => {
-      if (!groupItems.length) return;
+    for (const [label, groupItems] of groups.entries()) {
+      const groupWrap = document.createElement("div");
+      groupWrap.className = "svc-cmd-group";
+
       const heading = document.createElement("div");
       heading.className = "svc-cmd-group-label";
       heading.setAttribute("role", "presentation");
       heading.textContent = label;
-      listEl.appendChild(heading);
+
+      const itemsWrap = document.createElement("div");
+      itemsWrap.className = "svc-cmd-group-items";
 
       for (const item of groupItems) {
         const idx = runningIdx++;
@@ -179,26 +190,25 @@ export function initServiceCommandPalette(dialog) {
         link.setAttribute("aria-selected", idx === selectedIndex ? "true" : "false");
         link.dataset.idx = String(idx);
 
+        const iconBox = document.createElement("span");
+        iconBox.className = "svc-cmd-item__icon";
+        iconBox.appendChild(createIconSvg(item.type));
+
         const titleSpan = document.createElement("span");
         titleSpan.className = "svc-cmd-item__title";
         appendHighlighted(titleSpan, item.title, activeTokens);
 
-        const codeSpan = document.createElement("span");
-        codeSpan.className = "svc-mono svc-cmd-item__code";
-        codeSpan.textContent = item.code;
-
-        link.append(titleSpan, codeSpan);
+        link.append(iconBox, titleSpan, createChevronSvg());
         link.addEventListener("mouseenter", () => setSelected(idx, { scroll: false }));
-        listEl.appendChild(link);
+        itemsWrap.appendChild(link);
       }
-    };
 
-    appendGroup("Practices", categories);
-    appendGroup("Services", services);
+      groupWrap.append(heading, itemsWrap);
+      listEl.appendChild(groupWrap);
+    }
 
     input.setAttribute("aria-activedescendant", `svc-cmd-opt-${selectedIndex}`);
     if (countEl) countEl.textContent = formatCount(ordered.length);
-    updatePreview(ordered[selectedIndex]);
   }
 
   function setSelected(nextIndex, { scroll = false } = {}) {
@@ -215,7 +225,6 @@ export function initServiceCommandPalette(dialog) {
         }
       }
     });
-    updatePreview(filtered[selectedIndex]);
   }
 
   function openDialog() {

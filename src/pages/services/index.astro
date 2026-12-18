@@ -5,12 +5,14 @@ import "../../styles/services.css";
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import MatrixBackdrop from "../../components/MatrixBackdrop.astro";
+import WorkShowcase from "../../components/WorkShowcase.astro";
 import Contact from "../../components/Contact.astro";
 import Footer from "../../components/Footer.astro";
 import BlueprintFigure from "../../components/services/BlueprintFigure.astro";
-import StageRouter from "../../components/services/StageRouter.astro";
+import ReelsSection from "../../components/services/ReelsSection.astro";
+import OfferingsTablet from "../../components/services/OfferingsTablet.astro";
 import CommandPalette from "../../components/services/CommandPalette.astro";
-import { SERVICE_CATEGORIES, STAGES, ALL_SERVICES } from "../../data/services";
+import { SERVICE_CATEGORIES } from "../../data/services";
 ---
 
 <Layout
@@ -19,12 +21,12 @@ import { SERVICE_CATEGORIES, STAGES, ALL_SERVICES } from "../../data/services";
 >
   <Nav />
   <main class="svc-page">
-    <section class="svc-section svc-section--hero" aria-labelledby="services-hub-title">
+    <section class="svc-section svc-section--hero" aria-labelledby="svc-hero-title">
       <MatrixBackdrop />
       <div class="svc-container">
         <div class="svc-hero-grid">
           <div class="svc-hero-copy">
-            <h1 id="services-hub-title" class="svc-h1">
+            <h1 id="svc-hero-title" class="svc-h1">
               Build, automate, and grow with one engineering community
             </h1>
             <p class="svc-lead">
@@ -37,23 +39,8 @@ import { SERVICE_CATEGORIES, STAGES, ALL_SERVICES } from "../../data/services";
               </a>
               <button type="button" class="svc-btn svc-btn--secondary" data-open-service-finder>
                 <span>Find a service</span>
-                <kbd class="svc-kbd">⌘K</kbd>
+                <kbd class="svc-kbd">Ctrl+K</kbd>
               </button>
-            </div>
-
-            <div class="svc-hero-stats" aria-label="Catalog overview">
-              <div class="svc-stat">
-                <span class="svc-stat__val">{SERVICE_CATEGORIES.length}</span>
-                <span class="svc-stat__label">Practice areas</span>
-              </div>
-              <div class="svc-stat">
-                <span class="svc-stat__val">{ALL_SERVICES.length}</span>
-                <span class="svc-stat__label">Scoped services</span>
-              </div>
-              <div class="svc-stat">
-                <span class="svc-stat__val">100%</span>
-                <span class="svc-stat__label">Client IP ownership</span>
-              </div>
             </div>
           </div>
 
@@ -62,116 +49,74 @@ import { SERVICE_CATEGORIES, STAGES, ALL_SERVICES } from "../../data/services";
       </div>
     </section>
 
-    <StageRouter stages={STAGES} />
+    <ReelsSection />
+
+    <WorkShowcase />
 
     <section class="svc-section" id="directory" aria-labelledby="directory-heading">
-      <div class="svc-container">
-        <h2 id="directory-heading" class="svc-h2" style="margin-bottom: var(--svc-s-4);">
-          Complete service directory
-        </h2>
-        <p class="svc-lead" style="margin-top: 0; margin-bottom: var(--svc-s-10);">
-          Browse every practice area or inspect individual deliverables, fit boundaries, and stack details.
-        </p>
 
-        <div class="svc-pillar-list">
-          {SERVICE_CATEGORIES.map((category) => (
-            <section
-              class="svc-pillar-row"
-              id={`pillar-${category.slug}`}
-              aria-labelledby={`heading-${category.slug}`}
-            >
-              <div class="svc-pillar-aside">
-                <span class="svc-pillar-num">{category.index} / {category.code}</span>
-                <h3 id={`heading-${category.slug}`} class="svc-h2" style="font-size: clamp(1.375rem, 2.1vw, 1.875rem);">
-                  {category.title}
-                </h3>
-                <p class="svc-body">{category.summary}</p>
-                {category.framingNote && (
-                  <p class="svc-meta" style="margin: 0;">
-                    Setup and execution only. Zero ROI promises.
-                  </p>
-                )}
-                <a class="svc-pillar-link" href={`/services/${category.slug}`}>
-                  <span>Explore {category.shortTitle}</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
-              </div>
-
-              <ul class="svc-index-list">
-                {category.services.map((service) => (
-                  <li class="svc-index-item">
-                    <a
-                      class="svc-index-row"
-                      href={`/services/${category.slug}/${service.slug}`}
-                    >
-                      <span class="svc-index-row__main">
-                        <span class="svc-index-row__title">{service.title}</span>
-                        <span class="svc-index-row__desc">{service.tagline}</span>
-                      </span>
-                      <span class="svc-index-row__meta">
-                        <span class="svc-mono">{service.typicalCadence}</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="m9 18 6-6-6-6" />
-                        </svg>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </div>
+      {SERVICE_CATEGORIES.map((category) => (
+        <OfferingsTablet
+          category={category}
+          id={`pillar-${category.slug}`}
+          showActions={false}
+        />
+      ))}
     </section>
 
     <section class="svc-section" aria-labelledby="assurance-heading">
       <div class="svc-container">
-        <h2 id="assurance-heading" class="svc-h2" style="margin-bottom: var(--svc-s-8);">
+        <h2 id="assurance-heading" class="svc-h2 svc-h2--display" style="margin-bottom: var(--svc-s-8);">
           How every engagement is governed
         </h2>
 
-        <div class="svc-assurance-grid">
-          <article class="svc-assurance-cell">
-            <span class="svc-icon-box" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </span>
-            <h3 class="svc-h3">In-house PMO and QA</h3>
-            <p class="svc-body">
-              Scope, timelines, and effective surface reviews are checked by dedicated PMO and QA teams before every production release.
-            </p>
+        <div class="svc-op-grid">
+          <article class="svc-op-plate">
+            <div class="svc-op-stage">
+              <div class="svc-op-stage-head">
+                <span class="svc-mono" style="color: var(--svc-accent);">01</span>
+                <span class="svc-op-chip">PMO &amp; QA</span>
+              </div>
+              <p class="svc-op-stage-body">
+                Scope, timelines, and effective surface reviews are checked by dedicated PMO and QA teams before every production release.
+              </p>
+            </div>
+            <div class="svc-op-caption">
+              <h3 class="svc-op-caption-title">In-house PMO and QA</h3>
+              <p class="svc-op-caption-desc">Release governance standard</p>
+            </div>
           </article>
 
-          <article class="svc-assurance-cell">
-            <span class="svc-icon-box" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </span>
-            <h3 class="svc-h3">Security in architecture</h3>
-            <p class="svc-body">
-              Access control, audit trails, and compliance-ready documentation are built into the system. External auditors issue formal certificates.
-            </p>
+          <article class="svc-op-plate">
+            <div class="svc-op-stage">
+              <div class="svc-op-stage-head">
+                <span class="svc-mono" style="color: var(--svc-accent);">02</span>
+                <span class="svc-op-chip">Compliance-ready</span>
+              </div>
+              <p class="svc-op-stage-body">
+                Access control, audit trails, and compliance-ready documentation are built into the system. External auditors issue formal certificates.
+              </p>
+            </div>
+            <div class="svc-op-caption">
+              <h3 class="svc-op-caption-title">Security in architecture</h3>
+              <p class="svc-op-caption-desc">System security standard</p>
+            </div>
           </article>
 
-          <article class="svc-assurance-cell">
-            <span class="svc-icon-box" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                <path d="m9 15 2 2 4-4" />
-              </svg>
-            </span>
-            <h3 class="svc-h3">Full ownership upon handover</h3>
-            <p class="svc-body">
-              All source code, cloud accounts, domains, ad accounts, and credentials stay in your organization with zero lock-in.
-            </p>
+          <article class="svc-op-plate">
+            <div class="svc-op-stage">
+              <div class="svc-op-stage-head">
+                <span class="svc-mono" style="color: var(--svc-accent);">03</span>
+                <span class="svc-op-chip">Zero lock-in</span>
+              </div>
+              <p class="svc-op-stage-body">
+                All source code, cloud accounts, domains, ad accounts, and credentials stay in your organization with zero lock-in.
+              </p>
+            </div>
+            <div class="svc-op-caption">
+              <h3 class="svc-op-caption-title">Full ownership upon handover</h3>
+              <p class="svc-op-caption-desc">IP &amp; account standard</p>
+            </div>
           </article>
         </div>
       </div>

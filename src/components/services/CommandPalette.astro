@@ -68,26 +68,14 @@ const searchItems = buildServiceSearchIndex();
       data-cmd-list
       data-lenis-prevent=""
     ></div>
-    <div class="svc-cmd-preview" data-cmd-preview data-lenis-prevent="" aria-live="polite">
-      <div class="svc-cmd-preview-main">
-        <span class="svc-mono svc-cmd-preview-code" data-cmd-preview-code></span>
-        <h3 class="svc-h3 svc-cmd-preview-title" data-cmd-preview-title></h3>
-        <p class="svc-body svc-cmd-preview-sub" data-cmd-preview-sub></p>
-        <ul class="svc-cmd-preview-tags" data-cmd-preview-tags aria-label="Capabilities and stack"></ul>
-      </div>
-      <div class="svc-cmd-preview-footer" data-cmd-preview-footer>
-        <div class="svc-meta" data-cmd-preview-cat></div>
-        <div class="svc-mono svc-cmd-preview-meta" data-cmd-preview-meta></div>
-      </div>
-    </div>
   </div>
 
   <div class="svc-cmd-footer">
     <div class="svc-cmd-hints">
-      <span><kbd class="svc-kbd">↑</kbd> <kbd class="svc-kbd">↓</kbd> navigate</span>
-      <span><kbd class="svc-kbd">↵</kbd> open</span>
+      <span><kbd class="svc-kbd">↑</kbd> <kbd class="svc-kbd">↓</kbd> to navigate</span>
+      <span><kbd class="svc-kbd">↵</kbd> to select</span>
     </div>
-    <span class="svc-mono" data-cmd-count>{searchItems.length} results</span>
+    <span data-cmd-count>{searchItems.length} results</span>
   </div>
 
   <script type="application/json" data-cmd-index set:html={JSON.stringify(searchItems)}></script>

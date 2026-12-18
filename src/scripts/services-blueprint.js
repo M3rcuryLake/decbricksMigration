@@ -124,21 +124,10 @@ export function initBlueprintFigure(root) {
     });
   }
 
-  const onStageChange = (event) => {
-    const detail = event?.detail;
-    if (detail && Array.isArray(detail.pillarSlugs) && detail.pillarSlugs.length) {
-      highlightedSlugs = new Set(detail.pillarSlugs);
-      hoveredSlug = null;
-      applyTargets();
-    }
-  };
-
-  window.addEventListener("decbricks:stage-change", onStageChange);
   applyTargets();
 
   return () => {
     if (rafId) cancelAnimationFrame(rafId);
-    window.removeEventListener("decbricks:stage-change", onStageChange);
     for (const fn of cleanups) fn();
   };
 }

@@ -1,19 +1,5 @@
 export type StageId = "mvp" | "scale" | "rescue" | "growth";
 
-export interface StageDefinition {
-  id: StageId;
-  index: string;
-  label: string;
-  headline: string;
-  summary: string;
-  pillarSlugs: string[];
-  recommendedPaths: Array<{
-    categorySlug: string;
-    serviceSlug: string;
-    note: string;
-  }>;
-}
-
 export interface ServiceDeliverable {
   index: string;
   title: string;

@@ -9,7 +9,6 @@ import MatrixBackdrop from "../../components/MatrixBackdrop.astro";
 import WorkShowcase from "../../components/WorkShowcase.astro";
 import Contact from "../../components/Contact.astro";
 import Footer from "../../components/Footer.astro";
-import CrumbPill from "../../components/services/CrumbPill.astro";
 import CapabilityDiagram from "../../components/services/CapabilityDiagram.astro";
 import OfferingsTablet from "../../components/services/OfferingsTablet.astro";
 import ProcessTimeline from "../../components/ProcessTimeline.astro";
@@ -40,14 +39,6 @@ const siblingCategories = SERVICE_CATEGORIES.filter((c) => c.slug !== category.s
     <section class="svc-section svc-section--hero" aria-labelledby="cat-hero-title">
       <MatrixBackdrop />
       <div class="svc-container">
-        <CrumbPill
-          items={[
-            { label: "Services", href: "/services" },
-            { label: category.title },
-          ]}
-          currentLabel="services/"
-        />
-
         <div class="svc-hero-grid">
           <div class="svc-hero-copy">
             <h1 id="cat-hero-title" class="svc-h1">{category.title}</h1>
@@ -64,7 +55,7 @@ const siblingCategories = SERVICE_CATEGORIES.filter((c) => c.slug !== category.s
               </a>
               <button type="button" class="svc-btn svc-btn--secondary" data-open-service-finder>
                 <span>Jump to a service</span>
-                <kbd class="svc-kbd">⌘K</kbd>
+                <kbd class="svc-kbd">Ctrl+K</kbd>
               </button>
             </div>
           </div>

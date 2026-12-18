@@ -6,7 +6,7 @@ import "../styles/service-carousel.css";
 const CARDS = [
     {
         num: "01",
-        tag: "Build",
+        tag: "Web",
         status: "Live",
         statusColor: "#38bdf8",
         tint: "#60a5fa",
@@ -14,21 +14,19 @@ const CARDS = [
         shineOffset: -0.14,
         shine: 0.92,
         rough: 0.22,
-        title: "MVP & Product Build",
-        subtitle: "First launch, done right.",
+        title: "Web & software.",
+        subtitle: "Production sites, SaaS, and rescues.",
+        href: "/services/web-and-software-engineering",
         items: [
-            "Development and marketing for your first MVP",
-            "Web, mobile and SaaS built for real users",
-            "Architecture designed for scale from sprint one",
-            "Source, cloud accounts and access stay yours",
+            "Custom marketing sites & web applications",
+            "Online booking, scheduling & e-commerce",
+            "MVP builds and legacy code refactoring",
+            "API & third-party system integrations",
         ],
-        metaLabel: "Stage",
-        metaValue: "0 to 1",
-        tileIcon: "code",
     },
     {
         num: "02",
-        tag: "Scale",
+        tag: "Mobile",
         status: "Active",
         statusColor: "#f59e0b",
         tint: "#fbbf24",
@@ -36,99 +34,91 @@ const CARDS = [
         shineOffset: 0.12,
         shine: 0.86,
         rough: 0.34,
-        title: "Active Development",
-        subtitle: "For growing teams & enterprises.",
+        title: "Mobile apps.",
+        subtitle: "Built for iOS, Android, and store review.",
+        href: "/services/mobile-app-development",
         items: [
-            "Dedicated squads from 100+ professionals",
-            "Feature velocity paired with clean code reviews",
-            "Legacy rebuilds, integrations and automation",
-            "Continuous delivery with written milestones",
+            "Native iOS & Android app development",
+            "Cross-platform React Native & Flutter",
+            "Mobile MVPs & dedicated app UI/UX",
+            "Ongoing maintenance & OS upgrades",
         ],
-        metaLabel: "Stage",
-        metaValue: "Enterprise",
-        tileIcon: "terminal",
     },
     {
         num: "03",
-        tag: "Delivery",
-        status: "In-House",
+        tag: "AI",
+        status: "Ops",
         statusColor: "#c084fc",
         tint: "#a78bfa",
         shineAngle: 1.25,
         shineOffset: -0.02,
         shine: 1.08,
         rough: 0.18,
-        title: "PMO & QA Team",
-        subtitle: "Effective surface first.",
+        title: "AI & automation.",
+        subtitle: "Practical workflows with real guardrails.",
+        href: "/services/ai-and-workflow-automation",
         items: [
-            "In-house PMO keeping scope and timelines tight",
-            "Dedicated QA testing before every release",
-            "Effective surface analyzed before launch",
-            "Avoid calculating affected surface after launch",
+            "AI workflow & CRM ops automation",
+            "Grounded AI agents & internal assistants",
+            "RAG search & knowledge base systems",
+            "Rapid AI PoCs & existing-app integration",
         ],
-        metaLabel: "Assurance",
-        metaValue: "PMO + QA",
-        tileIcon: "layers",
     },
     {
         num: "04",
-        tag: "Security",
-        status: "Built-In",
+        tag: "Design",
+        status: "System",
         statusColor: "#22c55e",
         tint: "#34d399",
         shineAngle: 0.22,
         shineOffset: 0.18,
         shine: 0.82,
         rough: 0.36,
-        title: "Security in Architecture",
-        subtitle: "Part of the build, continuous.",
+        title: "Brand & design.",
+        subtitle: "Identities, product UI, and audits.",
+        href: "/services/brand-and-product-design",
         items: [
-            "Security and compliance mapped into design",
-            "Continuous security alongside active builds",
-            "Access control, logging and threat modeling",
-            "Review-ready docs without halting delivery",
+            "Brand identity & visual direction",
+            "Product UI/UX & interactive prototypes",
+            "Reusable design systems & tokens",
+            "Website redesigns & usability audits",
         ],
-        metaLabel: "Posture",
-        metaValue: "Continuous",
-        tileIcon: "git",
     },
     {
         num: "05",
         tag: "Growth",
-        status: "Circles",
+        status: "Setup",
         statusColor: "#f43f5e",
         tint: "#fb7185",
         shineAngle: -1.18,
         shineOffset: -0.22,
         shine: 0.94,
         rough: 0.26,
-        title: "Growth & Strategy Circles",
-        subtitle: "In-house distribution engine.",
+        title: "Growth & acquisition.",
+        subtitle: "Disciplined setup with zero hype.",
+        href: "/services/growth-and-customer-acquisition",
         items: [
-            "Marketing and go-to-market strategy circles",
-            "Content creation and production under one roof",
-            "Targeted outreach built for your audience",
-            "Product and growth running on one calendar",
+            "Paid ad campaigns & cold email systems",
+            "Technical SEO, GEO & BOFU content",
+            "Conversion rate optimization (CRO)",
+            "Analytics, attribution & CRM nurture",
         ],
-        metaLabel: "Circles",
-        metaValue: "5 In-House",
-        tileIcon: "shield",
     },
 ];
 ---
 
 <div class="service-cards-wrapper" data-service-cards>
     <div class="title-container">
-        <h2 class="main-title" data-text-reveal>
-            one community covering every layer:
+        <h2 class="main-title">
+            one community covering every{" "}<a href="services/"><span class="title-service-word">service<svg xmlns="http://www.w3.org/2000/svg" width="160" viewBox="0 0 159 17" fill="none" class="title-underline-svg" aria-hidden="true"><path d="M1 12.1515C53.0771 5.7187 105.529 2.30552 158 1.93652" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke-dashoffset: 0px;"></path><path d="M30.2672 15.9461C64.1899 12.8158 98.2663 11.3583 132.33 11.5735" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke-dashoffset: 0px;"></path></svg></span><svg class="title-arrow-icon" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg></a>
         </h2>
     </div>
 
     <div class="cards-wrapper" id="cards-wrapper">
         {CARDS.map((card) => (
-            <article
+            <a
                 class="card reflective-card"
-                tabindex="0"
+                href={card.href}
                 data-rc-tint={card.tint}
                 data-rc-angle={String(card.shineAngle)}
                 data-rc-offset={String(card.shineOffset)}
@@ -160,13 +150,20 @@ const CARDS = [
                                 </li>
                             ))}
                         </ul>
+
+                        <div class="service-card-actions">
+                            <span class="service-card-readmore">
+                                <span>READ MORE</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 7 10" class="part-btnPrimary__icon block w-6 min-w-6 lg:w-8 lg:min-w-8 lg:-mt-1" aria-hidden="true"><path fill="currentColor" d="M0 9.637V6.546h3.091v3.091zM3.094 6.546V3.455h3.09v3.09zM0 3.455V.365h3.09v3.09z"></path></svg>
+                            </span>
+                        </div>
                     </div>
                     <span
                         class="reflective-card__rim"
                         aria-hidden="true"
                     ></span>
                 </div>
-            </article>
+            </a>
         ))}
     </div>
 
@@ -187,9 +184,11 @@ const CARDS = [
                             class="carousel-slide"
                             data-current={i === 0 ? "true" : "false"}
                         >
-                            <div
+                            <a
                                 class="carousel-card"
+                                href={card.href}
                                 style={`--cc-status: ${card.statusColor};`}
+                                aria-label={`${card.title} — ${card.subtitle}`}
                             >
 
                                 <div class="carousel-card-body">
@@ -201,7 +200,14 @@ const CARDS = [
                                         ))}
                                     </ul>
                                 </div>
-                            </div>
+
+                                <div class="service-card-actions">
+                                    <span class="service-card-readmore">
+                                        <span>READ MORE</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 7 10" class="part-btnPrimary__icon block w-6 min-w-6 lg:w-8 lg:min-w-8 lg:-mt-1" aria-hidden="true"><path fill="currentColor" d="M0 9.637V6.546h3.091v3.091zM3.094 6.546V3.455h3.09v3.09zM0 3.455V.365h3.09v3.09z"></path></svg>
+                                    </span>
+                                </div>
+                            </a>
                         </div>
                     ))}
                 </div>

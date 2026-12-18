@@ -10,9 +10,31 @@
 }
 
 .service-cards-wrapper .title-container {
-  margin-bottom: 34px;
+  margin-bottom: 56px;
   position: relative;
   display: inline-block;
+}
+
+.service-cards-wrapper .title-service-word {
+  position: relative;
+  display: inline-block;
+}
+
+.service-cards-wrapper .title-underline-svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.22em;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.service-cards-wrapper .title-arrow-icon {
+  display: inline-block;
+  width: 0.68em;
+  height: 0.68em;
+  vertical-align: -0.04em;
+  margin-left: 0.14em;
 }
 
 .service-cards-wrapper .main-title {
@@ -145,7 +167,7 @@
   }
 
   .service-cards-wrapper .title-container {
-    margin-bottom: 24px;
+    margin-bottom: 36px;
     max-width: 310px;
   }
 
@@ -167,4 +189,54 @@
     height: auto;
     min-height: 0;
   }
+}
+
+.reflective-card,
+.carousel-card {
+  display: block;
+  text-decoration: none;
+}
+
+.carousel-card {
+  display: flex;
+}
+
+.service-card-actions {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.service-card-readmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.reflective-card:hover .service-card-readmore,
+.carousel-card:hover .service-card-readmore {
+  opacity: 1;
+}
+
+.service-card-readmore .part-btnPrimary__icon {
+  width: 7px;
+  min-width: 7px;
+  height: 10px;
+  margin-top: 0;
+  transition: transform 0.2s ease;
+}
+
+.reflective-card:hover .part-btnPrimary__icon,
+.carousel-card:hover .part-btnPrimary__icon {
+  transform: translateX(3px);
 }

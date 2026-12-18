@@ -9,7 +9,6 @@ import MatrixBackdrop from "../../../components/MatrixBackdrop.astro";
 import WorkShowcase from "../../../components/WorkShowcase.astro";
 import Contact from "../../../components/Contact.astro";
 import Footer from "../../../components/Footer.astro";
-import CrumbPill from "../../../components/services/CrumbPill.astro";
 import CapabilityDiagram from "../../../components/services/CapabilityDiagram.astro";
 import ScopeTablet from "../../../components/services/ScopeTablet.astro";
 import ScopeBoundary from "../../../components/services/ScopeBoundary.astro";
@@ -60,15 +59,6 @@ const serviceSchema = {
     <section class="svc-section svc-section--hero" aria-labelledby="svc-hero-title">
       <MatrixBackdrop />
       <div class="svc-container">
-        <CrumbPill
-          items={[
-            { label: "Services", href: "/services" },
-            { label: category.shortTitle, href: `/services/${category.slug}` },
-            { label: service.title },
-          ]}
-          currentLabel={`services/${category.slug}/`}
-        />
-
         <div class="svc-hero-grid">
           <div class="svc-hero-copy">
             <h1 id="svc-hero-title" class="svc-h1">{service.title}</h1>
@@ -119,7 +109,7 @@ const serviceSchema = {
             <h2 id="svc-related-heading" class="svc-h2">Related services</h2>
             <button type="button" class="svc-btn svc-btn--secondary" data-open-service-finder>
               <span>Browse all 33 services</span>
-              <kbd class="svc-kbd">⌘K</kbd>
+              <kbd class="svc-kbd">Ctrl+K</kbd>
             </button>
           </div>
 
