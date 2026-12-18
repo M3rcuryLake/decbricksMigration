@@ -1,0 +1,19 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import LegalPage from "../components/LegalPage.astro";
+import Footer from "../components/Footer.astro";
+import { PRIVACY_DOCUMENT } from "../data/legal";
+---
+
+<Layout
+  title={PRIVACY_DOCUMENT.metaTitle}
+  description={PRIVACY_DOCUMENT.metaDescription}
+>
+  <Nav />
+  <main>
+    <LegalPage doc={PRIVACY_DOCUMENT} />
+    <Footer />
+  </main>
+</Layout>

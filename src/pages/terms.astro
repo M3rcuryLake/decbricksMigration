@@ -1,0 +1,19 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import LegalPage from "../components/LegalPage.astro";
+import Footer from "../components/Footer.astro";
+import { TERMS_DOCUMENT } from "../data/legal";
+---
+
+<Layout
+  title={TERMS_DOCUMENT.metaTitle}
+  description={TERMS_DOCUMENT.metaDescription}
+>
+  <Nav />
+  <main>
+    <LegalPage doc={TERMS_DOCUMENT} />
+    <Footer />
+  </main>
+</Layout>

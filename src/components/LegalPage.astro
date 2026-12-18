@@ -1,0 +1,163 @@
+---
+import "../styles/legal.css";
+import type { LegalDocument, LegalInlineSegment } from "../data/legal";
+
+interface Props {
+  doc: LegalDocument;
+}
+
+const { doc } = Astro.props;
+
+function isExternalHref(href: string): boolean {
+  return href.startsWith("http://") || href.startsWith("https://");
+}
+---
+
+<section class="legal-page" aria-labelledby="legal-page-title">
+  <div class="legal-container">
+    <header class="legal-header">
+      <nav class="legal-switcher" aria-label="Legal documents">
+        <a
+          href="/terms"
+          class="legal-switcher__link"
+          aria-current={doc.slug === "terms" ? "page" : undefined}
+        >
+          Terms of Service
+        </a>
+        <a
+          href="/privacy"
+          class="legal-switcher__link"
+          aria-current={doc.slug === "privacy" ? "page" : undefined}
+        >
+          Privacy Policy
+        </a>
+      </nav>
+
+      <h1 id="legal-page-title" class="legal-title">{doc.title}</h1>
+      <p class="legal-updated">Last Updated: {doc.lastUpdated}</p>
+
+      <div class="legal-intro">
+        {
+          doc.intro.map((segments: LegalInlineSegment[]) => (
+            <p>
+              {segments.map((seg) =>
+                typeof seg === "string" ? (
+                  seg
+                ) : (
+                  <a
+                    href={seg.href}
+                    class="legal-link"
+                    target={isExternalHref(seg.href) ? "_blank" : undefined}
+                    rel={
+                      isExternalHref(seg.href)
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                  >
+                    {seg.text}
+                  </a>
+                )
+              )}
+            </p>
+          ))
+        }
+      </div>
+    </header>
+
+    <div class="legal-body">
+      <aside class="legal-toc">
+        <p class="legal-toc__label">On this page</p>
+        <nav aria-label={`${doc.title} sections`}>
+          <ol class="legal-toc__list">
+            {
+              doc.sections.map((sec) => (
+                <li>
+                  <a href={`#${sec.id}`} class="legal-toc__link">
+                    {sec.heading}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="legal-prose">
+        {
+          doc.sections.map((sec) => (
+            <section
+              id={sec.id}
+              aria-labelledby={`${sec.id}-heading`}
+              class="legal-section"
+            >
+              <h2 id={`${sec.id}-heading`}>{sec.heading}</h2>
+              {sec.blocks.map((block) =>
+                block.type === "p" ? (
+                  <p>
+                    {block.content.map((seg) =>
+                      typeof seg === "string" ? (
+                        seg
+                      ) : (
+                        <a
+                          href={seg.href}
+                          class="legal-link"
+                          target={
+                            isExternalHref(seg.href) ? "_blank" : undefined
+                          }
+                          rel={
+                            isExternalHref(seg.href)
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                        >
+                          {seg.text}
+                        </a>
+                      )
+                    )}
+                  </p>
+                ) : (
+                  <ul>
+                    {block.items.map((item) => (
+                      <li>
+                        {item.map((seg) =>
+                          typeof seg === "string" ? (
+                            seg
+                          ) : (
+                            <a
+                              href={seg.href}
+                              class="legal-link"
+                              target={
+                                isExternalHref(seg.href) ? "_blank" : undefined
+                              }
+                              rel={
+                                isExternalHref(seg.href)
+                                  ? "noopener noreferrer"
+                                  : undefined
+                              }
+                            >
+                              {seg.text}
+                            </a>
+                          )
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )
+              )}
+            </section>
+          ))
+        }
+
+        <div class="legal-companion">
+          <div class="legal-companion__meta">
+            <span class="legal-companion__label">{doc.companionLabel}</span>
+            <span class="legal-companion__title">{doc.companionTitle}</span>
+          </div>
+          <a href={doc.companionHref} class="legal-companion__cta">
+            Read {doc.companionTitle}
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
