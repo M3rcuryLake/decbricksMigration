@@ -112,6 +112,11 @@
   user-select: none;
 }
 
+.about-collage-video {
+  background: #111;
+  pointer-events: none;
+}
+
 /* Ditto badge components matching framer-bxm469 / framer-qvr2u0 / framer-11omrzv */
 .about-expert-badge {
   position: absolute;
@@ -150,6 +155,13 @@
 .about-expert-badge-icon {
   display: block;
   flex: none;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.about-expert-badge-icon--light {
+  filter: brightness(0);
 }
 
 .about-expert-badge-text {

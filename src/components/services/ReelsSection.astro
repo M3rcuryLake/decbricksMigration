@@ -1,4 +1,9 @@
 ---
+import reel1 from "../../assets/service-reels/servReel_1.webm";
+import reel2 from "../../assets/service-reels/servReel_2.webm";
+import reel3 from "../../assets/service-reels/servReel_3.webm";
+import reel4 from "../../assets/service-reels/servReel_4.webm";
+
 interface ReelItem {
   src: string;
   bg: string;
@@ -10,13 +15,13 @@ interface ReelItem {
 
 const REELS: ReelItem[] = [
   {
-    src: "https://framerusercontent.com/assets/q2z1m89V6sUSGkw0BEUix5494.mp4",
+    src: reel1,
     bg: "#6a57e3",
     delay: "0.08s",
     label: "Featured showcase reel 1",
   },
   {
-    src: "https://framerusercontent.com/assets/aiGo7foeEAUFMtkQ9VNqcEw3iI.mp4",
+    src: reel2,
     bg: "#14171f",
     delay: "0.14s",
     cropVertical: true,
@@ -24,13 +29,13 @@ const REELS: ReelItem[] = [
     label: "Featured showcase reel 2",
   },
   {
-    src: "https://framerusercontent.com/assets/M5TQYctLsBEjb0r5nyY0TfR5fzQ.mp4",
+    src: reel3,
     bg: "#6a57e3",
     delay: "0.2s",
     label: "Featured showcase reel 3",
   },
   {
-    src: "https://framerusercontent.com/assets/06JNJ1n61xBDuQR3HcZVmI5yw.mp4",
+    src: reel4,
     bg: "#14171f",
     delay: "0.26s",
     parallax: true,
