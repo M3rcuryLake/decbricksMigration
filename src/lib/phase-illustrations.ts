@@ -2,7 +2,7 @@
 // across all 5 Decbricks service categories. Uses shared .svc-illus-svg stroke classes
 // (.hl-p, .hl-s, .hl-g, .hl-a, .hl-dot, .hl-dot-a) and pathLength="1" draw-on.
 
-export const PHASE_ILLUSTRATIONS: Record<string, string> = {
+const PHASE_ILLUSTRATIONS: Record<string, string> = {
   /* =========================================================================
      01 — WEB AND SOFTWARE ENGINEERING
      ========================================================================= */

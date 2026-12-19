@@ -2,11 +2,11 @@ export type LegalInlineSegment =
   | string
   | { text: string; href: string };
 
-export type LegalBlock =
+type LegalBlock =
   | { type: "p"; content: LegalInlineSegment[] }
   | { type: "ul"; items: LegalInlineSegment[][] };
 
-export interface LegalSection {
+interface LegalSection {
   id: string;
   heading: string;
   blocks: LegalBlock[];

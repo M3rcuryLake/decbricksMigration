@@ -1,4 +1,4 @@
-export type StageId = "mvp" | "scale" | "rescue" | "growth";
+type StageId = "mvp" | "scale" | "rescue" | "growth";
 
 export interface ServiceDeliverable {
   index: string;

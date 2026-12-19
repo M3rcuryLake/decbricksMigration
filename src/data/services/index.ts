@@ -11,7 +11,6 @@ export type {
   ServiceFaq,
   ServiceItem,
   ServicePhase,
-  StageId,
 } from "./types";
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
@@ -22,26 +21,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   GROWTH_ACQUISITION,
 ];
 
-export const ALL_SERVICES: ServiceItem[] = SERVICE_CATEGORIES.flatMap(
-  (category) => category.services,
-);
-
-export function getCategoryBySlug(slug: string): ServiceCategory | undefined {
-  return SERVICE_CATEGORIES.find((cat) => cat.slug === slug);
-}
-
-export function getServiceBySlugs(
-  categorySlug: string,
-  serviceSlug: string,
-): { category: ServiceCategory; service: ServiceItem } | undefined {
-  const category = getCategoryBySlug(categorySlug);
-  if (!category) return undefined;
-  const service = category.services.find((item) => item.slug === serviceSlug);
-  if (!service) return undefined;
-  return { category, service };
-}
-
-export function getServiceBySlug(
+function getServiceBySlug(
   serviceSlug: string,
 ): { category: ServiceCategory; service: ServiceItem } | undefined {
   for (const category of SERVICE_CATEGORIES) {
