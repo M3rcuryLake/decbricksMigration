@@ -197,7 +197,7 @@ function getSharedPlateRenderer() {
     antialias: false,
     depth: false,
     stencil: false,
-    preserveDrawingBuffer: true,
+    preserveDrawingBuffer: false,
     powerPreference: "default",
   });
   if (!gl) return null;
@@ -407,8 +407,7 @@ function mountReflectiveCard(root, options = {}) {
       presence = 1;
     }
 
-    syncSize();
-  writeVars();
+    writeVars();
 
     const shouldDraw = dirty || (moving && (!slow || now - lastDraw >= 32));
     if (shouldDraw && renderer && ctx && size.width > 0 && size.height > 0) {
@@ -489,6 +488,7 @@ function mountReflectiveCard(root, options = {}) {
   root.addEventListener("blur", onBlur);
 
   const ro = new ResizeObserver(() => {
+    syncSize();
     dirty = true;
     wake();
   });
