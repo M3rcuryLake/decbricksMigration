@@ -95,8 +95,12 @@ export function initDitherVeil(img, opts = {}) {
   const radiusCss = Number(img.dataset.revealRadius || opts.revealRadius || 200);
   const lingerSec = Number(img.dataset.linger || opts.linger || 1.0);
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const controller = new AbortController();
+  let disposeSetup = null;
+  let disposed = false;
 
   const setup = () => {
+    if (disposed) return;
     const w = img.naturalWidth;
     const h = img.naturalHeight;
     if (!w || !h) return;
@@ -214,29 +218,43 @@ export function initDitherVeil(img, opts = {}) {
       ];
     };
 
+    const { signal } = controller;
     canvas.addEventListener('pointerenter', (e) => {
       pointerActive = true;
       [px, py] = toCell(e);
       wake();
-    });
+    }, { signal });
     canvas.addEventListener('pointermove', (e) => {
       pointerActive = true;
       [px, py] = toCell(e);
       wake();
-    });
+    }, { signal });
     canvas.addEventListener('pointerleave', () => {
       pointerActive = false;
       px = -1;
       py = -1;
       wake();
-    });
+    }, { signal });
     canvas.addEventListener('click', (e) => {
       const [cx, cy] = toCell(e);
       stamp(cx, cy, Math.max(cols, rows) * 0.9);
       wake();
-    });
+    }, { signal });
+
+    disposeSetup = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      if (canvas.parentNode) canvas.replaceWith(img);
+    };
   };
 
   if (img.complete && img.naturalWidth > 0) setup();
-  else img.addEventListener('load', setup, { once: true });
+  else img.addEventListener('load', setup, { once: true, signal: controller.signal });
+
+  return () => {
+    disposed = true;
+    controller.abort();
+    disposeSetup?.();
+    disposeSetup = null;
+  };
 }

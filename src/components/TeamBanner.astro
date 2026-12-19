@@ -111,8 +111,8 @@ const POLAR_SLIDES = [
                 width={1000}
                 class="about-polar-slide"
                 data-active={index === 0 ? "true" : "false"}
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchpriority={index === 0 ? "high" : undefined}
+                loading={isLanding ? "lazy" : index === 0 ? "eager" : "lazy"}
+                fetchpriority={!isLanding && index === 0 ? "high" : undefined}
                 decoding="async"
                 format="webp"
                 quality={82}
@@ -126,7 +126,7 @@ const POLAR_SLIDES = [
             densities={[1, 2, 3]}
             quality={95}
             class="about-polar-logo"
-            loading="eager"
+            loading={isLanding ? "lazy" : "eager"}
             decoding="async"
             aria-hidden="true"
           />
