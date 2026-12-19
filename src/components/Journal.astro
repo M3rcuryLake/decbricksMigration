@@ -99,7 +99,7 @@ const { initialSlug } = Astro.props;
 
     <script type="application/json" data-journal-posts set:html={serializedPosts}></script>
 
-    <aside
+    <div
         class="journalDrawer"
         aria-modal="true"
         role="dialog"
@@ -208,7 +208,7 @@ const { initialSlug } = Astro.props;
                         <div class="layout__second">
                             <div class="journalDrawer__nextPanelTitle">
                                 <span class="journalDrawer__nextPanelLabel monospace">Read next</span>
-                                <h5 class="title" data-next-title></h5>
+                                <h3 class="title" data-next-title></h3>
                             </div>
                             <div class="journalDrawer__nextPanelDesc">
                                 <p class="monospace monospace__p" data-next-excerpt></p>
@@ -218,7 +218,7 @@ const { initialSlug } = Astro.props;
                 </div>
             </div>
         </div>
-    </aside>
+    </div>
 </section>
 
 <script>

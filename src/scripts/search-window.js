@@ -319,6 +319,7 @@ export function initSearchWindow(root, options = {}) {
     root.dataset.chatState = "active";
     hero?.classList.add("is-chat-active");
     answerPane?.setAttribute("aria-hidden", "false");
+    answerPane?.removeAttribute("inert");
     if (answerQuery) answerQuery.textContent = query || "Decbricks";
     input.placeholder = FOLLOWUP_PLACEHOLDER;
     input.rows = 1;
@@ -335,6 +336,7 @@ export function initSearchWindow(root, options = {}) {
     delete root.dataset.chatState;
     hero?.classList.remove("is-chat-active");
     answerPane?.setAttribute("aria-hidden", "true");
+    answerPane?.setAttribute("inert", "");
     if (answerQuery) answerQuery.textContent = "";
     setAnswer("");
     input.placeholder = DEFAULT_PLACEHOLDER;

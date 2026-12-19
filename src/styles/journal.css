@@ -1127,7 +1127,7 @@ body.journal-drawer-open {
   width: 50%;
 }
 
-.journalDrawer__nextPanelTitle h5 {
+.journalDrawer__nextPanelTitle h3 {
   font-size: 3vw;
   line-height: 0.95;
   margin: 0;
@@ -1138,7 +1138,7 @@ body.journal-drawer-open {
     width: 100%;
   }
 
-  .journalDrawer__nextPanelTitle h5 {
+  .journalDrawer__nextPanelTitle h3 {
     font-size: 32px;
   }
 }
