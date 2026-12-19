@@ -120,7 +120,7 @@
 }
 
 .carousel-card::after {
-  background-image: url("/assets/journal/img/paper.png");
+  background-image: url("/assets/journal/img/paper.webp");
   background-repeat: repeat;
   background-size: 100px 100px;
   opacity: 0.65;
