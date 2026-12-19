@@ -13,6 +13,11 @@ const {
   title = "Decbricks: Growth, Strategy & Development Community",
   description = "A community of 100+ professionals building products and growth engines with security in the architecture. From first MVP to enterprise scale.",
 } = Astro.props;
+
+const site = Astro.site ?? new URL("https://decbricks.com");
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const canonicalURL = new URL(normalizedPath, site).href;
+const ogImageURL = new URL("/og-image.jpg", site).href;
 ---
 
 <!doctype html>
@@ -38,9 +43,20 @@ const {
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:site_name" content="Decbricks" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Decbricks — Build, secure and grow your product with one team." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
     <title>{title}</title>
   </head>
   <body>
