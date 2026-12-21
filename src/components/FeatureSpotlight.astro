@@ -32,13 +32,13 @@ const BENEFITS = [
           <div class="feature-spotlight-tile feature-spotlight-tile--video">
             <video
               src={spotlightVideo}
-              width="1440"
-              height="1080"
-              autoplay
+              width="960"
+              height="720"
               loop
               muted
               playsinline
-              preload="metadata"
+              preload="none"
+              data-viewport-video
               aria-label="Interactive UI settings screen switching between light and dark mode"
               class="feature-spotlight-asset"
             ></video>
@@ -318,3 +318,21 @@ const BENEFITS = [
     }
   }
 </style>
+
+<script>
+  const videos = document.querySelectorAll<HTMLVideoElement>(".feature-spotlight video[data-viewport-video]");
+  if (videos.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const v = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }
+      },
+      { rootMargin: "150px 0px", threshold: 0.05 },
+    );
+    videos.forEach((v) => io.observe(v));
+    window.addEventListener("pagehide", () => io.disconnect(), { once: true });
+  }
+</script>

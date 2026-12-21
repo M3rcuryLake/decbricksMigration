@@ -97,11 +97,11 @@ const isLanding = variant === "landing";
             height="540"
             class="about-polar-slide"
             data-active="true"
-            autoplay
+            data-viewport-video
             loop
             muted
             playsinline
-            preload={isLanding ? "metadata" : "auto"}
+            preload="none"
             aria-label="Motion-blurred street runner clip"
           ></video>
           <Image
@@ -163,3 +163,21 @@ const isLanding = variant === "landing";
     </div>
   </div>
 </section>
+
+<script>
+  const videos = document.querySelectorAll<HTMLVideoElement>(".about-polar-stage video[data-viewport-video]");
+  if (videos.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const v = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }
+      },
+      { rootMargin: "150px 0px", threshold: 0.05 },
+    );
+    videos.forEach((v) => io.observe(v));
+    window.addEventListener("pagehide", () => io.disconnect(), { once: true });
+  }
+</script>

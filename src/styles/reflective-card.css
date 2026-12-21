@@ -50,12 +50,12 @@
     rotateY(var(--rc-rotate-y, 0deg));
   opacity: var(--rc-presence, 1);
   isolation: isolate;
-  will-change: transform;
   transition: box-shadow 0.25s ease;
 }
 
 .reflective-card:hover .reflective-card__body,
 .reflective-card:focus-visible .reflective-card__body {
+  will-change: transform;
   box-shadow:
     0 28px 56px -18px rgba(0, 0, 0, 0.92),
     0 8px 22px -8px rgba(0, 0, 0, 0.65);
