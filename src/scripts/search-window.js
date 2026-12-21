@@ -513,6 +513,7 @@ export function initSearchWindow(root, options = {}) {
     rotatorTimer = window.setInterval(cyclePlaceholder, PLACEHOLDER_INTERVAL_MS);
   }
 
+  const preventMouseDown = (e) => e.preventDefault();
   const onResize = () => {
     if (root.classList.contains("is-chat-active")) syncMobileHeight();
   };
@@ -524,10 +525,10 @@ export function initSearchWindow(root, options = {}) {
   input.addEventListener("input", onInput);
   input.addEventListener("keydown", onKeyDown);
   input.addEventListener("focus", closeMenus);
-  plusBtn?.addEventListener("mousedown", (e) => e.preventDefault());
+  plusBtn?.addEventListener("mousedown", preventMouseDown);
   plusBtn?.addEventListener("click", onPlusClick);
   fileInput?.addEventListener("change", onFileChange);
-  sendBtn?.addEventListener("mousedown", (e) => e.preventDefault());
+  sendBtn?.addEventListener("mousedown", preventMouseDown);
   sendBtn?.addEventListener("pointerdown", onSendPointerDown);
   sendBtn?.addEventListener("pointerup", onSendPointerUp);
   sendBtn?.addEventListener("pointercancel", onSendPointerUp);
@@ -547,8 +548,10 @@ export function initSearchWindow(root, options = {}) {
     input.removeEventListener("input", onInput);
     input.removeEventListener("keydown", onKeyDown);
     input.removeEventListener("focus", closeMenus);
+    plusBtn?.removeEventListener("mousedown", preventMouseDown);
     plusBtn?.removeEventListener("click", onPlusClick);
     fileInput?.removeEventListener("change", onFileChange);
+    sendBtn?.removeEventListener("mousedown", preventMouseDown);
     sendBtn?.removeEventListener("pointerdown", onSendPointerDown);
     sendBtn?.removeEventListener("pointerup", onSendPointerUp);
     sendBtn?.removeEventListener("pointercancel", onSendPointerUp);
