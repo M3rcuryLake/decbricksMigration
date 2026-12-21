@@ -7,7 +7,7 @@ const STATIC_PATHS = [
   "/",
   "/about",
   "/contact",
-  "/contributors",
+  "/community",
   "/how-we-work",
   "/privacy",
   "/terms",

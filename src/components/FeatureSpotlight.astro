@@ -1,7 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import "../styles/about-content.css";
-import discoverUiImg from "../assets/contributers/discover-ui.png";
+import spotlightVideo from "../assets/contributers/spotlight-theme-switch.mp4";
+import spotlightScoresImg from "../assets/contributers/spotlight-health-scores-glow.jpg";
+import spotlightChartImg from "../assets/contributers/spotlight-health-chart-glow.jpg";
 
 const BENEFITS = [
   {
@@ -27,16 +29,46 @@ const BENEFITS = [
     <div class="feature-spotlight-grid">
       <div class="feature-spotlight-media">
         <div class="feature-spotlight-frame">
-          <Image
-            src={discoverUiImg}
-            alt="Project showcase and squad delivery interface"
-            width={1200}
-            class="feature-spotlight-img"
-            loading="lazy"
-            decoding="async"
-            format="webp"
-            quality={85}
-          />
+          <div class="feature-spotlight-tile feature-spotlight-tile--video">
+            <video
+              src={spotlightVideo}
+              width="1440"
+              height="1080"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="Interactive UI settings screen switching between light and dark mode"
+              class="feature-spotlight-asset"
+            ></video>
+          </div>
+          <div class="feature-spotlight-tile">
+            <Image
+              src={spotlightScoresImg}
+              alt="Health dashboard showing Superpower Score and biological age cards"
+              width={699}
+              height={426}
+              class="feature-spotlight-asset"
+              loading="lazy"
+              decoding="async"
+              format="webp"
+              quality={85}
+            />
+          </div>
+          <div class="feature-spotlight-tile">
+            <Image
+              src={spotlightChartImg}
+              alt="Personal health chart interface with anatomical view and diagnostic indicators"
+              width={1194}
+              height={741}
+              class="feature-spotlight-asset"
+              loading="lazy"
+              decoding="async"
+              format="webp"
+              quality={85}
+            />
+          </div>
         </div>
       </div>
 
@@ -124,6 +156,9 @@ const BENEFITS = [
 
 <style>
   .feature-spotlight {
+    --page-max: 1320px;
+    --page-margin: 24px;
+    --page-gutter: 14px;
     --color-hp-ink: #f2f2f2;
     --color-hp-body: #d4d5d8;
     --color-hp-line-2: #2e2e2e;
@@ -136,38 +171,54 @@ const BENEFITS = [
   }
 
   .feature-spotlight-measure {
-    width: 100%;
-    max-width: 1440px;
-    padding-inline: 0;
+    width: calc(100% - 2 * var(--page-margin));
+    max-width: var(--page-max);
+    padding-inline: var(--page-gutter);
     margin-inline: auto;
   }
 
   .feature-spotlight-grid {
     display: grid;
-    grid-template-columns: minmax(0, 42rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
   }
 
   .feature-spotlight-media {
     width: 100%;
-    border-radius: 30px;
+    max-width: 32rem;
+    border-radius: 20px;
     overflow: hidden;
   }
 
   .feature-spotlight-frame {
     position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
     width: 100%;
-    aspect-ratio: 1;
-    border-radius: inherit;
-    overflow: hidden;
   }
 
-  .feature-spotlight-img {
+  .feature-spotlight-tile {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    background: #161616;
+  }
+
+  .feature-spotlight-tile--video {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .feature-spotlight-asset {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
   }
 
   .feature-spotlight-copy {
@@ -205,30 +256,26 @@ const BENEFITS = [
   }
 
   @media (max-width: 1280px) {
-    .feature-spotlight-measure {
-      width: calc(100% - 48px);
-      padding-inline: 14px;
-    }
-
     .feature-spotlight-grid {
       grid-template-columns: 1fr;
       gap: 3rem;
     }
 
     .feature-spotlight-media {
-      max-width: 40rem;
+      max-width: 30rem;
       margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 809px) {
+    .feature-spotlight {
+      --page-margin: 8px;
     }
   }
 
   @media (max-width: 767px) {
     .feature-spotlight {
       padding-block: 72px;
-    }
-
-    .feature-spotlight-measure {
-      width: calc(100% - 32px);
-      padding-inline: 12px;
     }
 
     .feature-spotlight-grid {
@@ -256,10 +303,18 @@ const BENEFITS = [
 
     .feature-spotlight-media {
       order: 1;
-      width: calc(100% + 24px);
+      width: 100%;
       max-width: none;
-      margin-inline: -12px;
-      border-radius: 15px;
+      margin-inline: 0;
+      border-radius: 16px;
+    }
+
+    .feature-spotlight-frame {
+      gap: 8px;
+    }
+
+    .feature-spotlight-tile {
+      border-radius: 12px;
     }
   }
 </style>

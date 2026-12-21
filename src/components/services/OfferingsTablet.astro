@@ -1,11 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import "../../styles/faqs.css";
-import passportSticker from "../../assets/faq-stickers/sticker-passport.webp";
-import coordsSticker from "../../assets/faq-stickers/sticker-coords.webp";
-import ovalSticker from "../../assets/faq-stickers/sticker-oval.webp";
-import suitcaseSticker from "../../assets/faq-stickers/sticker-suitcase.webp";
-import globeSticker from "../../assets/faq-stickers/sticker-globe.webp";
+import { DEFAULT_FAQ_STICKERS, getFaqStickerPoolJson } from "../../lib/faq-stickers";
 import type { ServiceCategory } from "../../data/services";
 
 interface Props {
@@ -15,18 +11,7 @@ interface Props {
 }
 
 const { category, id = "services-list", showActions = true } = Astro.props;
-
-const stickers = [
-  { src: passportSticker, width: 480, cls: "faq-sticker--passport", paperColor: "#e8e8d8" },
-  { src: coordsSticker, width: 220, cls: "faq-sticker--coords", paperColor: "#88d8e8" },
-  { src: ovalSticker, width: 360, cls: "faq-sticker--oval", paperColor: "#98b8c8" },
-  { src: suitcaseSticker, width: 360, cls: "faq-sticker--suitcase", paperColor: "#d8d8d8" },
-  { src: globeSticker, width: 360, cls: "faq-sticker--globe", paperColor: "#c8d8d8" },
-];
-for (let i = stickers.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [stickers[i], stickers[j]] = [stickers[j], stickers[i]];
-}
+const stickerPoolJson = await getFaqStickerPoolJson();
 ---
 
 <section
@@ -74,8 +59,8 @@ for (let i = stickers.length - 1; i > 0; i--) {
         )}
       </div>
 
-      <div class="faqs-stickers" aria-hidden="true">
-        {stickers.map((s) => (
+      <div class="faqs-stickers" aria-hidden="true" data-sticker-pool={stickerPoolJson}>
+        {DEFAULT_FAQ_STICKERS.map((s) => (
           <Image
             src={s.src}
             alt=""
@@ -122,11 +107,8 @@ for (let i = stickers.length - 1; i > 0; i--) {
 </section>
 
 <script>
-  import { initDitherVeil } from "../../scripts/dither-veil.js";
+  import { initFaqStickers } from "../../scripts/faq-stickers.js";
 
-  if (!window.matchMedia("(max-width: 809px)").matches) {
-    document.querySelectorAll("[data-offerings-tablet] .faqs-stickers img.faq-sticker").forEach((img) => {
-      initDitherVeil(img);
-    });
-  }
+  const cleanupStickers = initFaqStickers();
+  window.addEventListener("pagehide", cleanupStickers, { once: true });
 </script>

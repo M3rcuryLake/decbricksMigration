@@ -443,6 +443,18 @@
   }
 }
 
+/* Match FAQ card width on /about and /community to /contact (1320px measure) */
+:is(.about-mission-wrap, .stack-marquee-wrap) ~ .faqs-section {
+  --page-max: 1320px;
+  --page-margin: 24px;
+}
+
+@media screen and (max-width: 809px) {
+  :is(.about-mission-wrap, .stack-marquee-wrap) ~ .faqs-section {
+    --page-margin: 8px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .faqs-section .accordion li,
   .faqs-section .accordion li .more,

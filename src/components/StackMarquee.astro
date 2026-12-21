@@ -108,6 +108,9 @@ const MARQUEE_COPIES = [false, true];
 
 <style>
   .stack-marquee-wrap {
+    --page-max: 1320px;
+    --page-margin: 24px;
+    --page-gutter: 14px;
     position: relative;
     z-index: 1;
     display: flex;
@@ -116,7 +119,7 @@ const MARQUEE_COPIES = [false, true];
     justify-content: center;
     background: #0f0f0f;
     color: #f2f2f2;
-    padding: 60px 24px 100px;
+    padding: 60px 0 100px;
     font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
     content-visibility: auto;
     contain-intrinsic-size: auto 560px;
@@ -128,8 +131,10 @@ const MARQUEE_COPIES = [false, true];
     align-items: center;
     justify-content: flex-start;
     gap: 60px;
-    width: 100%;
-    max-width: 1300px;
+    width: calc(100% - 2 * var(--page-margin));
+    max-width: var(--page-max);
+    padding-inline: var(--page-gutter);
+    margin-inline: auto;
   }
 
   .stack-marquee-panel {
@@ -294,9 +299,15 @@ const MARQUEE_COPIES = [false, true];
     }
   }
 
+  @media (max-width: 809px) {
+    .stack-marquee-wrap {
+      --page-margin: 8px;
+    }
+  }
+
   @media (max-width: 767px) {
     .stack-marquee-wrap {
-      padding: 48px 16px 72px;
+      padding: 48px 0 72px;
     }
 
     .stack-marquee-title {

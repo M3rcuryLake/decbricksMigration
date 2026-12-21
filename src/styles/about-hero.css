@@ -241,6 +241,12 @@
   }
 }
 
+@media (max-width: 809px) {
+  .about-hero:not(.about-hero--landing) {
+    --page-margin: 8px;
+  }
+}
+
 @media (max-width: 767px) {
   .about-hero--landing .page-measure {
     padding-inline: 0;

@@ -1,6 +1,8 @@
 /* Vanilla CSS adaptation of React Bits LogoLoop: full-width standalone section */
 
 .logo-loop-section {
+  --ll-kicker-font: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --ll-kicker-ink: oklch(76% 0.008 260);
   position: relative;
   z-index: 1;
   width: 100%;
@@ -15,18 +17,20 @@
   max-width: 1320px;
   margin-inline: auto;
   padding-inline: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 32px;
   text-align: center;
 }
 
 .logo-loop-kicker {
   margin: 0;
-  color: rgba(244, 244, 245, 0.45);
-  font-family: "BDO Grotesk", "Google Sans", sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  line-height: 1.3;
+  color: var(--ll-kicker-ink);
+  font-family: var(--ll-kicker-font);
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.008em;
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
 .logoloop {
@@ -152,7 +156,7 @@
 
   .logo-loop-inner {
     width: calc(100% - 16px);
-    margin-bottom: 14px;
+    margin-bottom: 24px;
   }
 
   .logoloop {

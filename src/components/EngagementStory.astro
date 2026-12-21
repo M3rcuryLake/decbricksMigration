@@ -347,6 +347,69 @@ const [mvp, growth, enterprise] = stages;
     color: var(--svc-ink);
   }
 
+  /* Scale phone screen typography and vertical rhythm to the mobile frame height/width */
+  @media (max-width: 1023px) {
+    .cal-story-sticky .cal-phone-screen {
+      container-type: size;
+      --scr-fs-display: clamp(14px, min(5.4cqh, 6.2cqw), 18px);
+      --scr-fs-nav: clamp(10px, min(3.4cqh, 4.1cqw), 12px);
+      --scr-fs-body: clamp(9.5px, min(3.1cqh, 3.8cqw), 11.5px);
+      --scr-fs-meta: clamp(9px, min(2.9cqh, 3.6cqw), 11px);
+    }
+
+    .cal-story-sticky .cal-ios-bar {
+      height: clamp(26px, 9.5cqh, 34px);
+    }
+
+    .cal-story-sticky .companion-story-screen {
+      gap: clamp(4px, 1.8cqh, 7px);
+      padding-bottom: clamp(14px, 5cqh, 18px);
+      font-size: var(--scr-fs-body);
+      line-height: 1.25;
+    }
+
+    .cal-story-sticky .companion-story-screen > span {
+      font-size: var(--scr-fs-nav);
+    }
+
+    .cal-story-sticky .cal-scr-display {
+      font-size: var(--scr-fs-display);
+    }
+
+    .cal-story-sticky .cal-scr-pill,
+    .cal-story-sticky .cal-scr-tint-tag,
+    .cal-story-sticky .cal-scr-subtle {
+      font-size: var(--scr-fs-meta);
+      line-height: 1.25;
+    }
+
+    .cal-story-sticky .cal-scr-pill {
+      height: clamp(22px, 6.8cqh, 26px);
+    }
+
+    .cal-story-sticky .cal-scr-cta {
+      height: clamp(24px, 7.8cqh, 30px);
+      font-size: var(--scr-fs-body);
+    }
+
+    .cal-story-sticky .cal-scr-card,
+    .cal-story-sticky .cal-scr-card span,
+    .cal-story-sticky .cal-scr-row,
+    .cal-story-sticky .cal-scr-row p {
+      font-size: var(--scr-fs-body);
+      line-height: 1.25;
+    }
+
+    .cal-story-sticky .cal-scr-row .cal-scr-subtle,
+    .cal-story-sticky .cal-scr-card .cal-scr-tint-tag {
+      font-size: var(--scr-fs-meta);
+    }
+
+    .cal-story-sticky .cal-scr-row {
+      padding-block: clamp(4px, 1.7cqh, 7px);
+    }
+  }
+
   .cal-ios-bar {
     color: var(--svc-ink);
   }

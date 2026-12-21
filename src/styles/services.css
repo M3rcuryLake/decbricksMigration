@@ -848,12 +848,14 @@
   border: none;
 }
 
-:is([aria-labelledby="cat-bento-heading"], [aria-labelledby="assurance-heading"]) .svc-op-plate {
+:is([aria-labelledby="cat-bento-heading"], [aria-labelledby="assurance-heading"]) .svc-op-plate,
+#scope-boundaries .svc-plate-stage {
   position: relative;
   overflow: hidden;
 }
 
-:is([aria-labelledby="cat-bento-heading"], [aria-labelledby="assurance-heading"]) .svc-op-plate::after {
+:is([aria-labelledby="cat-bento-heading"], [aria-labelledby="assurance-heading"]) .svc-op-plate::after,
+#scope-boundaries .svc-plate-stage::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -865,7 +867,8 @@
   z-index: 2;
 }
 
-html.dark :is([aria-labelledby="cat-bento-heading"], [aria-labelledby="assurance-heading"]) .svc-op-plate::after {
+html.dark :is([aria-labelledby="cat-bento-heading"], [aria-labelledby="assurance-heading"]) .svc-op-plate::after,
+html.dark #scope-boundaries .svc-plate-stage::after {
   opacity: 0.6;
   filter: grayscale(1) brightness(0.55) contrast(1.3);
 }

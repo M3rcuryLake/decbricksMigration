@@ -1,5 +1,4 @@
 :root {
-  --header-h: 72px;
   --nav-page-margin: 8px;
   --nav-page-max: 1320px;
   --nav-page-gutter: 14px;
@@ -37,7 +36,7 @@
   --nav-surface: #171717;
   --nav-line: rgba(255, 255, 255, 0.12);
   --nav-border: rgba(255, 255, 255, 0.1);
-  --nav-glass: rgba(20, 20, 23, 0.85);
+  --nav-glass: rgba(23, 23, 23, 0.72);
 }
 
 .nav-bar,
@@ -50,7 +49,7 @@
 .nav-bar {
   position: sticky;
   top: 8px;
-  z-index: 50;
+  z-index: 40;
   margin-inline: auto;
   margin-top: 8px;
   display: flex;
@@ -65,41 +64,13 @@
   padding-inline: var(--nav-page-gutter);
   transform: translateZ(0);
   will-change: transform;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 .dark .nav-bar {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-
-@media (max-width: 768px) {
-  .nav-bar {
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    background-color: rgba(244, 244, 244, 0.92);
-  }
-
-  .nav-bar::before {
-    content: "";
-    position: absolute;
-    top: -8px;
-    bottom: -4px;
-    left: calc(var(--nav-page-margin) * -1);
-    right: calc(var(--nav-page-margin) * -1);
-    z-index: -1;
-    background-color: #ffffff;
-    pointer-events: none;
-  }
-
-  .dark .nav-bar {
-    background-color: rgba(20, 20, 23, 0.92);
-  }
-
-  .dark .nav-bar::before {
-    background-color: #0f0f0f;
-  }
 }
 
 .nav-logo-wrap {

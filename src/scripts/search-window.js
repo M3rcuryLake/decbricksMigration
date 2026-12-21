@@ -1,6 +1,15 @@
 // Vanilla JS port of React Bits PromptBar + streaming answer window
-const DEFAULT_PLACEHOLDER = "Ask a question or search projects & people";
+const DEFAULT_PLACEHOLDER = "";
 const FOLLOWUP_PLACEHOLDER = "Ask a follow-up...";
+const PLACEHOLDER_QUESTIONS = [
+  "How much does an MVP or website cost?",
+  "What projects has Decbricks shipped?",
+  "Who are the people building my project?",
+  "What does Decbricks actually build?",
+  "How fast do you go from brief to launch?",
+];
+const PLACEHOLDER_INTERVAL_MS = 3200;
+const PLACEHOLDER_SWAP_MS = 260;
 
 const ARROW_UP = [12, 4.5, 18.5, 11, 14.25, 11, 14.25, 19.5, 9.75, 19.5, 9.75, 11, 5.5, 11];
 const SQUARE = [12, 6, 18, 6, 18, 12, 18, 18, 6, 18, 6, 12, 6, 6];
@@ -70,6 +79,7 @@ export function initSearchWindow(root, options = {}) {
   const answerQuery = root.querySelector(".search-answer-query");
   const answerBody = root.querySelector(".search-answer-body");
   const resetBtn = root.querySelector(".search-reset-btn");
+  const rotatorEl = root.querySelector("[data-search-placeholder]");
   const menuEl = root.querySelector("[data-pb-menu]");
   const chipsEl = root.querySelector("[data-pb-chips]");
   const fileInput = root.querySelector("[data-pb-file]");
@@ -159,6 +169,10 @@ export function initSearchWindow(root, options = {}) {
     sendBtn.toggleAttribute("data-armed", armed);
     sendBtn.setAttribute("aria-label", busy ? "Stop" : "Send");
     root.toggleAttribute("data-busy", busy);
+    if (rotatorEl) {
+      rotatorEl.hidden =
+        root.classList.contains("is-chat-active") || input.value.length > 0;
+    }
   };
 
   const setBusy = (next) => {
@@ -471,6 +485,34 @@ export function initSearchWindow(root, options = {}) {
     else form.requestSubmit();
   };
 
+  let placeholderIdx = 0;
+  let rotatorTimer = 0;
+  let rotatorSwapTimer = 0;
+  const cyclePlaceholder = () => {
+    if (
+      !rotatorEl ||
+      reduceMotion ||
+      document.hidden ||
+      root.classList.contains("is-chat-active") ||
+      input.value.length > 0
+    ) {
+      return;
+    }
+    rotatorEl.classList.add("is-leaving");
+    rotatorSwapTimer = window.setTimeout(() => {
+      placeholderIdx = (placeholderIdx + 1) % PLACEHOLDER_QUESTIONS.length;
+      rotatorEl.textContent = PLACEHOLDER_QUESTIONS[placeholderIdx];
+      rotatorEl.classList.remove("is-leaving");
+      rotatorEl.classList.add("is-entering");
+      // Force reflow so the entering state applies before transitioning in
+      void rotatorEl.offsetWidth;
+      rotatorEl.classList.remove("is-entering");
+    }, PLACEHOLDER_SWAP_MS);
+  };
+  if (rotatorEl && !reduceMotion) {
+    rotatorTimer = window.setInterval(cyclePlaceholder, PLACEHOLDER_INTERVAL_MS);
+  }
+
   const onResize = () => {
     if (root.classList.contains("is-chat-active")) syncMobileHeight();
   };
@@ -499,6 +541,8 @@ export function initSearchWindow(root, options = {}) {
   return () => {
     abortActive();
     if (morphRaf) cancelAnimationFrame(morphRaf);
+    if (rotatorTimer) window.clearInterval(rotatorTimer);
+    if (rotatorSwapTimer) window.clearTimeout(rotatorSwapTimer);
     form.removeEventListener("submit", handleSubmit);
     input.removeEventListener("input", onInput);
     input.removeEventListener("keydown", onKeyDown);

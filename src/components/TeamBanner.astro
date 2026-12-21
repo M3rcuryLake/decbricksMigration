@@ -3,11 +3,7 @@ import { Image } from "astro:assets";
 import "../styles/platform.css";
 import "../styles/about-hero.css";
 import MatrixBackdrop from "./MatrixBackdrop.astro";
-import polar08 from "../assets/about/team/08.jpg";
-import polar12 from "../assets/about/team/12.jpg";
-import polar43 from "../assets/about/team/43.jpg";
-import polar63 from "../assets/about/team/63.jpg";
-import polar82 from "../assets/about/team/82.jpg";
+import teamReelVideo from "../assets/about/team/team-reel.mp4";
 import brandLogo from "../assets/nav/logo.webp";
 import pmAvatar from "../assets/enterprise/pm-avatar.webp";
 
@@ -18,14 +14,6 @@ interface Props {
 
 const { variant = "about", id } = Astro.props;
 const isLanding = variant === "landing";
-
-const POLAR_SLIDES = [
-  { src: polar12, alt: "Engineering team collaborating together" },
-  { src: polar08, alt: "Team working around a laptop" },
-  { src: polar43, alt: "Product team discussion" },
-  { src: polar63, alt: "Builders reviewing work together" },
-  { src: polar82, alt: "Team gathering at an offsite" },
-];
 ---
 
 <section
@@ -101,24 +89,21 @@ const POLAR_SLIDES = [
         </div>
       </div>
 
-      <div class="about-polar-wrap" data-polar-stack>
+      <div class="about-polar-wrap">
         <div class="about-polar-stage">
-          {
-            POLAR_SLIDES.map((slide, index) => (
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                width={1000}
-                class="about-polar-slide"
-                data-active={index === 0 ? "true" : "false"}
-                loading={isLanding ? "lazy" : index === 0 ? "eager" : "lazy"}
-                fetchpriority={!isLanding && index === 0 ? "high" : undefined}
-                decoding="async"
-                format="webp"
-                quality={82}
-              />
-            ))
-          }
+          <video
+            src={teamReelVideo}
+            width="960"
+            height="540"
+            class="about-polar-slide"
+            data-active="true"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload={isLanding ? "metadata" : "auto"}
+            aria-label="Motion-blurred street runner clip"
+          ></video>
           <Image
             src={brandLogo}
             alt=""
@@ -178,20 +163,3 @@ const POLAR_SLIDES = [
     </div>
   </div>
 </section>
-
-<script>
-  import { initAboutPolarStack } from "../scripts/about-hero.js";
-
-  const stackCleanups: Array<() => void> = [];
-  document.querySelectorAll("[data-polar-stack]").forEach((el) => {
-    stackCleanups.push(initAboutPolarStack(el, { intervalMs: 500 }));
-  });
-
-  window.addEventListener(
-    "pagehide",
-    () => {
-      stackCleanups.forEach((fn) => fn());
-    },
-    { once: true },
-  );
-</script>

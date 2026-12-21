@@ -51,7 +51,7 @@
 <style>
   .about-mission-wrap {
     --page-max: 1320px;
-    --page-margin: 0px;
+    --page-margin: 24px;
     --page-gutter: 14px;
     position: relative;
     z-index: 1;
@@ -176,6 +176,12 @@
     }
   }
 
+  @media (max-width: 809px) {
+    .about-mission-wrap {
+      --page-margin: 8px;
+    }
+  }
+
   @media (max-width: 767px) {
     .about-mission-wrap {
       padding-block: 40px 64px;
@@ -183,11 +189,12 @@
 
     .about-mission-plate {
       border-radius: 20px;
+      padding: 0;
     }
 
     .about-mission-stage {
-      border-radius: 14px;
-      padding: 28px 22px;
+      border-radius: 20px;
+      padding: 24px 16px;
     }
 
     .about-mission-title {

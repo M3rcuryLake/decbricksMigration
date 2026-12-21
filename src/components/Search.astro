@@ -28,14 +28,19 @@ import "../styles/search-window.css";
 
       <div class="prompt-bar__chips" data-pb-chips hidden></div>
 
-      <textarea
-        aria-label="Search"
-        autocomplete="off"
-        class="search-input prompt-bar__input"
-        enterkeyhint="search"
-        placeholder="Ask a question or search projects &amp; people"
-        rows="2"
-      ></textarea>
+      <div class="search-input-wrap">
+        <span class="search-rotator" data-search-placeholder aria-hidden="true">
+          How much does an MVP or website cost?
+        </span>
+        <textarea
+          aria-label="Search"
+          autocomplete="off"
+          class="search-input prompt-bar__input"
+          enterkeyhint="search"
+          placeholder=""
+          rows="2"
+        ></textarea>
+      </div>
 
       <input type="file" multiple hidden data-pb-file />
 
