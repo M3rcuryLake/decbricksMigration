@@ -1,0 +1,478 @@
+---
+import type { StageProfile } from "../data/how-we-work";
+
+interface Props {
+  stages: StageProfile[];
+}
+
+const { stages } = Astro.props;
+const [mvp, growth, enterprise] = stages;
+---
+
+<section
+  class="page-measure mt-6 lg:mt-20 cal-app-story"
+  data-step="0"
+  data-story="true"
+>
+  <div class="grid lg:grid-cols-2 lg:gap-10">
+    <!-- Left scrolling story steps -->
+    <div class="cal-story-steps flex flex-col">
+      {stages.map((stage, idx) => (
+        <div
+          class="story-step flex flex-col justify-start max-lg:py-8 lg:min-h-[72svh] lg:justify-center lg:py-14 lg:pe-8"
+          data-active={idx === 0 ? "true" : "false"}
+          data-story-step={String(idx)}
+        >
+          <div class="flex flex-col">
+            <span
+              class="cal-story-overline mb-3 inline-flex min-h-8 w-fit max-w-full items-center rounded-md px-3 text-[14px] font-medium lg:mb-5 lg:min-h-9 lg:px-3.5 lg:text-[15px]"
+              data-overline=""
+              data-slot="badge"
+            >
+              <span class="min-w-0 self-center text-pretty sm:truncate">
+                {stage.label}
+              </span>
+            </span>
+            <h3 class="cal-story-h3 m-0 text-balance text-[28px] leading-[1.08] tracking-[-0.02em] md:text-[40px] lg:text-[50px] lg:leading-[1.04] lg:tracking-[-0.025em] xl:text-[56px]">
+              {stage.headline}
+            </h3>
+            <p class="cal-story-p m-0 mt-3 max-w-[580px] text-pretty text-[16px] leading-[1.5] md:text-[18px] lg:mt-5 lg:text-[19px] lg:leading-[1.55]">
+              {stage.summary}<span class="max-lg:hidden"> {stage.detail}</span>
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Right sticky phone (solid full-bleed band on mobile, centered 50% column on desktop) -->
+    <div class="max-lg:contents">
+      <div class="cal-story-sticky max-lg:sticky max-lg:order-first lg:sticky lg:flex lg:items-center lg:justify-center lg:self-start">
+        <div
+          aria-hidden="true"
+          class="flex w-full justify-center lg:items-center lg:justify-center"
+          data-story-stage="true"
+        >
+          <div
+            class="as-phone relative mx-auto shrink-0 select-none rounded-[38px] bg-[#1a1a1a] p-[8px] text-left shadow-none ring-1 ring-white/10 lg:rounded-[52px] lg:p-[11px]"
+            data-phone="iphone"
+          >
+            <!-- Physical side hardware buttons -->
+            <span class="absolute top-[74px] -left-[2px] h-5 w-[3px] rounded-l bg-[#2a2a2a] lg:top-[96px] lg:h-6"></span>
+            <span class="absolute top-[106px] -left-[2px] h-10 w-[3px] rounded-l bg-[#2a2a2a] lg:top-[138px] lg:h-12"></span>
+            <span class="absolute top-[154px] -left-[2px] h-10 w-[3px] rounded-l bg-[#2a2a2a] lg:top-[198px] lg:h-12"></span>
+            <span class="absolute top-[122px] -right-[2px] h-12 w-[3px] rounded-r bg-[#2a2a2a] lg:top-[156px] lg:h-16"></span>
+
+            <div
+              class="cal-phone-screen relative flex h-full flex-col overflow-hidden rounded-[30px] lg:rounded-[42px]"
+              data-phone-screen="true"
+            >
+              <!-- iOS Status Bar + Dynamic Island -->
+              <div class="cal-ios-bar relative h-9 shrink-0 lg:h-13">
+                <div class="absolute inset-x-0 top-[6px] grid h-[22px] grid-cols-[1fr_80px_1fr] items-center lg:top-[10px] lg:h-[28px] lg:grid-cols-[1fr_96px_1fr]">
+                  <span class="text-center text-[13px] font-semibold leading-none tracking-[-0.01em] tabular-nums lg:text-[14px]">
+                    9:41
+                  </span>
+                  <span class="h-full rounded-full bg-black"></span>
+                  <span class="flex items-center justify-center gap-[5px]">
+                    <svg aria-hidden="true" class="h-[10px] w-[16px]" fill="currentColor" viewBox="0 0 17 11">
+                      <rect height="4" rx="1" width="3" y="7"></rect>
+                      <rect height="6" rx="1" width="3" x="4.67" y="5"></rect>
+                      <rect height="8.5" rx="1" width="3" x="9.33" y="2.5"></rect>
+                      <rect height="11" rx="1" width="3" x="14"></rect>
+                    </svg>
+                    <svg aria-hidden="true" class="h-[10px] w-[15px]" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="0.8" viewBox="-0.5 -0.5 18 13">
+                      <path d="M8.5 12 5.74 9.24a3.9 3.9 0 0 1 5.52 0Z"></path>
+                      <path d="M4.75 8.25a5.3 5.3 0 0 1 7.5 0l1.98-1.98a8.1 8.1 0 0 0-11.46 0Z"></path>
+                      <path d="M1.78 5.28a9.5 9.5 0 0 1 13.44 0l1.77-1.77a12 12 0 0 0-16.98 0Z"></path>
+                    </svg>
+                    <svg aria-hidden="true" class="h-[11px] w-[24px]" viewBox="0 0 26 12">
+                      <rect fill="none" height="11" opacity="0.35" rx="3.5" stroke="currentColor" width="22" x="0.5" y="0.5"></rect>
+                      <rect fill="currentColor" height="8" rx="2" width="17" x="2" y="2"></rect>
+                      <path d="M24 4v4c.8-.3 1.3-1.1 1.3-2S24.8 4.3 24 4Z" fill="currentColor" opacity="0.4"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Stacked screens in single grid cell (grid-area: 1/1) -->
+              <div class="cal-screen-stack relative min-h-0 flex-1 overflow-hidden">
+                <!-- Screen 0: First MVP (3 clean rows, zero clipping, >=12px text) -->
+                {mvp && (
+                  <div
+                    class="companion-story-screen flex min-h-0 flex-col px-3.5 pt-0.5 pb-5 lg:px-4 lg:pt-1 lg:pb-7"
+                    data-active="true"
+                    data-story-screen="0"
+                  >
+                    <div class="flex shrink-0 items-center justify-between pb-2 lg:pb-3">
+                      <p class="cal-scr-display m-0 text-[20px] leading-none lg:text-[26px]">
+                        {mvp.label}
+                      </p>
+                      <span class="cal-scr-pill flex h-7 items-center gap-1 rounded-full px-2.5 text-[12px] font-medium lg:h-8 lg:px-3">
+                        Fixed scope
+                      </span>
+                    </div>
+
+                    <ul class="m-0 list-none overflow-hidden p-0">
+                      <li class="cal-scr-row py-1.5 lg:py-2.5">
+                        <p class="m-0 mb-0.5 text-[12px] tabular-nums lg:mb-1">
+                          <span class="font-medium">Sprint 01</span>
+                          <span class="cal-scr-subtle ml-2">Architecture brief</span>
+                        </p>
+                        <p class="m-0 text-[12px] font-medium leading-[1.3] lg:text-[13px] lg:leading-[1.35]">
+                          {mvp.pricingModel}
+                        </p>
+                      </li>
+                      <li class="cal-scr-row py-1.5 lg:py-2.5">
+                        <p class="m-0 mb-0.5 text-[12px] tabular-nums lg:mb-1">
+                          <span class="font-medium">Weekly</span>
+                          <span class="cal-scr-subtle ml-2">Live staging link</span>
+                        </p>
+                        <p class="m-0 text-[12px] leading-[1.3] lg:text-[13px] lg:leading-[1.35]">
+                          {mvp.cadence}
+                        </p>
+                      </li>
+                      <li class="cal-scr-row py-1.5 lg:py-2.5">
+                        <p class="m-0 mb-0.5 text-[12px] tabular-nums lg:mb-1">
+                          <span class="font-medium">Handover</span>
+                          <span class="cal-scr-subtle ml-2">100% client IP</span>
+                        </p>
+                        <p class="m-0 text-[12px] leading-[1.3] lg:text-[13px] lg:leading-[1.35]">
+                          {mvp.handover}
+                        </p>
+                      </li>
+                    </ul>
+                  </div>
+                )}
+
+                <!-- Screen 1: Growth stage (2 clean rows, no cut-off Circles row, >=12px text) -->
+                {growth && (
+                  <div
+                    class="companion-story-screen flex min-h-0 flex-col gap-2 px-3.5 pt-0.5 pb-5 lg:gap-3 lg:px-4 lg:pt-1 lg:pb-7"
+                    data-active="false"
+                    data-story-screen="1"
+                  >
+                    <span class="flex items-center gap-0.5 text-[13px] lg:text-[14px]">
+                      <svg aria-hidden="true" class="-ml-1 size-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" viewBox="0 0 24 24">
+                        <path d="m15 18-6-6 6-6"></path>
+                      </svg>
+                      Stages
+                    </span>
+
+                    <div>
+                      <span class="cal-scr-tint-tag inline-flex items-center rounded-md px-2 py-0.5 text-[12px] font-medium tabular-nums">
+                        5 growth circles
+                      </span>
+                      <p class="cal-scr-display m-0 mt-1 text-[20px] leading-[1.1] lg:mt-1.5 lg:text-[26px]">
+                        {growth.label}
+                      </p>
+                      <p class="cal-scr-subtle m-0 mt-0.5 text-[12px] lg:mt-1 lg:text-[13px]">
+                        {growth.pricingModel}
+                      </p>
+                    </div>
+
+                    <span class="cal-scr-cta flex h-8 shrink-0 items-center justify-center rounded-full text-[12px] font-medium lg:h-10 lg:text-[13px]">
+                      Shared PMO calendar
+                    </span>
+
+                    <ul class="cal-scr-card m-0 list-none overflow-hidden rounded-2xl p-0">
+                      <li class="cal-scr-row px-3 py-2 text-[12px] leading-[1.3] lg:px-3.5 lg:py-2.5 lg:text-[13px] lg:leading-[1.35]">
+                        <span class="cal-scr-subtle block text-[12px]">Cadence</span>
+                        <span>{growth.cadence}</span>
+                      </li>
+                      <li class="cal-scr-row px-3 py-2 text-[12px] leading-[1.3] lg:px-3.5 lg:py-2.5 lg:text-[13px] lg:leading-[1.35]">
+                        <span class="cal-scr-subtle block text-[12px]">Ownership</span>
+                        <span>{growth.handover}</span>
+                      </li>
+                    </ul>
+                  </div>
+                )}
+
+                <!-- Screen 2: Enterprise (2 clean rows, no cut-off row, non-truncated URL) -->
+                {enterprise && (
+                  <div
+                    class="companion-story-screen flex min-h-0 flex-col gap-2 px-3.5 pt-0.5 pb-5 lg:gap-3 lg:px-4 lg:pt-1 lg:pb-7"
+                    data-active="false"
+                    data-story-screen="2"
+                  >
+                    <span class="flex items-center gap-0.5 text-[13px] lg:text-[14px]">
+                      <svg aria-hidden="true" class="-ml-1 size-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" viewBox="0 0 24 24">
+                        <path d="m15 18-6-6 6-6"></path>
+                      </svg>
+                      Governance
+                    </span>
+
+                    <div>
+                      <p class="cal-scr-display m-0 text-[20px] leading-[1.1] lg:text-[26px]">
+                        {enterprise.label}
+                      </p>
+                      <p class="cal-scr-subtle m-0 mt-0.5 text-[12px] lg:mt-1 lg:text-[13px]">
+                        {enterprise.pricingModel}
+                      </p>
+                    </div>
+
+                    <div class="cal-scr-card flex items-center gap-2 rounded-2xl py-1.5 pr-1.5 pl-3 lg:py-2 lg:pr-2">
+                      <svg aria-hidden="true" class="cal-scr-subtle size-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                      </svg>
+                      <span class="min-w-0 flex-1 whitespace-nowrap text-[12px] lg:text-[13px]">
+                        decbricks.com/security
+                      </span>
+                      <span class="cal-scr-tint-tag flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium lg:h-7">
+                        NDA
+                      </span>
+                    </div>
+
+                    <ul class="cal-scr-card m-0 list-none overflow-hidden rounded-2xl p-0">
+                      <li class="cal-scr-row px-3 py-2 text-[12px] leading-[1.3] lg:px-3.5 lg:py-2.5 lg:text-[13px] lg:leading-[1.35]">
+                        <span class="cal-scr-subtle block text-[12px]">Release gate</span>
+                        <span>{enterprise.cadence}</span>
+                      </li>
+                      <li class="cal-scr-row px-3 py-2 text-[12px] leading-[1.3] lg:px-3.5 lg:py-2.5 lg:text-[13px] lg:leading-[1.35]">
+                        <span class="cal-scr-subtle block text-[12px]">Handover pack</span>
+                        <span>{enterprise.handover}</span>
+                      </li>
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <!-- iOS Home Indicator (always visible inside complete bezel) -->
+              <span class="cal-ios-home absolute bottom-2 left-1/2 h-[5px] w-[112px] -translate-x-1/2 rounded-full"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Cloned from https://cal.com/app (section#app > section.page-measure.mt-10.lg:mt-20) via REA */
+  .cal-app-story {
+    --phone-h: min(370px, 44svh);
+    position: relative;
+  }
+
+  .cal-story-steps {
+    position: relative;
+    z-index: 1;
+  }
+
+  .story-step {
+    opacity: 0.5;
+    will-change: opacity;
+    transition: opacity 0.22s ease;
+  }
+
+  .story-step[data-active="true"] {
+    opacity: 1;
+  }
+
+  @media (max-width: 1023px) {
+    .story-step {
+      min-height: calc(100svh - var(--header-h, 72px) - var(--phone-h) - 24px);
+    }
+  }
+
+  .cal-story-overline {
+    border: 1px solid var(--svc-line-strong);
+    background-color: var(--svc-surface-raised);
+    color: var(--svc-ink);
+  }
+
+  .cal-story-h3 {
+    font-family: var(--svc-font-display);
+    font-weight: 500;
+    color: var(--svc-ink);
+  }
+
+  .cal-story-p {
+    color: var(--svc-ink-secondary);
+  }
+
+  /* Solid full-bleed sticky band from viewport top behind header on mobile; clean linear gradient fade below */
+  .cal-story-sticky {
+    top: 0;
+    z-index: 20;
+    margin-inline: calc(var(--svc-margin, 24px) * -1);
+    padding: 68px var(--svc-margin, 24px) 12px;
+    background-color: var(--svc-bg);
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .cal-story-sticky {
+      padding-top: calc(var(--header-h, 72px) + 12px);
+    }
+  }
+
+  .cal-story-sticky::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--svc-bg), transparent);
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px) {
+    .cal-story-sticky {
+      top: calc(var(--header-h, 72px) + 16px);
+      height: calc(100svh - var(--header-h, 72px) - 16px);
+      margin-inline: 0;
+      padding: 0;
+      background-color: transparent;
+    }
+
+    .cal-story-sticky::after {
+      display: none;
+    }
+  }
+
+  .as-phone {
+    width: min(100%, 296px);
+    height: var(--phone-h);
+  }
+
+  @media (min-width: 1024px) {
+    .as-phone {
+      width: 340px;
+      height: min(600px, calc(100svh - 140px));
+    }
+  }
+
+  .cal-phone-screen {
+    background-color: var(--svc-surface);
+    color: var(--svc-ink);
+  }
+
+  .cal-ios-bar {
+    color: var(--svc-ink);
+  }
+
+  .cal-ios-home {
+    background-color: var(--svc-ink);
+  }
+
+  /* Single grid cell stack; outgoing hides before incoming fades in (zero overlap) */
+  .cal-screen-stack {
+    display: grid;
+  }
+
+  .companion-story-screen {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(8px);
+    visibility: hidden;
+    pointer-events: none;
+    will-change: opacity, transform;
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      visibility 0s linear 0.22s;
+  }
+
+  .companion-story-screen[data-active="true"] {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 0.22s ease 0.12s,
+      transform 0.22s ease 0.12s,
+      visibility 0s linear 0.12s;
+  }
+
+  .cal-scr-display {
+    font-family: var(--svc-font-display);
+    font-weight: 500;
+    color: var(--svc-ink);
+  }
+
+  .cal-scr-subtle {
+    color: var(--svc-ink-muted);
+  }
+
+  :global(html.dark) .cal-scr-subtle {
+    color: #a8a8b3;
+  }
+
+  .cal-scr-pill,
+  .cal-scr-card {
+    background-color: var(--svc-surface-raised);
+    color: var(--svc-ink);
+  }
+
+  .cal-scr-row + .cal-scr-row {
+    box-shadow: inset 0 1px 0 var(--svc-line);
+  }
+
+  .cal-scr-tint-tag {
+    background-color: var(--svc-accent-soft);
+    color: var(--svc-ink);
+  }
+
+  .cal-scr-cta {
+    background-color: var(--svc-surface-inverse);
+    color: var(--svc-ink-inverse);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-step,
+    .companion-story-screen {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const stories = Array.from(document.querySelectorAll<HTMLElement>('[data-story="true"]'));
+  const cleanups: Array<() => void> = [];
+
+  stories.forEach((story) => {
+    const steps = Array.from(story.querySelectorAll<HTMLElement>("[data-story-step]"));
+    const screens = Array.from(story.querySelectorAll<HTMLElement>("[data-story-screen]"));
+    let activeIdx = 0;
+
+    const setStep = (idx: number) => {
+      if (idx === activeIdx && story.getAttribute("data-step") === String(idx)) return;
+      activeIdx = idx;
+      story.setAttribute("data-step", String(idx));
+      steps.forEach((el, i) => el.setAttribute("data-active", i === idx ? "true" : "false"));
+      screens.forEach((el, i) => el.setAttribute("data-active", i === idx ? "true" : "false"));
+    };
+
+    const isDesktop = window.matchMedia("(min-width: 1024px)");
+    let observer: IntersectionObserver | null = null;
+
+    const bindObserver = () => {
+      observer?.disconnect();
+      // On mobile the sticky phone occupies the top ~56% of the viewport,
+      // so trigger steps in the visible lower band (below the phone).
+      const rootMargin = isDesktop.matches ? "-45% 0px -45% 0px" : "-58% 0px -20% 0px";
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const idx = Number((entry.target as HTMLElement).dataset.storyStep);
+              if (!Number.isNaN(idx)) setStep(idx);
+            }
+          }
+        },
+        { rootMargin, threshold: 0 },
+      );
+      steps.forEach((step) => observer?.observe(step));
+    };
+
+    bindObserver();
+    isDesktop.addEventListener("change", bindObserver);
+    cleanups.push(() => {
+      observer?.disconnect();
+      isDesktop.removeEventListener("change", bindObserver);
+    });
+  });
+
+  window.addEventListener("pagehide", () => cleanups.forEach((fn) => fn()), { once: true });
+</script>

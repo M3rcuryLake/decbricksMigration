@@ -8,6 +8,7 @@ const STATIC_PATHS = [
   "/about",
   "/contact",
   "/contributors",
+  "/how-we-work",
   "/privacy",
   "/terms",
   "/services",

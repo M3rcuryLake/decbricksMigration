@@ -510,14 +510,14 @@
 
 .svc-plate-frame {
   border-radius: 24px;
-  border: 1px solid var(--svc-line-strong);
+  border: none;
   background-color: var(--svc-surface-raised);
   padding: 6px;
 }
 
 .svc-plate-stage {
   border-radius: 18px;
-  border: 1px solid var(--svc-line);
+  border: none;
   background-color: var(--svc-surface);
   padding: clamp(28px, 4.5vw, 60px);
 }
@@ -554,7 +554,7 @@
 
 .svc-plate-statement {
   margin: 0;
-  color: var(--svc-ink-secondary);
+  color: var(--svc-ink);
   font-family: "BDO Grotesk", var(--svc-font-sans);
   font-size: clamp(1.125rem, 1.7vw, 1.5rem);
   font-weight: 400;
@@ -607,12 +607,12 @@
   align-items: start;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--svc-ink-secondary);
+  color: var(--svc-ink);
 }
 
 .svc-plate-list svg {
   margin-top: 3px;
-  color: var(--svc-ink-muted);
+  color: var(--svc-ink);
 }
 
 .svc-plate-list--fit svg {

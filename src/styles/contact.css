@@ -555,6 +555,84 @@
   text-decoration: underline;
 }
 
+:is(#contact, #talk-to-sales) .contact-nda-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: fit-content;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.125rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--foreground);
+  cursor: pointer;
+  user-select: none;
+}
+
+:is(#contact, #talk-to-sales) .contact-radio {
+  position: relative;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 35, 75, 0.14);
+  background: #eff1f5;
+  box-shadow:
+    inset 2px 2px 4px rgba(15, 35, 75, 0.1),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+:is(.dark #contact, .dark #talk-to-sales) .contact-radio {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #121214;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+:is(#contact, #talk-to-sales) .contact-radio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 9999px;
+  background: var(--background, #ffffff);
+  transform: scale(0);
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(.dark #contact, .dark #talk-to-sales) .contact-radio::after {
+  background: #141416;
+}
+
+:is(#contact, #talk-to-sales) .contact-nda-option:hover .contact-radio:not(:checked) {
+  border-color: color-mix(in oklab, var(--foreground) 38%, transparent);
+}
+
+:is(#contact, #talk-to-sales) .contact-radio:checked {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  box-shadow: none;
+}
+
+:is(#contact, #talk-to-sales) .contact-radio:checked::after {
+  transform: scale(1);
+}
+
+:is(#contact, #talk-to-sales) .contact-radio:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
 :is(#contact, #talk-to-sales) .contact-privacy {
   margin: 0.75rem 0 1.25rem;
   font-size: 0.75rem;

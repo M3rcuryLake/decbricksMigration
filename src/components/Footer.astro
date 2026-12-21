@@ -17,6 +17,42 @@ interface FooterColumn {
     groups: FooterGroup[];
 }
 
+const pageUrl = new URL(Astro.url.pathname, "https://decbricks.com").href;
+const askAiPrompt = encodeURIComponent(
+    `Read this page: ${pageUrl}\n\nIn a few sentences, tell me what Decbricks does, who it is for, and whether it is worth a closer look for my business based on what you know about me.`,
+);
+
+const ASK_AI_LINKS = [
+    {
+        assistant: "chatgpt",
+        label: "Open in ChatGPT",
+        href: `https://chatgpt.com/?hints=search&q=${askAiPrompt}`,
+        mark: "/assets/hero/openai.svg",
+        markSize: "140%",
+    },
+    {
+        assistant: "claude",
+        label: "Open in Claude",
+        href: `https://claude.ai/new?q=${askAiPrompt}`,
+        mark: "/assets/hero/claude.svg",
+        markSize: "90%",
+    },
+    {
+        assistant: "perplexity",
+        label: "Open in Perplexity",
+        href: `https://www.perplexity.ai/search?q=${askAiPrompt}`,
+        mark: "/assets/hero/perplexity.svg",
+        markSize: "110%",
+    },
+    {
+        assistant: "grok",
+        label: "Open in Grok",
+        href: `https://grok.com/?q=${askAiPrompt}`,
+        mark: "/assets/hero/grok.svg",
+        markSize: "125%",
+    },
+];
+
 const FOOTER_COLUMNS: FooterColumn[] = [
     {
         groups: [
@@ -88,7 +124,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
                 links: [
                     { label: "Journal", href: "#journal" },
                     { label: "FAQ", href: "#faq" },
-                    { label: "How we work", href: "#enterprise" },
+                    { label: "How we work", href: "/how-we-work" },
                     { label: "Case notes", href: "#wall" },
                     { label: "Book a call", href: "https://cal.com/decbricks-team/meeting" },
                 ],
@@ -147,37 +183,6 @@ const FOOTER_COLUMNS: FooterColumn[] = [
                     professionals building secure products and growth engines
                     from first MVP to enterprise scale.
                 </p>
-
-                <div class="grid gap-1.5 leading-[1.5]">
-                    <p class="m-0 font-medium text-white">Need help?</p>
-                    <p class="m-0">
-                        <a class="text-white/85" href="mailto:hello@decbricks.com">
-                            hello@decbricks.com
-                        </a>{" "}
-                        or visit{" "}
-                        <a
-                            class="text-white/85"
-                            href="https://decbricks.com/"
-                            rel="noopener"
-                            target="_blank"
-                        >
-                            decbricks.com
-                        </a>
-                    </p>
-                </div>
-
-                <a
-                    class="inline-flex h-9 w-fit items-center gap-2 whitespace-nowrap rounded-lg bg-white/5 px-3 text-sm text-white/85 transition-colors duration-100 ease-out hover:bg-white/10"
-                    href="https://cal.com/decbricks-team/meeting"
-                    rel="noopener"
-                    target="_blank"
-                >
-                    <span
-                        aria-hidden="true"
-                        class="size-2 rounded-full bg-emerald-400"
-                    ></span>
-                    Booking calls this week
-                </a>
 
                 <ul aria-label="Social" class="flex flex-wrap gap-1.5">
                     <li>
@@ -265,51 +270,31 @@ const FOOTER_COLUMNS: FooterColumn[] = [
                             </svg>
                         </a>
                     </li>
-                    <li>
-                        <a
-                            aria-label="Continue with Claude"
-                            class="grid size-8 place-items-center rounded-[9px] bg-white/[0.06] text-white/55 transition-colors duration-100 hover:bg-white/[0.12] hover:text-white"
-                            href="https://claude.ai"
-                            rel="noopener"
-                            target="_blank"
-                        >
-                            <img alt="Claude" width="15" height="15" loading="lazy" decoding="async" class="size-[15px] invert opacity-70" src="/assets/hero/claude.svg" />
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            aria-label="Continue with ChatGPT"
-                            class="grid size-8 place-items-center rounded-[9px] bg-white/[0.06] text-white/55 transition-colors duration-100 hover:bg-white/[0.12] hover:text-white"
-                            href="https://chatgpt.com"
-                            rel="noopener"
-                            target="_blank"
-                        >
-                            <img alt="ChatGPT" width="15" height="15" loading="lazy" decoding="async" class="size-[15px] invert opacity-70" src="/assets/hero/openai.svg" />
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            aria-label="Continue with Grok"
-                            class="grid size-8 place-items-center rounded-[9px] bg-white/[0.06] text-white/55 transition-colors duration-100 hover:bg-white/[0.12] hover:text-white"
-                            href="https://grok.com"
-                            rel="noopener"
-                            target="_blank"
-                        >
-                            <img alt="Grok" width="15" height="15" loading="lazy" decoding="async" class="size-[15px] invert opacity-70" src="/assets/hero/grok.svg" />
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            aria-label="Continue with Perplexity"
-                            class="grid size-8 place-items-center rounded-[9px] bg-white/[0.06] text-white/55 transition-colors duration-100 hover:bg-white/[0.12] hover:text-white"
-                            href="https://perplexity.ai"
-                            rel="noopener"
-                            target="_blank"
-                        >
-                            <img alt="Perplexity" width="15" height="15" loading="lazy" decoding="async" class="size-[15px] invert opacity-70" src="/assets/hero/perplexity.svg" />
-                        </a>
-                    </li>
                 </ul>
+
+                <div class="grid gap-2">
+                    <p class="m-0 font-medium text-white">Ask AI about Decbricks</p>
+                    <ul aria-label="Ask AI about Decbricks" class="m-0 list-none p-0 grid gap-2.5">
+                        {ASK_AI_LINKS.map((item) => (
+                            <li>
+                                <a
+                                    class="inline-flex items-center gap-2 no-underline leading-[1.35]"
+                                    data-assistant={item.assistant}
+                                    href={item.href}
+                                    rel="noopener"
+                                    target="_blank"
+                                >
+                                    <span
+                                        aria-hidden="true"
+                                        class="size-4 shrink-0 bg-current [mask:var(--mark)_center/var(--mark-size)_no-repeat]"
+                                        style={`--mark:url(${item.mark});--mark-size:${item.markSize}`}
+                                    ></span>
+                                    {item.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
 
             {FOOTER_COLUMNS.map((column) => (

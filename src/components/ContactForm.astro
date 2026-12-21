@@ -11,6 +11,7 @@ const emailErrId = `${idPrefix}-email-error`;
 const titleId = `${idPrefix}-title`;
 const notesId = `${idPrefix}-notes`;
 const guestsId = `${idPrefix}-guests`;
+const ndaId = `${idPrefix}-nda`;
 ---
 
 <div class="contact-reveal contact-plate" style="--i:1">
@@ -134,6 +135,18 @@ const guestsId = `${idPrefix}-guests`;
           />
         </span>
       </div>
+
+      <label class="contact-nda-option" for={ndaId}>
+        <input
+          id={ndaId}
+          name="ndaFirst"
+          type="radio"
+          value="yes"
+          class="contact-radio"
+          data-nda-radio
+        />
+        <span>Send me an NDA first.</span>
+      </label>
 
       <p class="contact-privacy">
         Decbricks LLP handles your inquiry directly via{" "}

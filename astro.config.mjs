@@ -7,6 +7,9 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: "https://decbricks.com",
   adapter: vercel(),
+  devToolbar: {
+    enabled: false,
+  },
   env: {
     schema: {
       CAL_API_KEY: envField.string({

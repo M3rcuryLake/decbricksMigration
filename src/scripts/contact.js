@@ -27,8 +27,20 @@ function initForm(root) {
   const fields = [...form.querySelectorAll("[data-field]")];
   const guestToggle = form.querySelector("[data-add-guests]");
   const guestRow = form.querySelector("[data-guests-field]");
+  const ndaRadio = form.querySelector("[data-nda-radio]");
   const resetBtn = form.querySelector("[data-contact-reset]");
   const statusEl = form.querySelector("[data-contact-status]");
+
+  let ndaWasChecked = false;
+  const onNdaPointerDown = () => {
+    ndaWasChecked = Boolean(ndaRadio?.checked);
+  };
+  const onNdaClick = () => {
+    if (ndaRadio && ndaWasChecked) {
+      ndaRadio.checked = false;
+      ndaWasChecked = false;
+    }
+  };
 
   const onGuestToggle = () => {
     if (!guestRow || !guestToggle) return;
@@ -76,11 +88,13 @@ function initForm(root) {
     const topic = String(data.get("title") || "").trim() || "Project inquiry";
     const notes = String(data.get("notes") || "").trim();
     const guests = String(data.get("guests") || "").trim();
+    const ndaFirst = data.get("ndaFirst") === "yes";
 
     const bodyLines = [
       `Name: ${name}`,
       `Email: ${email}`,
       guests ? `Collaborators: ${guests}` : "",
+      ndaFirst ? "NDA requested: Send me an NDA first." : "",
       "",
       notes || "Looking to discuss scope and availability.",
     ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
@@ -95,6 +109,8 @@ function initForm(root) {
   };
 
   guestToggle?.addEventListener("click", onGuestToggle);
+  ndaRadio?.addEventListener("pointerdown", onNdaPointerDown);
+  ndaRadio?.addEventListener("click", onNdaClick);
   resetBtn?.addEventListener("click", onReset);
   form.addEventListener("blur", onBlur, true);
   form.addEventListener("input", onInput);
@@ -102,6 +118,8 @@ function initForm(root) {
 
   return () => {
     guestToggle?.removeEventListener("click", onGuestToggle);
+    ndaRadio?.removeEventListener("pointerdown", onNdaPointerDown);
+    ndaRadio?.removeEventListener("click", onNdaClick);
     resetBtn?.removeEventListener("click", onReset);
     form.removeEventListener("blur", onBlur, true);
     form.removeEventListener("input", onInput);

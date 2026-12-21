@@ -1,0 +1,212 @@
+---
+import { Image } from "astro:assets";
+import "../styles/global.css";
+import "../styles/services-tokens.css";
+import "../styles/services.css";
+import "../styles/service-illustrations.css";
+import "../styles/masonry.css";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import MatrixBackdrop from "../components/MatrixBackdrop.astro";
+import WorkShowcase from "../components/WorkShowcase.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import ScopeBoundary from "../components/services/ScopeBoundary.astro";
+import ScopeTablet from "../components/services/ScopeTablet.astro";
+import ProcessTimeline from "../components/ProcessTimeline.astro";
+import EngagementStory from "../components/EngagementStory.astro";
+import CommandPalette from "../components/services/CommandPalette.astro";
+import NoiseOverlay from "../components/NoiseOverlay.astro";
+import howWeWorkDiagram from "../assets/process/how-we-work-diagram.webp";
+import { SERVICE_CATEGORIES } from "../data/services";
+import {
+  DELIVERY_GATES,
+  GOVERNANCE_LEDGER,
+  PARALLEL_CALENDAR,
+  STAGE_PROFILES,
+  SURFACE_COMPARISON,
+} from "../data/how-we-work";
+
+const effectiveFits = SURFACE_COMPARISON.map(
+  (row) => `${row.domain}: ${row.effective}`,
+);
+const affectedNotAFit = SURFACE_COMPARISON.map(
+  (row) => `${row.domain}: ${row.affected}`,
+);
+
+const timelinePhases = DELIVERY_GATES.map((gate) => ({
+  step: gate.step,
+  title: gate.title,
+  detail: gate.summary,
+}));
+
+const calendarDeliverables = PARALLEL_CALENDAR.map((phase, idx) => ({
+  index: String(idx + 1).padStart(2, "0"),
+  title: `${phase.label} (${phase.window})`,
+  detail: `${phase.engineeringTrack}. ${phase.growthTracks
+    .map((track) => `${track.circle}: ${track.output}`)
+    .join(". ")}.`,
+  artifact: phase.pmoMilestone,
+}));
+
+const gatePhases = DELIVERY_GATES.map((gate) => ({
+  step: gate.step,
+  title: gate.title,
+  detail: `${gate.summary} Owner: ${gate.owner}. Artifact: ${gate.artifactTitle}. ${gate.guarantee}.`,
+}));
+
+const governanceFaqs = GOVERNANCE_LEDGER.map((item) => ({
+  question: item.title,
+  answer: `${item.summary} ${item.body}`,
+}));
+---
+
+<Layout
+  title="How we work — Decbricks"
+  description="How Decbricks aligns 100+ engineering, design, PMO, QA, and five growth circles on one calendar with architectural security and full client ownership."
+>
+  <Nav />
+  <main class="svc-page">
+    <section class="svc-section svc-section--hero" aria-labelledby="hww-hero-title">
+      <MatrixBackdrop />
+      <div class="svc-container">
+        <div class="svc-hero-grid">
+          <div class="svc-hero-copy">
+            <h1 id="hww-hero-title" class="svc-h1">
+              How we build, secure, and ship
+            </h1>
+            <p class="svc-lead">
+              One community of 100+ specialists running product engineering, five growth circles, and in-house PMO and QA on a single calendar.
+            </p>
+
+            <div class="svc-actions">
+              <a
+                class="svc-btn svc-btn--primary"
+                href="https://cal.com/decbricks-team/meeting"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Book a discovery call
+              </a>
+              <button type="button" class="svc-btn svc-btn--secondary" data-open-service-finder>
+                <span>Jump to a service</span>
+                <kbd class="svc-kbd">Ctrl+K</kbd>
+              </button>
+            </div>
+          </div>
+
+          <aside
+            class="svc-illus-plate"
+            aria-label="Decbricks operating model diagram"
+          >
+            <div class="svc-illus-stage" style="position: relative; padding: 0; overflow: hidden;">
+              <Image
+                src={howWeWorkDiagram}
+                alt="Hand-drawn workflow diagram: a really cool community to QA plus Cybersecurity team and Compliance Assessment to you, with caption official internal documentation, yes."
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+              />
+              <NoiseOverlay
+                opacity={0.16}
+                size={1}
+                fps={24}
+                blendMode="overlay"
+                contrast={0.35}
+                colored={false}
+                scanlines={0.1}
+              />
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <WorkShowcase />
+
+    <section class="svc-section" aria-labelledby="hww-stages-heading">
+      <div class="svc-container">
+        <h2 id="hww-stages-heading" class="svc-h2 svc-h2--display">
+          How engagements are structured
+        </h2>
+        <p class="svc-lead" style="margin-bottom: var(--svc-s-8);">
+          We match the engagement model to your stage, from fixed-scope MVPs to phased growth partnerships with five in-house growth circles and enterprise co-delivery under mutual NDA. Every track shares one in-house PMO and QA calendar with client-owned repositories and accounts.
+        </p>
+
+        <EngagementStory stages={STAGE_PROFILES} />
+      </div>
+    </section>
+
+    <ScopeBoundary
+      fits={effectiveFits}
+      notAFit={affectedNotAFit}
+      framingNote="Our in-house PMO and QA team analyzes the effective surface before launch so you never have to calculate the affected surface later."
+    />
+
+    <ProcessTimeline
+      id="delivery-sequence"
+      headingId="hww-phases-heading"
+      heading="Four gates before production"
+      subtext="Every engagement runs on four fixed checkpoints — written scope before code, client-owned repos and QA baselines, weekly staging builds, and full IP transfer."
+      phases={timelinePhases}
+      categorySlug="web-and-software-engineering"
+      ctaLabel=""
+    />
+
+    <ScopeTablet
+      serviceTitle="Decbricks engagements"
+      deliverables={calendarDeliverables}
+      phases={gatePhases}
+      faqs={governanceFaqs}
+    />
+
+    <section class="svc-section" aria-labelledby="hww-practices-heading">
+      <div class="svc-container">
+        <h2 id="hww-practices-heading" class="svc-h2" style="margin-bottom: var(--svc-s-8);">
+          Explore practice areas
+        </h2>
+        <div class="masonry svc-masonry svc-masonry--slim" data-svc-masonry data-masonry-max-cols="4">
+          {SERVICE_CATEGORIES.slice(0, 4).map((cat) => (
+            <div class="masonry__item" data-masonry-item>
+              <a class="masonry__card svc-op-plate svc-masonry-slim" href={`/services/${cat.slug}`}>
+                <div class="svc-op-stage">
+                  <p class="svc-op-stage-body">{cat.tagline}</p>
+                </div>
+                <div class="svc-op-caption">
+                  <h3 class="svc-op-caption-title">{cat.title}</h3>
+                  <p class="svc-op-caption-desc">
+                    {cat.services.slice(0, 2).map((s) => s.shortTitle).join(" · ")}
+                  </p>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+    <Footer />
+  </main>
+
+  <CommandPalette />
+  <script>
+    import { initMasonry } from "../scripts/masonry.js";
+
+    const instances: Array<{ destroy: () => void }> = [];
+    document.querySelectorAll<HTMLElement>("[data-svc-masonry]").forEach((root) => {
+      const maxCols = Number(root.dataset.masonryMaxCols || 3);
+      instances.push(
+        initMasonry(root, {
+          gap: 20,
+          maxCols,
+          hoverEffect: "tilt",
+          blurToFocus: true,
+          draggable: false,
+        }),
+      );
+    });
+    window.addEventListener("pagehide", () => instances.forEach((i) => i.destroy()), { once: true });
+  </script>
+</Layout>

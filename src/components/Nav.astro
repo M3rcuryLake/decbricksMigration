@@ -109,22 +109,7 @@ import { SERVICE_CATEGORIES } from "../data/services";
         </li>
 
         <li class="nav-item">
-          <button
-            type="button"
-            aria-expanded="false"
-            aria-controls="nav-panel-resources"
-            data-base-ui-navigation-menu-trigger=""
-            data-nav-target="true"
-            data-nav-value="resources"
-            class="nav-trigger"
-          >
-            Resources
-            <span aria-hidden="true" class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </span>
-          </button>
+          <a data-nav-target="true" class="nav-plain-link" href="/how-we-work">How we work</a>
         </li>
 
         <li class="nav-item">
@@ -398,96 +383,6 @@ import { SERVICE_CATEGORIES } from "../data/services";
       </div>
     </div>
 
-    <!-- Resources -->
-    <div id="nav-panel-resources" class="nav-dropdown" data-nav-panel="resources" data-open="false" inert>
-      <div class="nav-cols-wrap">
-        <div class="nav-col">
-          <section data-group="developers">
-            <p class="nav-group-label">Developers</p>
-            <ul class="nav-row-list">
-              <li><a class="nav-row-link" href="/journal/what-a-security-questionnaire-asks"><span class="nav-row-title">Evidence pack sample</span><span class="nav-row-desc">What security questionnaires ask and what we attach.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/what-soc2-ready-means"><span class="nav-row-title">Control mapping</span><span class="nav-row-desc">Controls mapped to clauses.</span></a></li>
-            </ul>
-          </section>
-          <section data-group="learn">
-            <p class="nav-group-label">Learn</p>
-            <ul class="nav-row-list">
-              <li><a class="nav-row-link" href="/#journal"><span class="nav-row-title">Journal</span><span class="nav-row-desc">Shipping, security and the last 20%.</span></a></li>
-              <li><a class="nav-row-link" href="/services"><span class="nav-row-title">Services</span><span class="nav-row-desc">All 33 scoped capabilities.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/what-soc2-ready-means"><span class="nav-row-title">SOC 2-ready vs certified</span><span class="nav-row-desc">What a studio can and cannot hand you.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/dpdp-deadline-small-saas"><span class="nav-row-title">DPDP checklist</span><span class="nav-row-desc">What to fix before 13 May 2027.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/the-last-20-percent"><span class="nav-row-title">The last 20%</span><span class="nav-row-desc">What shipping to production actually takes.</span></a></li>
-              <li><a class="nav-row-link" href="/#faq"><span class="nav-row-title">FAQ</span><span class="nav-row-desc">The short answers.</span></a></li>
-            </ul>
-          </section>
-        </div>
-        <div class="nav-col">
-          <section data-group="company">
-            <p class="nav-group-label">Company</p>
-            <ul class="nav-row-list">
-              <li><a class="nav-row-link" href="/about"><span class="nav-row-title">About</span><span class="nav-row-desc">Who we are and why.</span></a></li>
-              <li><a class="nav-row-link" href="/contributors"><span class="nav-row-title">Contributors</span><span class="nav-row-desc">The engineers and designers behind Decbricks.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/no-lock-in-in-writing"><span class="nav-row-title">No lock-in</span><span class="nav-row-desc">Code, cloud, and DNS in writing.</span></a></li>
-              <li><a class="nav-row-link" href="/privacy"><span class="nav-row-title">Privacy</span><span class="nav-row-desc">How we handle data.</span></a></li>
-              <li><a class="nav-row-link" href="/terms"><span class="nav-row-title">Terms</span><span class="nav-row-desc">Engagement terms.</span></a></li>
-              <li><a class="nav-row-link" href="/contact"><span class="nav-row-title">Contact</span><span class="nav-row-desc">Sales, support and inquiries.</span></a></li>
-            </ul>
-          </section>
-        </div>
-        <div class="nav-col">
-          <section data-group="offSite">
-            <p class="nav-group-label">Elsewhere</p>
-            <ul class="nav-row-list">
-              <li>
-                <a class="nav-row-link" href="https://cal.com/decbricks-team/meeting" target="_blank" rel="noopener">
-                  <span class="nav-row-title">
-                    <span>Book a call</span>
-                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
-                  </span>
-                  <span class="nav-row-desc">20 minutes, no deck.</span>
-                </a>
-              </li>
-              <li>
-                <a class="nav-row-link" href="mailto:hello@decbricks.com" target="_blank" rel="noopener">
-                  <span class="nav-row-title">
-                    <span>Email us</span>
-                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
-                  </span>
-                  <span class="nav-row-desc">hello@decbricks.com.</span>
-                </a>
-              </li>
-              <li>
-                <a class="nav-row-link" href="/#journal">
-                  <span class="nav-row-title">
-                    <span>Journal</span>
-                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
-                  </span>
-                  <span class="nav-row-desc">Field notes.</span>
-                </a>
-              </li>
-              <li>
-                <a class="nav-row-link" href="/#cal-booking">
-                  <span class="nav-row-title">
-                    <span>Schedule inline</span>
-                    <svg class="nav-offsite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
-                  </span>
-                  <span class="nav-row-desc">Pick a time on the page.</span>
-                </a>
-              </li>
-            </ul>
-          </section>
-        </div>
-        <div class="nav-featured-col">
-          <p class="nav-group-label">Featured</p>
-          <div class="nav-featured-inner">
-            <a class="nav-card" href="/services/web-and-software-engineering/legacy-code-rescue-and-refactoring">
-              <span class="nav-card-title">AI prototype rescue</span>
-              <span class="nav-card-desc">Keep the design, rebuild the foundation.</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </nav>
 
@@ -553,12 +448,7 @@ import { SERVICE_CATEGORIES } from "../data/services";
               </button>
             </li>
             <li>
-              <button class="nav-sheet-item nav-sheet-drill" data-drill="resources" type="button">
-                <span>Resources</span>
-                <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
-              </button>
+              <a class="nav-sheet-item" href="/how-we-work">How we work</a>
             </li>
           </ul>
 
