@@ -333,7 +333,7 @@
   position: absolute;
   right: 4px;
   top: -0.45vw;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease;
   pointer-events: none;
 }
 

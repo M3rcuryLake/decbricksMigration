@@ -109,6 +109,7 @@
     position: sticky;
     top: 108px;
     max-height: calc(100vh - 132px);
+    max-height: calc(100svh - 132px);
     overflow-y: auto;
     padding-right: 8px;
   }
