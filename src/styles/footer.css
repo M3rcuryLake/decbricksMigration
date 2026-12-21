@@ -1,4 +1,6 @@
 [data-footer] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
   --page-max: 1320px;
   --page-margin: 24px;
   --page-gutter: 14px;

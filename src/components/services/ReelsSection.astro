@@ -63,7 +63,7 @@ const REELS: ReelItem[] = [
               loop
               muted
               playsinline
-              preload="metadata"
+              preload="none"
               aria-label={reel.label}
             />
           </div>
@@ -201,9 +201,12 @@ const REELS: ReelItem[] = [
       section.dataset.revealed = "true";
     }
 
+    let inView = false;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          inView = entry.isIntersecting;
           if (entry.isIntersecting) {
             section.dataset.revealed = "true";
             if (!reducedMotion) {
@@ -218,7 +221,7 @@ const REELS: ReelItem[] = [
           }
         }
       },
-      { rootMargin: "120px 0px", threshold: 0.05 },
+      { rootMargin: "240px 0px", threshold: 0.01 },
     );
     observer.observe(section);
 
@@ -297,7 +300,7 @@ const REELS: ReelItem[] = [
     };
 
     const onScroll = () => {
-      if (reducedMotion) return;
+      if (reducedMotion || !inView) return;
       const scrollY = window.scrollY;
       applyParallax(scrollY);
 
