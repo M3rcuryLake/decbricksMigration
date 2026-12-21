@@ -167,3 +167,6 @@ shots/
 .vercel/
 mockAssets/
 
+
+__pycache__/
+*.pyc
