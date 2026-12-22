@@ -1380,13 +1380,13 @@
 /* ReactBits-inspired SplitText one-shot word entrance (visible by default without JS) */
 .gd-split-word {
   display: inline-block;
-  will-change: transform, opacity;
   transition:
     transform 420ms var(--gd-ease),
     opacity 420ms var(--gd-ease);
 }
 
 .js .gd-split-word[data-entered="false"] {
+  will-change: transform, opacity;
   opacity: 0;
   transform: translateY(10px);
 }
