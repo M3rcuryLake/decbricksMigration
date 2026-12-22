@@ -13,9 +13,25 @@ export function initHero(section) {
   const copyIcon = section.querySelector("[data-copy-icon]");
   const checkIcon = section.querySelector("[data-check-icon]");
 
+  const heroVideos = Array.from(section.querySelectorAll(".hero-photo-tile video"));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion) {
-    section.querySelectorAll(".hero-photo-tile video").forEach((v) => v.pause());
+    heroVideos.forEach((v) => v.pause());
+  }
+
+  let videoObserver = null;
+  if (!reducedMotion && heroVideos.length > 0 && "IntersectionObserver" in window) {
+    videoObserver = new IntersectionObserver(
+      (entries) => {
+        const isVisible = entries[0]?.isIntersecting ?? true;
+        heroVideos.forEach((v) => {
+          if (isVisible) v.play().catch(() => {});
+          else v.pause();
+        });
+      },
+      { threshold: 0.01 },
+    );
+    videoObserver.observe(section);
   }
 
   let stepIdx = 0;
@@ -63,6 +79,7 @@ export function initHero(section) {
   return () => {
     clearTimeout(stepTimer);
     clearTimeout(copyTimer);
+    if (videoObserver) videoObserver.disconnect();
     if (copyBtn) copyBtn.removeEventListener("click", onCopyClick);
   };
 }

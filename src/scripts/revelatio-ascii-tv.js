@@ -472,6 +472,7 @@ export function initRevelatioAsciiTv(config = {}) {
   }
 
   let currentDpr = 1;
+  let lastVideoTime = -1;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -486,8 +487,9 @@ export function initRevelatioAsciiTv(config = {}) {
     gl.uniform2f(uResolution, canvas.width, canvas.height);
   }
 
+  resize();
+
   function drawFrame() {
-    resize();
     updateTrail();
     uploadTrail();
 
@@ -500,8 +502,11 @@ export function initRevelatioAsciiTv(config = {}) {
     if (video.readyState >= 2) {
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, videoTexture);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+      if (video.currentTime !== lastVideoTime) {
+        lastVideoTime = video.currentTime;
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+      }
       gl.uniform1i(uVideo, 0);
 
       gl.activeTexture(gl.TEXTURE1);
