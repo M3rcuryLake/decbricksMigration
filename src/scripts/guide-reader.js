@@ -1,7 +1,7 @@
 /**
  * Interactive controller for /guides/[slug]
- * Handles schematic layer sync, chapter scroll spy + depth bar,
- * J/K keyboard stepping, persisted checklists, and snippet copy.
+ * Handles chapter scroll spy + Slosh Gauge, J/K keyboard stepping,
+ * persisted checklists, snippet copy, smooth mobile TOC, and first-section popup.
  */
 export function initGuideReader(root = document) {
   document.documentElement.classList.add("js");
@@ -51,72 +51,7 @@ export function initGuideReader(root = document) {
     setActiveChapter(id);
   }
 
-  // 1. Interactive Isometric Schematic
-  const schematic = root.querySelector("[data-guide-schematic]");
-  if (schematic) {
-    const layers = Array.from(schematic.querySelectorAll("[data-schematic-layer]"));
-    const buttons = Array.from(schematic.querySelectorAll("[data-schematic-btn]"));
-    const outputEl = schematic.querySelector("[data-schematic-output]");
-
-    function selectLayer(idx) {
-      layers.forEach((layer) => {
-        layer.dataset.active = Number(layer.dataset.schematicLayer) === idx ? "true" : "false";
-      });
-      buttons.forEach((btn) => {
-        const isSelected = Number(btn.dataset.schematicBtn) === idx;
-        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
-        if (isSelected && outputEl) {
-          outputEl.textContent = btn.dataset.output ?? "";
-        }
-      });
-    }
-
-    buttons.forEach((btn) => {
-      const idx = Number(btn.dataset.schematicBtn);
-      const chapterId = btn.dataset.chapterId;
-      const onEnter = () => selectLayer(idx);
-      const onClick = () => {
-        selectLayer(idx);
-        if (chapterId) jumpToChapter(chapterId);
-      };
-      btn.addEventListener("mouseenter", onEnter);
-      btn.addEventListener("focus", onEnter);
-      btn.addEventListener("click", onClick);
-      cleanups.push(() => {
-        btn.removeEventListener("mouseenter", onEnter);
-        btn.removeEventListener("focus", onEnter);
-        btn.removeEventListener("click", onClick);
-      });
-    });
-
-    layers.forEach((layer) => {
-      const idx = Number(layer.dataset.schematicLayer);
-      const chapterId = layer.dataset.chapterId;
-      const onEnter = () => selectLayer(idx);
-      const onClick = () => {
-        selectLayer(idx);
-        if (chapterId) jumpToChapter(chapterId);
-      };
-      const onKeyDown = (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onClick();
-        }
-      };
-      layer.addEventListener("mouseenter", onEnter);
-      layer.addEventListener("focus", onEnter);
-      layer.addEventListener("click", onClick);
-      layer.addEventListener("keydown", onKeyDown);
-      cleanups.push(() => {
-        layer.removeEventListener("mouseenter", onEnter);
-        layer.removeEventListener("focus", onEnter);
-        layer.removeEventListener("click", onClick);
-        layer.removeEventListener("keydown", onKeyDown);
-      });
-    });
-  }
-
-  // 2. Scroll Spy + Reading Depth Hairline
+  // 1. Scroll Spy + Reading Depth Hairline
   if (chapters.length > 0 && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {

@@ -437,162 +437,6 @@
   height: 100%;
 }
 
-/* Interactive Isometric Blueprint Schematic */
-.gd-schematic {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  border: 0;
-  border-radius: var(--gd-r-panel);
-  background-color: var(--gd-surface);
-  background-image: var(--gd-paper-tex);
-  background-size: 220px 220px;
-  box-shadow: var(--gd-box-depth);
-  padding: 32px;
-  min-width: 0;
-}
-
-.gd-schematic-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-bottom: 20px;
-  border-bottom: ;
-}
-
-.gd-schematic-title {
-  margin: 0;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--gd-ink);
-}
-
-.gd-schematic-count {
-  font-family: var(--gd-font-mono);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--gd-ink-muted);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.gd-schematic-stage {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 32px;
-  align-items: center;
-  padding-block: 32px;
-}
-
-.gd-schematic-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.gd-iso-layer {
-  cursor: pointer;
-  transition: transform var(--gd-dur-base) var(--gd-ease);
-}
-
-.gd-iso-layer[data-active="true"] {
-  transform: translateY(-6px);
-}
-
-.gd-iso-face {
-  fill: var(--gd-fig-fill);
-  stroke: var(--gd-fig-sil);
-  stroke-width: 1.25;
-  stroke-linejoin: round;
-  transition:
-    fill var(--gd-dur-fast) var(--gd-ease),
-    stroke var(--gd-dur-fast) var(--gd-ease);
-}
-
-.gd-iso-crease {
-  fill: none;
-  stroke: var(--gd-fig-crease);
-  stroke-width: 1;
-  transition: stroke var(--gd-dur-fast) var(--gd-ease);
-}
-
-.gd-iso-layer[data-active="true"] .gd-iso-face {
-  fill: var(--gd-fig-hi-fill);
-  stroke: var(--gd-fig-hi);
-}
-
-.gd-iso-layer[data-active="true"] .gd-iso-crease {
-  stroke: var(--gd-accent-line);
-}
-
-.gd-schematic-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gd-schematic-node {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: var(--gd-r-row);
-  border: 0;
-  background-color: transparent;
-  color: var(--gd-ink-secondary);
-  font-family: var(--gd-font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color var(--gd-dur-fast) var(--gd-ease),
-    color var(--gd-dur-fast) var(--gd-ease);
-}
-
-.gd-schematic-node:hover {
-  background-color: var(--gd-surface-raised);
-  color: var(--gd-ink);
-}
-
-.gd-schematic-node[aria-pressed="true"] {
-  background-color: var(--gd-surface-active);
-  background-image: var(--gd-paper-tex);
-  background-size: 220px 220px;
-  color: var(--gd-ink);
-}
-
-.gd-schematic-readout {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
-  padding-top: 20px;
-  border-top: ;
-}
-
-.gd-schematic-output-label {
-  font-size: 0.8125rem;
-  color: var(--gd-ink-muted);
-  flex-shrink: 0;
-}
-
-.gd-schematic-output-text {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--gd-ink);
-  text-align: right;
-}
-
 /* Chapters & Specification Prose */
 .gd-chapter {
   scroll-margin-top: 104px;
@@ -1273,82 +1117,6 @@
   box-shadow: var(--gd-box-depth);
 }
 
-/* Related Guides Shelf */
-.gd-related {
-  padding-block: 64px;
-  border-top: ;
-}
-
-.gd-related-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.gd-related-title {
-  margin: 0;
-  font-family: var(--gd-font-display);
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--gd-ink);
-}
-
-.gd-related-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.gd-related-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px;
-  border: 1px solid var(--gd-line-strong);
-  border-radius: var(--gd-r-card);
-  background-color: var(--gd-surface);
-  text-decoration: none;
-  color: var(--gd-ink);
-  transition:
-    transform var(--gd-dur-fast) var(--gd-ease),
-    border-color var(--gd-dur-fast) var(--gd-ease),
-    background-color var(--gd-dur-fast) var(--gd-ease);
-}
-
-.gd-related-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--gd-accent-line);
-  background-color: var(--gd-surface-raised);
-}
-
-.gd-related-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.gd-related-card-title {
-  margin: 0;
-  font-family: var(--gd-font-display);
-  font-size: 1.375rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--gd-ink);
-}
-
-.gd-related-card-summary {
-  margin: 8px 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--gd-ink-secondary);
-}
-
 /* Responsive Breakpoints */
 @media (max-width: 1180px) {
   .gd-dossier {
@@ -1392,32 +1160,11 @@
   .gd-mobile-toc {
     display: block;
   }
-
-  .gd-related-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 640px) {
   .gd-page {
     --gd-margin: 16px;
-  }
-
-  .gd-schematic {
-    padding: 16px;
-  }
-
-  .gd-schematic-stage {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .gd-schematic-readout {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .gd-schematic-output-text {
-    text-align: left;
   }
 
   .gd-matrix-head,
@@ -1672,10 +1419,6 @@
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .gd-iso-layer,
-  .gd-iso-face,
-  .gd-iso-crease,
-  .gd-schematic-node,
   .gd-mobile-toc-chevron,
   .gd-mobile-toc-panel,
   .gd-mobile-toc-list,
@@ -1687,7 +1430,6 @@
   .gd-copy-btn,
   .gd-rail-cta,
   .gd-margin-card,
-  .gd-related-card,
   .gd-popup,
   .gd-popup-head,
   .gd-popup-title,
@@ -1700,8 +1442,6 @@
     transition: none;
   }
 
-  .gd-iso-layer[data-active="true"],
-  .gd-related-card:hover,
   .gd-popup,
   .gd-popup-head,
   .gd-popup-title,
