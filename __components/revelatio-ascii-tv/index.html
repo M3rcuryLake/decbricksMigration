@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Revelatio ASCII TV Dither Overlay Clone</title>
+    <link rel="stylesheet" href="./revelatio-ascii-tv.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #0a0a0b;
+        color: #f4f4f5;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      .stage {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 32px 16px;
+        gap: 20px;
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+      }
+      .controls button {
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #141416;
+        color: #f4f4f5;
+        font: inherit;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="revelatio-tv" data-revelatio-tv>
+        <canvas data-ascii-canvas></canvas>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="btn-power">Power on flare</button>
+        <button type="button" id="btn-tv">Toggle CRT mask</button>
+      </div>
+    </main>
+
+    <script type="module">
+      import { initRevelatioAsciiTv } from "./revelatio-ascii-tv.js";
+
+      const instance = initRevelatioAsciiTv({
+        canvas: "[data-ascii-canvas]",
+      });
+
+      document.getElementById("btn-power")?.addEventListener("click", () => {
+        instance?.powerOn();
+      });
+
+      document.getElementById("btn-tv")?.addEventListener("click", () => {
+        const current = instance?.getOptions().tvness ?? 1;
+        instance?.setOptions({ tvness: current > 0.5 ? 0 : 1 });
+      });
+
+      window.addEventListener("pagehide", () => instance?.destroy(), { once: true });
+    </script>
+  </body>
+</html>

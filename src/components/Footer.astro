@@ -2,6 +2,10 @@
 import { Image } from "astro:assets";
 import "../styles/footer.css";
 import brandLogo from "../assets/nav/logo.webp";
+import openaiMark from "../assets/hero/openai.svg";
+import claudeMark from "../assets/hero/claude.svg";
+import perplexityMark from "../assets/hero/perplexity.svg";
+import grokMark from "../assets/hero/grok.svg";
 
 interface FooterLink {
     label: string;
@@ -27,28 +31,28 @@ const ASK_AI_LINKS = [
         assistant: "chatgpt",
         label: "Open in ChatGPT",
         href: `https://chatgpt.com/?hints=search&q=${askAiPrompt}`,
-        mark: "/assets/hero/openai.svg",
+        mark: openaiMark.src,
         markSize: "140%",
     },
     {
         assistant: "claude",
         label: "Open in Claude",
         href: `https://claude.ai/new?q=${askAiPrompt}`,
-        mark: "/assets/hero/claude.svg",
+        mark: claudeMark.src,
         markSize: "90%",
     },
     {
         assistant: "perplexity",
         label: "Open in Perplexity",
         href: `https://www.perplexity.ai/search?q=${askAiPrompt}`,
-        mark: "/assets/hero/perplexity.svg",
+        mark: perplexityMark.src,
         markSize: "110%",
     },
     {
         assistant: "grok",
         label: "Open in Grok",
         href: `https://grok.com/?q=${askAiPrompt}`,
-        mark: "/assets/hero/grok.svg",
+        mark: grokMark.src,
         markSize: "125%",
     },
 ];

@@ -1,0 +1,91 @@
+---
+import type { GuideSchematicNode } from "../../data/guides/types";
+
+interface Props {
+  caption: string;
+  nodes: GuideSchematicNode[];
+}
+
+const { caption, nodes } = Astro.props;
+const firstNode = nodes[0];
+const layerGap = 34;
+const totalHeight = Math.max(200, 96 + (nodes.length - 1) * layerGap);
+---
+
+<aside class="gd-schematic" aria-label="Interactive architecture schematic" data-guide-schematic data-rb-spotlight>
+  <div class="gd-schematic-head">
+    <p class="gd-schematic-title">{caption}</p>
+    <span class="gd-schematic-count">{nodes.length} layers</span>
+  </div>
+
+  <div class="gd-schematic-stage">
+    <svg
+      class="gd-schematic-svg"
+      viewBox={`0 0 260 ${totalHeight}`}
+      role="img"
+      aria-label={`${nodes.length}-layer architectural stack`}
+    >
+      {/* Vertical blueprint construction axis */}
+      <line
+        x1="130"
+        y1="14"
+        x2="130"
+        y2={totalHeight - 10}
+        class="gd-iso-crease"
+        stroke-dasharray="3 4"
+      />
+
+      {/* Render bottom-to-top so upper layers overlap naturally in isometric space */}
+      {[...nodes].reverse().map((node, revIdx) => {
+        const idx = nodes.length - 1 - revIdx;
+        const y = 46 + idx * layerGap;
+        const topPoly = `130,${y - 24} 226,${y} 130,${y + 24} 34,${y}`;
+        const thickness = 8;
+        const frontLeft = `34,${y} 130,${y + 24} 130,${y + 24 + thickness} 34,${y + thickness}`;
+        const frontRight = `226,${y} 130,${y + 24} 130,${y + 24 + thickness} 226,${y + thickness}`;
+
+        return (
+          <g
+            class="gd-iso-layer"
+            data-schematic-layer={idx}
+            data-chapter-id={node.chapterId}
+            data-active={idx === 0 ? "true" : "false"}
+            role="button"
+            tabindex="0"
+            aria-label={node.label}
+          >
+            <polygon points={frontLeft} class="gd-iso-face" />
+            <polygon points={frontRight} class="gd-iso-face" />
+            <polygon points={topPoly} class="gd-iso-face" />
+            <line x1="82" y1={y - 12} x2="178" y2={y + 12} class="gd-iso-crease" />
+            <line x1="178" y1={y - 12} x2="82" y2={y + 12} class="gd-iso-crease" />
+          </g>
+        );
+      })}
+    </svg>
+
+    <ul class="gd-schematic-list" aria-label="Guide architecture layers">
+      {nodes.map((node, idx) => (
+        <li>
+          <button
+            type="button"
+            class="gd-schematic-node"
+            data-schematic-btn={idx}
+            data-chapter-id={node.chapterId}
+            data-output={node.output}
+            aria-pressed={idx === 0 ? "true" : "false"}
+          >
+            <span>{node.label}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="gd-schematic-readout" aria-live="polite">
+    <span class="gd-schematic-output-label">Layer output</span>
+    <p class="gd-schematic-output-text" data-schematic-output>
+      {firstNode?.output ?? ""}
+    </p>
+  </div>
+</aside>

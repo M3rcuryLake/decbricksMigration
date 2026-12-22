@@ -175,8 +175,8 @@
 
 .about-polar-wrap .about-polar-panel {
   position: absolute;
-  left: -16px;
-  bottom: -16px;
+  left: -32px;
+  bottom: -32px;
   z-index: 3;
   width: min(340px, calc(100% - 16px));
   border-radius: 16px;
@@ -285,8 +285,8 @@
   }
 
   .about-polar-wrap .about-polar-panel {
-    left: -6px;
-    bottom: -16px;
+    left: -12px;
+    bottom: -24px;
     width: min(300px, calc(100% - 12px));
   }
 

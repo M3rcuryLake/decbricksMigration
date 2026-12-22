@@ -87,9 +87,14 @@
 }
 
 .faq-sticker--coords {
-  width: 11.5%;
+  width: 9%;
   z-index: 4;
   transform: rotate(33deg) translateY(-18px);
+}
+
+.faq-sticker[data-sticker="coords"],
+.faq-sticker[src*="sticker-coords"] {
+  max-width: 9%;
 }
 
 .faq-sticker--coords:hover {

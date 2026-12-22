@@ -7,6 +7,7 @@ import FeatureSpotlight from "../components/FeatureSpotlight.astro";
 import MetricPlate from "../components/MetricPlate.astro";
 import StackMarquee from "../components/StackMarquee.astro";
 import Wall, { type Testimonial } from "../components/Wall.astro";
+import { WALL_AVATARS } from "../lib/wall-avatars";
 import Faqs from "../components/Faqs.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/text-reveal.css";
@@ -18,7 +19,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     author: "Frontend contributor",
     sourceLabel: "remote client project",
     href: "#case-study",
-    avatar: "/assets/wall/854ab96c-3d72-4427-a21d-423b1332b590.svg",
+    avatar: WALL_AVATARS.mickey,
   },
   {
     id: "c2",
@@ -26,7 +27,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     author: "Full-stack developer",
     sourceLabel: "remote client project",
     href: "#case-study",
-    avatar: "/assets/wall/e1631b19-fec8-4792-8f27-cf846ac6f9fb.jpg",
+    avatar: WALL_AVATARS.kent,
   },
   {
     id: "c3",
@@ -34,7 +35,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     author: "Backend contributor",
     sourceLabel: "remote client project",
     href: "#case-study",
-    avatar: "/assets/wall/d66db8ba-919d-4b07-a71f-20cb4b0d0839.jpg",
+    avatar: WALL_AVATARS.anuvesh,
   },
   {
     id: "c4",
@@ -42,7 +43,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     author: "Product designer",
     sourceLabel: "remote client project",
     href: "#case-study",
-    avatar: "/assets/wall/f092230d-08b0-4d0d-aa58-ae2cfd37e43e.png",
+    avatar: WALL_AVATARS.david,
   },
   {
     id: "c5",
@@ -50,7 +51,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     author: "UI/UX designer",
     sourceLabel: "remote client project",
     href: "#case-study",
-    avatar: "/assets/wall/677a8e3d-efc9-4f85-a046-dddfea63dccd.png",
+    avatar: WALL_AVATARS.ant,
   },
   {
     id: "c6",
@@ -58,7 +59,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     author: "Software engineer",
     sourceLabel: "remote client project",
     href: "#case-study",
-    avatar: "/assets/wall/4ee028df-ab06-44cf-a812-658f80734ab6.jpg",
+    avatar: WALL_AVATARS.denis,
   },
   {
     id: "c7",
@@ -66,7 +67,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     author: "Systems contributor",
     sourceLabel: "remote client project",
     href: "#case-study",
-    avatar: "/assets/wall/10fa236a-bf8f-4461-8f3c-7de538396d59.jpg",
+    avatar: WALL_AVATARS.flo,
     itemClass: "max-tablet:hidden",
   },
   {
@@ -75,7 +76,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     author: "Platform developer",
     sourceLabel: "remote client project",
     href: "#case-study",
-    avatar: "/assets/wall/c35ae6eb-18e0-423a-acfd-bbbd34b82fd7.jpg",
+    avatar: WALL_AVATARS.ahmed,
     itemClass: "max-tablet:hidden",
   },
   {
@@ -84,7 +85,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     author: "Design engineer",
     sourceLabel: "remote client project",
     href: "#case-study",
-    avatar: "/assets/wall/af88a803-f363-44bd-b771-31ffe5c4b495.jpg",
+    avatar: WALL_AVATARS.rotimi,
     itemClass: "max-tablet:hidden",
   },
 ];

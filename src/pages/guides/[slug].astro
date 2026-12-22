@@ -1,0 +1,212 @@
+---
+import "../../styles/global.css";
+import "../../styles/services-tokens.css";
+import "../../styles/services.css";
+import "../../styles/guides.css";
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import MatrixBackdrop from "../../components/MatrixBackdrop.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+import GuideAsciiTv from "../../components/guides/GuideAsciiTv.astro";
+import GuideRuler from "../../components/guides/GuideRuler.astro";
+import GuideBlocks from "../../components/guides/GuideBlocks.astro";
+import { GUIDES, type GuideDocument } from "../../data/guides";
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: GuideDocument;
+}
+
+const { guide } = Astro.props;
+const marginNotes = guide.chapters.filter((ch) => Boolean(ch.marginNote));
+---
+
+<Layout
+  title={`${guide.title} — Guides — Decbricks`}
+  description={guide.summary}
+>
+  <Nav />
+
+  <main class="gd-page">
+    <div class="gd-container">
+      {/* Centered Editorial Title Header (Anthropic Engineering rhythm) */}
+      <header class="gd-header" aria-labelledby="guide-hero-title">
+        <MatrixBackdrop />
+        <p class="gd-kicker">
+          <span>{guide.topic}</span>
+        </p>
+        <h1 id="guide-hero-title" class="gd-title" data-rb-split>{guide.title}</h1>
+        <p class="gd-summary">{guide.summary}</p>
+      </header>
+
+      {/* 3-Track Editorial Grid: Hairline TOC · Focal Plate + Essay · Hairline Metadata Ledger */}
+      <section id="guide-dossier" class="gd-dossier-section" aria-label="Guide specification">
+        <div class="gd-dossier">
+          <GuideRuler chapters={guide.chapters} />
+
+          <article class="gd-article" data-guide-article>
+            <div class="gd-focal-plate">
+              <GuideAsciiTv label={guide.schematic.caption} />
+            </div>
+
+            {guide.chapters.map((chapter) => (
+              <section
+                id={chapter.id}
+                class="gd-chapter"
+                data-guide-chapter
+                aria-labelledby={`${chapter.id}-heading`}
+              >
+                <header class="gd-chapter-head">
+                  <h2 id={`${chapter.id}-heading`} class="gd-chapter-title">
+                    {chapter.title}
+                  </h2>
+                  <p class="gd-chapter-lead">{chapter.lead}</p>
+                </header>
+
+                {chapter.marginNote && (
+                  <aside class="gd-margin-inline" aria-label={chapter.marginNote.label}>
+                    <p class="gd-margin-label">{chapter.marginNote.label}</p>
+                    <p class="gd-margin-text">{chapter.marginNote.text}</p>
+                  </aside>
+                )}
+
+                <GuideBlocks blocks={chapter.blocks} guideSlug={guide.slug} />
+              </section>
+            ))}
+          </article>
+
+          <aside class="gd-meta-rail" aria-label="Guide details and notes">
+            <dl class="gd-meta-ledger">
+              <div class="gd-meta-row">
+                <dt class="gd-meta-dt">Published</dt>
+                <dd class="gd-meta-dd">{guide.updated}</dd>
+              </div>
+              <div class="gd-meta-row">
+                <dt class="gd-meta-dt">Author</dt>
+                <dd class="gd-meta-dd">{guide.author}</dd>
+              </div>
+              <div class="gd-meta-row">
+                <dt class="gd-meta-dt">Practice</dt>
+                <dd class="gd-meta-dd">{guide.authorRole}</dd>
+              </div>
+              <div class="gd-meta-row">
+                <dt class="gd-meta-dt">Read time</dt>
+                <dd class="gd-meta-dd">{guide.readingMinutes} min</dd>
+              </div>
+              <div class="gd-meta-row">
+                <dt class="gd-meta-dt">Topic</dt>
+                <dd class="gd-meta-dd">{guide.topic}</dd>
+              </div>
+            </dl>
+
+            <a
+              class="gd-rail-cta"
+              href="https://cal.com/decbricks-team/meeting"
+              target="_blank"
+              rel="noreferrer"
+              data-rb-magnet
+            >
+              Review your architecture
+            </a>
+
+            {marginNotes.length > 0 && (
+              <div class="gd-notes-wrap">
+                <div class="gd-notes-stack" aria-label="Field notes">
+                  {marginNotes.map((chapter, idx) => (
+                    <div
+                      class="gd-margin-card"
+                      data-margin-card={chapter.id}
+                      data-active={idx === 0 ? "true" : "false"}
+                    >
+                      <p class="gd-margin-label">{chapter.marginNote?.label}</p>
+                      <p class="gd-margin-text">{chapter.marginNote?.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <aside
+      class="gd-popup"
+      role="region"
+      aria-label="Architecture review"
+      aria-hidden="true"
+      data-guide-popup
+      data-guide-slug={guide.slug}
+      data-visible="false"
+    >
+      <div class="gd-popup-head">
+        <p class="gd-popup-meta">Architecture review</p>
+        <button
+          type="button"
+          class="gd-popup-close"
+          data-popup-close
+          aria-label="Dismiss architecture review prompt"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 4l8 8M12 4l-8 8" />
+          </svg>
+        </button>
+      </div>
+      <p class="gd-popup-title">Need a second pair of eyes on your stack</p>
+      <p class="gd-popup-body">
+        Walk through your architecture with the engineers who wrote this guide.
+      </p>
+      <div class="gd-popup-actions">
+        <a
+          class="gd-popup-cta"
+          href="https://cal.com/decbricks-team/meeting"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Book a walkthrough
+        </a>
+      </div>
+    </aside>
+
+    <Contact />
+    <Footer />
+  </main>
+
+  <script>
+    import { initGuideReader } from "../../scripts/guide-reader.js";
+    import { initRevelatioAsciiTv } from "../../scripts/revelatio-ascii-tv.js";
+
+    const reader = initGuideReader(document);
+    const asciiTv = initRevelatioAsciiTv({
+      canvas: "[data-ascii-canvas]",
+      tvness: 0,
+      cellSize: 12,
+      dotScale: 1.7,
+    });
+    asciiTv?.powerOn();
+    window.addEventListener(
+      "pagehide",
+      () => {
+        reader.destroy();
+        asciiTv?.destroy();
+      },
+      { once: true },
+    );
+  </script>
+</Layout>

@@ -1,0 +1,33 @@
+.revelatio-tv {
+  position: relative;
+  width: min(864px, 92vw);
+  aspect-ratio: 16 / 10;
+  margin: 0 auto;
+  filter: brightness(1) blur(0);
+  opacity: 1;
+  transition:
+    filter 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.5s ease-out;
+}
+
+.revelatio-tv canvas[data-ascii-canvas] {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html.is-preloading .revelatio-tv {
+  filter: brightness(0.14) blur(1.4px);
+  opacity: 0.62;
+}
+
+html.is-preloader-leaving .revelatio-tv {
+  filter: brightness(1) blur(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revelatio-tv {
+    transition: none;
+  }
+}

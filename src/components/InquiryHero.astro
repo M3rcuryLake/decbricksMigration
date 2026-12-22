@@ -5,6 +5,7 @@ import ContactForm from "./ContactForm.astro";
 import MatrixBackdrop from "./MatrixBackdrop.astro";
 import avatar3 from "../assets/nav/avatar-3.png";
 import avatar4 from "../assets/nav/avatar-4.png";
+import { WALL_AVATARS } from "../lib/wall-avatars";
 
 const CHECK_ITEMS = [
   "Diagnostic proposal within 24 hours",
@@ -70,11 +71,12 @@ const CHECK_ITEMS = [
             height={36}
             decoding="async"
           />
-          <img
-            src="/assets/wall/677a8e3d-efc9-4f85-a046-dddfea63dccd.png"
+          <Image
+            src={WALL_AVATARS.ant}
             alt=""
-            width="36"
-            height="36"
+            width={36}
+            height={36}
+            densities={[1, 2]}
             decoding="async"
           />
         </span>

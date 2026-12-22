@@ -50,6 +50,8 @@ export function initFaqStickers(root = document) {
             img.width = pick.width;
             img.height = pick.height;
             img.dataset.paperColor = pick.paperColor;
+            if (pick.src.includes("sticker-coords")) img.dataset.sticker = "coords";
+            else delete img.dataset.sticker;
             img.className = `faq-sticker ${slots[idx % slots.length]}`;
           });
         }

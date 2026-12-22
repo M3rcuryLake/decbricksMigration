@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import posts from "../data/journal.json";
 import { SERVICE_CATEGORIES } from "../data/services";
+import { GUIDES } from "../data/guides";
 
 const SITE = "https://decbricks.com";
 const STATIC_PATHS = [
@@ -24,6 +25,7 @@ export const GET: APIRoute = () => {
       ),
     ]),
     ...posts.map((post) => `/journal/${post.slug}`),
+    ...GUIDES.map((guide) => `/guides/${guide.slug}`),
   ];
 
   const urls = paths

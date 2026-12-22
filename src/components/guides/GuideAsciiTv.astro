@@ -1,0 +1,14 @@
+---
+import defaultReelUrl from "../../assets/about/team/team-reel.mp4?url";
+
+interface Props {
+  label: string;
+  videoSrc?: string;
+}
+
+const { label, videoSrc = defaultReelUrl } = Astro.props;
+---
+
+<div class="revelatio-tv gd-ascii-tv" data-revelatio-tv data-video-src={videoSrc}>
+  <canvas data-ascii-canvas role="img" aria-label={label}></canvas>
+</div>

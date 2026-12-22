@@ -1,0 +1,188 @@
+---
+import hljs from "highlight.js/lib/core";
+import typescript from "highlight.js/lib/languages/typescript";
+import javascript from "highlight.js/lib/languages/javascript";
+import sql from "highlight.js/lib/languages/sql";
+import json from "highlight.js/lib/languages/json";
+import bash from "highlight.js/lib/languages/bash";
+import css from "highlight.js/lib/languages/css";
+import xml from "highlight.js/lib/languages/xml";
+import type { GuideBlock } from "../../data/guides/types";
+
+hljs.registerLanguage("typescript", typescript);
+hljs.registerLanguage("ts", typescript);
+hljs.registerLanguage("javascript", javascript);
+hljs.registerLanguage("js", javascript);
+hljs.registerLanguage("sql", sql);
+hljs.registerLanguage("json", json);
+hljs.registerLanguage("bash", bash);
+hljs.registerLanguage("sh", bash);
+hljs.registerLanguage("css", css);
+hljs.registerLanguage("html", xml);
+
+function highlightCode(code: string, language: string): string {
+  const lang = language.toLowerCase();
+  if (hljs.getLanguage(lang)) {
+    return hljs.highlight(code, { language: lang }).value;
+  }
+  return hljs.highlightAuto(code).value;
+}
+
+interface Props {
+  blocks: GuideBlock[];
+  guideSlug: string;
+}
+
+const { blocks, guideSlug } = Astro.props;
+---
+
+{blocks.map((block) => {
+  if (block.type === "prose") {
+    return (
+      <div class="gd-prose">
+        {block.paragraphs.map((text) => (
+          <p>{text}</p>
+        ))}
+
+        {block.list && (
+          <ol class="gd-list">
+            {block.list.items.map((item, idx) => (
+              <li class="gd-list-item">
+                <span class="gd-list-marker">
+                  {block.list?.ordered ? `${idx + 1}.` : "*"}
+                </span>
+                <div class="gd-list-body">
+                  <span class="gd-list-lead">{item.lead}</span>
+                  <span class="gd-list-detail">{item.detail}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    );
+  }
+
+  if (block.type === "matrix") {
+    return (
+      <div class="gd-matrix" role="region" aria-label={`${block.leftTitle} versus ${block.rightTitle}`}>
+        <div class="gd-matrix-head">
+          <div class="gd-matrix-head-cell">{block.leftTitle}</div>
+          <div class="gd-matrix-head-cell">{block.rightTitle}</div>
+        </div>
+        {block.rows.map((row) => (
+          <div class="gd-matrix-row">
+            <div class="gd-matrix-cell">{row.left}</div>
+            <div class="gd-matrix-cell">{row.right}</div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (block.type === "checklist") {
+    return (
+      <div
+        class="gd-checklist"
+        data-guide-checklist
+        data-guide-slug={guideSlug}
+        data-rb-spotlight
+        role="region"
+        aria-label={block.title}
+      >
+        <div class="gd-checklist-head">
+          <p class="gd-checklist-title">{block.title}</p>
+          <div class="gd-checklist-controls">
+            <button type="button" class="gd-checklist-reset" data-checklist-reset>
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="gd-checklist-bar" aria-hidden="true">
+          <div class="gd-checklist-bar-fill" data-checklist-bar></div>
+        </div>
+
+        <ul class="gd-checklist-items">
+          {block.items.map((item) => (
+            <li class="gd-checklist-item">
+              <label class="gd-check-label">
+                <input
+                  type="checkbox"
+                  class="gd-check-input"
+                  data-check-id={item.id}
+                />
+                <span class="gd-check-text">
+                  <span class="gd-check-task">{item.task}</span>
+                  <span class="gd-check-criteria">{item.criteria}</span>
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (block.type === "artifact") {
+    const highlighted = highlightCode(block.code, block.language);
+    const lines = block.code.split("\n");
+    const fileBase = block.filename.split("/").pop() ?? block.filename;
+
+    return (
+      <div class="gd-artifact" data-guide-artifact data-rb-spotlight>
+        <div class="gd-artifact-head">
+          <div class="gd-artifact-tabs">
+            <span class="gd-artifact-tab" title={block.filename}>
+              <svg
+                class="gd-artifact-tab-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 2.5h5.5L13 6v7.5H4z"></path>
+                <path d="M9.5 2.5V6H13"></path>
+              </svg>
+              <span class="gd-artifact-file">{fileBase}</span>
+            </span>
+            <span class="gd-artifact-path">{block.filename}</span>
+          </div>
+
+          <button type="button" class="gd-copy-btn" data-copy-artifact>
+            Copy snippet
+          </button>
+        </div>
+
+        <div class="gd-artifact-editor">
+          <ol class="gd-artifact-gutter" aria-hidden="true">
+            {lines.map((_, idx) => (
+              <li>{idx + 1}</li>
+            ))}
+          </ol>
+          <pre class="gd-artifact-pre"><code class={`hljs language-${block.language}`} data-artifact-code set:html={highlighted} /></pre>
+        </div>
+
+        <div class="gd-artifact-status" aria-hidden="true">
+          <span>{block.language}</span>
+          <span>{lines.length} lines</span>
+          <span>UTF-8</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (block.type === "callout") {
+    return (
+      <aside class="gd-callout">
+        <p class="gd-callout-title">{block.title}</p>
+        <p class="gd-callout-body">{block.body}</p>
+      </aside>
+    );
+  }
+
+  return null;
+})}

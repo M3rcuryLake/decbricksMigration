@@ -3,9 +3,14 @@ import reel1 from "../../assets/service-reels/servReel_1.webm";
 import reel2 from "../../assets/service-reels/servReel_2.webm";
 import reel3 from "../../assets/service-reels/servReel_3.webm";
 import reel4 from "../../assets/service-reels/servReel_4.webm";
+import poster1 from "../../assets/service-reels/servReel_1-poster.webp";
+import poster2 from "../../assets/service-reels/servReel_2-poster.webp";
+import poster3 from "../../assets/service-reels/servReel_3-poster.webp";
+import poster4 from "../../assets/service-reels/servReel_4-poster.webp";
 
 interface ReelItem {
   src: string;
+  poster: string;
   bg: string;
   delay: string;
   cropVertical?: boolean;
@@ -16,12 +21,14 @@ interface ReelItem {
 const REELS: ReelItem[] = [
   {
     src: reel1,
+    poster: poster1.src,
     bg: "#6a57e3",
     delay: "0.08s",
     label: "Featured showcase reel 1",
   },
   {
     src: reel2,
+    poster: poster2.src,
     bg: "#14171f",
     delay: "0.14s",
     cropVertical: true,
@@ -30,12 +37,14 @@ const REELS: ReelItem[] = [
   },
   {
     src: reel3,
+    poster: poster3.src,
     bg: "#6a57e3",
     delay: "0.2s",
     label: "Featured showcase reel 3",
   },
   {
     src: reel4,
+    poster: poster4.src,
     bg: "#14171f",
     delay: "0.26s",
     parallax: true,
@@ -60,6 +69,7 @@ const REELS: ReelItem[] = [
             <video
               class="svc-reel__video"
               src={reel.src}
+              poster={reel.poster}
               loop
               muted
               playsinline

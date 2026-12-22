@@ -1,4 +1,7 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { WALL_AVATARS } from "../lib/wall-avatars";
 import "../styles/wall.css";
 import "../styles/masonry.css";
 
@@ -8,7 +11,7 @@ export interface Testimonial {
     author: string;
     sourceLabel: string;
     href: string;
-    avatar: string;
+    avatar: ImageMetadata;
     itemClass?: string;
 }
 
@@ -25,7 +28,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Decbricks prep lead",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/854ab96c-3d72-4427-a21d-423b1332b590.svg",
+        avatar: WALL_AVATARS.mickey,
     },
     {
         id: "kent",
@@ -33,7 +36,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Decbricks delivery lead",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/e1631b19-fec8-4792-8f27-cf846ac6f9fb.jpg",
+        avatar: WALL_AVATARS.kent,
     },
     {
         id: "anuvesh",
@@ -41,7 +44,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Decbricks security reviewer",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/d66db8ba-919d-4b07-a71f-20cb4b0d0839.jpg",
+        avatar: WALL_AVATARS.anuvesh,
     },
     {
         id: "david",
@@ -49,7 +52,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Decbricks contracts",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/f092230d-08b0-4d0d-aa58-ae2cfd37e43e.png",
+        avatar: WALL_AVATARS.david,
     },
     {
         id: "ant",
@@ -57,7 +60,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Khushal Mittal",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/677a8e3d-efc9-4f85-a046-dddfea63dccd.png",
+        avatar: WALL_AVATARS.ant,
     },
     {
         id: "denis",
@@ -65,7 +68,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Decbricks project manager",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/4ee028df-ab06-44cf-a812-658f80734ab6.jpg",
+        avatar: WALL_AVATARS.denis,
     },
     {
         id: "flo",
@@ -73,7 +76,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Ankit Mukherjee",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/10fa236a-bf8f-4461-8f3c-7de538396d59.jpg", itemClass: "max-tablet:hidden",
+        avatar: WALL_AVATARS.flo, itemClass: "max-tablet:hidden",
     },
     {
         id: "ahmed",
@@ -81,7 +84,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Decbricks diagnostic lead",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/c35ae6eb-18e0-423a-acfd-bbbd34b82fd7.jpg", itemClass: "max-tablet:hidden",
+        avatar: WALL_AVATARS.ahmed, itemClass: "max-tablet:hidden",
     },
     {
         id: "rotimi",
@@ -89,7 +92,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Decbricks aftercare",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/af88a803-f363-44bd-b771-31ffe5c4b495.jpg", itemClass: "max-tablet:hidden",
+        avatar: WALL_AVATARS.rotimi, itemClass: "max-tablet:hidden",
     },
     {
         id: "ben",
@@ -97,7 +100,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Decbricks review team",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/05fc58ea-9fd1-45fd-81b6-f67da057b195.jpg", itemClass: "max-tablet:hidden",
+        avatar: WALL_AVATARS.ben, itemClass: "max-tablet:hidden",
     },
     {
         id: "pankaj",
@@ -105,7 +108,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Decbricks delivery lead",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/5009cbd6-b417-429e-b619-880125269b5b.jpg", itemClass: "max-tablet:hidden",
+        avatar: WALL_AVATARS.pankaj, itemClass: "max-tablet:hidden",
     },
     {
         id: "aria",
@@ -113,7 +116,7 @@ const DEFAULT_REVIEWS: Testimonial[] = [
         author: "Sagarika Mishra",
         sourceLabel: "studio policy",
         href: "#enterprise",
-        avatar: "/assets/wall/0d4630d5-d78d-42dc-98dc-a20632255fb7.jpg", itemClass: "max-tablet:hidden",
+        avatar: WALL_AVATARS.aria, itemClass: "max-tablet:hidden",
     },
 ];
 
@@ -132,8 +135,8 @@ const {
 >
     <div class="topOverlay topOverlay__section" aria-hidden="true"></div>
     <div class="wall-inner">
-        <header class="grid max-w-[760px] justify-items-start gap-6">
-            <h2 data-text-reveal class="m-0 text-hp-ink font-display text-balance text-[56px] leading-[1.05] max-desktop:text-[44px] max-tablet:text-[34px] max-tablet:hyphens-auto max-tablet:[hyphenate-limit-chars:14_6_6] max-tablet:[overflow-wrap:anywhere]">
+        <header class="grid max-w-[900px] justify-items-start gap-6">
+            <h2 data-text-reveal class="m-0 text-hp-ink font-display text-balance text-[72px] leading-[1.04] max-desktop:text-[56px] max-tablet:text-[42px] max-tablet:hyphens-auto max-tablet:[hyphenate-limit-chars:14_6_6] max-tablet:[overflow-wrap:anywhere]">
                 <span class="block">{heading}</span>
             </h2>
             <p
@@ -158,15 +161,16 @@ const {
                                     {item.quote}
                                 </blockquote>
                                 <figcaption class="mt-5 flex items-center gap-3">
-                                    <img
+                                    <Image
+                                        src={item.avatar}
                                         alt=""
                                         loading="lazy"
-                                        width="36"
-                                        height="36"
+                                        width={36}
+                                        height={36}
+                                        densities={[1, 2]}
                                         decoding="async"
                                         class="size-9 shrink-0 rounded-full bg-muted object-cover"
                                         style="color:transparent"
-                                        src={item.avatar}
                                     />
                                     <span class="grid min-w-0 gap-0.5 text-[14px] leading-[1.3]">
                                         <span class="truncate font-medium text-foreground">

@@ -51,8 +51,12 @@
 .search-input-wrap {
   position: relative;
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 22px;
   margin-left: 6px;
+}
+
+.search-root.is-chat-active .search-input-wrap {
+  flex: 0 0 auto;
 }
 
 .search-input-wrap .prompt-bar__input {
@@ -117,6 +121,7 @@
 .search-answer-pane {
   flex: 0 0 0px;
   max-height: 0;
+  margin-bottom: -8px;
   opacity: 0;
   transform: translateY(6px);
   overflow: hidden;
@@ -134,6 +139,7 @@
   flex: 1 1 0;
   max-height: 100%;
   min-height: 0;
+  margin-bottom: 0;
   opacity: 1;
   transform: translateY(0);
   padding-bottom: 8px;
@@ -466,7 +472,7 @@
   appearance: none;
   outline: none;
   overflow-wrap: anywhere;
-  overflow-y: hidden;
+  overflow-y: auto;
 }
 
 .search-root.is-chat-active .search-input.prompt-bar__input {
@@ -578,6 +584,12 @@
   .search-field.prompt-bar__field {
     height: 92px;
     border-radius: 14px;
+  }
+
+  .search-input.prompt-bar__input,
+  .search-rotator {
+    font-size: 12px;
+    line-height: 18px;
   }
 
   .search-root.is-chat-active .search-field.prompt-bar__field {

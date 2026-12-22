@@ -9,31 +9,21 @@ const STEP_DURATIONS = {
 };
 
 export function initHero(section) {
-  const photoTiles = Array.from(section.querySelectorAll(".hero-photo-tile"));
   const copyBtn = section.querySelector(".hero-copy-btn");
   const copyIcon = section.querySelector("[data-copy-icon]");
   const checkIcon = section.querySelector("[data-check-icon]");
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) {
+    section.querySelectorAll(".hero-photo-tile video").forEach((v) => v.pause());
+  }
 
   let stepIdx = 0;
   let stepTimer = 0;
   let copyTimer = 0;
 
   function renderStep() {
-    const step = reducedMotion ? "agentBooked" : STEPS[stepIdx];
-    section.dataset.step = step;
-
-    if (!reducedMotion && step.endsWith("Booked")) {
-      photoTiles.forEach((tile) => {
-        const photos = Array.from(tile.querySelectorAll(".hero-photo"));
-        const current = photos.findIndex((img) => img.dataset.active === "true");
-        const next = (current + 1) % Math.max(photos.length, 1);
-        photos.forEach((img, i) => {
-          img.dataset.active = String(i === next);
-        });
-      });
-    }
+    section.dataset.step = reducedMotion ? "agentBooked" : STEPS[stepIdx];
   }
 
   function scheduleNextStep() {

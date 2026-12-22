@@ -1,18 +1,30 @@
 ---
+import { Image } from "astro:assets";
 import "../styles/logo-loop.css";
+import chargebeeLogo from "../assets/logo-loop/chargebee.webp";
+import eyLogo from "../assets/logo-loop/ey.webp";
+import findternLogo from "../assets/logo-loop/findtern.webp";
+import fourkitesLogo from "../assets/logo-loop/fourkites.webp";
+import launchLogo from "../assets/logo-loop/launch.webp";
+import sparqLogo from "../assets/logo-loop/sparq.webp";
+import tcsLogo from "../assets/logo-loop/tcs.webp";
+import turingLogo from "../assets/logo-loop/turing.webp";
+import upcomingEngineerLogo from "../assets/logo-loop/upcoming-engineer.webp";
+import vedricxLogo from "../assets/logo-loop/vedricx.webp";
+import zohoLogo from "../assets/logo-loop/zoho.webp";
 
 const PARTNER_LOGOS = [
-  { name: "Chargebee", src: "/assets/logo-loop/chargebee.webp", ratio: 1, w: 280, h: 100 },
-  { name: "EY", src: "/assets/logo-loop/ey.webp", ratio: 1.32, w: 264, h: 264 },
-  { name: "Findtern", src: "/assets/logo-loop/findtern.webp", ratio: 1, w: 280, h: 100 },
-  { name: "FourKites", src: "/assets/logo-loop/fourkites.webp", ratio: 1, w: 280, h: 100 },
-  { name: "Launch", src: "/assets/logo-loop/launch.webp", ratio: 1.32, w: 264, h: 264 },
-  { name: "Sparq", src: "/assets/logo-loop/sparq.webp", ratio: 1.18, w: 280, h: 158 },
-  { name: "TCS", src: "/assets/logo-loop/tcs.webp", ratio: 1.24, w: 280, h: 183 },
-  { name: "Turing", src: "/assets/logo-loop/turing.webp", ratio: 1, w: 280, h: 100 },
-  { name: "Upcoming Engineer", src: "/assets/logo-loop/upcoming-engineer.webp", ratio: 1, w: 280, h: 100 },
-  { name: "Vedricx Global LLP", src: "/assets/logo-loop/vedricx.webp", ratio: 1, w: 280, h: 100 },
-  { name: "Zoho", src: "/assets/logo-loop/zoho.webp", ratio: 1.18, w: 280, h: 158 },
+  { name: "Chargebee", src: chargebeeLogo, ratio: 1 },
+  { name: "EY", src: eyLogo, ratio: 1.32 },
+  { name: "Findtern", src: findternLogo, ratio: 1 },
+  { name: "FourKites", src: fourkitesLogo, ratio: 1 },
+  { name: "Launch", src: launchLogo, ratio: 1.32 },
+  { name: "Sparq", src: sparqLogo, ratio: 1.18 },
+  { name: "TCS", src: tcsLogo, ratio: 1.24 },
+  { name: "Turing", src: turingLogo, ratio: 1 },
+  { name: "Upcoming Engineer", src: upcomingEngineerLogo, ratio: 1 },
+  { name: "Vedricx Global LLP", src: vedricxLogo, ratio: 1 },
+  { name: "Zoho", src: zohoLogo, ratio: 1.18 },
 ];
 ---
 
@@ -37,12 +49,10 @@ const PARTNER_LOGOS = [
               style={`--item-h-ratio: ${logo.ratio};`}
             >
               <div class="logoloop__content">
-                <img
+                <Image
                   src={logo.src}
                   alt={logo.name}
                   title={logo.name}
-                  width={logo.w}
-                  height={logo.h}
                   loading="lazy"
                   decoding="async"
                   draggable="false"

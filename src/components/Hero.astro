@@ -1,11 +1,13 @@
 ---
-import { Image } from "astro:assets";
 import "../styles/hero.css";
 import MatrixBackdrop from "./MatrixBackdrop.astro";
 import Search from "./Search.astro";
-import halloweenImg from "../assets/hero/halloween-house-party.jpg";
-import kitchenImg from "../assets/hero/kitchen-dance.jpg";
-import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
+import terminalCommutersVideo from "../assets/hero/terminal-commuters.mp4";
+import terminalCommutersPoster from "../assets/hero/terminal-commuters-poster.webp";
+import productMaybeVideo from "../assets/hero/product-maybe.mp4";
+import productMaybePoster from "../assets/hero/product-maybe-poster.webp";
+import kimiAntonelliVideo from "../assets/hero/kimi-antonelli.mp4";
+import kimiAntonelliPoster from "../assets/hero/kimi-antonelli-poster.webp";
 ---
 
 <section class="hero-section" data-step="person">
@@ -17,105 +19,48 @@ import brownstoneImg from "../assets/hero/brownstone-block-party.jpg";
     >
         Build,
         <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
-            <Image
-                alt=""
+            <video
                 class="hero-photo"
                 data-active="true"
-                width={320}
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                src={halloweenImg}
-                style="object-position: 82% 40%"
-            />
-            <Image
-                alt=""
-                class="hero-photo"
-                data-active="false"
-                width={320}
-                loading="lazy"
-                decoding="async"
-                src={kitchenImg}
-                style="object-position: 60% 30%"
-            />
-            <Image
-                alt=""
-                class="hero-photo"
-                data-active="false"
-                width={320}
-                loading="lazy"
-                decoding="async"
-                src={brownstoneImg}
-                style="object-position: 86% 42%"
-            />
+                src={terminalCommutersVideo}
+                poster={terminalCommutersPoster.src}
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                aria-hidden="true"
+            ></video>
         </span>
         secure and grow your
         <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
-            <Image
-                alt=""
+            <video
                 class="hero-photo"
                 data-active="true"
-                width={320}
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                src={kitchenImg}
-                style="object-position: 20% 30%"
-            />
-            <Image
-                alt=""
-                class="hero-photo"
-                data-active="false"
-                width={320}
-                loading="lazy"
-                decoding="async"
-                src={brownstoneImg}
-                style="object-position: 40% 50%"
-            />
-            <Image
-                alt=""
-                class="hero-photo"
-                data-active="false"
-                width={320}
-                loading="lazy"
-                decoding="async"
-                src={halloweenImg}
-                style="object-position: 10% 60%"
-            />
+                src={productMaybeVideo}
+                poster={productMaybePoster.src}
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                aria-hidden="true"
+            ></video>
         </span>
         product with
         <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
-            <Image
-                alt=""
+            <video
                 class="hero-photo"
                 data-active="true"
-                width={320}
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                src={brownstoneImg}
-                style="object-position: 50% 20%"
-            />
-            <Image
-                alt=""
-                class="hero-photo"
-                data-active="false"
-                width={320}
-                loading="lazy"
-                decoding="async"
-                src={halloweenImg}
-                style="object-position: 70% 50%"
-            />
-            <Image
-                alt=""
-                class="hero-photo"
-                data-active="false"
-                width={320}
-                loading="lazy"
-                decoding="async"
-                src={kitchenImg}
-                style="object-position: 30% 70%"
-            />
+                src={kimiAntonelliVideo}
+                poster={kimiAntonelliPoster.src}
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                aria-hidden="true"
+            ></video>
         </span>
         one team.
     </h1>

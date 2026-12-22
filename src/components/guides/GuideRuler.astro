@@ -1,0 +1,108 @@
+---
+import type { GuideChapter } from "../../data/guides/types";
+
+interface Props {
+  chapters: GuideChapter[];
+}
+
+const { chapters } = Astro.props;
+const SLOSH_TICKS = Array.from({ length: 17 }, (_, i) => ({
+  y: 22 + i * 9.5,
+  major: i === 1 || i === 5 || i === 9 || i === 13,
+}));
+---
+
+<details class="gd-mobile-toc" data-mobile-toc>
+  <summary class="gd-mobile-toc-summary">
+    <span>Jump to chapter</span>
+    <span class="gd-mobile-toc-meta">
+      <span class="gd-schematic-count">{chapters.length} sections</span>
+      <svg
+        class="gd-mobile-toc-chevron"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </span>
+  </summary>
+  <div class="gd-mobile-toc-panel" data-mobile-toc-panel>
+    <div class="gd-mobile-toc-inner">
+      <ol class="gd-mobile-toc-list">
+        {chapters.map((chapter) => (
+          <li>
+            <a class="gd-mobile-toc-link" href={`#${chapter.id}`}>
+              {chapter.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</details>
+
+<aside class="gd-ruler" aria-label="Chapter index">
+  <div class="gd-ruler-rail">
+    <div class="gd-slosh-gauge" data-slosh-gauge aria-hidden="true">
+      <svg class="gd-slosh-svg" viewBox="0 0 112 196" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <clipPath id="gd-slosh-clip">
+            <rect x="0" y="0" width="112" height="196" rx="28" ry="28" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#gd-slosh-clip)">
+          <path class="gd-slosh-wave gd-slosh-wave--back" data-slosh-back d="M0,196 L0,196 L112,196 Z" />
+          <path class="gd-slosh-wave gd-slosh-wave--front" data-slosh-front d="M0,196 L0,196 L112,196 Z" />
+          <g class="gd-slosh-ticks">
+            {SLOSH_TICKS.map((tick) => (
+              <line
+                x1={tick.major ? 90 : 97}
+                y1={tick.y}
+                x2={104}
+                y2={tick.y}
+                class={tick.major ? "gd-slosh-tick gd-slosh-tick--major" : "gd-slosh-tick"}
+              />
+            ))}
+          </g>
+        </g>
+      </svg>
+
+      <div class="gd-slosh-readout">
+        <span class="gd-slosh-num" data-guide-pct>0</span><span class="gd-slosh-unit">%</span>
+      </div>
+    </div>
+
+    <nav aria-label="Guide chapters">
+      <ol class="gd-ruler-list">
+        {chapters.map((chapter, idx) => (
+          <li>
+            <a
+              class="gd-ruler-link"
+              href={`#${chapter.id}`}
+              data-ruler-link={chapter.id}
+              aria-current={idx === 0 ? "location" : undefined}
+            >
+              {chapter.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+
+  <div class="gd-ruler-keys" aria-hidden="true">
+    <span class="gd-ruler-key-pair">
+      <kbd class="svc-kbd">J</kbd>
+      <span>Next</span>
+    </span>
+    <span class="gd-ruler-key-pair">
+      <kbd class="svc-kbd">K</kbd>
+      <span>Previous</span>
+    </span>
+  </div>
+</aside>

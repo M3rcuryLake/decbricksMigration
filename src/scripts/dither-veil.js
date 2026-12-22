@@ -125,6 +125,7 @@ export function initDitherVeil(img, opts = {}) {
     canvas.width = cols;
     canvas.height = rows;
     canvas.className = img.className;
+    if (img.dataset.sticker) canvas.dataset.sticker = img.dataset.sticker;
     canvas.style.imageRendering = 'pixelated';
     canvas.setAttribute('aria-hidden', 'true');
 

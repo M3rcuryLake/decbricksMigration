@@ -172,8 +172,8 @@
     padding-top: 56px;
   }
 
-  [aria-label="Wall of love"] .max-desktop\:text-\[44px\] {
-    font-size: 44px;
+  [aria-label="Wall of love"] .max-desktop\:text-\[56px\] {
+    font-size: 56px;
   }
 }
 
@@ -194,8 +194,8 @@
     margin-top: 2.5rem;
   }
 
-  [aria-label="Wall of love"] .max-tablet\:text-\[34px\] {
-    font-size: 34px;
+  [aria-label="Wall of love"] .max-tablet\:text-\[42px\] {
+    font-size: 42px;
   }
 
   [aria-label="Wall of love"] .max-tablet\:text-\[19px\] {
