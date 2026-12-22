@@ -36,23 +36,25 @@ export function initHero(section) {
     }, STEP_DURATIONS[current]);
   }
 
+  const onCopyClick = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        "Read https://decbricks.com/llms.txt for what Decbricks hands over on every build."
+      );
+      if (copyIcon) copyIcon.style.display = "none";
+      if (checkIcon) checkIcon.style.display = "block";
+      clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        if (copyIcon) copyIcon.style.display = "block";
+        if (checkIcon) checkIcon.style.display = "none";
+      }, 3000);
+    } catch {
+      // Clipboard permission unavailable
+    }
+  };
+
   if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(
-          "Read https://decbricks.com/llms.txt for what Decbricks hands over on every build."
-        );
-        if (copyIcon) copyIcon.style.display = "none";
-        if (checkIcon) checkIcon.style.display = "block";
-        clearTimeout(copyTimer);
-        copyTimer = window.setTimeout(() => {
-          if (copyIcon) copyIcon.style.display = "block";
-          if (checkIcon) checkIcon.style.display = "none";
-        }, 3000);
-      } catch {
-        // Clipboard permission unavailable
-      }
-    });
+    copyBtn.addEventListener("click", onCopyClick);
   }
 
   renderStep();
@@ -61,5 +63,6 @@ export function initHero(section) {
   return () => {
     clearTimeout(stepTimer);
     clearTimeout(copyTimer);
+    if (copyBtn) copyBtn.removeEventListener("click", onCopyClick);
   };
 }

@@ -365,13 +365,7 @@
   list-style: none;
 }
 
-.gd-ruler-list > li {
-  border-top: ;
-}
 
-.gd-ruler-list > li:last-child {
-  border-bottom: ;
-}
 
 .gd-ruler-link {
   display: block;
@@ -444,7 +438,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 40px;
   padding-top: 64px;
-  border-top: ;
 }
 
 .gd-chapter:first-of-type {
@@ -569,12 +562,8 @@
 
 .gd-matrix-head-cell:first-child {
   color: var(--gd-accent);
-  border-right: ;
 }
 
-.gd-matrix-row {
-  border-bottom: ;
-}
 
 .gd-matrix-row:last-child {
   border-bottom: 0;
@@ -589,7 +578,6 @@
 
 .gd-matrix-cell:first-child {
   color: var(--gd-ink);
-  border-right: ;
 }
 
 /* Interactive Pre-Flight Checklist */
@@ -610,7 +598,6 @@
   justify-content: space-between;
   gap: 16px;
   padding: 24px 28px;
-  border-bottom: ;
   background-color: var(--gd-surface-raised);
 }
 
@@ -675,9 +662,6 @@
   list-style: none;
 }
 
-.gd-checklist-item {
-  border-bottom: ;
-}
 
 .gd-checklist-item:last-child {
   border-bottom: 0;
@@ -987,14 +971,10 @@
   grid-template-columns: 80px minmax(0, 1fr);
   gap: 12px;
   padding: 8px 0;
-  border-top: ;
   font-size: 0.8125rem;
   line-height: 1.4;
 }
 
-.gd-meta-row:last-child {
-  border-bottom: ;
-}
 
 .gd-meta-dt {
   color: var(--gd-ink-muted);
@@ -1175,7 +1155,6 @@
   .gd-matrix-head-cell:first-child,
   .gd-matrix-cell:first-child {
     border-right: 0;
-    border-bottom: ;
   }
 }
 
