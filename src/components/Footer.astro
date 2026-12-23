@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import "../styles/footer.css";
-import brandLogo from "../assets/nav/logo.webp";
+import footerLogo from "../assets/footer/logo-wordmark.svg";
 import openaiMark from "../assets/hero/openai.svg";
 import claudeMark from "../assets/hero/claude.svg";
 import perplexityMark from "../assets/hero/perplexity.svg";
@@ -130,7 +130,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
                     { label: "FAQ", href: "#faq" },
                     { label: "How we work", href: "/how-we-work" },
                     { label: "Case notes", href: "#wall" },
-                    { label: "Book a call", href: "https://cal.com/decbricks-team/meeting" },
+                    { label: "Book a call", href: "/contact#booking" },
                 ],
             },
         ],
@@ -173,13 +173,11 @@ const FOOTER_COLUMNS: FooterColumn[] = [
                 <Image
                     alt="Decbricks"
                     loading="lazy"
-                    width={39}
+                    width={159}
                     height={36}
-                    densities={[1, 2, 3]}
-                    quality={95}
                     decoding="async"
                     class="footer-logo-white"
-                    src={brandLogo}
+                    src={footerLogo}
                 />
 
                 <p class="m-0 max-w-[300px] text-pretty leading-[1.5]">

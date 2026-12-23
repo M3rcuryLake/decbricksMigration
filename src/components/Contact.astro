@@ -1,6 +1,20 @@
 ---
 import "../styles/contact.css";
 import ContactForm from "./ContactForm.astro";
+
+interface Props {
+    titleLines?: [string, string];
+    lead?: string;
+    primaryLabel?: string;
+    secondaryLabel?: string;
+}
+
+const {
+    titleLines = ["See the scope", "before you start."],
+    lead = "Want to see how we would scope your build before getting on a video call? Ask for a short strategy brief, or request our mutual NDA before you share private details.",
+    primaryLabel = "Book a 15-min call",
+    secondaryLabel = "Ask for an NDA or brief",
+} = Astro.props;
 ---
 
 <section
@@ -10,34 +24,32 @@ import ContactForm from "./ContactForm.astro";
     data-contact-section
 >
     <div class="contact-grid">
-        <!-- Left column: Cal.com side-text layout -->
+        <!-- Left column: side-text layout -->
         <div class="grid gap-6">
             <h2
                 data-text-reveal
                 class="cursor-target m-0 text-hp-ink font-display text-balance text-[56px] leading-[1.05] max-desktop:text-[44px] max-tablet:text-[34px] max-tablet:hyphens-auto max-tablet:[hyphenate-limit-chars:14_6_6] max-tablet:[overflow-wrap:anywhere]"
                 data-cursor-label="Contact"
             >
-                <span class="block">Talk to the team</span>
-                <span class="block">who builds it.</span>
+                <span class="block">{titleLines[0]}</span>
+                <span class="block">{titleLines[1]}</span>
             </h2>
 
             <p
                 class="font-hp-display geom-50 m-0 max-w-[640px] text-2xl leading-[1.35] font-medium text-pretty text-hp-quiet max-tablet:text-[19px] contact-reveal"
                 style="--i:1"
             >
-                Send a brief for your first MVP, an active product build, or a
-                growth and strategy engagement. A named partner reads every
-                message and replies with concrete next steps.
+                {lead}
             </p>
 
             <div class="contact-reveal flex flex-wrap gap-2" style="--i:2">
                 <a
-                    href="https://cal.com/decbricks-team/meeting"
+                    href="/contact#booking"
                     class="cursor-target contact-btn contact-btn--primary"
                     data-cursor-label="Book a call"
                     data-slot="button"
                 >
-                    Book a 20-minute call
+                    {primaryLabel}
                     <svg
                         aria-hidden="true"
                         fill="none"
@@ -61,7 +73,7 @@ import ContactForm from "./ContactForm.astro";
                     data-cursor-label="Email"
                     data-slot="button"
                 >
-                    Email hello@decbricks.com
+                    {secondaryLabel}
                     <svg
                         aria-hidden="true"
                         fill="none"
@@ -82,7 +94,7 @@ import ContactForm from "./ContactForm.astro";
             </div>
         </div>
 
-        <!-- Right column: hp-plate frame + Cal.com booking-style contact form -->
+        <!-- Right column: hp-plate frame + contact form -->
         <ContactForm />
     </div>
 </section>

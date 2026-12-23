@@ -62,8 +62,8 @@ const governanceFaqs = GOVERNANCE_LEDGER.map((item) => ({
 ---
 
 <Layout
-  title="How we work — Decbricks"
-  description="How Decbricks aligns 100+ engineering, design, PMO, QA, and five growth circles on one calendar with architectural security and full client ownership."
+  title="How we work | DecBricks"
+  description="Small pods of 2 to 5 vetted people led by one Executive PM. Daily staging QA, security review, Compliance Assessments, 10-item Evidence Packs, and full handover."
 >
   <Nav />
   <main class="svc-page">
@@ -73,20 +73,18 @@ const governanceFaqs = GOVERNANCE_LEDGER.map((item) => ({
         <div class="svc-hero-grid">
           <div class="svc-hero-copy">
             <h1 id="hww-hero-title" class="svc-h1">
-              How we build, secure, and ship
+              How we build and ship
             </h1>
             <p class="svc-lead">
-              One community of 100+ specialists running product engineering, five growth circles, and in-house PMO and QA on a single calendar.
+              Small pods of 2 to 5 people reporting to one Executive PM and Project Lead. We run daily staging QA, Compliance Assessments, and security checks, then hand everything over cleanly.
             </p>
 
             <div class="svc-actions">
               <a
                 class="svc-btn svc-btn--primary"
-                href="https://cal.com/decbricks-team/meeting"
-                target="_blank"
-                rel="noreferrer"
+                href="/contact#booking"
               >
-                Book a discovery call
+                Book a 15-min call
               </a>
               <button type="button" class="svc-btn svc-btn--secondary" data-open-service-finder>
                 <span>Jump to a service</span>
@@ -126,15 +124,26 @@ const governanceFaqs = GOVERNANCE_LEDGER.map((item) => ({
       </div>
     </section>
 
-    <WorkShowcase />
+    <WorkShowcase
+      titleLines={["Daily staging,", "calm launch weeks."]}
+      lead="Waiting until the final week to test or run security checks is how launches slip. We review live staging builds every day so handover is routine."
+      points={[
+        "Written exclusions and acceptance criteria are agreed before the first line of code.",
+        "Manual QA, security verification, and Compliance Assessments run continuously on staging.",
+        "Final handover includes rotated keys, zero lingering vendor access, and 14 days of bug fixes.",
+      ]}
+      primaryLabel="Book a scope call"
+      secondaryLabel="See all services"
+      secondaryHref="/services"
+    />
 
     <section class="svc-section" aria-labelledby="hww-stages-heading">
       <div class="svc-container">
         <h2 id="hww-stages-heading" class="svc-h2 svc-h2--display">
-          How engagements are structured
+          Two ways to start
         </h2>
         <p class="svc-lead" style="margin-bottom: var(--svc-s-8);">
-          We match the engagement model to your stage, from fixed-scope MVPs to phased growth partnerships with five in-house growth circles and enterprise co-delivery under mutual NDA. Every track shares one in-house PMO and QA calendar with client-owned repositories and accounts.
+          Begin with a fixed-scope sprint, move into an Audit-Ready Build (3 to 6 weeks) with Compliance Assessments and a 10-item Evidence Pack, or stay on after launch with an optional ops and growth retainer.
         </p>
 
         <EngagementStory stages={STAGE_PROFILES} />
@@ -150,8 +159,8 @@ const governanceFaqs = GOVERNANCE_LEDGER.map((item) => ({
     <ProcessTimeline
       id="delivery-sequence"
       headingId="hww-phases-heading"
-      heading="Four gates before production"
-      subtext="Every engagement runs on four fixed checkpoints — written scope before code, client-owned repos and QA baselines, weekly staging builds, and full IP transfer."
+      heading="Four checks before launch"
+      subtext="Written scope and exclusions before kickoff, daily staging builds with manual QA, security checks and Compliance Assessments, and full handover on final payment."
       phases={timelinePhases}
       categorySlug="web-and-software-engineering"
       ctaLabel=""
@@ -189,7 +198,12 @@ const governanceFaqs = GOVERNANCE_LEDGER.map((item) => ({
       </div>
     </section>
 
-    <Contact />
+    <Contact
+      titleLines={["Walk through", "our process."]}
+      lead="Have a tight deadline or a buyer security review coming up? Tell us your timeline and we will map out the sprint plan, exclusions, and review gates before you commit."
+      primaryLabel="Book a 15-min call"
+      secondaryLabel="Request a sample pack"
+    />
     <Footer />
   </main>
 

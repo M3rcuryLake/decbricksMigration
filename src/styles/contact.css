@@ -1,4 +1,4 @@
-/* Contact section & /contact hero — Cal.com side-text + plate-framed contact form */
+/* Contact section & /contact hero — side-text + plate-framed contact form */
 
 :is(#contact, #talk-to-sales) {
   --page-max: 1320px;
@@ -123,7 +123,7 @@
   opacity: 1;
 }
 
-/* /contact hero (Cal.com section#talk-to-sales parity) */
+/* /contact hero */
 #talk-to-sales {
   overflow-x: clip;
   background-color: var(--color-hp-page);

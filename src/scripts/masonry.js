@@ -283,7 +283,7 @@ export function initMasonry(root, options = {}) {
     kick();
   };
 
-  // Hover 3D tilt (React Bits onTilt) + drag reorder
+  // Hover 3D tilt + drag reorder
   const cardListeners = [];
   for (const item of allItems) {
     const card = item.querySelector(".masonry__card");

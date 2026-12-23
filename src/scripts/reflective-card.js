@@ -1,4 +1,4 @@
-// Vanilla JS + shared WebGL2 port of React Bits ReflectiveCard-JS-CSS.
+// Shared WebGL2 reflective card renderer.
 // Uses a single offscreen WebGL2 shader pipeline to paint each card's 2D canvas on demand,
 // avoiding WebGL context limits when rendering 5+ cards across desktop & carousel layouts.
 

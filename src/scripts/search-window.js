@@ -1,4 +1,4 @@
-// Vanilla JS port of React Bits PromptBar + streaming answer window
+// PromptBar + streaming answer window
 const DEFAULT_PLACEHOLDER = "";
 const FOLLOWUP_PLACEHOLDER = "Ask a follow-up...";
 const PLACEHOLDER_QUESTIONS = [

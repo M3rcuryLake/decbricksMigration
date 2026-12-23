@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import "../styles/cal-booking.css";
+import "../styles/booking-scheduler.css";
 import rep1 from "../assets/contact/rep-1.jpg";
 import rep2 from "../assets/contact/rep-2.jpg";
 import rep3 from "../assets/contact/rep-3.jpg";
@@ -18,59 +18,59 @@ const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const PHONE_CONTACTS = [
   {
-    name: "Ananya Rao",
-    role: "Solutions lead",
-    phone: "+1 (555) 010-0142",
+    name: "Ankit Mukherjee",
+    role: "Executive Technical",
+    phone: "+91 74786 49151",
     avatar: rep1,
   },
   {
-    name: "Kabir Mehta",
-    role: "Security review",
-    phone: "+1 (555) 010-0188",
+    name: "Khushal Mittal",
+    role: "Executive Officer",
+    phone: "+91 99507 64003",
     avatar: rep2,
   },
   {
-    name: "Neha Kapoor",
-    role: "Delivery partner",
-    phone: "+1 (555) 010-0194",
+    name: "Sagarika Mishra",
+    role: "Executive Operational",
+    phone: "+91 82409 55746",
     avatar: rep3,
   },
 ];
 ---
 
-<section id="cal-booking" aria-label={title}>
-  <div class="cal-booking-inner">
-    <h2 class="cal-booking-title">{title}</h2>
+<section id="booking" aria-label={title}>
+  <div class="booking-inner">
+    <h2 class="booking-title">{title}</h2>
 
-    <div class="cal-booking-grid">
-      <!-- Wide card: live Cal.com embed on desktop, custom date picker on mobile -->
-      <article class="cal-booking-plate cal-booking-plate--embed">
-        <div class="cal-booking-stage cal-booking-stage--embed lg:px-5">
+    <div class="booking-grid">
+      <!-- Wide card: live embed on desktop, custom date picker on mobile -->
+      <article class="booking-plate booking-plate--embed">
+        <div class="booking-stage booking-stage--embed lg:px-5">
           <div
-            id="my-cal-inline"
-            class="cal-booking-mount"
-            data-cal-link={calLink}
+            id="booking-inline"
+            class="booking-mount"
+            data-booking-link={calLink}
           ></div>
 
-          <div class="cbm-picker" data-cbm-picker>
-            <div class="cbm-picker-top">
+          <div class="booking-m-picker" data-booking-m-picker>
+            <div class="booking-m-picker-top">
               <div>
-                <p class="cbm-picker-kicker">Decbricks Team</p>
-                <p class="cbm-picker-heading">Have a talk with us.</p>
+                <p class="booking-m-picker-kicker">Decbricks Team</p>
+                <p class="booking-m-picker-heading">Have a talk with us.</p>
               </div>
-              <div class="cbm-durations" role="group" aria-label="Call duration">
+              <div class="booking-m-durations" role="group" aria-label="Call duration">
                 <button
                   type="button"
-                  class="cbm-dur-btn"
-                  data-cbm-duration="15"
+                  class="booking-m-dur-btn"
+                  data-booking-m-duration="15"
                   aria-pressed="true"
                 >
                   15m
                 </button>
                 <button
                   type="button"
-                  class="cbm-dur-btn"
-                  data-cbm-duration="30"
+                  class="booking-m-dur-btn"
+                  data-booking-m-duration="30"
                   aria-pressed="false"
                 >
                   30m
@@ -78,13 +78,13 @@ const PHONE_CONTACTS = [
               </div>
             </div>
 
-            <div class="cbm-month-bar">
-              <p class="cbm-month-label" data-cbm-month></p>
-              <div class="cbm-month-nav">
+            <div class="booking-m-month-bar">
+              <p class="booking-m-month-label" data-booking-m-month></p>
+              <div class="booking-m-month-nav">
                 <button
                   type="button"
-                  class="cbm-nav-btn"
-                  data-cbm-prev
+                  class="booking-m-nav-btn"
+                  data-booking-m-prev
                   aria-label="Previous month"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -93,8 +93,8 @@ const PHONE_CONTACTS = [
                 </button>
                 <button
                   type="button"
-                  class="cbm-nav-btn"
-                  data-cbm-next
+                  class="booking-m-nav-btn"
+                  data-booking-m-next
                   aria-label="Next month"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -104,52 +104,52 @@ const PHONE_CONTACTS = [
               </div>
             </div>
 
-            <div class="cbm-weekdays" aria-hidden="true">
+            <div class="booking-m-weekdays" aria-hidden="true">
               {WEEKDAYS.map((day) => <span>{day}</span>)}
             </div>
 
-            <div class="cbm-days" data-cbm-days></div>
+            <div class="booking-m-days" data-booking-m-days></div>
 
-            <div class="cbm-picker-meta">
-              <span class="cbm-note" data-cbm-note>Loading available dates...</span>
-              <span class="cbm-tz" data-cbm-tz></span>
+            <div class="booking-m-picker-meta">
+              <span class="booking-m-note" data-booking-m-note>Loading available dates...</span>
+              <span class="booking-m-tz" data-booking-m-tz></span>
             </div>
           </div>
         </div>
 
-        <div class="cal-booking-caption">
-          <h3 class="cal-booking-caption-title">Booking page</h3>
-          <p class="cal-booking-caption-desc">
+        <div class="booking-caption">
+          <h3 class="booking-caption-title">Booking page</h3>
+          <p class="booking-caption-desc">
             Pick an open slot on our calendar. Confirmation lands in both inboxes.
           </p>
         </div>
       </article>
 
       <!-- Narrow card: Talk to sales + contact list mockup -->
-      <article class="cal-booking-plate cal-booking-plate--copy">
-        <div class="cal-booking-stage cal-booking-stage--copy">
+      <article class="booking-plate booking-plate--copy">
+        <div class="booking-stage booking-stage--copy">
           <ul
-            class="cal-anim-list"
+            class="booking-rep-list"
             aria-label="Direct sales contacts (sample numbers)"
           >
             {
               PHONE_CONTACTS.map((person) => (
-                <li class="cal-anim-item">
+                <li class="booking-rep-item">
                   <Image
                     src={person.avatar}
                     alt=""
                     width={72}
                     height={72}
-                    class="cal-anim-avatar"
+                    class="booking-rep-avatar"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div class="cal-anim-info">
-                    <span class="cal-anim-name">{person.name}</span>
-                    <span class="cal-anim-role">{person.role}</span>
-                    <span class="cal-anim-phone">{person.phone}</span>
+                  <div class="booking-rep-info">
+                    <span class="booking-rep-name">{person.name}</span>
+                    <span class="booking-rep-role">{person.role}</span>
+                    <span class="booking-rep-phone">{person.phone}</span>
                   </div>
-                  <span class="cal-anim-icon" aria-hidden="true">
+                  <span class="booking-rep-icon" aria-hidden="true">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -166,27 +166,27 @@ const PHONE_CONTACTS = [
             }
           </ul>
 
-          <div class="cal-process">
-            <p class="cal-process-label">The process...</p>
-            <ol class="cal-process-steps">
+          <div class="booking-process">
+            <p class="booking-process-label">What happens next</p>
+            <ol class="booking-process-steps">
               <li>
-                <span class="cal-process-num">01</span>
-                <span>A 20-minute call with a partner who signs off on the work.</span>
+                <span class="booking-process-num">01</span>
+                <span>A 15-minute call with a named partner who runs your build.</span>
               </li>
               <li>
-                <span class="cal-process-num">02</span>
-                <span>A diagnostic proposal in your inbox within 24 hours.</span>
+                <span class="booking-process-num">02</span>
+                <span>Written scope and exclusions for a fixed-scope sprint or an Audit-Ready Build.</span>
               </li>
               <li>
-                <span class="cal-process-num">03</span>
-                <span>A five-day review ending with a findings call and fixed-price scope.</span>
+                <span class="booking-process-num">03</span>
+                <span>Daily staging builds with manual QA, security checks, and full repo handover.</span>
               </li>
             </ol>
           </div>
         </div>
-        <div class="cal-booking-caption">
-          <h3 class="cal-booking-caption-title">Talk to sales</h3>
-          <p class="cal-booking-caption-desc">
+        <div class="booking-caption">
+          <h3 class="booking-caption-title">Talk to sales</h3>
+          <p class="booking-caption-desc">
             Hop on a call with our sales team who can help provide information
             and determine the solution that's best for you.
           </p>
@@ -198,26 +198,26 @@ const PHONE_CONTACTS = [
 
 <!-- Mobile bottom-sheet popup for available times & booking confirmation -->
 <div
-  class="cbm-sheet"
-  data-cbm-sheet
+  class="booking-m-sheet"
+  data-booking-m-sheet
   data-open="false"
   hidden
   role="dialog"
   aria-modal="true"
-  aria-labelledby="cbm-sheet-title"
+  aria-labelledby="booking-m-sheet-title"
 >
-  <div class="cbm-backdrop" data-cbm-backdrop></div>
-  <div class="cbm-panel">
-    <div class="cbm-handle" aria-hidden="true"></div>
-    <div class="cbm-sheet-head">
+  <div class="booking-m-backdrop" data-booking-m-backdrop></div>
+  <div class="booking-m-panel">
+    <div class="booking-m-handle" aria-hidden="true"></div>
+    <div class="booking-m-sheet-head">
       <div>
-        <h3 id="cbm-sheet-title" class="cbm-sheet-title" data-cbm-sheet-date></h3>
-        <p class="cbm-sheet-sub" data-cbm-sheet-sub></p>
+        <h3 id="booking-m-sheet-title" class="booking-m-sheet-title" data-booking-m-sheet-date></h3>
+        <p class="booking-m-sheet-sub" data-booking-m-sheet-sub></p>
       </div>
       <button
         type="button"
-        class="cbm-close"
-        data-cbm-close
+        class="booking-m-close"
+        data-booking-m-close
         aria-label="Close time selector"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -227,45 +227,45 @@ const PHONE_CONTACTS = [
       </button>
     </div>
 
-    <div class="cbm-sheet-body" data-lenis-prevent="">
-      <div data-cbm-step="slots">
-        <div class="cbm-slots-grid" data-cbm-slots></div>
+    <div class="booking-m-sheet-body" data-lenis-prevent="">
+      <div data-booking-m-step="slots">
+        <div class="booking-m-slots-grid" data-booking-m-slots></div>
       </div>
 
-      <div data-cbm-step="form" hidden>
-        <button type="button" class="cbm-back-btn" data-cbm-back>
+      <div data-booking-m-step="form" hidden>
+        <button type="button" class="booking-m-back-btn" data-booking-m-back>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6"></path>
           </svg>
           <span>Change time</span>
         </button>
-        <p class="cbm-chosen" data-cbm-chosen></p>
+        <p class="booking-m-chosen" data-booking-m-chosen></p>
 
-        <form class="cbm-form" data-cbm-form novalidate>
-          <label class="cbm-label" for="cbm-name">
-            Your name <span class="cbm-req" aria-hidden="true">*</span>
+        <form class="booking-m-form" data-booking-m-form novalidate>
+          <label class="booking-m-label" for="booking-m-name">
+            Your name <span class="booking-m-req" aria-hidden="true">*</span>
           </label>
-          <input id="cbm-name" name="name" type="text" autocomplete="name" required placeholder="Priya Nair" class="cbm-input" />
+          <input id="booking-m-name" name="name" type="text" autocomplete="name" required placeholder="Priya Nair" class="booking-m-input" />
 
-          <label class="cbm-label" for="cbm-email">
-            Email address <span class="cbm-req" aria-hidden="true">*</span>
+          <label class="booking-m-label" for="booking-m-email">
+            Email address <span class="booking-m-req" aria-hidden="true">*</span>
           </label>
-          <input id="cbm-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="priya@company.example" class="cbm-input" />
+          <input id="booking-m-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="priya@company.example" class="booking-m-input" />
 
-          <label class="cbm-label" for="cbm-notes">Notes (optional)</label>
-          <textarea id="cbm-notes" name="notes" rows="2" placeholder="Timeline or topic" class="cbm-textarea"></textarea>
+          <label class="booking-m-label" for="booking-m-notes">Notes (optional)</label>
+          <textarea id="booking-m-notes" name="notes" rows="2" placeholder="Timeline or topic" class="booking-m-textarea"></textarea>
 
-          <p class="cbm-form-err" data-cbm-form-err hidden role="alert"></p>
-          <button type="submit" class="cbm-submit" data-cbm-submit>
+          <p class="booking-m-form-err" data-booking-m-form-err hidden role="alert"></p>
+          <button type="submit" class="booking-m-submit" data-booking-m-submit>
             Confirm booking
           </button>
         </form>
       </div>
 
-      <div data-cbm-step="done" hidden>
-        <p class="cbm-done-title">You're booked</p>
-        <p class="cbm-done-summary" data-cbm-done-summary></p>
-        <a class="cbm-done-link" data-cbm-done-meet href={`https://cal.com/${calLink}`} target="_blank" rel="noopener" hidden>
+      <div data-booking-m-step="done" hidden>
+        <p class="booking-m-done-title">You're booked</p>
+        <p class="booking-m-done-summary" data-booking-m-done-summary></p>
+        <a class="booking-m-done-link" data-booking-m-done-meet href={`https://cal.com/${calLink}`} target="_blank" rel="noopener" hidden>
           Open Google Meet link
         </a>
       </div>
@@ -274,7 +274,7 @@ const PHONE_CONTACTS = [
 </div>
 
 <script>
-  import { initCalBooking } from "../scripts/cal-booking.js";
-  const section = document.getElementById("cal-booking");
-  if (section) initCalBooking(section);
+  import { initBookingScheduler } from "../scripts/booking-scheduler.js";
+  const section = document.getElementById("booking");
+  if (section) initBookingScheduler(section);
 </script>

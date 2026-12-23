@@ -9,10 +9,10 @@ function toYmd(year, month, day) {
   return `${year}-${pad(month + 1)}-${pad(day)}`;
 }
 
-function loadDesktopCalEmbed(mount) {
-  const calLink = mount?.dataset.calLink;
-  if (!mount || !calLink || mount.dataset.calLoaded) return;
-  mount.dataset.calLoaded = "true";
+function loadDesktopSchedulerEmbed(mount) {
+  const calLink = mount?.dataset.bookingLink;
+  if (!mount || !calLink || mount.dataset.bookingLoaded) return;
+  mount.dataset.bookingLoaded = "true";
 
   const w = window;
   const p = (a, ar) => {
@@ -54,7 +54,7 @@ function loadDesktopCalEmbed(mount) {
 
   w.Cal("init", { origin: "https://app.cal.com" });
   w.Cal("inline", {
-    elementOrSelector: "#my-cal-inline",
+    elementOrSelector: "#booking-inline",
     calLink,
     layout: "month_view",
   });
@@ -65,51 +65,51 @@ function loadDesktopCalEmbed(mount) {
   });
 }
 
-export function initCalBooking(section) {
+export function initBookingScheduler(section) {
   if (!section) return () => {};
 
-  const desktopMount = section.querySelector("#my-cal-inline");
+  const desktopMount = section.querySelector("#booking-inline");
   const mq = window.matchMedia(DESKTOP_MQ);
   const ensureDesktopEmbed = () => {
-    if (mq.matches) loadDesktopCalEmbed(desktopMount);
+    if (mq.matches) loadDesktopSchedulerEmbed(desktopMount);
   };
   ensureDesktopEmbed();
   mq.addEventListener("change", ensureDesktopEmbed);
 
-  const picker = section.querySelector("[data-cbm-picker]");
-  const sheet = document.querySelector("[data-cbm-sheet]");
+  const picker = section.querySelector("[data-booking-m-picker]");
+  const sheet = document.querySelector("[data-booking-m-sheet]");
   if (!picker || !sheet) {
     return () => {
       mq.removeEventListener("change", ensureDesktopEmbed);
     };
   }
 
-  const monthLabel = picker.querySelector("[data-cbm-month]");
-  const prevBtn = picker.querySelector("[data-cbm-prev]");
-  const nextBtn = picker.querySelector("[data-cbm-next]");
-  const daysGrid = picker.querySelector("[data-cbm-days]");
-  const tzLabel = picker.querySelector("[data-cbm-tz]");
-  const pickerNote = picker.querySelector("[data-cbm-note]");
-  const durationBtns = Array.from(picker.querySelectorAll("[data-cbm-duration]"));
+  const monthLabel = picker.querySelector("[data-booking-m-month]");
+  const prevBtn = picker.querySelector("[data-booking-m-prev]");
+  const nextBtn = picker.querySelector("[data-booking-m-next]");
+  const daysGrid = picker.querySelector("[data-booking-m-days]");
+  const tzLabel = picker.querySelector("[data-booking-m-tz]");
+  const pickerNote = picker.querySelector("[data-booking-m-note]");
+  const durationBtns = Array.from(picker.querySelectorAll("[data-booking-m-duration]"));
 
-  const backdrop = sheet.querySelector("[data-cbm-backdrop]");
-  const closeBtn = sheet.querySelector("[data-cbm-close]");
-  const sheetDateTitle = sheet.querySelector("[data-cbm-sheet-date]");
-  const sheetSub = sheet.querySelector("[data-cbm-sheet-sub]");
-  const slotsStep = sheet.querySelector("[data-cbm-step='slots']");
-  const slotsGrid = sheet.querySelector("[data-cbm-slots]");
-  const formStep = sheet.querySelector("[data-cbm-step='form']");
-  const doneStep = sheet.querySelector("[data-cbm-step='done']");
-  const backBtn = sheet.querySelector("[data-cbm-back]");
-  const chosenSlotEl = sheet.querySelector("[data-cbm-chosen]");
-  const form = sheet.querySelector("[data-cbm-form]");
-  const nameInput = sheet.querySelector("#cbm-name");
-  const emailInput = sheet.querySelector("#cbm-email");
-  const notesInput = sheet.querySelector("#cbm-notes");
-  const formErr = sheet.querySelector("[data-cbm-form-err]");
-  const submitBtn = sheet.querySelector("[data-cbm-submit]");
-  const doneSummary = sheet.querySelector("[data-cbm-done-summary]");
-  const doneMeet = sheet.querySelector("[data-cbm-done-meet]");
+  const backdrop = sheet.querySelector("[data-booking-m-backdrop]");
+  const closeBtn = sheet.querySelector("[data-booking-m-close]");
+  const sheetDateTitle = sheet.querySelector("[data-booking-m-sheet-date]");
+  const sheetSub = sheet.querySelector("[data-booking-m-sheet-sub]");
+  const slotsStep = sheet.querySelector("[data-booking-m-step='slots']");
+  const slotsGrid = sheet.querySelector("[data-booking-m-slots]");
+  const formStep = sheet.querySelector("[data-booking-m-step='form']");
+  const doneStep = sheet.querySelector("[data-booking-m-step='done']");
+  const backBtn = sheet.querySelector("[data-booking-m-back]");
+  const chosenSlotEl = sheet.querySelector("[data-booking-m-chosen]");
+  const form = sheet.querySelector("[data-booking-m-form]");
+  const nameInput = sheet.querySelector("#booking-m-name");
+  const emailInput = sheet.querySelector("#booking-m-email");
+  const notesInput = sheet.querySelector("#booking-m-notes");
+  const formErr = sheet.querySelector("[data-booking-m-form-err]");
+  const submitBtn = sheet.querySelector("[data-booking-m-submit]");
+  const doneSummary = sheet.querySelector("[data-booking-m-done-summary]");
+  const doneMeet = sheet.querySelector("[data-booking-m-done-meet]");
 
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   if (tzLabel) tzLabel.textContent = timeZone;
@@ -164,7 +164,7 @@ export function initCalBooking(section) {
 
     for (let i = 0; i < firstDay; i += 1) {
       const spacer = document.createElement("span");
-      spacer.className = "cbm-day-spacer";
+      spacer.className = "booking-m-day-spacer";
       spacer.setAttribute("aria-hidden", "true");
       daysGrid.appendChild(spacer);
     }
@@ -177,7 +177,7 @@ export function initCalBooking(section) {
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cbm-day";
+      btn.className = "booking-m-day";
       btn.textContent = String(day);
       btn.dataset.date = ymd;
       if (ymd === todayYmd) btn.dataset.today = "true";
@@ -219,7 +219,7 @@ export function initCalBooking(section) {
         duration: String(duration),
         timeZone,
       });
-      const res = await fetch(`/api/cal/slots?${params}`, {
+      const res = await fetch(`/api/booking/slots?${params}`, {
         signal: fetchController.signal,
       });
       const payload = await res.json().catch(() => ({}));
@@ -268,7 +268,7 @@ export function initCalBooking(section) {
       for (const slot of daySlots) {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "cbm-slot";
+        b.className = "booking-m-slot";
         b.dataset.start = slot.start;
         b.textContent = timeFmt.format(new Date(slot.start));
         slotsGrid.appendChild(b);
@@ -278,7 +278,7 @@ export function initCalBooking(section) {
     showStep("slots");
     renderCalendar();
     sheet.hidden = false;
-    document.body.classList.add("cbm-sheet-open");
+    document.body.classList.add("booking-m-sheet-open");
     window.__lenis?.stop?.();
     requestAnimationFrame(() => {
       sheet.dataset.open = "true";
@@ -289,7 +289,7 @@ export function initCalBooking(section) {
   function closeSheet() {
     if (sheet.hidden) return;
     sheet.dataset.open = "false";
-    document.body.classList.remove("cbm-sheet-open");
+    document.body.classList.remove("booking-m-sheet-open");
     window.__lenis?.start?.();
     sheetCloseTimer = setTimeout(() => {
       if (sheet.dataset.open === "false") {
@@ -303,12 +303,12 @@ export function initCalBooking(section) {
   }
 
   const onDayClick = (e) => {
-    const btn = e.target.closest(".cbm-day[data-available='true']");
+    const btn = e.target.closest(".booking-m-day[data-available='true']");
     if (btn?.dataset.date) openSheet(btn.dataset.date);
   };
 
   const onSlotClick = (e) => {
-    const btn = e.target.closest(".cbm-slot[data-start]");
+    const btn = e.target.closest(".booking-m-slot[data-start]");
     if (!btn) return;
     selectedSlot = btn.dataset.start;
     if (chosenSlotEl) {
@@ -385,7 +385,7 @@ export function initCalBooking(section) {
     submitBtn.textContent = "Booking...";
 
     try {
-      const res = await fetch("/api/cal/book", {
+      const res = await fetch("/api/booking/book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -442,7 +442,7 @@ export function initCalBooking(section) {
     mq.removeEventListener("change", ensureDesktopEmbed);
     if (fetchController) fetchController.abort();
     clearTimeout(sheetCloseTimer);
-    document.body.classList.remove("cbm-sheet-open");
+    document.body.classList.remove("booking-m-sheet-open");
     daysGrid?.removeEventListener("click", onDayClick);
     slotsGrid?.removeEventListener("click", onSlotClick);
     prevBtn?.removeEventListener("click", onPrev);

@@ -47,9 +47,7 @@ const siblingCategories = SERVICE_CATEGORIES.filter((c) => c.slug !== category.s
             <div class="svc-actions">
               <a
                 class="svc-btn svc-btn--primary"
-                href="https://cal.com/decbricks-team/meeting"
-                target="_blank"
-                rel="noreferrer"
+                href="/contact#booking"
               >
                 Book a discovery call
               </a>
@@ -68,7 +66,14 @@ const siblingCategories = SERVICE_CATEGORIES.filter((c) => c.slug !== category.s
       </div>
     </section>
 
-    <WorkShowcase />
+    <WorkShowcase
+      titleLines={[category.shortTitle, "without handoff lag."]}
+      lead={category.tagline}
+      points={category.spotlightHighlights.slice(0, 3).map((item) => `${item.title}: ${item.detail}`)}
+      primaryLabel="Scope this practice"
+      secondaryLabel="Request an NDA"
+      secondaryHref="/contact"
+    />
 
     <section class="svc-section" aria-labelledby="cat-bento-heading">
       <div class="svc-container">
@@ -133,7 +138,12 @@ const siblingCategories = SERVICE_CATEGORIES.filter((c) => c.slug !== category.s
       </div>
     </section>
 
-    <Contact />
+    <Contact
+      titleLines={["Scope your", `${category.shortTitle.toLowerCase()} build.`]}
+      lead={`Share what you want to ship in ${category.title.toLowerCase()}. We will reply with a clear scope outline, exclusions, and the pod structure that fits your timeline.`}
+      primaryLabel="Book a 15-min call"
+      secondaryLabel="Ask for an NDA or brief"
+    />
     <Footer />
   </main>
 

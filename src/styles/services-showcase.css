@@ -1,0 +1,486 @@
+/*
+ * DecBricks Services Showcase — sticky triptych reveal + unboxed services tablet
+ * Hidden on mobile screens (<= 991px).
+ */
+
+@media (min-width: 992px) {
+  .work-services-stack {
+    position: relative;
+  }
+
+  .work-services-stack > .about-content-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(72px, 8vh, 112px);
+  }
+}
+
+.big-img-section {
+  --showcase-site-bg: #0f0f0f;
+  --showcase-ink: #f4f4f5;
+  --showcase-ink-secondary: #a1a1aa;
+  --showcase-ink-copy: rgba(244, 244, 245, 0.72);
+  --showcase-line: rgba(255, 255, 255, 0.14);
+  --showcase-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+  color: var(--showcase-ink);
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+.big-img-section *,
+.big-img-section *::before,
+.big-img-section *::after {
+  box-sizing: border-box;
+}
+
+.big-img-section .pointer-events-off {
+  pointer-events: none;
+}
+
+.big-img-section .scroll-anim-wrapper {
+  position: relative;
+}
+
+.big-img-section .scroll-anim-wrapper.overflow-clip {
+  height: 320vh;
+  overflow: clip;
+}
+
+.big-img-section .experiment-content-wrapper {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.big-img-section .experiment-content-wrapper.text {
+  padding: 0;
+  inset: 0%;
+}
+
+/* Solid ground that snaps in once the 3 columns cover the stuck How-we-work section */
+.big-img-section .big-img-ground {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--showcase-site-bg);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Layer A: Intro triptych center & right columns */
+.big-img-section .experiment-wrapper {
+  position: absolute;
+  inset: 0%;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.big-img-section .big-img-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+}
+
+.big-img-section .big-img-item {
+  width: 33.5%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.big-img-section .big-img-item._2 {
+  position: relative;
+  z-index: 2;
+  background-color: #141414;
+}
+
+.big-img-section .big-img-item._3 {
+  background-color: #141414;
+}
+
+.big-img-section .big-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Layer B: Unboxed services tablet (left 67%, matches #directory .faqs-section.svc-tablet-section) */
+.big-img-section .services-showcase-tablet {
+  --bgcolor: var(--showcase-site-bg);
+  --primarycolor: var(--showcase-ink);
+  --borderFade: 1px solid var(--showcase-line);
+
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 4;
+  width: 67%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: clamp(88px, 10vh, 116px) clamp(28px, 3.2vw, 56px) clamp(28px, 3.5vh, 44px);
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+  color: var(--showcase-ink);
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  will-change: opacity, transform;
+}
+
+.big-img-section .services-showcase-tablet .faqs {
+  width: 100%;
+  height: 100%;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(32px, 4.2vh, 48px);
+}
+
+.big-img-section .services-showcase-tablet .faqs-heading {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: clamp(14px, 1.8vh, 22px) 24px;
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.big-img-section .services-showcase-tablet .faqs-heading h2 {
+  order: 1;
+  margin: 0;
+  color: var(--showcase-ink);
+  font-family: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.008em;
+  font-size: clamp(44px, 4.4vw, 66px);
+  line-height: 1.03;
+}
+
+.big-img-section .services-showcase-tablet .faqs-actions {
+  order: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.big-img-section .services-showcase-tablet .faqs-subhead {
+  order: 3;
+  flex: 1 0 100%;
+  margin: 0;
+  max-width: 660px;
+  font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.42;
+  font-weight: 500;
+  color: var(--showcase-ink-secondary);
+}
+
+.big-img-section .services-showcase-tablet .faqs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 1px 14px 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  white-space: nowrap;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out;
+}
+
+.big-img-section .services-showcase-tablet .faqs-btn--primary {
+  background-color: #ebebeb;
+  color: #171717;
+  border-color: #ebebeb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.big-img-section .services-showcase-tablet .faqs-btn--primary:hover {
+  background-color: #d8d8d8;
+  border-color: #d8d8d8;
+  opacity: 1;
+}
+
+.big-img-section .services-showcase-tablet .faqs-btn--secondary {
+  background-color: rgba(28, 28, 28, 0.75);
+  color: #fafafa;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.big-img-section .services-showcase-tablet .faqs-btn--secondary:hover {
+  background-color: rgba(46, 46, 46, 0.9);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+@media (max-width: 900px) {
+  .big-img-section .services-showcase-tablet .faqs-heading h2 {
+    flex: 1 0 100%;
+  }
+
+  .big-img-section .services-showcase-tablet .faqs-subhead {
+    order: 2;
+  }
+
+  .big-img-section .services-showcase-tablet .faqs-actions {
+    order: 3;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .big-img-section .services-showcase-tablet .faqs-btn {
+    width: 100%;
+  }
+}
+
+/* Services rows — scoped mirror of services.css .svc-skills */
+.big-img-section .svc-skills.page-entry-skills {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.big-img-section .svc-skills .page-entry-skill-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(20px, 2.8vh, 32px) 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+.big-img-section .svc-skills .page-entry-skill-row::before,
+.big-img-section .svc-skills .page-entry-skill-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--showcase-line);
+  transform-origin: 0 center;
+  transform: scaleX(1);
+  z-index: 2;
+  transition: transform 0.8s var(--showcase-ease) var(--skill-row-delay, 0s);
+}
+
+.big-img-section .svc-skills .page-entry-skill-row::before {
+  top: 0;
+}
+
+.big-img-section .svc-skills .page-entry-skill-row::after {
+  bottom: 0;
+  opacity: 0;
+}
+
+.big-img-section .svc-skills .page-entry-skill-row:last-child::after {
+  opacity: 1;
+}
+
+.big-img-section .svc-skills .page-entry-skill-hover-bar {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--showcase-ink);
+  transform-origin: center top;
+  transform: scaleY(0);
+  transition: transform 0.48s var(--showcase-ease);
+}
+
+.big-img-section .svc-skills .svc-skill-col {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.big-img-section .svc-skills .svc-skill-col--title {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.big-img-section .svc-skills .svc-skill-arrow {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: rgba(244, 244, 245, 0.55);
+  transition:
+    color 0.32s var(--showcase-ease),
+    transform 0.32s var(--showcase-ease);
+}
+
+.big-img-section .svc-skills .page-entry-skill-title {
+  margin: 0;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--showcase-ink);
+  text-transform: none;
+  transition: color 0.32s var(--showcase-ease);
+}
+
+.big-img-section .svc-skills .page-entry-skill-copy {
+  margin: 0;
+  font-family: "BDO Grotesk", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(12.5px, 0.92vw, 14px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: var(--showcase-ink-copy);
+  text-transform: none;
+  transition: color 0.32s var(--showcase-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .big-img-section .svc-skills .page-entry-skill-row:hover .page-entry-skill-hover-bar,
+  .big-img-section .svc-skills .page-entry-skill-row:focus-visible .page-entry-skill-hover-bar {
+    transform: scaleY(1);
+  }
+
+  .big-img-section .svc-skills .page-entry-skill-row:hover .page-entry-skill-title,
+  .big-img-section .svc-skills .page-entry-skill-row:focus-visible .page-entry-skill-title {
+    color: #111113;
+  }
+
+  .big-img-section .svc-skills .page-entry-skill-row:hover .svc-skill-arrow,
+  .big-img-section .svc-skills .page-entry-skill-row:focus-visible .svc-skill-arrow {
+    color: #111113;
+    transform: translate(3px, -3px);
+  }
+
+  .big-img-section .svc-skills .page-entry-skill-row:hover .page-entry-skill-copy,
+  .big-img-section .svc-skills .page-entry-skill-row:focus-visible .page-entry-skill-copy {
+    color: rgba(17, 17, 19, 0.78);
+  }
+}
+
+/* Layer C: Single photo column (sweeps left -203% -> right 0%) */
+.big-img-section .photo-slider-anim {
+  position: absolute;
+  inset: 0% 0% auto auto;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: 33%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.big-img-section .img-slider-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.big-img-section .img-slider-item._1 {
+  z-index: 1;
+}
+
+.big-img-section .big-scroll-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.big-img-section .img-bg-color {
+  position: absolute;
+  inset: 0%;
+  z-index: 1;
+}
+
+.big-img-section .img-bg-color._1 {
+  background-color: #141414;
+}
+
+.big-img-section .showcase-photo-logo-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 56px);
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(15, 15, 15, 0.16) 0%, rgba(15, 15, 15, 0) 60%);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.94);
+  filter: blur(6px);
+  transition:
+    opacity 680ms var(--showcase-ease),
+    transform 680ms var(--showcase-ease),
+    filter 680ms var(--showcase-ease);
+  will-change: opacity, transform, filter;
+}
+
+.big-img-section .showcase-photo-logo-wrap[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+.big-img-section .showcase-photo-logo {
+  display: block;
+  width: clamp(160px, 56%, 290px);
+  height: auto;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.6));
+}
+
+/* Hide completely on mobile screens */
+@media (max-width: 991px) {
+  .big-img-section {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .big-img-section .showcase-photo-logo-wrap,
+  .big-img-section .svc-skills .page-entry-skill-row::before,
+  .big-img-section .svc-skills .page-entry-skill-row::after,
+  .big-img-section .svc-skills .page-entry-skill-hover-bar,
+  .big-img-section .svc-skills .svc-skill-arrow,
+  .big-img-section .svc-skills .page-entry-skill-title,
+  .big-img-section .svc-skills .page-entry-skill-copy {
+    transition: none;
+  }
+}

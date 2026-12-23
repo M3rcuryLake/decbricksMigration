@@ -1,4 +1,4 @@
-/* In-page section transition (topOverlay + Run Rob Run pixel-block wipe) */
+/* In-page section transition (topOverlay + pixel-block wipe) */
 
 :root {
   --transition-bgcolor: #1a1a1a;
@@ -58,7 +58,7 @@ html.dark {
   }
 }
 
-/* Run Rob Run pixel-block wipe overlay */
+/* Pixel-block wipe overlay */
 .overlay {
   --page-entry-panel-cols: 6;
   --page-entry-pixel-size: calc(100vw / var(--page-entry-panel-cols));

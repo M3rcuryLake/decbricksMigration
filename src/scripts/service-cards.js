@@ -2,6 +2,7 @@ import { initServiceCarousel } from "./service-carousel.js";
 import { initReflectiveCards } from "./reflective-card.js";
 
 const MOBILE_BREAKPOINT = 768;
+const DESKTOP_HIDE_BREAKPOINT = 992;
 const BASE_ROTATIONS = [4, -5, 5, -8, 5];
 
 function initDesktopFan(wrapper) {
@@ -96,8 +97,9 @@ export function initServiceCards(wrapper) {
   let mode = null;
 
   const syncMode = () => {
-    const isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
-    const nextMode = isMobile ? "carousel" : "desktop";
+    const w = window.innerWidth;
+    const nextMode =
+      w >= DESKTOP_HIDE_BREAKPOINT ? "hidden" : w <= MOBILE_BREAKPOINT ? "carousel" : "tablet";
     if (nextMode === mode) return;
     mode = nextMode;
 
@@ -108,7 +110,9 @@ export function initServiceCards(wrapper) {
     carouselCleanup?.();
     carouselCleanup = null;
 
-    if (!isMobile) {
+    if (nextMode === "hidden") return;
+
+    if (nextMode === "tablet") {
       desktopReflectCleanup = initReflectiveCards(cardsWrapper);
       fanCleanup = initDesktopFan(wrapper);
       return;

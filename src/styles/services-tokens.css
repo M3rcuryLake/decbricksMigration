@@ -1,5 +1,4 @@
-/* Hallmark v2.0.0 | theme: architectural-blueprint-ledger (custom) | genre: modern-minimal | signature: interactive-isometric-blueprint-stack + stage-router */
-/* Critique: All surfaces, inks, hairlines, and fonts flow strictly through tokens; zero hue gradients, zero eyebrows, zero tracked uppercase labels. */
+/* Services design tokens — neutral surfaces, inks, hairlines, and fonts */
 
 :root {
   /* Neutral surface ramp (light mode parity) */

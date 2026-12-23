@@ -463,7 +463,7 @@
   color: var(--svc-accent);
 }
 
-/* Assurance 3-column strip (Stripe 06-section adaptation) */
+/* Assurance 3-column strip */
 .svc-assurance-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -685,7 +685,7 @@
   }
 }
 
-/* Cloned runrobrun.com .page-entry-skills adapted for Services FAQ tablet (no [01] index) */
+/* Services FAQ tablet rows */
 .svc-skills.page-entry-skills {
   display: flex;
   flex-direction: column;
@@ -830,7 +830,7 @@
   padding-bottom: var(--svc-s-2);
 }
 
-/* Cal-booking style double-bezel cards for "How this practice operates" */
+/* Double-bezel cards for "How this practice operates" */
 .svc-op-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -896,7 +896,7 @@ html.dark #scope-boundaries .svc-plate-stage::after {
   transform: translateY(-2px);
 }
 
-/* Equal square tiles powered by React Bits Masonry */
+/* Equal square tiles powered by Masonry */
 .svc-masonry .masonry__item {
   aspect-ratio: 1 / 1;
 }

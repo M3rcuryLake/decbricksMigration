@@ -1,4 +1,4 @@
-// Vanilla JS port of React Bits Carousel (effect="scale", indicator="bars", loop, autoplay)
+// Service carousel (effect="scale", indicator="bars", loop, autoplay)
 const STIFFNESS = 160;
 const DAMPING = 24;
 const GAP = 14;

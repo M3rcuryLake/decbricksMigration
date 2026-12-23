@@ -91,6 +91,14 @@
   width: auto;
 }
 
+.nav-logo-img--desktop {
+  display: none;
+}
+
+.nav-logo-img--mobile {
+  display: block;
+}
+
 .nav-center {
   position: relative;
   z-index: 60;
@@ -181,7 +189,7 @@
   opacity: 0.5;
 }
 
-/* Mega-menu popover anchored to .nav-bar (Cal.com portal parity) */
+/* Mega-menu popover anchored to .nav-bar */
 .nav-dropdowns {
   display: none;
 }
@@ -1031,7 +1039,7 @@
   height: 18px;
 }
 
-/* Mobile sheet (cloned from cal.com sheet-popup) */
+/* Mobile navigation sheet */
 body.nav-mobile-open {
   overflow: hidden;
 }
@@ -1280,7 +1288,7 @@ body.nav-mobile-open {
   min-width: 0;
 }
 
-/* Cloned dropdown layout overrides inside mobile drill-down */
+/* Dropdown layout overrides inside mobile drill-down */
 .nav-sheet-detail-body .nav-solutions-top {
   display: flex;
   flex-direction: column;
@@ -1395,7 +1403,7 @@ body.nav-mobile-open {
   border-radius: 10px;
 }
 
-/* Footer actions (cal.com style) */
+/* Mobile sheet footer actions */
 .nav-sheet-footer {
   display: flex;
   flex-direction: column;
@@ -1517,6 +1525,14 @@ body.nav-mobile-open {
 }
 
 @media (min-width: 1024px) {
+  .nav-logo-img--desktop {
+    display: block;
+  }
+
+  .nav-logo-img--mobile {
+    display: none;
+  }
+
   .nav-menu {
     display: block;
   }

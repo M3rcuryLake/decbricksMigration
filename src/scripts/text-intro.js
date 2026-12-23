@@ -84,10 +84,10 @@ function ensureLineFilter(line) {
 }
 
 function splitLines(el) {
-  if (el._btgLines?.length) return el._btgLines;
+  if (el._gooLines?.length) return el._gooLines;
   const lineEls = Array.from(el.querySelectorAll("[data-goo-line]"));
   if (lineEls.length) {
-    el._btgLines = lineEls;
+    el._gooLines = lineEls;
     return lineEls;
   }
   const inner = document.createElement("div");
@@ -95,8 +95,8 @@ function splitLines(el) {
   inner.style.cssText = "position:relative;display:block;text-align:inherit;";
   while (el.firstChild) inner.appendChild(el.firstChild);
   el.appendChild(inner);
-  el._btgLines = [inner];
-  return el._btgLines;
+  el._gooLines = [inner];
+  return el._gooLines;
 }
 
 const matrixVal = (amp, off) =>
@@ -113,8 +113,8 @@ export function initTextIntro(el, baseDelay = 0.2) {
     return () => {};
   }
 
-  const line = splitLines(el)[0];
-  const fid = ensureLineFilter(line);
+  const lines = splitLines(el);
+  const fid = ensureLineFilter(lines[0]);
   const blur = document.querySelector(`#${fid} feGaussianBlur`);
   const mat = document.querySelector(`#${fid} feColorMatrix`);
   if (!blur || !mat) return () => {};
@@ -128,7 +128,7 @@ export function initTextIntro(el, baseDelay = 0.2) {
   el.style.opacity = "1";
   blur.setAttribute("stdDeviation", String(STD_MAX));
   mat.setAttribute("values", matrixVal(AMP_MAX, OFF_MIN));
-  line.style.filter = `url(#${fid})`;
+  for (const line of lines) line.style.filter = `url(#${fid})`;
 
   cleanups.push(
     tween({
@@ -152,12 +152,13 @@ export function initTextIntro(el, baseDelay = 0.2) {
       },
       onComplete: () => {
         mat.setAttribute("values", matrixVal(1, 0));
-        line.style.filter = "";
+        for (const line of lines) line.style.filter = "";
       },
     })
   );
 
   return () => {
     while (cleanups.length) cleanups.pop()?.();
+    for (const line of lines) line.style.filter = "";
   };
 }

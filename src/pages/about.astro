@@ -12,13 +12,31 @@ import "../styles/text-reveal.css";
 ---
 
 <Layout
-  title="About — Decbricks"
-  description="Meet the Growth, Strategy and Development community of 100+ professionals building products and growth engines with security in the architecture."
+  title="About | DecBricks"
+  description="Small pods of 2 to 5 vetted people led by one Executive PM. Fixed-scope sprints and Audit-Ready Builds with daily QA, security review, Compliance Assessments, and full handover."
 >
   <Nav />
   <main>
-    <TeamBanner />
-    <WorkShowcase />
+    <TeamBanner
+      title="Who builds behind the scenes."
+      lead="DecBricks is a roster of 100+ interview-vetted engineers, designers, and growth specialists. Instead of giant agency layers, we staff small pods of 2 to 5 people who own the build from the first commit through handover."
+      primaryLabel="Meet the team"
+      primaryHref="/about#story"
+      secondaryLabel="Mission"
+      secondaryHref="/about#mission"
+    />
+    <WorkShowcase
+      titleLines={["Small pods,", "zero agency bloat."]}
+      lead="Traditional agencies put account managers between you and the people writing code. Our pods stay flat so decisions happen in hours and specs never get lost in translation."
+      points={[
+        "Every contributor is vetted by interview and paired with a senior Project Lead.",
+        "Your Executive PM runs one clear schedule across engineering, design, and launch work.",
+        "QA, security checks, and Compliance Assessments run in-house before anything ships.",
+      ]}
+      primaryLabel="Talk to a partner"
+      secondaryLabel="Read how we work"
+      secondaryHref="/how-we-work"
+    />
     <FoundersGallery />
     <MissionPlate />
     <Faqs page="about" />

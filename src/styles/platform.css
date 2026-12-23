@@ -242,7 +242,7 @@
   text-underline-offset: 3px;
 }
 
-/* React Bits GlareHover overlay layers */
+/* GlareHover overlay layers */
 .platform-card .glare-hover__glare {
   position: absolute;
   inset: 0;

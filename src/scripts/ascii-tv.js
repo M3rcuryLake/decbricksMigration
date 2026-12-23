@@ -1,6 +1,6 @@
 /**
- * Decbricks integration of Revelatio WebGL ASCII dither overlay
- * (div.revelatio-tv / canvas[data-ascii-canvas]).
+ * WebGL ASCII dither video overlay
+ * (div.ascii-tv / canvas[data-ascii-canvas]).
  * Adds IntersectionObserver visibility pause and prefers-reduced-motion fallback.
  */
 
@@ -277,7 +277,7 @@ const FRAGMENT_SHADER = `
   }
 `;
 
-export function initRevelatioAsciiTv(config = {}) {
+export function initAsciiTv(config = {}) {
   const canvas =
     typeof config.canvas === "string"
       ? document.querySelector(config.canvas)
@@ -294,7 +294,7 @@ export function initRevelatioAsciiTv(config = {}) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const videoUrl =
     config.videoSrc ||
-    canvas.closest("[data-revelatio-tv]")?.dataset.videoSrc ||
+    canvas.closest("[data-ascii-tv]")?.dataset.videoSrc ||
     "";
 
   if (!videoUrl) return null;

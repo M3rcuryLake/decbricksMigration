@@ -52,10 +52,6 @@
   color: var(--hero-ink);
 }
 
-.hero-title[data-reveal="text"] {
-  visibility: hidden;
-}
-
 @media (min-width: 1024px) {
   .hero-title {
     max-width: 1360px;

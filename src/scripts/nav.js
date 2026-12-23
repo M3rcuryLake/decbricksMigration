@@ -2,7 +2,7 @@ export function initNav(navBar) {
   const list = navBar.querySelector(".nav-list");
   const highlight = navBar.querySelector("[data-nav-highlight]");
   const triggers = Array.from(navBar.querySelectorAll("[data-nav-target]"));
-  const dropdownTriggers = Array.from(navBar.querySelectorAll("[data-base-ui-navigation-menu-trigger]"));
+  const dropdownTriggers = Array.from(navBar.querySelectorAll("[data-nav-dropdown-trigger]"));
   const dropdownPanels = Array.from(navBar.querySelectorAll("[data-nav-panel]"));
   const salesWrap = navBar.querySelector(".nav-sales-wrap");
   const salesTrigger = navBar.querySelector('[data-tracking-id="nav-link-sales"]');
@@ -102,7 +102,7 @@ export function initNav(navBar) {
     el.addEventListener("pointerenter", () => {
       clearTimeout(closeTimer);
       moveHighlight(el);
-      if (el.hasAttribute("data-base-ui-navigation-menu-trigger")) {
+      if (el.hasAttribute("data-nav-dropdown-trigger")) {
         lastPointerOpenAt = Date.now();
         openDropdown(el);
       } else {
@@ -120,17 +120,17 @@ export function initNav(navBar) {
         e.preventDefault();
         const next = triggers[(idx + 1) % triggers.length];
         next?.focus();
-        if (activeTrigger && next?.hasAttribute("data-base-ui-navigation-menu-trigger")) {
+        if (activeTrigger && next?.hasAttribute("data-nav-dropdown-trigger")) {
           openDropdown(next);
         }
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         const prev = triggers[(idx - 1 + triggers.length) % triggers.length];
         prev?.focus();
-        if (activeTrigger && prev?.hasAttribute("data-base-ui-navigation-menu-trigger")) {
+        if (activeTrigger && prev?.hasAttribute("data-nav-dropdown-trigger")) {
           openDropdown(prev);
         }
-      } else if (e.key === "ArrowDown" && el.hasAttribute("data-base-ui-navigation-menu-trigger")) {
+      } else if (e.key === "ArrowDown" && el.hasAttribute("data-nav-dropdown-trigger")) {
         e.preventDefault();
         openDropdown(el);
         const panel = getPanel(el.dataset.navValue);
@@ -139,7 +139,7 @@ export function initNav(navBar) {
       }
     });
 
-    if (el.hasAttribute("data-base-ui-navigation-menu-trigger")) {
+    if (el.hasAttribute("data-nav-dropdown-trigger")) {
       el.addEventListener("click", () => {
         if (Date.now() - lastPointerOpenAt < 350) {
           openDropdown(el);

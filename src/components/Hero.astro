@@ -15,7 +15,6 @@ import kimiAntonelliPoster from "../assets/hero/kimi-antonelli-poster.webp";
     <h1
         aria-label="Build, secure and grow your product with one team."
         class="hero-title"
-        data-reveal="text"
     >
         Build,
         <span aria-hidden="true" class="hero-inline-tile hero-photo-tile">
@@ -77,7 +76,7 @@ import kimiAntonelliPoster from "../assets/hero/kimi-antonelli-poster.webp";
             <a
                 class="hero-btn hero-btn-primary"
                 data-tracking-id="button-book-call-(hero)"
-                href="https://cal.com/decbricks-team/meeting"
+                href="/contact#booking"
             >
                 Book a call
             </a>
@@ -190,8 +189,6 @@ import kimiAntonelliPoster from "../assets/hero/kimi-antonelli-poster.webp";
 
 <script>
     import { initHero } from "../scripts/hero.js";
-    import { initTextIntro } from "../scripts/text-intro.js";
     const hero = document.querySelector("section[data-step]");
     if (hero) initHero(hero);
-    initTextIntro(document.querySelector(".hero-title"));
 </script>

@@ -15,7 +15,7 @@ import "../styles/text-reveal.css";
 const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   {
     id: "c1",
-    quote: "Joining a three-person squad gave me real ownership of production features from week one, far beyond typical junior tickets.",
+    quote: "Joining a three-person pod gave me ownership of real production features in week one. Instead of fixing minor styling tickets, I built the checkout flow and walked through every edge case with my Project Lead.",
     author: "Frontend contributor",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -23,7 +23,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c2",
-    quote: "Working directly with an experienced Lead and an Executive Project Manager kept the build focused and helped me ship faster.",
+    quote: "Having a senior Project Lead on architecture and an Executive PM on client calls meant I rarely sat in status meetings. I could spend my evenings shipping features and still keep up with my other commitments.",
     author: "Full-stack developer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -31,7 +31,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c3",
-    quote: "Every PR went through QA, security and compliance review, which taught me how to ship to international client standards.",
+    quote: "Every pull request went through manual QA, security checks, and Compliance Assessments before merge. Watching how the review team caught session and validation issues taught me habits I still use on every repo.",
     author: "Backend contributor",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -39,7 +39,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c4",
-    quote: "Being paid and sharing in what the project earned made it feel like real skin in the game from day one.",
+    quote: "Milestone pay and project bonuses were written down before kickoff, and my payout cleared right after QA approved the build. Having clear terms upfront made it easy to treat the product like my own.",
     author: "Product designer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -47,7 +47,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c5",
-    quote: "The remote, project-based setup let me take on real client work alongside my existing commitments.",
+    quote: "The remote, project-based setup let me take on real client design work around my existing schedule. I only accepted sprints where the weekly hours actually fit, and the timeline stayed predictable.",
     author: "UI/UX designer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -55,7 +55,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c6",
-    quote: "I walked away with shipped client work in my portfolio and connections across industries and time zones.",
+    quote: "I wrapped up the sprint with a live product in my portfolio, cleaner Git habits, and teammates across three time zones who I still bounce technical questions off.",
     author: "Software engineer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -63,7 +63,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c7",
-    quote: "Selected through an interview, paired with peers from top Indian engineering and design schools, and trusted with real scope.",
+    quote: "The interview focused on code I had already written rather than trivia. Once I joined the roster, I was paired with sharp peers from strong engineering and design backgrounds and trusted with real scope.",
     author: "Systems contributor",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -72,7 +72,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c8",
-    quote: "Our Executive Project Manager handled client alignment and cadence, so contributors could focus on shipping clean code.",
+    quote: "Our Executive PM handled scope changes, client updates, and scheduling. Whenever a requirement got fuzzy, it was cleared up in writing before anyone wrote a line of code.",
     author: "Platform developer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -81,7 +81,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c9",
-    quote: "Two years into my career, this gave me the production reps and security discipline I wanted.",
+    quote: "Two years into my career, I wanted production reps with real security and accessibility standards. Working inside a small pod gave me direct feedback on every PR without getting lost in a big agency.",
     author: "Design engineer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -92,8 +92,8 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
 ---
 
 <Layout
-  title="Community — Decbricks"
-  description="Decbricks is a global network of early-career developers and designers from India's top institutions shipping remote, paid client projects with QA and security review."
+  title="Community | DecBricks"
+  description="Join 100+ vetted developers, designers, and growth specialists shipping remote client builds in pods of 2 to 5 people with milestone pay on QA approval."
 >
   <Nav />
   <main style="overflow-x: clip;">
@@ -102,11 +102,14 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     <MetricPlate />
     <StackMarquee />
     <Wall
-      heading="What project contributors say after shipping with us."
-      subheading="Early-career developers and designers share what they built, learned and took away from remote client squads."
+      heading="From people in our pods."
+      subheading="Developers, designers, and growth specialists on what they built, how reviews worked, and what they took away from their pods."
       reviews={CONTRIBUTOR_REVIEWS}
     />
-    <Faqs page="about" />
+    <Faqs
+      page="community"
+      description="Answers on interviews, weekly availability, milestone payouts, and portfolio rights. Questions? Email hello@decbricks.com."
+    />
     <Footer />
   </main>
 </Layout>

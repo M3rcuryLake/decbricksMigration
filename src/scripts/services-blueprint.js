@@ -1,5 +1,5 @@
 /**
- * Interactive isometric blueprint stack controller (Hairline-inspired).
+ * Interactive isometric blueprint stack controller.
  * Animates only SVG transform via damped spring interpolation; respects prefers-reduced-motion.
  */
 export function initBlueprintFigure(root) {

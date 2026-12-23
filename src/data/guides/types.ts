@@ -51,6 +51,17 @@ export interface GuideChapter {
   blocks: GuideBlock[];
 }
 
+export interface GuideFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface GuideDownload {
+  label: string;
+  href: string;
+  note?: string;
+}
+
 export interface GuideDocument {
   slug: string;
   code: string;
@@ -65,6 +76,8 @@ export interface GuideDocument {
     caption: string;
     nodes: GuideSchematicNode[];
   };
+  pdfDownload?: GuideDownload;
   chapters: GuideChapter[];
+  faqs?: GuideFaqItem[];
   relatedSlugs: string[];
 }

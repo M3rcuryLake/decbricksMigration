@@ -9,6 +9,6 @@ interface Props {
 const { label, videoSrc = defaultReelUrl } = Astro.props;
 ---
 
-<div class="revelatio-tv gd-ascii-tv" data-revelatio-tv data-video-src={videoSrc}>
+<div class="ascii-tv gd-ascii-tv" data-ascii-tv data-video-src={videoSrc}>
   <canvas data-ascii-canvas role="img" aria-label={label}></canvas>
 </div>

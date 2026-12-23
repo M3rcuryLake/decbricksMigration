@@ -6,15 +6,17 @@ import Hero from "./Hero.astro";
 import TeamBanner from "./TeamBanner.astro";
 import LogoLoop from "./LogoLoop.astro";
 import WorkShowcase from "./WorkShowcase.astro";
+import ServicesShowcase from "./ServicesShowcase.astro";
 import RoundedSection from "./RoundedSection.astro";
 import Journal from "./Journal.astro";
 import Wall from "./Wall.astro";
 import Faqs from "./Faqs.astro";
 import Contact from "./Contact.astro";
 import Footer from "./Footer.astro";
-import "../styles/hero-stitch.css";
+import "../styles/hero-layout.css";
 import "../styles/text-reveal.css";
 import "../styles/grid-cursor.css";
+import "../styles/section-transition.css";
 
 interface Props {
   title?: string;
@@ -29,9 +31,19 @@ const { title, description, initialJournalSlug } = Astro.props;
   <Nav />
   <main class="hero-stage">
     <Hero />
-    <TeamBanner variant="landing" id="enterprise" />
+    <TeamBanner
+      variant="landing"
+      id="enterprise"
+      primaryLabel="How we work"
+      primaryHref="/how-we-work"
+      secondaryLabel="Community"
+      secondaryHref="/community"
+    />
     <LogoLoop />
-    <WorkShowcase collageCount={4} />
+    <div class="work-services-stack">
+      <WorkShowcase collageCount={4} />
+      <ServicesShowcase />
+    </div>
     <RoundedSection />
     <Journal initialSlug={initialJournalSlug} />
     <Wall />
@@ -47,13 +59,16 @@ const { title, description, initialJournalSlug } = Astro.props;
 <script>
   import { initTextReveal } from "../scripts/text-reveal.js";
   import { initGridCursor } from "../scripts/grid-cursor.js";
+  import { initSectionTransition } from "../scripts/section-transition.js";
 
   initTextReveal(document);
+  const cleanupSectionTransition = initSectionTransition(document);
+  window.addEventListener("pagehide", cleanupSectionTransition, { once: true });
   const gridCursorEl = document.querySelector(".grid-cursor");
   if (gridCursorEl instanceof HTMLElement) {
     initGridCursor(gridCursorEl, {
-      activeSelector: ".journal-section, .faqs-section",
-      disabledSelector: ".journalDrawer, .cursor_disabled, .hover_effect, .button",
+      activeSelector: ".journal-section, .faqs-section:not(.services-showcase-tablet)",
+      disabledSelector: ".services-showcase-tablet, .journalDrawer, .cursor_disabled, .hover_effect, .button",
     });
   }
 </script>

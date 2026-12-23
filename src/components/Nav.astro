@@ -2,7 +2,30 @@
 import { Image } from "astro:assets";
 import "../styles/nav.css";
 import brandLogo from "../assets/nav/logo.webp";
+import brandWordmark from "../assets/footer/logo-wordmark.svg";
 import { SERVICE_CATEGORIES } from "../data/services";
+import { GUIDES } from "../data/guides";
+
+const SECURITY_GUIDE_SLUGS = new Set([
+  "startup-security-evidence-pack-soc2-iso27001",
+  "mvp-built-for-gdpr-hipaa-nis2-readiness",
+  "dpdp-engineering-checklist",
+  "production-readiness-architecture",
+]);
+const SCOPING_GUIDE_SLUGS = new Set([
+  "15-day-launch-sprint-vs-full-mvp-cost",
+  "fixed-scope-vs-time-and-materials-software-development",
+  "dev-agency-vs-freelancers-vs-productized-pod",
+]);
+const GROWTH_OWNERSHIP_SLUGS = new Set([
+  "vendor-lock-in-checklist-before-hiring-an-agency",
+  "ai-workflow-and-rag-build-cost",
+  "launch-mvp-and-first-100-users-playbook",
+]);
+
+const securityGuides = GUIDES.filter((g) => SECURITY_GUIDE_SLUGS.has(g.slug));
+const scopingGuides = GUIDES.filter((g) => SCOPING_GUIDE_SLUGS.has(g.slug));
+const growthOwnershipGuides = GUIDES.filter((g) => GROWTH_OWNERSHIP_SLUGS.has(g.slug));
 ---
 
 <nav aria-label="Main" class="nav-bar" data-nav-bar="true">
@@ -16,8 +39,17 @@ import { SERVICE_CATEGORIES } from "../data/services";
         quality={95}
         decoding="async"
         loading="eager"
-        class="nav-logo-img"
+        class="nav-logo-img nav-logo-img--desktop"
         src={brandLogo}
+      />
+      <Image
+        alt="Decbricks"
+        width={124}
+        height={28}
+        decoding="async"
+        loading="eager"
+        class="nav-logo-img nav-logo-img--mobile"
+        src={brandWordmark}
       />
     </a>
   </div>
@@ -37,7 +69,7 @@ import { SERVICE_CATEGORIES } from "../data/services";
             type="button"
             aria-expanded="false"
             aria-controls="nav-panel-solutions"
-            data-base-ui-navigation-menu-trigger=""
+            data-nav-dropdown-trigger=""
             data-nav-target="true"
             data-nav-value="solutions"
             class="nav-trigger"
@@ -56,7 +88,7 @@ import { SERVICE_CATEGORIES } from "../data/services";
             type="button"
             aria-expanded="false"
             aria-controls="nav-panel-use-cases"
-            data-base-ui-navigation-menu-trigger=""
+            data-nav-dropdown-trigger=""
             data-nav-target="true"
             data-nav-value="use-cases"
             class="nav-trigger"
@@ -75,7 +107,7 @@ import { SERVICE_CATEGORIES } from "../data/services";
             type="button"
             aria-expanded="false"
             aria-controls="nav-panel-ai"
-            data-base-ui-navigation-menu-trigger=""
+            data-nav-dropdown-trigger=""
             data-nav-target="true"
             data-nav-value="ai"
             class="nav-trigger"
@@ -94,12 +126,12 @@ import { SERVICE_CATEGORIES } from "../data/services";
             type="button"
             aria-expanded="false"
             aria-controls="nav-panel-features"
-            data-base-ui-navigation-menu-trigger=""
+            data-nav-dropdown-trigger=""
             data-nav-target="true"
             data-nav-value="features"
             class="nav-trigger"
           >
-            Architecture
+            Guides
             <span aria-hidden="true" class="nav-chevron">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m6 9 6 6 6-6"></path>
@@ -124,56 +156,23 @@ import { SERVICE_CATEGORIES } from "../data/services";
   </div>
 
   <div class="nav-actions">
-    <div class="nav-sales-wrap">
-      <a
-        aria-expanded="false"
-        aria-haspopup="dialog"
-        aria-label="Book a call"
-        class="nav-sales-link"
-        data-tracking-id="nav-link-sales"
-        href="https://cal.com/decbricks-team/meeting"
-        title="Book a call"
-      >
-        <span>Book a call</span>
-      </a>
-
-      <div
-        aria-hidden="true"
-        class="nav-sales-dialog"
-        data-open="false"
-        inert
-        role="dialog"
-      >
-        <div class="nav-sales-inner">
-          <p class="nav-sales-heading">How big is your team?</p>
-          <ul class="nav-sales-grid">
-            <li><button aria-pressed="false" class="nav-sales-choice" type="button">Just me</button></li>
-            <li><button aria-pressed="false" class="nav-sales-choice" type="button">1-20</button></li>
-            <li><button aria-pressed="false" class="nav-sales-choice" type="button">21-200</button></li>
-            <li><button aria-pressed="false" class="nav-sales-choice" type="button">201-1000</button></li>
-            <li><button aria-pressed="false" class="nav-sales-choice" type="button">1001-2000</button></li>
-            <li><button aria-pressed="false" class="nav-sales-choice" type="button">2001+</button></li>
-            <li class="nav-sales-help">
-              <a class="nav-sales-choice" href="mailto:hello@decbricks.com">I need help</a>
-            </li>
-          </ul>
-          <p class="nav-sales-hint">Pick a size to see the team's available times.</p>
-        </div>
-      </div>
-    </div>
+    <a
+      class="nav-signin"
+      href="/about"
+    >About Us</a>
 
     <a
       class="nav-signin"
       data-tracking-id="nav-link-button-sign-in"
       href="mailto:hello@decbricks.com"
-    >Email us</a>
+    >Sign In</a>
 
     <a
       class="nav-cta"
       data-slot="button"
       data-tracking-id="nav-link-button-get-started"
       href="https://cal.com/decbricks-team/meeting"
-    >Get a proposal</a>
+    >Book a call</a>
 
     <button
       type="button"
@@ -191,7 +190,7 @@ import { SERVICE_CATEGORIES } from "../data/services";
     </button>
   </div>
 
-  <!-- Bar-anchored mega-menu panels (matching Cal.com anchor-width=1320px, left=0, top=+8px) -->
+  <!-- Bar-anchored mega-menu panels (width=1320px, left=0, top=+8px) -->
   <div class="nav-dropdowns">
     <!-- Services -->
     <div id="nav-panel-solutions" class="nav-dropdown" data-nav-panel="solutions" data-open="false" inert>
@@ -227,8 +226,8 @@ import { SERVICE_CATEGORIES } from "../data/services";
         <ul class="nav-industries-tabs">
           <li><a class="nav-industry-tab" data-industry="healthcare" data-desc="Prototype audits, scoped MVPs, and vendor review readiness." aria-current="true" href="/services/web-and-software-engineering/mvp-development">Seed SaaS</a></li>
           <li><a class="nav-industry-tab" data-industry="sales" data-desc="New product surfaces, DPDP readiness, and team velocity." aria-current="false" href="/services/web-and-software-engineering/web-application-development">Series A</a></li>
-          <li><a class="nav-industry-tab" data-industry="recruiting" data-desc="Security questionnaires, ISO 27001, and SOC 2 mapping." aria-current="false" href="/journal/what-a-security-questionnaire-asks">Enterprise review</a></li>
-          <li><a class="nav-industry-tab" data-industry="education" data-desc="Data mapping, consent flows, and retention before May 2027." aria-current="false" href="/journal/dpdp-deadline-small-saas">DPDP deadline</a></li>
+          <li><a class="nav-industry-tab" data-industry="recruiting" data-desc="Security questionnaires, ISO 27001, and SOC 2 mapping." aria-current="false" href="/journal/enterprise-security-before-soc2">Enterprise review</a></li>
+          <li><a class="nav-industry-tab" data-industry="education" data-desc="Data mapping, consent flows, and retention before May 2027." aria-current="false" href="/guides/dpdp-engineering-checklist">DPDP deadline</a></li>
           <li><a class="nav-industry-tab" data-industry="fitness" data-desc="Stabilize AI prototypes and rebuild load-bearing cores." aria-current="false" href="/services/web-and-software-engineering/legacy-code-rescue-and-refactoring">Rescue</a></li>
           <li><a class="nav-industry-tab" data-industry="beauty" data-desc="Internal tools, CRM sync, and documented AI workflows." aria-current="false" href="/services/ai-and-workflow-automation">Automation</a></li>
           <li><a class="nav-industry-tab" data-industry="companyWide" data-desc="Brand systems, marketing sites, and product UI in one voice." aria-current="false" href="/services/brand-and-product-design">Design</a></li>
@@ -238,29 +237,29 @@ import { SERVICE_CATEGORIES } from "../data/services";
           <ul class="nav-audiences-list" data-audiences="healthcare">
             <li><a class="nav-row-link" href="/services/web-and-software-engineering/legacy-code-rescue-and-refactoring"><span class="nav-row-title">Prototype audit</span><span class="nav-row-desc">Auth, sessions and data handling before the first paying user.</span></a></li>
             <li><a class="nav-row-link" href="/services/web-and-software-engineering/mvp-development"><span class="nav-row-title">First paying user</span><span class="nav-row-desc">A scoped MVP with the evidence pack from day one.</span></a></li>
-            <li><a class="nav-row-link" href="/journal/what-a-security-questionnaire-asks"><span class="nav-row-title">Vendor review</span><span class="nav-row-desc">The questionnaire answered before a pilot signs.</span></a></li>
+            <li><a class="nav-row-link" href="/journal/enterprise-security-before-soc2"><span class="nav-row-title">Vendor review</span><span class="nav-row-desc">The questionnaire answered before a pilot signs.</span></a></li>
             <li><a class="nav-row-link" href="/services/ai-and-workflow-automation/ai-integration-for-existing-apps"><span class="nav-row-title">AI rescue</span><span class="nav-row-desc">Keep the prototype, rebuild the load-bearing parts.</span></a></li>
-            <li><a class="nav-row-link" href="/journal/no-lock-in-in-writing"><span class="nav-row-title">Handover</span><span class="nav-row-desc">Source, accounts and domains in your name.</span></a></li>
+            <li><a class="nav-row-link" href="/journal/six-things-agencies-must-hand-over"><span class="nav-row-title">Handover</span><span class="nav-row-desc">Source, accounts and domains in your name.</span></a></li>
           </ul>
           <ul class="nav-audiences-list" data-audiences="sales" hidden>
             <li><a class="nav-row-link" href="/services/web-and-software-engineering/web-application-development"><span class="nav-row-title">Series A build</span><span class="nav-row-desc">A new surface with the same review trail.</span></a></li>
             <li><a class="nav-row-link" href="/services/mobile-app-development"><span class="nav-row-title">New surface</span><span class="nav-row-desc">Ship the next feature without losing the audit log.</span></a></li>
-            <li><a class="nav-row-link" href="/journal/dpdp-deadline-small-saas"><span class="nav-row-title">DPDP readiness</span><span class="nav-row-desc">Consent, retention and breach notice before May 2027.</span></a></li>
+            <li><a class="nav-row-link" href="/guides/dpdp-engineering-checklist"><span class="nav-row-title">DPDP readiness</span><span class="nav-row-desc">Consent, retention and breach notice before May 2027.</span></a></li>
             <li><a class="nav-row-link" href="/services/ai-and-workflow-automation"><span class="nav-row-title">Automation</span><span class="nav-row-desc">The repetitive work, scripted and documented.</span></a></li>
             <li><a class="nav-row-link" href="/services/brand-and-product-design"><span class="nav-row-title">Design</span><span class="nav-row-desc">Brand, site and product design from one team.</span></a></li>
           </ul>
           <ul class="nav-audiences-list" data-audiences="recruiting" hidden>
-            <li><a class="nav-row-link" href="/journal/what-a-security-questionnaire-asks"><span class="nav-row-title">Security questionnaire</span><span class="nav-row-desc">Forty answers with the documents attached.</span></a></li>
-            <li><a class="nav-row-link" href="/journal/what-soc2-ready-means"><span class="nav-row-title">ISO 27001 mapping</span><span class="nav-row-desc">Controls mapped to clauses, not claimed.</span></a></li>
-            <li><a class="nav-row-link" href="/journal/what-soc2-ready-means"><span class="nav-row-title">SOC 2 readiness</span><span class="nav-row-desc">Criteria mapped; your auditor issues the report.</span></a></li>
+            <li><a class="nav-row-link" href="/journal/enterprise-security-before-soc2"><span class="nav-row-title">Security questionnaire</span><span class="nav-row-desc">Fourteen artefacts with the Evidence Pack attached.</span></a></li>
+            <li><a class="nav-row-link" href="/guides/startup-security-evidence-pack-soc2-iso27001"><span class="nav-row-title">ISO 27001 mapping</span><span class="nav-row-desc">Controls mapped to clauses, not claimed.</span></a></li>
+            <li><a class="nav-row-link" href="/guides/startup-security-evidence-pack-soc2-iso27001"><span class="nav-row-title">SOC 2 readiness</span><span class="nav-row-desc">Criteria mapped; your auditor issues the report.</span></a></li>
             <li><a class="nav-row-link" href="/services/web-and-software-engineering"><span class="nav-row-title">Pen test support</span><span class="nav-row-desc">Scope, fixes and retest notes.</span></a></li>
             <li><a class="nav-row-link" href="/contact"><span class="nav-row-title">Procurement</span><span class="nav-row-desc">A named partner on the call.</span></a></li>
           </ul>
           <ul class="nav-audiences-list" data-audiences="education" hidden>
-            <li><a class="nav-row-link" href="/journal/dpdp-deadline-small-saas"><span class="nav-row-title">Data mapping</span><span class="nav-row-desc">Where personal data lives, and why.</span></a></li>
+            <li><a class="nav-row-link" href="/guides/dpdp-engineering-checklist"><span class="nav-row-title">Data mapping</span><span class="nav-row-desc">Where personal data lives, and why.</span></a></li>
             <li><a class="nav-row-link" href="/privacy"><span class="nav-row-title">Consent flow</span><span class="nav-row-desc">Notice, consent and withdrawal.</span></a></li>
-            <li><a class="nav-row-link" href="/journal/dpdp-deadline-small-saas"><span class="nav-row-title">Retention rules</span><span class="nav-row-desc">Delete what the business does not need.</span></a></li>
-            <li><a class="nav-row-link" href="/journal/what-a-security-questionnaire-asks"><span class="nav-row-title">Breach runbook</span><span class="nav-row-desc">Who calls whom, in what order.</span></a></li>
+            <li><a class="nav-row-link" href="/guides/mvp-built-for-gdpr-hipaa-nis2-readiness"><span class="nav-row-title">Retention rules</span><span class="nav-row-desc">Delete what the business does not need.</span></a></li>
+            <li><a class="nav-row-link" href="/guides/mvp-built-for-gdpr-hipaa-nis2-readiness"><span class="nav-row-title">Breach runbook</span><span class="nav-row-desc">Who calls whom, in what order.</span></a></li>
           </ul>
           <ul class="nav-audiences-list" data-audiences="fitness" hidden>
             <li><a class="nav-row-link" href="/services/web-and-software-engineering/legacy-code-rescue-and-refactoring"><span class="nav-row-title">Prototype audit</span><span class="nav-row-desc">What works, what breaks under load.</span></a></li>
@@ -272,7 +271,7 @@ import { SERVICE_CATEGORIES } from "../data/services";
             <li><a class="nav-row-link" href="/services/ai-and-workflow-automation/crm-and-ops-automation"><span class="nav-row-title">Internal tools</span><span class="nav-row-desc">The spreadsheet, replaced.</span></a></li>
             <li><a class="nav-row-link" href="/services/web-and-software-engineering/api-and-third-party-integrations"><span class="nav-row-title">Integrations</span><span class="nav-row-desc">CRM, billing and support connected.</span></a></li>
             <li><a class="nav-row-link" href="/services/ai-and-workflow-automation/ai-workflow-automation"><span class="nav-row-title">AI workflows</span><span class="nav-row-desc">Draft, route and summarise the busywork.</span></a></li>
-            <li><a class="nav-row-link" href="/journal/the-last-20-percent"><span class="nav-row-title">Runbooks</span><span class="nav-row-desc">Instructions for whoever runs it.</span></a></li>
+            <li><a class="nav-row-link" href="/journal/pre-delivery-security-verification"><span class="nav-row-title">Runbooks</span><span class="nav-row-desc">Instructions for whoever runs it.</span></a></li>
           </ul>
           <ul class="nav-audiences-list" data-audiences="companyWide" hidden>
             <li><a class="nav-row-link" href="/services/brand-and-product-design/brand-identity-design"><span class="nav-row-title">Brand system</span><span class="nav-row-desc">Identity that survives a redesign.</span></a></li>
@@ -301,84 +300,56 @@ import { SERVICE_CATEGORIES } from "../data/services";
             </ul>
           </section>
         </div>
-        <div class="nav-featured-col nav-featured-col-ai">
-          <p class="nav-group-label">Featured</p>
-          <div class="nav-featured-inner">
-            <a class="nav-card nav-featured-card-ai" href="/about">
-              <div class="nav-ai-preview" aria-hidden="true">
-                <div class="nav-ai-preview-copy">
-                  <span class="nav-ai-preview-tag">Community</span>
-                  <span class="nav-ai-preview-headline">100+ pros, one calendar</span>
-                </div>
-                <ul class="nav-ai-preview-list">
-                  <li><span>01</span><span>MVP &amp; active builds</span></li>
-                  <li><span>02</span><span>PMO &amp; QA review</span></li>
-                  <li><span>03</span><span>Growth circles</span></li>
-                  <li><span>04</span><span>Secure architecture</span></li>
-                </ul>
-              </div>
-              <span class="nav-card-title">How our circles ship together</span>
-              <span class="nav-card-desc">Product, growth and security in one flow.</span>
-            </a>
-          </div>
-        </div>
       </div>
     </div>
 
-    <!-- Architecture (Features) -->
+    <!-- Guides -->
     <div id="nav-panel-features" class="nav-dropdown" data-nav-panel="features" data-open="false" inert>
       <div class="nav-cols-wrap">
         <div class="nav-col">
           <section data-group="scheduling">
-            <p class="nav-group-label">Build</p>
+            <p class="nav-group-label">Security &amp; compliance</p>
             <ul class="nav-row-list">
-              <li><a class="nav-row-link" href="/services"><span class="nav-row-title">Scoped discovery</span><span class="nav-row-desc">Two weeks, one written scope.</span></a></li>
-              <li><a class="nav-row-link" href="/services"><span class="nav-row-title">Acceptance criteria</span><span class="nav-row-desc">Agreed before code.</span></a></li>
-              <li><a class="nav-row-link" href="/services/web-and-software-engineering"><span class="nav-row-title">Phased delivery</span><span class="nav-row-desc">Each phase signed off.</span></a></li>
-              <li><a class="nav-row-link" href="/services/web-and-software-engineering/mvp-development"><span class="nav-row-title">Fixed price</span><span class="nav-row-desc">No hourly drift.</span></a></li>
-              <li><a class="nav-row-link" href="/about"><span class="nav-row-title">Weekly demo</span><span class="nav-row-desc">See the build, not a deck.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/debugging-is-the-product"><span class="nav-row-title">Code review</span><span class="nav-row-desc">A lead reads every merge.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/the-last-20-percent"><span class="nav-row-title">QA pass</span><span class="nav-row-desc">Tested before handover.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/the-last-20-percent"><span class="nav-row-title">Rollback plan</span><span class="nav-row-desc">How to undo a bad deploy.</span></a></li>
+              {securityGuides.map((guide) => (
+                <li>
+                  <a class="nav-row-link" href={`/guides/${guide.slug}`}>
+                    <span class="nav-row-title">{guide.title}</span>
+                    <span class="nav-row-desc">{guide.topic}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
         </div>
         <div class="nav-col">
           <section data-group="teamsRouting">
-            <p class="nav-group-label">Security</p>
+            <p class="nav-group-label">Scoping &amp; delivery</p>
             <ul class="nav-row-list">
-              <li><a class="nav-row-link" href="/journal/what-a-security-questionnaire-asks"><span class="nav-row-title">Role-based access</span><span class="nav-row-desc">Least privilege by default.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/what-soc2-ready-means"><span class="nav-row-title">Encryption at rest</span><span class="nav-row-desc">Keys you control.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/what-soc2-ready-means"><span class="nav-row-title">Audit logging</span><span class="nav-row-desc">Every admin change recorded.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/dpdp-deadline-small-saas"><span class="nav-row-title">Retention rules</span><span class="nav-row-desc">Delete what you don't need.</span></a></li>
-              <li><a class="nav-row-link" href="/privacy"><span class="nav-row-title">Subprocessor list</span><span class="nav-row-desc">Named, with locations.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/what-a-security-questionnaire-asks"><span class="nav-row-title">Dependency scanning</span><span class="nav-row-desc">Run on every build.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/what-soc2-ready-means"><span class="nav-row-title">Known limits</span><span class="nav-row-desc">Written, not implied.</span></a></li>
+              {scopingGuides.map((guide) => (
+                <li>
+                  <a class="nav-row-link" href={`/guides/${guide.slug}`}>
+                    <span class="nav-row-title">{guide.title}</span>
+                    <span class="nav-row-desc">{guide.topic}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
         </div>
         <div class="nav-col">
           <section data-group="automation">
-            <p class="nav-group-label">Handover</p>
+            <p class="nav-group-label">AI, growth &amp; handover</p>
             <ul class="nav-row-list">
-              <li><a class="nav-row-link" href="/journal/no-lock-in-in-writing"><span class="nav-row-title">Source code</span><span class="nav-row-desc">Your repository, your access.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/no-lock-in-in-writing"><span class="nav-row-title">Cloud accounts</span><span class="nav-row-desc">In your name from day one.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/no-lock-in-in-writing"><span class="nav-row-title">Domains and DNS</span><span class="nav-row-desc">Transferred, not rented.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/no-lock-in-in-writing"><span class="nav-row-title">Credentials</span><span class="nav-row-desc">A vault you own.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/the-last-20-percent"><span class="nav-row-title">Runbook</span><span class="nav-row-desc">What to do at 11pm.</span></a></li>
-              <li><a class="nav-row-link" href="/journal/the-last-20-percent"><span class="nav-row-title">Documentation</span><span class="nav-row-desc">How it is built.</span></a></li>
-              <li><a class="nav-row-link" href="/contact"><span class="nav-row-title">Retainer option</span><span class="nav-row-desc">Quoted at handover.</span></a></li>
+              {growthOwnershipGuides.map((guide) => (
+                <li>
+                  <a class="nav-row-link" href={`/guides/${guide.slug}`}>
+                    <span class="nav-row-title">{guide.title}</span>
+                    <span class="nav-row-desc">{guide.topic}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
-        </div>
-        <div class="nav-featured-col">
-          <p class="nav-group-label">Featured</p>
-          <div class="nav-featured-inner">
-            <a class="nav-card" href="/journal/no-lock-in-in-writing">
-              <span class="nav-card-title">No lock-in</span>
-              <span class="nav-card-desc">Source and accounts are yours on final payment.</span>
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -400,7 +371,7 @@ import { SERVICE_CATEGORIES } from "../data/services";
 >
   <div class="nav-sheet-header" data-slot="sheet-header">
     <a class="nav-logo-link" href="/" aria-label="Decbricks home">
-      <Image alt="Decbricks" width={26} height={24} densities={[1, 2, 3]} quality={95} class="nav-logo-img" src={brandLogo} decoding="async" />
+      <Image alt="Decbricks" width={106} height={24} class="nav-logo-img" src={brandWordmark} decoding="async" />
     </a>
     <button type="button" data-nav-mobile-close class="nav-sheet-close" aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -441,7 +412,7 @@ import { SERVICE_CATEGORIES } from "../data/services";
             </li>
             <li>
               <button class="nav-sheet-item nav-sheet-drill" data-drill="features" type="button">
-                <span>Architecture</span>
+                <span>Guides</span>
                 <svg class="nav-sheet-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="m9 18 6-6-6-6"></path>
                 </svg>
@@ -475,8 +446,8 @@ import { SERVICE_CATEGORIES } from "../data/services";
   </div>
 
   <div class="nav-sheet-footer" data-slot="sheet-footer">
-    <a class="nav-sheet-btn nav-sheet-btn-secondary" href="mailto:hello@decbricks.com">Email us</a>
-    <a class="nav-sheet-btn nav-sheet-btn-primary" href="https://cal.com/decbricks-team/meeting">Get a proposal</a>
+    <a class="nav-sheet-btn nav-sheet-btn-secondary" href="mailto:hello@decbricks.com">Sign In</a>
+    <a class="nav-sheet-btn nav-sheet-btn-primary" href="https://cal.com/decbricks-team/meeting">Book a call</a>
     <a class="nav-sheet-btn nav-sheet-btn-secondary" href="https://cal.com/decbricks-team/meeting">Book a call</a>
   </div>
 </div>

@@ -1,4 +1,4 @@
-// Vanilla JS port of React Bits LogoLoop conveyor engine (damped speed, drag + fling glide, scroll boost, IO pause)
+// LogoLoop conveyor engine (damped speed, drag + fling glide, scroll boost, IO pause)
 
 const SMOOTH_TAU = 0.25;
 const GLIDE_TAU = 0.8;

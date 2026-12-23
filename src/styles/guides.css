@@ -1,5 +1,4 @@
-/* Hallmark v2.0.0 | theme: architectural-blueprint-ledger (custom) | genre: modern-minimal | signature: anthropic-3track-editorial + interactive-isometric-plate */
-/* Critique: Centered editorial header over 3-track hairline-ruled TOC, focal isometric schematic plate + essay column, and hairline metadata ledger; 100% Decbricks dark tokens, strict 4px scale, zero eyebrows, zero middle dots. */
+/* Editorial guide layout: 3-track TOC, schematic plate + essay column, and metadata ledger */
 
 :root {
   --gd-bg: var(--svc-bg);
@@ -106,7 +105,7 @@
   margin-inline: auto;
 }
 
-/* Centered Editorial Header (Anthropic Engineering rhythm) */
+/* Centered Editorial Header */
 .gd-header {
   position: relative;
   max-width: 1160px;
@@ -279,7 +278,7 @@
   color: var(--gd-ink);
 }
 
-/* Left Rail: Hairline-Ruled TOC (Anthropic style) */
+/* Left Rail: Hairline-Ruled TOC */
 .gd-ruler {
   position: sticky;
   top: 104px;
@@ -952,7 +951,38 @@
   color: var(--gd-ink-secondary);
 }
 
-/* Right Rail: Anthropic-style Hairline Metadata Ledger + Field Notes */
+.gd-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gd-rel-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: transform var(--gd-dur-fast) var(--gd-ease);
+}
+
+.gd-rel-link:hover {
+  transform: translateY(-2px);
+}
+
+.gd-rail-secondary {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--gd-ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--gd-dur-fast) var(--gd-ease);
+}
+
+.gd-rail-secondary:hover {
+  color: var(--gd-ink);
+}
+
+/* Right Rail: Hairline Metadata Ledger + Field Notes */
 .gd-meta-rail {
   position: sticky;
   top: 104px;
@@ -1353,13 +1383,13 @@
   }
 }
 
-/* ReactBits-inspired SpotlightCard sheen (neutral, pointer-tracked) */
-[data-rb-spotlight] {
+/* SpotlightCard sheen (neutral, pointer-tracked) */
+[data-fx-spotlight] {
   position: relative;
   overflow: hidden;
 }
 
-[data-rb-spotlight]::before {
+[data-fx-spotlight]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1373,11 +1403,11 @@
   transition: opacity var(--gd-dur-base) var(--gd-ease);
 }
 
-[data-rb-spotlight][data-spot-active="true"]::before {
+[data-fx-spotlight][data-spot-active="true"]::before {
   opacity: 1;
 }
 
-/* ReactBits-inspired SplitText one-shot word entrance (visible by default without JS) */
+/* SplitText one-shot word entrance (visible by default without JS) */
 .gd-split-word {
   display: inline-block;
   transition:
@@ -1416,7 +1446,7 @@
   .gd-popup-actions,
   .gd-popup-close,
   .gd-popup-cta,
-  [data-rb-spotlight]::before,
+  [data-fx-spotlight]::before,
   .gd-split-word {
     transition: none;
   }

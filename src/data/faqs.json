@@ -4,36 +4,36 @@
     "category": "Common questions",
     "items": [
       {
-        "question": "What does Decbricks do?",
-        "answer": "We are a Growth, Strategy and Development community of 100+ professionals. We build and market first MVPs for startups, and partner with industry leaders and enterprises on active development, growth strategy and continuous security."
+        "question": "What comes in a fixed-scope sprint?",
+        "answer": "Fixed-scope sprints handle focused work like a custom website, a booking flow, an early MVP, a small AI workflow, or a targeted growth setup. Before we start, we write down what is in scope and what is not. Every sprint gets manual QA, security checks, Compliance Assessments, 2 revision rounds, 14 days of bug fixes against the signed spec, and full handover once final payment clears."
       },
       {
-        "question": "Who do you work with?",
-        "answer": "Startups launching their first MVP, growing product teams, and enterprises that want active engineering, growth strategy and continuous security coordinated under one roof."
+        "question": "When should we pick an Audit-Ready Build?",
+        "answer": "Pick an Audit-Ready Build for a full SaaS product, mobile app, AI agent or RAG system, or a combined product and launch build. These usually take 3 to 6 weeks with a dedicated pod of 2 to 5 people, daily staging builds, security checks, Compliance Assessments, a 10-item Evidence Pack, 3 revision rounds, and 14 days of defect fixes."
       },
       {
-        "question": "What happens after our MVP is built?",
-        "answer": "Our in-house marketing, content creation, production, outreach and strategy circles run launch and growth alongside engineering, so you move from shipping to acquiring users on one calendar."
+        "question": "Do you certify us for SOC 2, HIPAA, or ISO 27001?",
+        "answer": "No. Your external auditor issues the certificate. We run Compliance Assessments and build to the controls buyers ask about (DPDP, GDPR, HIPAA, PCI DSS, SOC 2, ISO 27001/27017, NIST 800-53, NIST CSF, CIS, NIS2, and CRA), then hand over the documentation so questionnaires and audit prep take days."
       },
       {
-        "question": "How do you keep products secure without slowing delivery?",
-        "answer": "Security and compliance are built into the architecture from the first sprint. Every build carries continuous security practices instead of pausing at launch to patch gaps."
+        "question": "What is inside the Compliance Evidence Pack?",
+        "answer": "Audit-Ready Builds include a 10-item Evidence Pack, expandable to 14 numbered files (E-01 to E-14): data flow and residency, tenant isolation tests, access matrix, encryption and key handling, audit logs, retention and deletion proof, subprocessor list, scan reports with CycloneDX SBOM, STRIDE threat model, incident runbook, backup restore test, known limits, and policies. We can share a 20-page redacted sample showing 33 tested controls."
       },
       {
-        "question": "What do your PMO and QA teams check before release?",
-        "answer": "Our in-house PMO and QA team reviews scope, quality and the effective surface before launch, catching exposure early so you never have to calculate the affected surface later."
+        "question": "How do you move fast without skipping QA or security?",
+        "answer": "Your pod reports directly to one Executive PM and Project Lead, with scope and exclusions agreed in writing before kickoff. Manual QA, Compliance Assessments, and security scans run on daily staging builds as features land."
       },
       {
-        "question": "Who owns the code, accounts and creative assets?",
-        "answer": "You do. Source code, credentials, domains, cloud accounts and launch assets transfer on final payment, and that clause is written into the contract."
+        "question": "What happens after launch if we want ongoing growth?",
+        "answer": "You can keep the same team on an ops and growth retainer. It covers BOFU SEO, cold email, CRO, paid ads, ongoing engineering support, and campaign attribution reports you can read without decoding agency jargon."
       },
       {
-        "question": "Are you SOC 2 certified?",
-        "answer": "No. We cannot issue a certificate. We build security and compliance controls into the architecture and prepare the supporting documentation; your external auditor issues the report."
+        "question": "Who owns the code and accounts after handover?",
+        "answer": "You do. Once final payment clears, every repo, domain, credential, and third-party account transfers to you. We keep no backdoor access to your production servers."
       },
       {
-        "question": "What do you not take on?",
-        "answer": "Core authentication products, payments infrastructure, safety-critical systems and work requiring a certified firm. We decline or refer those out."
+        "question": "Can we sign an NDA or get a short brief before a call?",
+        "answer": "Yes. Email hello@decbricks.com or use the contact form to ask for our mutual NDA or a short strategy brief before sharing private product details or getting on a video call."
       }
     ]
   },
@@ -42,28 +42,28 @@
     "category": "How we work",
     "items": [
       {
-        "question": "Why a community of 100+ professionals instead of a small agency?",
-        "answer": "Shipping a product takes more than one skillset. A community of 100+ specialists lets us staff the exact mix of engineering, design, PMO, QA and growth talent your stage needs without forcing a one-size team."
+        "question": "How are DecBricks pods set up?",
+        "answer": "Each project gets a pod of 2 to 5 people from our roster of 100+ vetted developers, designers, and growth specialists, reporting directly to one Executive PM and Project Lead."
       },
       {
-        "question": "How are the in-house growth circles organized?",
-        "answer": "Five dedicated circles cover marketing, content creation, production, outreach and strategy. They plug into the same roadmap and review cycle as the product squad."
+        "question": "Why run QA, security, and Compliance Assessments every day on staging?",
+        "answer": "Checking staging builds as code is written catches bugs and security gaps early, so release week stays calm."
       },
       {
-        "question": "What does effective surface before affected surface mean?",
-        "answer": "We analyze what your product actually exposes during architecture, PMO and QA reviews before release. That cuts risk up front instead of measuring damage after an incident."
+        "question": "Which compliance frameworks do you map against?",
+        "answer": "We build to and document against DPDP, GDPR, HIPAA, PCI DSS, SOC 2, ISO 27001/27017, NIST 800-53, NIST CSF, CIS, NIS2, and CRA. Certification always stays with you and your auditor."
       },
       {
-        "question": "How do engineering and marketing stay aligned?",
-        "answer": "Both sit inside the same community under shared milestones managed by our PMO. Messaging, launch assets and outreach are prepared while features are still being built."
+        "question": "How do engineering and growth stay aligned?",
+        "answer": "Both sit under the same Executive PM on one schedule, so landing pages, BOFU SEO, cold email, and attribution move alongside product releases."
       },
       {
-        "question": "Do you support long-term enterprise partnerships?",
-        "answer": "Yes. Beyond startup MVPs, we partner with industry leaders and enterprises on active development, ongoing growth strategies and continuous security across releases."
+        "question": "How are contributors vetted and paid?",
+        "answer": "Everyone joins by interview, works remotely in small mentored pods, and gets fixed milestone pay plus project bonuses once QA signs off."
       },
       {
-        "question": "Who reviews work before it reaches production?",
-        "answer": "Engineering leads review code and architecture, while our in-house PMO and QA team signs off on acceptance criteria, testing and effective surface before release."
+        "question": "What happens at final handover?",
+        "answer": "Once final payment clears, all repos, domains, credentials, and third-party accounts transfer to you with no lock-in, followed by 14 days of bug fixes against the signed spec."
       }
     ]
   },
@@ -72,28 +72,58 @@
     "category": "Before you reach out",
     "items": [
       {
-        "question": "What happens after I send a brief or book a call?",
-        "answer": "A named partner reads your message and replies within one working day with concrete next steps. On the call, we align on goals, stage and which circles fit your scope."
+        "question": "Can we sign an NDA or see a brief before a video call?",
+        "answer": "Yes. Ask for our mutual NDA or a short strategy brief through the form or at hello@decbricks.com before sharing private repos or booking a 15-minute call."
       },
       {
-        "question": "How do you price MVPs versus enterprise partnerships?",
-        "answer": "First MVPs and defined builds are scoped with written deliverables and fixed pricing. Ongoing active development, growth circles and continuous security run as phased partnerships."
+        "question": "How do fixed-scope sprints compare to Audit-Ready Builds?",
+        "answer": "Fixed-scope sprints cover focused deliverables with manual QA, security checks, Compliance Assessments, and 2 revision rounds. Audit-Ready Builds run 3 to 6 weeks for full SaaS, mobile, or AI systems and add a 10-item Compliance Evidence Pack and 3 revision rounds."
       },
       {
-        "question": "What should I include in my first message?",
-        "answer": "Share what you are building, your stage (first MVP, growth, or enterprise), target timeline, and whether you need engineering, growth circles, or both."
+        "question": "Can we see a sample Compliance Evidence Pack first?",
+        "answer": "Yes. Ask in your message and we will send our 20-page redacted sample showing 33 tested controls across files E-01 to E-14."
       },
       {
-        "question": "Can product and marketing stakeholders join the first call?",
-        "answer": "Yes. Use the Add collaborators option in the form to invite co-founders, technical leads or marketing owners so everyone hears the plan together."
+        "question": "What should I put in my first message?",
+        "answer": "Tell us what you are building, whether you need a fixed-scope sprint or an Audit-Ready Build, your rough timeline, and whether you need engineering, growth, or both."
       },
       {
-        "question": "Can you work alongside our existing engineering team?",
-        "answer": "Yes. Our developers, QA, PMO and growth circles can own a project end to end or plug directly into active enterprise teams and roadmaps."
+        "question": "Can product and marketing teammates join the first call?",
+        "answer": "Yes. Use Add collaborators in the form to invite co-founders, technical leads, or marketing owners so everyone agrees on scope together."
       },
       {
-        "question": "Do you sign an NDA before we share project details?",
-        "answer": "Yes. Mention it in your brief or email hello@decbricks.com and we will complete a mutual NDA before reviewing private docs or repositories."
+        "question": "What support is included after handover?",
+        "answer": "Every build comes with 14 days of defect fixes against the signed spec. You can also add an ongoing ops and growth retainer for engineering support, BOFU SEO, cold email, CRO, paid ads, and attribution reporting."
+      }
+    ]
+  },
+  {
+    "page": "community",
+    "category": "Joining a pod",
+    "items": [
+      {
+        "question": "Do I need to quit my job or classes to join?",
+        "answer": "No. Work is remote and project based. Tell us your weekly availability before a sprint starts, and we only match you to pods whose timeline fits your schedule."
+      },
+      {
+        "question": "How and when do contributors get paid?",
+        "answer": "You agree to fixed milestone pay and any project bonus before kickoff. Payouts trigger once manual QA approves your work, so you are never waiting on a client's invoice cycle."
+      },
+      {
+        "question": "What happens during the interview?",
+        "answer": "You speak directly with a Project Lead or senior specialist in your track. We review a repo, Figma file, or live campaign you shipped and ask how you handled real constraints."
+      },
+      {
+        "question": "Will I be stuck fixing minor tickets?",
+        "answer": "Pods are 2 to 5 people, so everyone owns full features or flows from day one. A senior Project Lead reviews your architecture and PRs, while your Executive PM handles client calls and scope."
+      },
+      {
+        "question": "Can I show the work in my portfolio?",
+        "answer": "For public launches, yes, once the project ships and the client agrees. Some enterprise builds sit under a mutual NDA, and we flag that in the brief before you accept the pod."
+      },
+      {
+        "question": "What if I get blocked on a technical or client question?",
+        "answer": "Your Project Lead handles technical trade-offs and code reviews, and your Executive PM clears client blockers and scope questions. You never have to negotiate requirements with a client on your own."
       }
     ]
   }

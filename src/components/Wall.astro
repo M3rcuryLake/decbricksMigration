@@ -1,7 +1,5 @@
 ---
 import type { ImageMetadata } from "astro";
-import { Image } from "astro:assets";
-import { WALL_AVATARS } from "../lib/wall-avatars";
 import "../styles/wall.css";
 import "../styles/masonry.css";
 
@@ -11,7 +9,7 @@ export interface Testimonial {
     author: string;
     sourceLabel: string;
     href: string;
-    avatar: ImageMetadata;
+    avatar?: ImageMetadata;
     itemClass?: string;
 }
 
@@ -21,108 +19,109 @@ interface Props {
     reviews?: Testimonial[];
 }
 
+function getInitials(name: string): string {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return "?";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 const DEFAULT_REVIEWS: Testimonial[] = [
     {
         id: "mickey",
-        quote: "Fixed price, written scope, acceptance criteria before work starts. A change gets its own phase and its own price.",
-        author: "Decbricks prep lead",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.mickey,
+        quote: "We needed a proper site and lead flow for our commercial projects without babysitting an agency. Their PM kept every deadline and handed over all accounts on day one.",
+        author: "Raghvendra Kumar",
+        sourceLabel: "Founder, Mittal Constructions",
+        href: "#contact",
     },
     {
         id: "kent",
-        quote: "Every project ends with the same pack: data flow, access model, logs, subprocessors, scans and known limits.",
-        author: "Decbricks delivery lead",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.kent,
+        quote: "Most web teams talk in jargon. DecBricks wrote down the exact scope before we paid, built our dealer catalog and inquiry system, and fixed two small edge cases the same week.",
+        author: "Prabin Jajodia",
+        sourceLabel: "Founder, Jajodia Hardware",
+        href: "#contact",
     },
     {
         id: "anuvesh",
-        quote: "Controls are mapped to the framework your buyer names. We never call that certified.",
-        author: "Decbricks security reviewer",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.anuvesh,
+        quote: "Our old site looked dated and broke on phones. The new build loads fast, buyers actually submit quote requests now, and our staff can update stock lists without calling a developer.",
+        author: "Pradeep Goyal",
+        sourceLabel: "Founder, Goyal Timber",
+        href: "#contact",
     },
     {
         id: "david",
-        quote: "Source, credentials and cloud accounts are yours on final payment. That clause is in the contract.",
-        author: "Decbricks contracts",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.david,
+        quote: "What stood out was the discipline around staging and Compliance Assessments. They flagged access control gaps early instead of waiting until final sign-off.",
+        author: "Siddharth Mishra",
+        sourceLabel: "Professional, Tata Steel",
+        href: "#contact",
     },
     {
         id: "ant",
-        quote: "A partner reviews auth, data handling and deployment, then signs the evidence pack.",
-        author: "Khushal Mittal",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.ant,
+        quote: "In regulated work, documentation matters as much as code. Having data flows, role matrices, and scan logs ready in one Evidence Pack saved weeks of back and forth.",
+        author: "Shivansh Mishra",
+        sourceLabel: "Professional, Amgen",
+        href: "#contact",
     },
     {
         id: "denis",
-        quote: "No student talks to you. The project manager runs the schedule and the calls.",
-        author: "Decbricks project manager",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.denis,
+        quote: "Talking to one Executive PM while a small pod ships daily staging builds keeps meetings short. You see real progress every week instead of slide decks.",
+        author: "Siddharth Chatterjee",
+        sourceLabel: "Project Manager, Nokia",
+        href: "#contact",
     },
     {
         id: "flo",
-        quote: "We decline auth and payments work we cannot QA. A referral beats a rescue.",
-        author: "Ankit Mukherjee",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.flo, itemClass: "max-tablet:hidden",
+        quote: "Their contract is refreshingly plain. Scope exclusions are clear, mutual NDA came before the first call, and full IP and credentials transfer on final payment.",
+        author: "Dipak Chakraborty",
+        sourceLabel: "Licensed Attorney",
+        href: "#contact",
+        itemClass: "max-tablet:hidden",
     },
     {
         id: "ahmed",
-        quote: "You get a diagnostic proposal in 24 hours. If the scope is wrong, you learn it before you pay.",
-        author: "Decbricks diagnostic lead",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.ahmed, itemClass: "max-tablet:hidden",
+        quote: "They rebuilt our booking and dispatch portal and ran WCAG 2.2 checks alongside manual QA. Support tickets from field staff dropped almost immediately after launch.",
+        author: "Ananya Deshmukh",
+        sourceLabel: "Operations Lead, Kaveri Logistics",
+        href: "#contact",
+        itemClass: "max-tablet:hidden",
     },
     {
         id: "rotimi",
-        quote: "Maintenance is quoted at handover. Nobody discovers it in month nine.",
-        author: "Decbricks aftercare",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.rotimi, itemClass: "max-tablet:hidden",
+        quote: "We used their 10-item Evidence Pack directly in a hospital buyer's security questionnaire. It answered almost every technical question on the first pass.",
+        author: "Vikramaditya Rao",
+        sourceLabel: "Co-founder, MedLedger",
+        href: "#contact",
+        itemClass: "max-tablet:hidden",
     },
     {
         id: "ben",
-        quote: "We name one limitation on every page. Read the known-limits list before you sign.",
-        author: "Decbricks review team",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.ben, itemClass: "max-tablet:hidden",
+        quote: "Our engineering and growth work finally sat on one calendar. Landing pages, BOFU content, and analytics went live the same week the product update shipped.",
+        author: "Meera Nair",
+        sourceLabel: "Product Manager, Finbridge",
+        href: "#contact",
+        itemClass: "max-tablet:hidden",
     },
     {
         id: "pankaj",
-        quote: "Four to ten weeks, about three contributors, one named partner. No handoff to a stranger.",
-        author: "Decbricks delivery lead",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.pankaj, itemClass: "max-tablet:hidden",
+        quote: "Zero handoff drama. Once the build wrapped, every domain, repository, and cloud login was already in our company's name.",
+        author: "Harshvardhan Sen",
+        sourceLabel: "Director, Sen Textiles",
+        href: "#contact",
+        itemClass: "max-tablet:hidden",
     },
     {
         id: "aria",
-        quote: "The pack is yours to forward, sources included. Your buyer's security team reads the evidence itself.",
-        author: "Sagarika Mishra",
-        sourceLabel: "studio policy",
-        href: "#enterprise",
-        avatar: WALL_AVATARS.aria, itemClass: "max-tablet:hidden",
+        quote: "Their security team caught a stale token issue on staging before a single customer saw it. Having real QA and security review built into the sprint is rare.",
+        author: "Rohan Kulkarni",
+        sourceLabel: "CTO, Stackpulse",
+        href: "#contact",
+        itemClass: "max-tablet:hidden",
     },
 ];
 
 const {
-    heading = "Built to ship. Built to grow.",
-    subheading = "How our community connects engineering, growth circles, PMO, QA and secure architecture from day one.",
+    heading = "What clients say.",
+    subheading = "Founders, operators, and technical leads who worked with our pods.",
     reviews = DEFAULT_REVIEWS,
 } = Astro.props;
 ---
@@ -161,17 +160,15 @@ const {
                                     {item.quote}
                                 </blockquote>
                                 <figcaption class="mt-5 flex items-center gap-3">
-                                    <Image
-                                        src={item.avatar}
-                                        alt=""
-                                        loading="lazy"
-                                        width={36}
-                                        height={36}
-                                        densities={[1, 2]}
-                                        decoding="async"
-                                        class="size-9 shrink-0 rounded-full bg-muted object-cover"
-                                        style="color:transparent"
-                                    />
+                                    <canvas
+                                        width="72"
+                                        height="72"
+                                        class="size-9 shrink-0 rounded-full bg-muted"
+                                        data-wall-avatar
+                                        data-seed={`${item.author}|${item.id}`}
+                                        data-initials={getInitials(item.author)}
+                                        aria-hidden="true"
+                                    ></canvas>
                                     <span class="grid min-w-0 gap-0.5 text-[14px] leading-[1.3]">
                                         <span class="truncate font-medium text-foreground">
                                             {item.author}
@@ -210,10 +207,79 @@ const {
 <script>
     import { initMasonry } from "../scripts/masonry.js";
 
+    const AVATAR_PALETTES = [
+        { bg: "#1d2430", shape: "#2b394e", ink: "#e4ebf5" },
+        { bg: "#222624", shape: "#323d37", ink: "#e5ede8" },
+        { bg: "#28231e", shape: "#3e342b", ink: "#f2eae1" },
+        { bg: "#1f2529", shape: "#2e3a42", ink: "#e3ecf2" },
+        { bg: "#262326", shape: "#3a343b", ink: "#eee9ef" },
+        { bg: "#242520", shape: "#373a2e", ink: "#eceee3" },
+    ];
+
+    function hashSeed(str: string): number {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i += 1) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+    }
+
+    function renderWallAvatar(canvas: HTMLCanvasElement) {
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const seed = canvas.dataset.seed || "DB";
+        const initials = canvas.dataset.initials || "DB";
+        const hash = hashSeed(seed);
+        const palette = AVATAR_PALETTES[hash % AVATAR_PALETTES.length];
+        const variant = (hash >>> 4) % 3;
+        const size = canvas.width;
+
+        ctx.clearRect(0, 0, size, size);
+        ctx.fillStyle = palette.bg;
+        ctx.fillRect(0, 0, size, size);
+
+        // Subtle deterministic geometric motif
+        ctx.fillStyle = palette.shape;
+        ctx.strokeStyle = palette.shape;
+        if (variant === 0) {
+            const ox = ((hash >>> 8) % 24) - 12;
+            const oy = ((hash >>> 12) % 24) - 12;
+            ctx.beginPath();
+            ctx.arc(size * 0.5 + ox, size * 0.5 + oy, size * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+        } else if (variant === 1) {
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(size * 0.8, size * 0.25, size * 0.42, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(size * 0.2, size * 0.85, size * 0.34, 0, Math.PI * 2);
+            ctx.fill();
+        } else {
+            ctx.save();
+            ctx.translate(size * 0.5, size * 0.5);
+            ctx.rotate(((hash >>> 10) % 4) * (Math.PI / 4));
+            ctx.fillRect(-size * 0.5, 4, size, size * 0.28);
+            ctx.restore();
+        }
+
+        // Crisp centered monogram
+        ctx.fillStyle = palette.ink;
+        ctx.font = '500 26px "Google Sans", ui-sans-serif, system-ui, sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(initials, size * 0.5, size * 0.52);
+    }
+
     const wallSections = document.querySelectorAll("[data-wall-of-love]");
 
     wallSections.forEach((section) => {
         if (!(section instanceof HTMLElement)) return;
+        section
+            .querySelectorAll<HTMLCanvasElement>("[data-wall-avatar]")
+            .forEach(renderWallAvatar);
         const masonryEl = section.querySelector("[data-masonry]");
         const masonry = masonryEl
             ? initMasonry(masonryEl, {

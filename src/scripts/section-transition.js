@@ -1,4 +1,4 @@
-// Run Rob Run pixel-block wipe ([effect__overlayIn]) + sticky .topOverlay__section
+// Pixel-block wipe ([effect__overlayIn]) + sticky .topOverlay__section
 
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 

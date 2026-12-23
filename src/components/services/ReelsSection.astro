@@ -235,10 +235,10 @@ const REELS: ReelItem[] = [
     );
     observer.observe(section);
 
-    // Matches Contra Framer scroll effects:
-    // 1. Cards 2 & 4 vertical parallax (__framer__speed: 110 -> -scrollY * 0.1)
+    // Scroll effects:
+    // 1. Cards 2 & 4 vertical parallax (-scrollY * 0.1)
     // 2. All 4 inner video containers zoom 1 -> 1.5 as next section enters viewport
-    //    (__framer__transformTrigger: "onScrollTarget", threshold: 1, spring 400/60)
+    //    (onScrollTarget, threshold 1, spring 400/60)
     let rafId = 0;
     let currentScale = 1;
     let targetScale = 1;

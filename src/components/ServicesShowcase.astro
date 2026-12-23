@@ -1,0 +1,121 @@
+---
+import { Image } from "astro:assets";
+import "../styles/faqs.css";
+import "../styles/services-showcase.css";
+import { SERVICE_CATEGORIES } from "../data/services/index.ts";
+import piranesiColonne from "../assets/services-showcase/piranesi-colonne.webp";
+import decbricksLogo from "../assets/services-showcase/logo.svg";
+import escherHighLow from "../assets/services-showcase/escher-high-low.webp";
+import editorialAscii from "../assets/services-showcase/editorial-ascii-002.webp";
+---
+
+<section
+  id="services"
+  aria-label="What we build and run"
+  class="big-img-section"
+  data-services-showcase
+>
+  <div class="scroll-anim-wrapper overflow-clip">
+    <div class="experiment-content-wrapper text">
+      <div class="big-img-ground" aria-hidden="true"></div>
+
+      <div class="experiment-wrapper pointer-events-off">
+        <div class="big-img-wrapper">
+          <div class="big-img-item _2" style="transform: translate3d(0%, 55vh, 0px);">
+            <Image src={escherHighLow} alt="" class="big-img" loading="lazy" decoding="async" />
+          </div>
+          <div class="big-img-item _3" style="transform: translate3d(0%, 95vh, 0px);">
+            <Image src={editorialAscii} alt="" class="big-img" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="faqs-section svc-tablet-section services-showcase-tablet"
+        data-showcase-tablet
+        style="opacity: 0; transform: translate3d(0px, 24px, 0px); pointer-events: none;"
+      >
+        <div class="faqs">
+          <div class="faqs-heading">
+            <h2>
+              <span class="block">What we</span>
+              <span class="block">build and run.</span>
+            </h2>
+            <div class="faqs-actions">
+              <a href="/services/" class="faqs-btn faqs-btn--primary">
+                Explore all services
+                <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
+                  <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+                </svg>
+              </a>
+              <a href="/contact" class="faqs-btn faqs-btn--secondary">
+                Ask a service
+                <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
+                  <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+                </svg>
+              </a>
+            </div>
+            <p class="faqs-subhead">
+              Five practices under one roof. Pick a focused sprint or a full audit&#8209;ready build with daily QA, security review, and compliance assessments.
+            </p>
+          </div>
+
+          <div class="page-entry-skills svc-skills" data-svc-skills>
+            {SERVICE_CATEGORIES.map((category, idx) => (
+              <a
+                href={`/services/${category.slug}`}
+                class="page-entry-skill-row is-visible"
+                style={`--skill-row-delay: ${(idx * 0.06).toFixed(2)}s;`}
+              >
+                <span class="page-entry-skill-hover-bar" aria-hidden="true"></span>
+                <div class="svc-skill-col svc-skill-col--title">
+                  <h3 class="page-entry-skill-title">{category.shortTitle}</h3>
+                  <svg
+                    class="svc-skill-arrow"
+                    data-slot="icon"
+                    fill="none"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-slider-anim" style="transform: translate3d(-203%, 0vh, 0px);">
+        <div id="big-photo-1" class="img-slider-item _1">
+          <Image
+            src={piranesiColonne}
+            alt="Classical architectural engraving"
+            class="big-scroll-img _1"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="showcase-photo-logo-wrap" data-showcase-photo-logo data-visible="false" aria-hidden="true">
+            <img src={decbricksLogo.src} alt="" class="showcase-photo-logo" loading="lazy" decoding="async" />
+          </div>
+          <div class="img-bg-color _1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay overlay__grey" data-effect-overlay-in="" aria-hidden="true"></div>
+</section>
+
+<script>
+  import { initServicesShowcase } from "../scripts/services-showcase.js";
+
+  const section = document.querySelector("[data-services-showcase]");
+  if (section) {
+    const instance = initServicesShowcase(section);
+    window.addEventListener("pagehide", () => instance.destroy(), { once: true });
+  }
+</script>

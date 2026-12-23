@@ -116,6 +116,13 @@
   height: 135vh;
 }
 
+/* Hide on desktop where ServicesShowcase is shown */
+@media (min-width: 992px) {
+  .showcase-scroll-runway {
+    display: none;
+  }
+}
+
 .showcase-sticky {
   position: sticky;
   top: 0;

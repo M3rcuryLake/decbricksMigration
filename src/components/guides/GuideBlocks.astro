@@ -86,7 +86,7 @@ const { blocks, guideSlug } = Astro.props;
         class="gd-checklist"
         data-guide-checklist
         data-guide-slug={guideSlug}
-        data-rb-spotlight
+        data-fx-spotlight
         role="region"
         aria-label={block.title}
       >
@@ -130,7 +130,7 @@ const { blocks, guideSlug } = Astro.props;
     const fileBase = block.filename.split("/").pop() ?? block.filename;
 
     return (
-      <div class="gd-artifact" data-guide-artifact data-rb-spotlight>
+      <div class="gd-artifact" data-guide-artifact data-fx-spotlight>
         <div class="gd-artifact-head">
           <div class="gd-artifact-tabs">
             <span class="gd-artifact-tab" title={block.filename}>

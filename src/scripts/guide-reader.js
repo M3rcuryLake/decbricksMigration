@@ -319,10 +319,10 @@ export function initGuideReader(root = document) {
     });
   });
 
-  // 6. ReactBits SpotlightCard (pointer-tracked neutral sheen on fine pointers)
+  // 6. SpotlightCard (pointer-tracked neutral sheen on fine pointers)
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   if (!reducedMotion && finePointer) {
-    const spotCards = Array.from(root.querySelectorAll("[data-rb-spotlight]"));
+    const spotCards = Array.from(root.querySelectorAll("[data-fx-spotlight]"));
     spotCards.forEach((card) => {
       let spotRaf = 0;
       let nextX = 0;
@@ -355,8 +355,8 @@ export function initGuideReader(root = document) {
       });
     });
 
-    // 7. ReactBits Magnet (subtle <= 4px pull on CTA)
-    const magnets = Array.from(root.querySelectorAll("[data-rb-magnet]"));
+    // 7. Magnet (subtle <= 4px pull on CTA)
+    const magnets = Array.from(root.querySelectorAll("[data-fx-magnet]"));
     magnets.forEach((el) => {
       const onMove = (event) => {
         const rect = el.getBoundingClientRect();
@@ -377,9 +377,9 @@ export function initGuideReader(root = document) {
     });
   }
 
-  // 8. ReactBits SplitText one-shot word entrance on hero H1
+  // 8. SplitText one-shot word entrance on hero H1
   if (!reducedMotion) {
-    const splitEl = root.querySelector("[data-rb-split]");
+    const splitEl = root.querySelector("[data-fx-split]");
     if (splitEl && !splitEl.dataset.splitDone) {
       const rawText = (splitEl.textContent ?? "").trim();
       const words = rawText.split(/\s+/).filter(Boolean);

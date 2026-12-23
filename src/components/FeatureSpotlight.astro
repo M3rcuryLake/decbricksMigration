@@ -8,15 +8,15 @@ import spotlightChartImg from "../assets/contributers/spotlight-health-chart-glo
 const BENEFITS = [
   {
     icon: "opportunity",
-    text: "Join a squad of about three contributors guided by an experienced Lead and Executive Project Manager",
+    text: "Own full client features inside a remote pod of 2 to 5 people alongside a senior Project Lead and an Executive PM who clears scope blockers",
   },
   {
     icon: "job",
-    text: "Get paid for your work, share in what each project earns and leave with shipped client work",
+    text: "Agree on fixed milestone pay and project bonuses before kickoff. Payouts trigger once manual QA approves your work, regardless of client invoice timing",
   },
   {
     icon: "verified",
-    text: "Every build goes through QA, security and compliance review to meet international client standards",
+    text: "Ship every pull request through manual browser QA, WCAG 2.2 checks, security review, and Compliance Assessments on daily staging builds",
   },
 ] as const;
 ---
@@ -74,12 +74,15 @@ const BENEFITS = [
 
       <div class="feature-spotlight-copy">
         <h2 id="feature-spotlight-heading" class="feature-spotlight-title">
-          Production experience beyond a junior seat
+          Real production work
         </h2>
         <p class="feature-spotlight-lead">
-          If you are one to three years into your career, work remote and
-          project-based alongside your current commitments and build a credible
-          portfolio.
+          We hire by interview, looking at real repos, Figma files, and live
+          campaigns you have already shipped. Work is remote and project based,
+          so you pick pods that fit your weekly hours and existing commitments.
+          Inside each pod, a senior Project Lead handles architecture reviews
+          and an Executive PM runs client communication, leaving you free to
+          focus on shipping clean work to international standards.
         </p>
 
         <div class="about-content-card">
@@ -180,7 +183,7 @@ const BENEFITS = [
   .feature-spotlight-grid {
     display: grid;
     grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(3.5rem, 7vw, 7rem);
     align-items: center;
   }
 
@@ -242,7 +245,7 @@ const BENEFITS = [
 
   .feature-spotlight-lead {
     margin: 28px 0 0;
-    max-width: 600px;
+    max-width: none;
     color: rgba(242, 242, 242, 0.78);
     font-size: 20px;
     font-weight: 400;
@@ -253,6 +256,7 @@ const BENEFITS = [
   .feature-spotlight :global(.about-content-card) {
     margin-top: 28px;
     width: 100%;
+    max-width: none;
   }
 
   @media (max-width: 1280px) {

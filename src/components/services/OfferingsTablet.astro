@@ -10,7 +10,7 @@ interface Props {
   showActions?: boolean;
 }
 
-const { category, id = "services-list", showActions = true } = Astro.props;
+const { category, id = "services-list" } = Astro.props;
 const stickerPoolJson = await getFaqStickerPoolJson();
 ---
 
@@ -30,33 +30,6 @@ const stickerPoolJson = await getFaqStickerPoolJson();
         <p>
           Select any offering below to inspect deliverables, fit boundaries, and full scope.
         </p>
-        {showActions ? (
-          <div class="faqs-actions">
-            <a
-              href="https://cal.com/decbricks-team/meeting"
-              target="_blank"
-              rel="noreferrer"
-              class="faqs-btn faqs-btn--primary"
-            >
-              Book a call
-              <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
-                <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
-              </svg>
-            </a>
-            <button type="button" class="faqs-btn faqs-btn--secondary" data-open-service-finder>
-              Jump to a service
-            </button>
-          </div>
-        ) : (
-          <div class="faqs-actions">
-            <a href={`/services/${category.slug}`} class="faqs-btn faqs-btn--primary">
-              Explore {category.shortTitle}
-              <svg aria-hidden="true" fill="none" height="10" width="7" viewBox="0 0 7 10">
-                <path d="M1.5 9 5.5 5 1.5 1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
-              </svg>
-            </a>
-          </div>
-        )}
       </div>
 
       <div class="faqs-stickers" aria-hidden="true" data-sticker-pool={stickerPoolJson}>

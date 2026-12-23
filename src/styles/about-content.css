@@ -1,5 +1,4 @@
-/* AboutContent — contra.com/partners framer-18cc0ie swapped to [pictures][text]
-   Text column uses Enterprise #enterprise .grid.gap-6 layout & dark tokens. */
+/* AboutContent — two-column showcase ([pictures][text]) using dark tokens */
 
 .about-content-wrap {
   --page-max: 1320px;
@@ -33,7 +32,7 @@
   position: relative;
 }
 
-/* Left column: 3-col staggered collage cloned from framer-lsqo9q */
+/* Left column: 3-col staggered collage */
 .about-collage {
   position: relative;
   width: 100%;
@@ -81,7 +80,7 @@
   min-width: 0;
 }
 
-/* Matches contra.com/partners staggered column offsets:
+/* Staggered column offsets:
    col-2 highest (0), col-3 shifted down (~84px), col-1 lowest (100px) */
 .about-collage-col--1 {
   padding-top: 100px;
@@ -117,7 +116,7 @@
   pointer-events: none;
 }
 
-/* Ditto badge components matching framer-bxm469 / framer-qvr2u0 / framer-11omrzv */
+/* Floating badge chips */
 .about-expert-badge {
   position: absolute;
   z-index: 2;
@@ -137,17 +136,17 @@
   user-select: none;
 }
 
-.about-expert-badge--spline {
+.about-expert-badge--1 {
   top: -16px;
   left: -16px;
 }
 
-.about-expert-badge--rive {
+.about-expert-badge--2 {
   bottom: -16px;
   left: -16px;
 }
 
-.about-expert-badge--framer {
+.about-expert-badge--3 {
   bottom: -16px;
   right: -16px;
 }
@@ -345,17 +344,17 @@
     padding: 5px 9px 5px 6px;
   }
 
-  .about-expert-badge--spline {
+  .about-expert-badge--1 {
     top: -12px;
     left: -8px;
   }
 
-  .about-expert-badge--rive {
+  .about-expert-badge--2 {
     bottom: -12px;
     left: -8px;
   }
 
-  .about-expert-badge--framer {
+  .about-expert-badge--3 {
     bottom: -12px;
     right: -8px;
   }

@@ -8,7 +8,7 @@ const COLLAGE_COLUMNS = [
   {
     className: "about-collage-col about-collage-col--1",
     cards: [
-      { badge: "about-expert-badge--spline" },
+      { badge: "about-expert-badge--1" },
       { badge: null },
     ],
   },
@@ -16,29 +16,41 @@ const COLLAGE_COLUMNS = [
     className: "about-collage-col about-collage-col--2",
     cards: [
       { badge: null },
-      { badge: "about-expert-badge--rive" },
+      { badge: "about-expert-badge--2" },
     ],
   },
   {
     className: "about-collage-col about-collage-col--3",
     cards: [
-      { badge: "about-expert-badge--framer" },
+      { badge: "about-expert-badge--3" },
       { badge: null },
     ],
   },
 ];
 
-const DELIVERY_POINTS = [
-  "In-house PMO and QA team analyzing your effective surface before launch.",
-  "In-house marketing, content creation, production, outreach and strategy circles.",
-  "Security and compliance built into the architecture from the first sprint.",
+const DEFAULT_DELIVERY_POINTS = [
+  "A small pod of 2 to 5 people reporting straight to your Executive PM and Project Lead.",
+  "Daily staging builds checked by QA, our security team, and Compliance Assessments.",
+  "Every repo, domain, credential, and asset transfers to you on final payment.",
 ];
 
 interface Props {
   collageCount?: 4 | 6;
+  titleLines?: [string, string];
+  lead?: string;
+  points?: string[];
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
 }
 
-const { collageCount = 6 } = Astro.props;
+const {
+  collageCount = 6,
+  titleLines = ["One team,", "one person in charge."],
+  lead = "Most startups juggle a freelance developer, a designer, a last-minute security consultant, and a separate agency after launch. We keep the build, the checks, and the growth work on one shared plan.",
+  points = DEFAULT_DELIVERY_POINTS,
+} = Astro.props;
 const baseColumns =
   collageCount === 4 ? COLLAGE_COLUMNS.slice(0, 2) : COLLAGE_COLUMNS;
 const [assets, badgeTools] = await Promise.all([
@@ -149,20 +161,16 @@ const columns = baseColumns.map((col) => ({
 
     <div class="about-content-text">
       <h2 data-text-reveal class="about-content-title">
-        <span class="block">Built to scale,</span>
-        <span class="block">backed by 100+ pros.</span>
+        <span class="block">{titleLines[0]}</span>
+        <span class="block">{titleLines[1]}</span>
       </h2>
 
-      <p class="about-content-lead">
-        Most studios hand over code and leave you to figure out QA, security and
-        growth alone. Our in-house PMO, QA and growth circles run beside
-        engineering from day one through enterprise scale.
-      </p>
+      <p class="about-content-lead">{lead}</p>
 
       <div class="about-content-card">
         <ul class="about-content-list">
           {
-            DELIVERY_POINTS.map((point) => (
+            points.map((point) => (
               <li>
                 <svg
                   viewBox="0 0 24 24"
@@ -180,53 +188,6 @@ const columns = baseColumns.map((col) => ({
             ))
           }
         </ul>
-      </div>
-
-      <div class="about-content-actions">
-        <a
-          href="/contact"
-          class="about-btn about-btn-primary"
-        >
-          Talk to a partner
-          <svg
-            aria-hidden="true"
-            fill="none"
-            height="10"
-            width="7"
-            viewBox="0 0 7 10"
-            style="flex-shrink:0;width:7px;height:10px"
-          >
-            <path
-              d="M1.5 9 5.5 5 1.5 1"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.6"
-            ></path>
-          </svg>
-        </a>
-        <a
-          href="/#enterprise"
-          class="about-btn about-btn-outline"
-        >
-          See our work
-          <svg
-            aria-hidden="true"
-            fill="none"
-            height="10"
-            width="7"
-            viewBox="0 0 7 10"
-            style="flex-shrink:0;width:7px;height:10px"
-          >
-            <path
-              d="M1.5 9 5.5 5 1.5 1"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.6"
-            ></path>
-          </svg>
-        </a>
       </div>
     </div>
   </div>

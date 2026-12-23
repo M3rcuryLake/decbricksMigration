@@ -1,5 +1,4 @@
-/* Cloned from https://cal.com/events (section#how) via REA + Playwright.
-   Modified so .ev-ticket-photo and .ev-ticket-piece remain permanently open
+/* Process timeline cards — .ev-ticket-photo and .ev-ticket-piece remain open
    at all times (including on hover and focus). */
 
 .ev-how-section {
@@ -75,6 +74,16 @@ html.dark .ev-how-section {
   margin-top: 9rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 9.5rem 2rem;
+}
+
+@media (min-width: 1025px) {
+  .ev-tickets--4 {
+    padding-bottom: 4rem;
+  }
+
+  .ev-tickets--4 > .ev-ticket:nth-child(even) {
+    transform: translateY(4rem);
+  }
 }
 
 .ev-ticket {

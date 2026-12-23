@@ -10,9 +10,24 @@ import pmAvatar from "../assets/enterprise/pm-avatar.webp";
 interface Props {
   variant?: "about" | "landing";
   id?: string;
+  title?: string;
+  lead?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
 }
 
-const { variant = "about", id } = Astro.props;
+const {
+  variant = "about",
+  id,
+  title = "Build and grow under one roof.",
+  lead = "You get a small team of 2 to 5 vetted people led by one Executive PM. We run manual QA, security checks, and Compliance Assessments on staging every day before anything ships. Start with a 15-day Launch Sprint on a frozen scope, or kick off a full Audit-Ready Build with a 10-item Compliance Evidence Pack.",
+  primaryLabel = "Book a 15-min call",
+  primaryHref = "/contact#booking",
+  secondaryLabel = "Ask for an NDA",
+  secondaryHref = "/contact",
+} = Astro.props;
 const isLanding = variant === "landing";
 ---
 
@@ -27,29 +42,18 @@ const isLanding = variant === "landing";
       <div class="about-hero-copy">
         {
           isLanding ? (
-            <h2 class="about-hero-title">
-              Growth, strategy and development under one roof.
-            </h2>
+            <h2 class="about-hero-title" data-text-reveal>{title}</h2>
           ) : (
-            <h1 class="about-hero-title">
-              Growth, strategy and development under one roof.
-            </h1>
+            <h1 class="about-hero-title">{title}</h1>
           )
         }
-        <p class="about-hero-lead">
-          Decbricks is a community of 100+ professionals that builds security
-          and compliance into the architecture from day one. We take startups
-          from first MVP to launch and partner with enterprises on active
-          development, growth strategy and continuous security.
-        </p>
+        <p class="about-hero-lead">{lead}</p>
         <div class="about-hero-actions">
           <a
-            href="https://cal.com/decbricks-team/meeting"
+            href={primaryHref}
             class="about-btn about-btn-primary"
-            rel="noopener noreferrer"
-            target="_blank"
           >
-            Book a call
+            {primaryLabel}
             <svg
               aria-hidden="true"
               fill="none"
@@ -67,8 +71,8 @@ const isLanding = variant === "landing";
               ></path>
             </svg>
           </a>
-          <a href="/contact" class="about-btn about-btn-outline">
-            Contact
+          <a href={secondaryHref} class="about-btn about-btn-outline">
+            {secondaryLabel}
             <svg
               aria-hidden="true"
               fill="none"
@@ -138,19 +142,21 @@ const isLanding = variant === "landing";
                       decoding="async"
                     />
                   </span>
-                  <span class="platform-agent-title">Delivery lead</span>
+                  <span class="platform-agent-title">Executive PM</span>
                 </div>
                 <div class="platform-agent-body">
                   <div class="platform-turn" data-shown="true">
                     <p class="platform-user-msg">
-                      What do we need signed off before the pilot ships, and what can wait?
+                      Can you get us ready for an enterprise security review?
                     </p>
                   </div>
                   <div class="platform-turn" data-shown="true">
                     <div class="platform-agent-text">
                       <p>
-                        Role-based access, encryption at rest and a privacy note for the pilot.
-                        The full SOC 2 Type II observation window can start after launch.
+                        Your auditor handles the certificate. We build to SOC 2,
+                        HIPAA, GDPR, DPDP, and ISO 27001 controls from week one
+                        and hand over a 10-item Evidence Pack so questionnaires
+                        take days.
                       </p>
                     </div>
                   </div>

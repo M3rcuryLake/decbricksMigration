@@ -26,23 +26,41 @@ interface Props {
 
 const { guide } = Astro.props;
 const marginNotes = guide.chapters.filter((ch) => Boolean(ch.marginNote));
+const relatedGuides = guide.relatedSlugs
+  .map((s) => GUIDES.find((g) => g.slug === s))
+  .filter((g): g is GuideDocument => Boolean(g));
+const faqSchema = guide.faqs?.length
+  ? JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: guide.faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    })
+  : null;
 ---
 
 <Layout
-  title={`${guide.title} — Guides — Decbricks`}
+  title={`${guide.title} | Guides | DecBricks`}
   description={guide.summary}
 >
+  {faqSchema && <script type="application/ld+json" set:html={faqSchema} />}
   <Nav />
 
   <main class="gd-page">
     <div class="gd-container">
-      {/* Centered Editorial Title Header (Anthropic Engineering rhythm) */}
+      {/* Centered Editorial Title Header */}
       <header class="gd-header" aria-labelledby="guide-hero-title">
         <MatrixBackdrop />
         <p class="gd-kicker">
           <span>{guide.topic}</span>
         </p>
-        <h1 id="guide-hero-title" class="gd-title" data-rb-split>{guide.title}</h1>
+        <h1 id="guide-hero-title" class="gd-title" data-fx-split>{guide.title}</h1>
         <p class="gd-summary">{guide.summary}</p>
       </header>
 
@@ -80,6 +98,45 @@ const marginNotes = guide.chapters.filter((ch) => Boolean(ch.marginNote));
                 <GuideBlocks blocks={chapter.blocks} guideSlug={guide.slug} />
               </section>
             ))}
+
+            {guide.faqs && guide.faqs.length > 0 && (
+              <section
+                id="faq"
+                class="gd-chapter"
+                data-guide-chapter
+                aria-labelledby="faq-heading"
+              >
+                <header class="gd-chapter-head">
+                  <h2 id="faq-heading" class="gd-chapter-title">
+                    Common buyer questions
+                  </h2>
+                </header>
+                <div class="gd-faq-list">
+                  {guide.faqs.map((item) => (
+                    <div class="gd-callout">
+                      <h3 class="gd-callout-title">{item.question}</h3>
+                      <p class="gd-callout-body">{item.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {relatedGuides.length > 0 && (
+              <nav class="gd-chapter" aria-label="Related guides">
+                <header class="gd-chapter-head">
+                  <h2 class="gd-chapter-title">Next guides to read</h2>
+                </header>
+                <div class="gd-faq-list">
+                  {relatedGuides.map((rel) => (
+                    <a class="gd-callout gd-rel-link" href={`/guides/${rel.slug}`}>
+                      <span class="gd-callout-title">{rel.title}</span>
+                      <span class="gd-callout-body">{rel.summary}</span>
+                    </a>
+                  ))}
+                </div>
+              </nav>
+            )}
           </article>
 
           <aside class="gd-meta-rail" aria-label="Guide details and notes">
@@ -108,13 +165,26 @@ const marginNotes = guide.chapters.filter((ch) => Boolean(ch.marginNote));
 
             <a
               class="gd-rail-cta"
-              href="https://cal.com/decbricks-team/meeting"
-              target="_blank"
-              rel="noreferrer"
-              data-rb-magnet
+              href="/contact#booking"
+              data-fx-magnet
             >
-              Review your architecture
+              Book a 15-min Scope Call
             </a>
+
+            <a class="gd-rail-secondary" href="/contact">
+              Need an NDA or quick strategy brief first? Request here
+            </a>
+
+            {guide.pdfDownload && (
+              <a
+                class="gd-rail-secondary"
+                href={guide.pdfDownload.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {guide.pdfDownload.label}
+              </a>
+            )}
 
             {marginNotes.length > 0 && (
               <div class="gd-notes-wrap">
@@ -175,25 +245,28 @@ const marginNotes = guide.chapters.filter((ch) => Boolean(ch.marginNote));
       <div class="gd-popup-actions">
         <a
           class="gd-popup-cta"
-          href="https://cal.com/decbricks-team/meeting"
-          target="_blank"
-          rel="noreferrer"
+          href="/contact#booking"
         >
           Book a walkthrough
         </a>
       </div>
     </aside>
 
-    <Contact />
+    <Contact
+      titleLines={["Put this guide", "into production."]}
+      lead={`Working through ${guide.topic.toLowerCase()} right now? Share where your stack stands and we will send a short scope brief or sign a mutual NDA before a call.`}
+      primaryLabel="Book a 15-min call"
+      secondaryLabel="Request NDA or brief"
+    />
     <Footer />
   </main>
 
   <script>
     import { initGuideReader } from "../../scripts/guide-reader.js";
-    import { initRevelatioAsciiTv } from "../../scripts/revelatio-ascii-tv.js";
+    import { initAsciiTv } from "../../scripts/ascii-tv.js";
 
     const reader = initGuideReader(document);
-    const asciiTv = initRevelatioAsciiTv({
+    const asciiTv = initAsciiTv({
       canvas: "[data-ascii-canvas]",
       tvness: 0,
       cellSize: 12,
