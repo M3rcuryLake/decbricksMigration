@@ -78,7 +78,6 @@
   background-color: var(--showcase-site-bg);
   opacity: 0;
   pointer-events: none;
-  will-change: opacity;
 }
 
 /* Layer A: Intro triptych center & right columns */
@@ -147,7 +146,6 @@
   display: flex;
   align-items: stretch;
   overflow: hidden;
-  will-change: opacity, transform;
 }
 
 .big-img-section .services-showcase-tablet .faqs {
@@ -450,7 +448,6 @@
     opacity 680ms var(--showcase-ease),
     transform 680ms var(--showcase-ease),
     filter 680ms var(--showcase-ease);
-  will-change: opacity, transform, filter;
 }
 
 .big-img-section .showcase-photo-logo-wrap[data-visible="true"] {

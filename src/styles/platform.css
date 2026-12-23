@@ -258,7 +258,6 @@
   top: 50%;
   left: 50%;
   background: var(--gh-glare);
-  will-change: transform;
 }
 
 .platform-card .glare-hover__rim {

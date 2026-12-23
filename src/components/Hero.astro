@@ -190,5 +190,24 @@ import kimiAntonelliPoster from "../assets/hero/kimi-antonelli-poster.webp";
 <script>
     import { initHero } from "../scripts/hero.js";
     const hero = document.querySelector("section[data-step]");
-    if (hero) initHero(hero);
+    if (hero) {
+        initHero(hero);
+        const videos = hero.querySelectorAll("video.hero-photo");
+        if (videos.length && "IntersectionObserver" in window) {
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const io = new IntersectionObserver(
+                (entries) => {
+                    const visible = entries[0]?.isIntersecting;
+                    videos.forEach((v) => {
+                        if (!(v instanceof HTMLVideoElement)) return;
+                        if (visible && !reduced) v.play().catch(() => {});
+                        else v.pause();
+                    });
+                },
+                { threshold: 0.01 },
+            );
+            io.observe(hero);
+            window.addEventListener("pagehide", () => io.disconnect(), { once: true });
+        }
+    }
 </script>
