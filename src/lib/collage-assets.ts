@@ -26,7 +26,7 @@ export function getCollageBadges(): CollageBadge[] {
 const STILL_WIDTH = 640;
 
 const stillModules = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/about/prodshots/*.jpg",
+  "../assets/about/prodshots/*.webp",
   { eager: true },
 );
 

@@ -1,6 +1,6 @@
 ---
 import googleSansUrl from "../assets/Fonts/GoogleSans-Latin.woff2?url";
-import fgFuturistMediumUrl from "../assets/Fonts/FG_FuturistTRIAL-Medium.woff2?url";
+import fgFuturistRegularUrl from "../assets/Fonts/FG_FuturistTRIAL-Regular.woff2?url";
 import faviconUrl from "../assets/nav/logo.webp?url";
 import GradualBlur from "../components/GradualBlur.astro";
 
@@ -35,7 +35,7 @@ const ogImageURL = new URL("/og-image.jpg", site).href;
     />
     <link
       rel="preload"
-      href={fgFuturistMediumUrl}
+      href={fgFuturistRegularUrl}
       as="font"
       type="font/woff2"
       crossorigin
@@ -74,7 +74,8 @@ const ogImageURL = new URL("/og-image.jpg", site).href;
     />
     <script>
       import { initLenis } from "../scripts/lenis-scroll.js";
-      initLenis();
+      const cleanupLenis = initLenis();
+      window.addEventListener("pagehide", cleanupLenis, { once: true });
     </script>
     {import.meta.env.DEV && (
       <div

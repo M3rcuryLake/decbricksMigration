@@ -22,10 +22,10 @@ import editorialAscii from "../assets/services-showcase/editorial-ascii-002.webp
       <div class="experiment-wrapper pointer-events-off">
         <div class="big-img-wrapper">
           <div class="big-img-item _2" style="transform: translate3d(0%, 55vh, 0px);">
-            <Image src={escherHighLow} alt="" class="big-img" loading="lazy" decoding="async" />
+            <Image src={escherHighLow} alt="" width={800} quality={80} class="big-img" loading="lazy" decoding="async" />
           </div>
           <div class="big-img-item _3" style="transform: translate3d(0%, 95vh, 0px);">
-            <Image src={editorialAscii} alt="" class="big-img" loading="lazy" decoding="async" />
+            <Image src={editorialAscii} alt="" width={800} quality={80} class="big-img" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -94,12 +94,14 @@ import editorialAscii from "../assets/services-showcase/editorial-ascii-002.webp
           <Image
             src={piranesiColonne}
             alt="Classical architectural engraving"
+            width={800}
+            quality={80}
             class="big-scroll-img _1"
             loading="lazy"
             decoding="async"
           />
           <div class="showcase-photo-logo-wrap" data-showcase-photo-logo data-visible="false" aria-hidden="true">
-            <img src={decbricksLogo.src} alt="" class="showcase-photo-logo" loading="lazy" decoding="async" />
+            <img src={decbricksLogo.src} alt="" width="600" height="136" class="showcase-photo-logo" loading="lazy" decoding="async" />
           </div>
           <div class="img-bg-color _1"></div>
         </div>

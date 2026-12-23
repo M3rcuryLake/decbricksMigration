@@ -2,11 +2,11 @@
 import "../styles/hero.css";
 import MatrixBackdrop from "./MatrixBackdrop.astro";
 import Search from "./Search.astro";
-import terminalCommutersVideo from "../assets/hero/terminal-commuters.mp4";
+import terminalCommutersVideo from "../assets/hero/terminal-commuters.webm";
 import terminalCommutersPoster from "../assets/hero/terminal-commuters-poster.webp";
-import productMaybeVideo from "../assets/hero/product-maybe.mp4";
+import productMaybeVideo from "../assets/hero/product-maybe.webm";
 import productMaybePoster from "../assets/hero/product-maybe-poster.webp";
-import kimiAntonelliVideo from "../assets/hero/kimi-antonelli.mp4";
+import kimiAntonelliVideo from "../assets/hero/kimi-antonelli.webm";
 import kimiAntonelliPoster from "../assets/hero/kimi-antonelli-poster.webp";
 ---
 
@@ -190,5 +190,24 @@ import kimiAntonelliPoster from "../assets/hero/kimi-antonelli-poster.webp";
 <script>
     import { initHero } from "../scripts/hero.js";
     const hero = document.querySelector("section[data-step]");
-    if (hero) initHero(hero);
+    if (hero) {
+        initHero(hero);
+        const videos = hero.querySelectorAll("video.hero-photo");
+        if (videos.length && "IntersectionObserver" in window) {
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const io = new IntersectionObserver(
+                (entries) => {
+                    const visible = entries[0]?.isIntersecting;
+                    videos.forEach((v) => {
+                        if (!(v instanceof HTMLVideoElement)) return;
+                        if (visible && !reduced) v.play().catch(() => {});
+                        else v.pause();
+                    });
+                },
+                { threshold: 0.01 },
+            );
+            io.observe(hero);
+            window.addEventListener("pagehide", () => io.disconnect(), { once: true });
+        }
+    }
 </script>
