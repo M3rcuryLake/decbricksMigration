@@ -24,10 +24,10 @@ import editorialAscii from "../assets/services-showcase/editorial-ascii-002.webp
       <div class="experiment-wrapper pointer-events-off">
         <div class="big-img-wrapper">
           <div class="big-img-item _2" style="transform: translate3d(0%, 55vh, 0px);">
-            <Image src={escherHighLow} alt="" width={800} format="avif" quality={72} class="big-img" loading="lazy" decoding="async" />
+            <Image src={escherHighLow} alt="" width={800} format="avif" quality={72} class="big-img" loading="eager" fetchpriority="low" decoding="async" />
           </div>
           <div class="big-img-item _3" style="transform: translate3d(0%, 95vh, 0px);">
-            <Image src={editorialAscii} alt="" width={800} format="avif" quality={72} class="big-img" loading="lazy" decoding="async" />
+            <Image src={editorialAscii} alt="" width={800} format="avif" quality={72} class="big-img" loading="eager" fetchpriority="low" decoding="async" />
           </div>
         </div>
       </div>
@@ -100,7 +100,8 @@ import editorialAscii from "../assets/services-showcase/editorial-ascii-002.webp
             format="avif"
             quality={72}
             class="big-scroll-img _1"
-            loading="lazy"
+            loading="eager"
+            fetchpriority="low"
             decoding="async"
           />
           <div class="showcase-photo-logo-wrap" data-showcase-photo-logo data-visible="false" aria-hidden="true">
