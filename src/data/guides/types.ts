@@ -1,11 +1,11 @@
-export interface GuideSchematicNode {
+interface GuideSchematicNode {
   chapterId: string;
   index: string;
   label: string;
   output: string;
 }
 
-export interface GuideMarginNote {
+interface GuideMarginNote {
   label: string;
   text: string;
 }
@@ -51,12 +51,12 @@ export interface GuideChapter {
   blocks: GuideBlock[];
 }
 
-export interface GuideFaqItem {
+interface GuideFaqItem {
   question: string;
   answer: string;
 }
 
-export interface GuideDownload {
+interface GuideDownload {
   label: string;
   href: string;
   note?: string;

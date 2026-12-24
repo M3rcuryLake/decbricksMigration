@@ -1,4 +1,4 @@
-export type StageId = "first-mvp" | "growth-stage" | "enterprise";
+type StageId = "first-mvp" | "growth-stage" | "enterprise";
 
 export interface StageProfile {
   id: StageId;

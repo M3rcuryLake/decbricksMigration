@@ -23,8 +23,4 @@ export const GUIDES: GuideDocument[] = [
   dpdpChecklistGuide,
 ];
 
-export function getGuideBySlug(slug: string): GuideDocument | undefined {
-  return GUIDES.find((guide) => guide.slug === slug);
-}
-
 export * from "./types";
