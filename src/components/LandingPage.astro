@@ -17,6 +17,16 @@ import "../styles/hero-layout.css";
 import "../styles/text-reveal.css";
 import "../styles/grid-cursor.css";
 import "../styles/section-transition.css";
+import faqs from "../data/faqs.json";
+import posts from "../data/journal.json";
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  wrapSchemaGraph,
+} from "../lib/seo-schema";
 
 interface Props {
   title?: string;
@@ -25,9 +35,40 @@ interface Props {
 }
 
 const { title, description, initialJournalSlug } = Astro.props;
+const activePost = initialJournalSlug
+  ? posts.find((post) => post.slug === initialJournalSlug)
+  : undefined;
+
+const schema = activePost
+  ? wrapSchemaGraph([
+      buildOrganizationSchema(),
+      buildBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Journal", path: "/#journal" },
+        { name: activePost.title, path: `/journal/${activePost.slug}` },
+      ]),
+      buildArticleSchema({
+        type: "BlogPosting",
+        headline: activePost.title,
+        description: activePost.excerpt,
+        path: `/journal/${activePost.slug}`,
+        datePublished: activePost.date,
+        authorName: activePost.author,
+      }),
+    ])
+  : wrapSchemaGraph([
+      buildOrganizationSchema(),
+      buildWebSiteSchema(),
+      buildFaqSchema(faqs.flatMap((group) => group.items)),
+    ]);
 ---
 
-<Layout title={title} description={description}>
+<Layout
+  title={title}
+  description={description}
+  ogType={activePost ? "article" : "website"}
+  schema={schema}
+>
   <Nav />
   <main class="hero-stage">
     <Hero />

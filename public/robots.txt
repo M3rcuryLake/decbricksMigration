@@ -1,5 +1,7 @@
+# DecBricks robots.txt — Allow all search, AI discovery, and AI retrieval crawlers
 User-agent: *
 Allow: /
 Disallow: /api/
 
+Host: https://decbricks.com
 Sitemap: https://decbricks.com/sitemap.xml

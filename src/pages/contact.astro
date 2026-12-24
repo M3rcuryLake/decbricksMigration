@@ -6,11 +6,37 @@ import InquiryHero from "../components/InquiryHero.astro";
 import CallScheduler from "../components/CallScheduler.astro";
 import Faqs from "../components/Faqs.astro";
 import Footer from "../components/Footer.astro";
+import faqs from "../data/faqs.json";
+import {
+  ORG_ID,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  wrapSchemaGraph,
+} from "../lib/seo-schema";
+import { SITE } from "../lib/sitemap";
+
+const contactFaqs = faqs.filter((c) => c.page === "contact").flatMap((c) => c.items);
+const contactSchema = wrapSchemaGraph([
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]),
+  {
+    "@type": "ContactPage",
+    name: "Contact DecBricks",
+    url: `${SITE}/contact`,
+    mainEntity: { "@id": ORG_ID },
+  },
+  ...(contactFaqs.length ? [buildFaqSchema(contactFaqs)] : []),
+]);
 ---
 
 <Layout
   title="Contact | DecBricks"
   description="Ask for a mutual NDA or a short strategy brief, or book a 15-minute call for a fixed-scope sprint or an Audit-Ready Build."
+  schema={contactSchema}
 >
   <Nav />
   <main>

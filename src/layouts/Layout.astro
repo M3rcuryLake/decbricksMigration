@@ -1,23 +1,32 @@
 ---
 import googleSansUrl from "../assets/Fonts/GoogleSans-Latin.woff2?url";
-import fgFuturistRegularUrl from "../assets/Fonts/FG_FuturistTRIAL-Regular.woff2?url";
+import fgFuturistMediumUrl from "../assets/Fonts/FG_FuturistTRIAL-Medium.woff2?url";
 import faviconUrl from "../assets/nav/logo.webp?url";
 import GradualBlur from "../components/GradualBlur.astro";
 
 interface Props {
   title?: string;
   description?: string;
+  schema?: Record<string, unknown>;
+  ogType?: "website" | "article";
+  robots?: string;
 }
 
 const {
   title = "DecBricks | Audit-Ready Product Builds, AI Automation & Growth",
   description = "Small pods of 2 to 5 vetted people led by one Executive PM. Fixed-scope sprints and Audit-Ready Builds with daily QA, security checks, Compliance Assessments, and a 10-item Evidence Pack.",
+  schema,
+  ogType = "website",
+  robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://decbricks.com");
 const normalizedPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const canonicalURL = new URL(normalizedPath, site).href;
-const ogImageURL = new URL("/og-image.jpg", site).href;
+const ogImageURL = new URL("/og-default.jpg", site).href;
+const serializedSchema = schema
+  ? JSON.stringify(schema).replace(/</g, "\\u003c")
+  : null;
 ---
 
 <!doctype html>
@@ -35,7 +44,7 @@ const ogImageURL = new URL("/og-image.jpg", site).href;
     />
     <link
       rel="preload"
-      href={fgFuturistRegularUrl}
+      href={fgFuturistMediumUrl}
       as="font"
       type="font/woff2"
       crossorigin
@@ -43,13 +52,17 @@ const ogImageURL = new URL("/og-image.jpg", site).href;
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
     <meta property="og:site_name" content="Decbricks" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:secure_url" content={ogImageURL} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Decbricks — Build, secure and grow your product with one team." />
@@ -57,6 +70,7 @@ const ogImageURL = new URL("/og-image.jpg", site).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
+    {serializedSchema && <script type="application/ld+json" set:html={serializedSchema} />}
     <title>{title}</title>
   </head>
   <body>

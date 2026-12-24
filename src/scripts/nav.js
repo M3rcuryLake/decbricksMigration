@@ -72,11 +72,22 @@ export function initNav(navBar) {
     }
   }
 
+  function positionDropdown(btn, panel) {
+    if (!btn || !panel) return;
+    const barRect = navBar.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const desiredLeft = btnRect.left - barRect.left - navBar.clientLeft;
+    const maxLeft = Math.max(0, navBar.clientWidth - panel.offsetWidth);
+    const left = Math.max(0, Math.min(desiredLeft, maxLeft));
+    panel.style.left = `${Math.round(left)}px`;
+  }
+
   function openDropdown(btn) {
     clearTimeout(closeTimer);
     const key = btn.dataset.navValue;
     const panel = key ? getPanel(key) : null;
     if (!panel) return;
+    positionDropdown(btn, panel);
     for (const otherBtn of dropdownTriggers) {
       otherBtn.setAttribute("aria-expanded", otherBtn === btn ? "true" : "false");
     }
@@ -437,8 +448,15 @@ export function initNav(navBar) {
     }
   };
 
+  const onResize = () => {
+    if (!activeTrigger) return;
+    const panel = getPanel(activeTrigger.dataset.navValue);
+    positionDropdown(activeTrigger, panel);
+  };
+
   document.addEventListener("keydown", onKeyDown);
   document.addEventListener("click", onDocClick);
+  window.addEventListener("resize", onResize);
 
   return () => {
     clearTimeout(closeTimer);
@@ -446,5 +464,6 @@ export function initNav(navBar) {
     clearTimeout(sheetCloseTimer);
     document.removeEventListener("keydown", onKeyDown);
     document.removeEventListener("click", onDocClick);
+    window.removeEventListener("resize", onResize);
   };
 }

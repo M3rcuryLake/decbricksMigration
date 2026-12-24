@@ -217,10 +217,10 @@
 .nav-dropdown::before {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -24px;
   left: 0;
   right: 0;
-  height: 10px;
+  height: 24px;
 }
 
 .nav-dropdown[data-open="true"] {
@@ -228,6 +228,7 @@
   visibility: visible;
   pointer-events: auto;
   transform: scale(1);
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
 }
 
 .nav-card {

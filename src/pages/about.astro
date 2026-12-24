@@ -9,11 +9,37 @@ import MissionPlate from "../components/MissionPlate.astro";
 import Faqs from "../components/Faqs.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/text-reveal.css";
+import faqs from "../data/faqs.json";
+import {
+  ORG_ID,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  wrapSchemaGraph,
+} from "../lib/seo-schema";
+import { SITE } from "../lib/sitemap";
+
+const aboutFaqs = faqs.filter((c) => c.page === "about").flatMap((c) => c.items);
+const aboutSchema = wrapSchemaGraph([
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]),
+  {
+    "@type": "AboutPage",
+    name: "About DecBricks",
+    url: `${SITE}/about`,
+    mainEntity: { "@id": ORG_ID },
+  },
+  ...(aboutFaqs.length ? [buildFaqSchema(aboutFaqs)] : []),
+]);
 ---
 
 <Layout
   title="About | DecBricks"
   description="Small pods of 2 to 5 vetted people led by one Executive PM. Fixed-scope sprints and Audit-Ready Builds with daily QA, security review, Compliance Assessments, and full handover."
+  schema={aboutSchema}
 >
   <Nav />
   <main>

@@ -16,7 +16,15 @@ const ndaId = `${idPrefix}-nda`;
 
 <div class="contact-reveal contact-plate" style="--i:1">
   <div class="contact-form-surface">
-    <form class="flex flex-col" data-contact-form novalidate>
+    <form class="flex flex-col" method="POST" action="/api/contact" data-contact-form novalidate>
+      <input
+        type="text"
+        name="_gotcha"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        class="sr-only"
+      />
       <div class="contact-field" data-field>
         <label class="contact-label" for={nameId}>
           <span>Your name</span>

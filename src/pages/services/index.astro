@@ -13,11 +13,36 @@ import ReelsSection from "../../components/services/ReelsSection.astro";
 import OfferingsTablet from "../../components/services/OfferingsTablet.astro";
 import CommandPalette from "../../components/services/CommandPalette.astro";
 import { SERVICE_CATEGORIES } from "../../data/services";
+import {
+  buildBreadcrumbSchema,
+  buildOfferCatalogSchema,
+  buildOrganizationSchema,
+  wrapSchemaGraph,
+} from "../../lib/seo-schema";
+
+const servicesSchema = wrapSchemaGraph([
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]),
+  buildOfferCatalogSchema(
+    "DecBricks Services",
+    SERVICE_CATEGORIES.flatMap((category) =>
+      category.services.map((service) => ({
+        name: service.title,
+        description: service.summary,
+        path: `/services/${category.slug}/${service.slug}`,
+      })),
+    ),
+  ),
+]);
 ---
 
 <Layout
   title="Services | DecBricks"
   description="Five practices run by small vetted pods: web software, mobile apps, AI automation, brand and product design, and growth acquisition with daily QA, security checks, and Compliance Assessments."
+  schema={servicesSchema}
 >
   <Nav />
   <main class="svc-page">

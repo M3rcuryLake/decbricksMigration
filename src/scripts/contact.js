@@ -74,8 +74,14 @@ function initForm(root) {
     }
   };
 
-  const onSubmit = (e) => {
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const defaultSubmitText = submitBtn?.textContent?.trim() || "Confirm";
+  let submitting = false;
+
+  const onSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+
     const valid = fields.map(validateField).every(Boolean);
     if (!valid) {
       form.querySelector('[data-field][data-invalid="true"] input')?.focus();
@@ -89,22 +95,62 @@ function initForm(root) {
     const notes = String(data.get("notes") || "").trim();
     const guests = String(data.get("guests") || "").trim();
     const ndaFirst = data.get("ndaFirst") === "yes";
+    const gotcha = String(data.get("_gotcha") || "").trim();
 
-    const bodyLines = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      guests ? `Collaborators: ${guests}` : "",
-      ndaFirst ? "NDA requested: Send me an NDA first." : "",
-      "",
-      notes || "Looking to discuss scope and availability.",
-    ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
-
-    const mailto = `mailto:hello@decbricks.com?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-    window.location.href = mailto;
-
+    submitting = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
     if (statusEl) {
-      statusEl.hidden = false;
-      statusEl.textContent = `Draft ready for ${name} (${email}). If your mail client did not open, send directly to hello@decbricks.com.`;
+      statusEl.hidden = true;
+      statusEl.textContent = "";
+    }
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          title: topic,
+          notes,
+          guests,
+          ndaFirst,
+          _gotcha: gotcha,
+        }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload?.error || "Unable to send inquiry right now. Email hello@decbricks.com.");
+      }
+
+      form.reset();
+      fields.forEach((f) => {
+        delete f.dataset.invalid;
+        f.querySelector("input, textarea")?.setAttribute("aria-invalid", "false");
+      });
+      if (guestRow) guestRow.hidden = true;
+      guestToggle?.setAttribute("aria-expanded", "false");
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = `Inquiry received for ${name} (${email}). We will follow up shortly.`;
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent =
+          err instanceof Error
+            ? err.message
+            : "Unable to send inquiry right now. Email hello@decbricks.com.";
+      }
+    } finally {
+      submitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultSubmitText;
+      }
     }
   };
 

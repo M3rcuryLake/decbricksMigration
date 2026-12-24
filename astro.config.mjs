@@ -7,6 +7,9 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: "https://decbricks.com",
   adapter: vercel(),
+  build: {
+    inlineStylesheets: "always",
+  },
   devToolbar: {
     enabled: false,
   },
@@ -17,6 +20,11 @@ export default defineConfig({
         access: 'secret',
         optional: true,
         startsWith: 'cal_',
+      }),
+      FORMSPARK_FORM_ID: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
       }),
     },
   },

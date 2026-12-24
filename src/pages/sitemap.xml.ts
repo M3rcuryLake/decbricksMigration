@@ -1,39 +1,21 @@
 import type { APIRoute } from "astro";
-import posts from "../data/journal.json";
-import { SERVICE_CATEGORIES } from "../data/services";
-import { GUIDES } from "../data/guides";
+import { SITE } from "../lib/sitemap";
 
-const SITE = "https://decbricks.com";
-const STATIC_PATHS = [
-  "/",
-  "/about",
-  "/contact",
-  "/community",
-  "/how-we-work",
-  "/privacy",
-  "/terms",
-  "/services",
+const SUB_SITEMAPS = [
+  "/sitemap-pages.xml",
+  "/sitemap-services.xml",
+  "/sitemap-guides.xml",
+  "/sitemap-journal.xml",
 ];
 
 export const GET: APIRoute = () => {
-  const paths = [
-    ...STATIC_PATHS,
-    ...SERVICE_CATEGORIES.flatMap((category) => [
-      `/services/${category.slug}`,
-      ...category.services.map(
-        (service) => `/services/${category.slug}/${service.slug}`,
-      ),
-    ]),
-    ...posts.map((post) => `/journal/${post.slug}`),
-    ...GUIDES.map((guide) => `/guides/${guide.slug}`),
-  ];
-
-  const urls = paths
-    .map((path) => `  <url><loc>${SITE}${path === "/" ? "/" : path}</loc></url>`)
-    .join("\n");
+  const today = new Date().toISOString().slice(0, 10);
+  const items = SUB_SITEMAPS.map(
+    (path) => `  <sitemap><loc>${SITE}${path}</loc><lastmod>${today}</lastmod></sitemap>`,
+  ).join("\n");
 
   return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</sitemapindex>\n`,
     {
       headers: { "Content-Type": "application/xml; charset=utf-8" },
     },

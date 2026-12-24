@@ -1,5 +1,5 @@
 :root {
-  --hero-font-display: "FG Futurist", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --hero-font-display: "FG Futurist", "FG Futurist Fallback", "Google Sans", ui-sans-serif, system-ui, sans-serif;
   --hero-font-sans: "Google Sans", ui-sans-serif, system-ui, sans-serif;
   --hero-ink: #242424;
   --hero-on-ink: #ffffff;

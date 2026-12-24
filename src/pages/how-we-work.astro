@@ -2,6 +2,12 @@
 import { Image } from "astro:assets";
 import "../styles/global.css";
 import "../styles/services-tokens.css";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  wrapSchemaGraph,
+} from "../lib/seo-schema";
 import "../styles/services.css";
 import "../styles/service-illustrations.css";
 import "../styles/masonry.css";
@@ -59,11 +65,21 @@ const governanceFaqs = GOVERNANCE_LEDGER.map((item) => ({
   question: item.title,
   answer: `${item.summary} ${item.body}`,
 }));
+
+const howWeWorkSchema = wrapSchemaGraph([
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "How we work", path: "/how-we-work" },
+  ]),
+  buildFaqSchema(governanceFaqs),
+]);
 ---
 
 <Layout
   title="How we work | DecBricks"
   description="Small pods of 2 to 5 vetted people led by one Executive PM. Daily staging QA, security review, Compliance Assessments, 10-item Evidence Packs, and full handover."
+  schema={howWeWorkSchema}
 >
   <Nav />
   <main class="svc-page">

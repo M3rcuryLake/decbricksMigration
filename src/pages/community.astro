@@ -8,6 +8,13 @@ import MetricPlate from "../components/MetricPlate.astro";
 import StackMarquee from "../components/StackMarquee.astro";
 import Wall, { type Testimonial } from "../components/Wall.astro";
 import { WALL_AVATARS } from "../lib/wall-avatars";
+import faqs from "../data/faqs.json";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  wrapSchemaGraph,
+} from "../lib/seo-schema";
 import Faqs from "../components/Faqs.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/text-reveal.css";
@@ -15,7 +22,7 @@ import "../styles/text-reveal.css";
 const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   {
     id: "c1",
-    quote: "Joining a three-person pod gave me ownership of real production features in week one. Instead of fixing minor styling tickets, I built the checkout flow and walked through every edge case with my Project Lead.",
+    quote: "In week one I was already building the checkout flow in a three-person pod, walking through edge cases directly with my project lead.",
     author: "Frontend contributor",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -23,7 +30,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c2",
-    quote: "Having a senior Project Lead on architecture and an Executive PM on client calls meant I rarely sat in status meetings. I could spend my evenings shipping features and still keep up with my other commitments.",
+    quote: "The PM handled client calls and our project lead handled architecture, so I barely sat in status meetings. I could ship features in the evenings around my other work.",
     author: "Full-stack developer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -31,7 +38,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c3",
-    quote: "Every pull request went through manual QA, security checks, and Compliance Assessments before merge. Watching how the review team caught session and validation issues taught me habits I still use on every repo.",
+    quote: "Every PR went through manual QA and security review before merge. Seeing how they caught session and validation bugs early changed how I write backend code.",
     author: "Backend contributor",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -39,7 +46,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c4",
-    quote: "Milestone pay and project bonuses were written down before kickoff, and my payout cleared right after QA approved the build. Having clear terms upfront made it easy to treat the product like my own.",
+    quote: "Milestone pay and bonuses were agreed before kickoff, and my payout cleared as soon as QA signed off on the build.",
     author: "Product designer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -47,7 +54,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c5",
-    quote: "The remote, project-based setup let me take on real client design work around my existing schedule. I only accepted sprints where the weekly hours actually fit, and the timeline stayed predictable.",
+    quote: "Since it's project-based, I only pick up sprints when the weekly hours fit my schedule. The timelines have been steady.",
     author: "UI/UX designer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -55,7 +62,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c6",
-    quote: "I wrapped up the sprint with a live product in my portfolio, cleaner Git habits, and teammates across three time zones who I still bounce technical questions off.",
+    quote: "Came out of the sprint with a live product in my portfolio, cleaner Git habits, and two teammates across different time zones I still message for feedback.",
     author: "Software engineer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -63,7 +70,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c7",
-    quote: "The interview focused on code I had already written rather than trivia. Once I joined the roster, I was paired with sharp peers from strong engineering and design backgrounds and trusted with real scope.",
+    quote: "The interview was based on code I had already written, no whiteboard trivia. Once I joined, I got paired with sharp peers and real scope from day one.",
     author: "Systems contributor",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -72,7 +79,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c8",
-    quote: "Our Executive PM handled scope changes, client updates, and scheduling. Whenever a requirement got fuzzy, it was cleared up in writing before anyone wrote a line of code.",
+    quote: "Whenever a requirement got vague, our PM sorted it out in writing with the client before anyone started coding.",
     author: "Platform developer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -81,7 +88,7 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
   },
   {
     id: "c9",
-    quote: "Two years into my career, I wanted production reps with real security and accessibility standards. Working inside a small pod gave me direct feedback on every PR without getting lost in a big agency.",
+    quote: "I wanted production reps with real accessibility and security checks, and working in a small pod meant getting direct feedback on every PR.",
     author: "Design engineer",
     sourceLabel: "remote client project",
     href: "#case-study",
@@ -89,11 +96,22 @@ const CONTRIBUTOR_REVIEWS: Testimonial[] = [
     itemClass: "max-tablet:hidden",
   },
 ];
+
+const communityFaqs = faqs.filter((c) => c.page === "community").flatMap((c) => c.items);
+const communitySchema = wrapSchemaGraph([
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Community", path: "/community" },
+  ]),
+  ...(communityFaqs.length ? [buildFaqSchema(communityFaqs)] : []),
+]);
 ---
 
 <Layout
   title="Community | DecBricks"
   description="Join 100+ vetted developers, designers, and growth specialists shipping remote client builds in pods of 2 to 5 people with milestone pay on QA approval."
+  schema={communitySchema}
 >
   <Nav />
   <main style="overflow-x: clip;">

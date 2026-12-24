@@ -124,7 +124,7 @@ export const POST: APIRoute = async ({ request }) => {
         contents,
         generationConfig: {
           temperature: 0.3,
-          maxOutputTokens: 450,
+          maxOutputTokens: 600,
         },
       }),
       signal: request.signal,

@@ -34,25 +34,42 @@ interface Props {
   service: ServiceItem;
 }
 
+import {
+  ORG_ID,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  wrapSchemaGraph,
+} from "../../../lib/seo-schema";
+import { SITE } from "../../../lib/sitemap";
+
 const { category, service } = Astro.props;
 const related = getRelatedServices(service);
 
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: service.title,
-  description: service.summary,
-  serviceType: category.title,
-  provider: {
-    "@type": "Organization",
-    name: "Decbricks LLP",
+const serviceSchema = wrapSchemaGraph([
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: category.shortTitle, path: `/services/${category.slug}` },
+    { name: service.shortTitle, path: `/services/${category.slug}/${service.slug}` },
+  ]),
+  {
+    "@type": "Service",
+    name: service.title,
+    description: service.summary,
+    serviceType: category.title,
+    url: `${SITE}/services/${category.slug}/${service.slug}`,
+    provider: { "@id": ORG_ID },
   },
-};
+  ...(service.faqs?.length ? [buildFaqSchema(service.faqs)] : []),
+]);
 ---
 
 <Layout
   title={`${service.title} — ${category.shortTitle} — Decbricks`}
   description={service.summary}
+  schema={serviceSchema}
 >
   <Nav />
   <main class="svc-page">
@@ -154,7 +171,6 @@ const serviceSchema = {
   </main>
 
   <CommandPalette />
-  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <script>
     import { initMasonry } from "../../../scripts/masonry.js";
 

@@ -12,6 +12,13 @@ import GuideAsciiTv from "../../components/guides/GuideAsciiTv.astro";
 import GuideRuler from "../../components/guides/GuideRuler.astro";
 import GuideBlocks from "../../components/guides/GuideBlocks.astro";
 import { GUIDES, type GuideDocument } from "../../data/guides";
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  wrapSchemaGraph,
+} from "../../lib/seo-schema";
 
 export function getStaticPaths() {
   return GUIDES.map((guide) => ({
@@ -29,27 +36,31 @@ const marginNotes = guide.chapters.filter((ch) => Boolean(ch.marginNote));
 const relatedGuides = guide.relatedSlugs
   .map((s) => GUIDES.find((g) => g.slug === s))
   .filter((g): g is GuideDocument => Boolean(g));
-const faqSchema = guide.faqs?.length
-  ? JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: guide.faqs.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
-    })
-  : null;
+const guideSchema = wrapSchemaGraph([
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/services" },
+    { name: guide.title, path: `/guides/${guide.slug}` },
+  ]),
+  buildArticleSchema({
+    type: "TechArticle",
+    headline: guide.title,
+    description: guide.summary,
+    path: `/guides/${guide.slug}`,
+    datePublished: guide.updated,
+    authorName: guide.author,
+  }),
+  ...(guide.faqs?.length ? [buildFaqSchema(guide.faqs)] : []),
+]);
 ---
 
 <Layout
   title={`${guide.title} | Guides | DecBricks`}
   description={guide.summary}
+  ogType="article"
+  schema={guideSchema}
 >
-  {faqSchema && <script type="application/ld+json" set:html={faqSchema} />}
   <Nav />
 
   <main class="gd-page">
