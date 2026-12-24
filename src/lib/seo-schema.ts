@@ -13,7 +13,7 @@ export interface FaqEntry {
 }
 
 export const ORG_ID = `${SITE}/#organization`;
-export const WEBSITE_ID = `${SITE}/#website`;
+const WEBSITE_ID = `${SITE}/#website`;
 
 export function buildOrganizationSchema(): SchemaNode {
   return {
