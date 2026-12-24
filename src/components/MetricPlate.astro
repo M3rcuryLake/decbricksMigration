@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import leadAvatar from "../assets/contributers/lead-avatar.webp";
+import abhilashAvatar from "../assets/team/abhilash-mahata.webp";
 
 const METRICS = [
   { value: "100+", label: "Vetted engineers, designers, and growth specialists." },
@@ -37,7 +37,7 @@ const METRICS = [
                   <div class="metric-plate-person">
                     <div class="metric-plate-avatar">
                       <Image
-                        src={leadAvatar}
+                        src={abhilashAvatar}
                         alt="Abhilash Mahata"
                         width={112}
                         height={112}
@@ -216,6 +216,7 @@ const METRICS = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 10%;
   }
 
   .metric-plate-person-meta {

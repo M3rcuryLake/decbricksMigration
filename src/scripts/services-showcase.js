@@ -36,11 +36,11 @@ export function initServicesShowcase(section) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mobileMq = window.matchMedia("(max-width: 991px)");
 
-  const T_RISE_END = 0.25;
-  const T_SWEEP_END = 0.62;
-  const T_TEXT_START = 0.54;
-  const T_TEXT_END = 0.84;
-  const T_LOGO_SHOW = 0.78;
+  const T_RISE_END = 0.18;
+  const T_SWEEP_END = 0.50;
+  const T_TEXT_START = 0.36;
+  const T_TEXT_END = 0.58;
+  const T_LOGO_SHOW = 0.54;
   let rafId = 0;
 
   function setLogoVisible(visible) {
@@ -97,9 +97,9 @@ export function initServicesShowcase(section) {
       return;
     }
 
-    // Stage 2 (0.25 -> 0.62): col2 & col3 exit up, slider1 sweeps -203% -> 0%
-    // Stage 2b (0.54 -> 0.84): once pic has cleared most of the left side, tablet fades & rises in slowly
-    // Stage 3 (0.84 -> 1.00): hold steady for reading & clicking
+    // Stage 2 (0.18 -> 0.50): col2 & col3 exit up, slider1 sweeps -203% -> 0%
+    // Stage 2b (0.36 -> 0.58): tablet fades & rises in earlier and faster
+    // Stage 3 (0.58 -> 1.00): hold steady for reading & clicking
     const sweepP = clamp01((progress - T_RISE_END) / (T_SWEEP_END - T_RISE_END));
 
     const col2ExitY = easeInOutCubic(clamp01(sweepP / 0.78)) * -100;
@@ -116,7 +116,7 @@ export function initServicesShowcase(section) {
       tablet.style.opacity = tabletP.toFixed(3);
       tablet.style.transform = `translate3d(0px, ${tabletY.toFixed(2)}px, 0px)`;
       tablet.style.pointerEvents = tabletP > 0.35 ? "auto" : "none";
-      if (!headingPlayed && tabletP > 0.15 && tabletHeading) {
+      if (!headingPlayed && tabletP > 0.08 && tabletHeading) {
         headingPlayed = true;
         cleanupHeadingIntro = initTextIntro(tabletHeading, 0);
       }

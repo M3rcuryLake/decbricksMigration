@@ -3,9 +3,9 @@ import { Image } from "astro:assets";
 import "../styles/contact.css";
 import ContactForm from "./ContactForm.astro";
 import MatrixBackdrop from "./MatrixBackdrop.astro";
-import avatar3 from "../assets/nav/avatar-3.webp";
-import avatar4 from "../assets/nav/avatar-4.webp";
-import { WALL_AVATARS } from "../lib/wall-avatars";
+import ankitAvatar from "../assets/team/ankit-mukherjee.webp";
+import khushalAvatar from "../assets/team/khushal-mittal.jpg";
+import sagarikaAvatar from "../assets/team/sagarika-mishra.jpg";
 
 const CHECK_ITEMS = [
   "Fixed-scope sprints or Audit-Ready Builds with Compliance Assessments",
@@ -58,25 +58,24 @@ const CHECK_ITEMS = [
       <div class="tts-avatars-row">
         <span class="tts-avatars" aria-hidden="true">
           <Image
-            src={avatar3}
+            src={ankitAvatar}
             alt=""
             width={36}
             height={36}
             decoding="async"
           />
           <Image
-            src={avatar4}
+            src={khushalAvatar}
             alt=""
             width={36}
             height={36}
             decoding="async"
           />
           <Image
-            src={WALL_AVATARS.ant}
+            src={sagarikaAvatar}
             alt=""
             width={36}
             height={36}
-            densities={[1, 2]}
             decoding="async"
           />
         </span>

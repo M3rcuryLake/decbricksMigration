@@ -1,9 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import "../styles/booking-scheduler.css";
-import rep1 from "../assets/contact/rep-1.webp";
-import rep2 from "../assets/contact/rep-2.webp";
-import rep3 from "../assets/contact/rep-3.webp";
+import ankitAvatar from "../assets/team/ankit-mukherjee.webp";
+import khushalAvatar from "../assets/team/khushal-mittal.jpg";
+import sagarikaAvatar from "../assets/team/sagarika-mishra.jpg";
 
 interface Props {
   title?: string;
@@ -21,19 +21,19 @@ const PHONE_CONTACTS = [
     name: "Ankit Mukherjee",
     role: "Executive Technical",
     phone: "+91 74786 49151",
-    avatar: rep1,
+    avatar: ankitAvatar,
   },
   {
     name: "Khushal Mittal",
     role: "Executive Officer",
     phone: "+91 99507 64003",
-    avatar: rep2,
+    avatar: khushalAvatar,
   },
   {
     name: "Sagarika Mishra",
     role: "Executive Operational",
     phone: "+91 82409 55746",
-    avatar: rep3,
+    avatar: sagarikaAvatar,
   },
 ];
 ---

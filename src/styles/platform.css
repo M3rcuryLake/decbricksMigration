@@ -190,6 +190,7 @@
   height: 100%;
   border-radius: 9999px;
   object-fit: cover;
+  object-position: 50% 10%;
 }
 
 .platform-agent-title {

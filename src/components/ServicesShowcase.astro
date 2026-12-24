@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import "../styles/faqs.css";
 import AsyncStyles from "./AsyncStyles.astro";
 import servicesShowcaseCssUrl from "../styles/services-showcase.css?url";
@@ -8,6 +8,13 @@ import piranesiColonne from "../assets/services-showcase/piranesi-colonne.webp";
 import decbricksLogo from "../assets/services-showcase/logo.svg";
 import escherHighLow from "../assets/services-showcase/escher-high-low.webp";
 import editorialAscii from "../assets/services-showcase/editorial-ascii-002.webp";
+
+const BLANK_PIXEL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const [escherAvif, editorialAvif, piranesiAvif] = await Promise.all([
+  getImage({ src: escherHighLow, width: 800, format: "avif", quality: 72 }),
+  getImage({ src: editorialAscii, width: 800, format: "avif", quality: 72 }),
+  getImage({ src: piranesiColonne, width: 800, format: "avif", quality: 72 }),
+]);
 ---
 
 <AsyncStyles hrefs={[servicesShowcaseCssUrl]} />
@@ -24,10 +31,16 @@ import editorialAscii from "../assets/services-showcase/editorial-ascii-002.webp
       <div class="experiment-wrapper pointer-events-off">
         <div class="big-img-wrapper">
           <div class="big-img-item _2" style="transform: translate3d(0%, 55vh, 0px);">
-            <Image src={escherHighLow} alt="" width={800} format="avif" quality={72} class="big-img" loading="eager" fetchpriority="low" decoding="async" />
+            <picture style="display:contents">
+              <source media="(min-width: 992px)" srcset={escherAvif.src} type="image/avif" />
+              <img src={BLANK_PIXEL} alt="" width={escherAvif.attributes.width} height={escherAvif.attributes.height} class="big-img" loading="eager" fetchpriority="low" decoding="async" />
+            </picture>
           </div>
           <div class="big-img-item _3" style="transform: translate3d(0%, 95vh, 0px);">
-            <Image src={editorialAscii} alt="" width={800} format="avif" quality={72} class="big-img" loading="eager" fetchpriority="low" decoding="async" />
+            <picture style="display:contents">
+              <source media="(min-width: 992px)" srcset={editorialAvif.src} type="image/avif" />
+              <img src={BLANK_PIXEL} alt="" width={editorialAvif.attributes.width} height={editorialAvif.attributes.height} class="big-img" loading="eager" fetchpriority="low" decoding="async" />
+            </picture>
           </div>
         </div>
       </div>
@@ -93,17 +106,19 @@ import editorialAscii from "../assets/services-showcase/editorial-ascii-002.webp
 
       <div class="photo-slider-anim" style="transform: translate3d(-203%, 0vh, 0px);">
         <div id="big-photo-1" class="img-slider-item _1">
-          <Image
-            src={piranesiColonne}
-            alt="Classical architectural engraving"
-            width={800}
-            format="avif"
-            quality={72}
-            class="big-scroll-img _1"
-            loading="eager"
-            fetchpriority="low"
-            decoding="async"
-          />
+          <picture style="display:contents">
+            <source media="(min-width: 992px)" srcset={piranesiAvif.src} type="image/avif" />
+            <img
+              src={BLANK_PIXEL}
+              alt="Classical architectural engraving"
+              width={piranesiAvif.attributes.width}
+              height={piranesiAvif.attributes.height}
+              class="big-scroll-img _1"
+              loading="eager"
+              fetchpriority="low"
+              decoding="async"
+            />
+          </picture>
           <div class="showcase-photo-logo-wrap" data-showcase-photo-logo data-visible="false" aria-hidden="true">
             <img src={decbricksLogo.src} alt="" width="600" height="136" class="showcase-photo-logo" loading="lazy" decoding="async" />
           </div>
