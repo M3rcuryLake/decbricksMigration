@@ -479,7 +479,7 @@ body.journal-drawer-open {
 }
 
 .journalDrawer__panel:before {
-  background-image: url("/assets/journal/img/cardbox.webp");
+  background-image: url("../assets/journal/img/cardbox.webp");
   background-position: 0 0;
   background-repeat: repeat-y;
   background-size: 100%;
@@ -487,7 +487,7 @@ body.journal-drawer-open {
 }
 
 .journalDrawer__panel:after {
-  background-image: url("/assets/journal/img/paper.webp");
+  background-image: url("../assets/journal/img/paper.webp");
   background-repeat: repeat;
   background-size: 200px 200px;
   opacity: 0.5;
