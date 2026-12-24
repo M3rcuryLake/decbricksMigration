@@ -19,7 +19,7 @@ import yellowLemonSticker from "../assets/faq-stickers/sticker-yellow-lemon.webp
 import limeSticker from "../assets/faq-stickers/sticker-lime.webp";
 import fishinJoesSticker from "../assets/faq-stickers/sticker-fishin-joes.webp";
 
-export interface FaqStickerItem {
+interface FaqStickerItem {
   src: string;
   width: number;
   height: number;

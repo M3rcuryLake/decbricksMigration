@@ -19,7 +19,7 @@ const resolvedPosts = await Promise.all(
         const filename = post.thumb.split("/").pop() || "";
         const meta = thumbMetaByName[filename];
         if (!meta) return { ...post, thumbMeta: null as ImageMetadata | null };
-        const optimized = await getImage({ src: meta, width: 560, format: "avif", quality: 75 });
+        const optimized = await getImage({ src: meta, width: 560, format: "webp", quality: 82 });
         return { ...post, thumb: optimized.src, thumbMeta: meta };
     }),
 );
@@ -208,8 +208,8 @@ const initialPost = initialSlug
                                         alt={initialNextPost.title}
                                         width={560}
                                         height={720}
-                                        format="avif"
-                                        quality={75}
+                                        format="webp"
+                                        quality={82}
                                         loading="lazy"
                                         decoding="async"
                                         data-next-img
