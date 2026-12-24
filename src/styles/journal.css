@@ -99,7 +99,7 @@
 }
 
 .journal-section .opacity__50 {
-  opacity: 0.5;
+  opacity: 0.72;
 }
 
 .journal-section .monospace {
@@ -241,7 +241,7 @@
 }
 
 .journal-section .journal__list--desc {
-  opacity: 0.6;
+  opacity: 0.72;
   width: 35%;
 }
 
