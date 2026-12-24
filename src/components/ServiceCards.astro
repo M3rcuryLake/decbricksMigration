@@ -1,7 +1,8 @@
 ---
-import "../styles/reflective-card.css";
-import "../styles/service-cards.css";
-import "../styles/service-carousel.css";
+import AsyncStyles from "./AsyncStyles.astro";
+import reflectiveCardCssUrl from "../styles/reflective-card.css?url";
+import serviceCardsCssUrl from "../styles/service-cards.css?url";
+import serviceCarouselCssUrl from "../styles/service-carousel.css?url";
 
 const CARDS = [
     {
@@ -107,6 +108,7 @@ const CARDS = [
 ];
 ---
 
+<AsyncStyles hrefs={[reflectiveCardCssUrl, serviceCardsCssUrl, serviceCarouselCssUrl]} />
 <div class="service-cards-wrapper" data-service-cards>
     <div class="title-container">
         <h2 class="main-title">
@@ -249,8 +251,9 @@ const CARDS = [
 </div>
 
 <script>
+    import { deferOnVisible } from "../lib/defer-init";
     import { initServiceCards } from "../scripts/service-cards.js";
     document.querySelectorAll("[data-service-cards]").forEach((el) => {
-        initServiceCards(el);
+        deferOnVisible(el, (target) => initServiceCards(target));
     });
 </script>

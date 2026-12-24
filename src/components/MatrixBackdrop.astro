@@ -8,8 +8,9 @@ import "../styles/hero-matrix-bg.css";
 </div>
 
 <script>
+  import { deferInit } from "../lib/defer-init";
   import { initHeroMatrixBg } from "../scripts/hero-matrix-bg.js";
   document.querySelectorAll("[data-hero-matrix-bg]").forEach((el) => {
-    initHeroMatrixBg(el);
+    deferInit(() => initHeroMatrixBg(el), 120);
   });
 </script>

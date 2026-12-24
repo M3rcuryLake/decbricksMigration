@@ -15,8 +15,9 @@ import Contact from "./Contact.astro";
 import Footer from "./Footer.astro";
 import "../styles/hero-layout.css";
 import "../styles/text-reveal.css";
-import "../styles/grid-cursor.css";
-import "../styles/section-transition.css";
+import AsyncStyles from "./AsyncStyles.astro";
+import gridCursorCssUrl from "../styles/grid-cursor.css?url";
+import sectionTransitionCssUrl from "../styles/section-transition.css?url";
 import faqs from "../data/faqs.json";
 import posts from "../data/journal.json";
 import {
@@ -69,6 +70,7 @@ const schema = activePost
   ogType={activePost ? "article" : "website"}
   schema={schema}
 >
+  <AsyncStyles hrefs={[gridCursorCssUrl, sectionTransitionCssUrl]} />
   <Nav />
   <main class="hero-stage">
     <Hero />
@@ -98,18 +100,25 @@ const schema = activePost
 </Layout>
 
 <script>
+  import { deferInit } from "../lib/defer-init";
   import { initTextReveal } from "../scripts/text-reveal.js";
   import { initGridCursor } from "../scripts/grid-cursor.js";
   import { initSectionTransition } from "../scripts/section-transition.js";
 
-  initTextReveal(document);
-  const cleanupSectionTransition = initSectionTransition(document);
-  window.addEventListener("pagehide", cleanupSectionTransition, { once: true });
-  const gridCursorEl = document.querySelector(".grid-cursor");
-  if (gridCursorEl instanceof HTMLElement) {
-    initGridCursor(gridCursorEl, {
-      activeSelector: ".journal-section, .faqs-section:not(.services-showcase-tablet)",
-      disabledSelector: ".services-showcase-tablet, .journalDrawer, .cursor_disabled, .hover_effect, .button",
-    });
-  }
+  deferInit(() => {
+    initTextReveal(document);
+    const cleanupSectionTransition = initSectionTransition(document);
+    const gridCursorEl = document.querySelector(".grid-cursor");
+    const cleanupGridCursor =
+      gridCursorEl instanceof HTMLElement
+        ? initGridCursor(gridCursorEl, {
+            activeSelector: ".journal-section, .faqs-section:not(.services-showcase-tablet)",
+            disabledSelector: ".services-showcase-tablet, .journalDrawer, .cursor_disabled, .hover_effect, .button",
+          })
+        : undefined;
+    return () => {
+      cleanupSectionTransition?.();
+      cleanupGridCursor?.();
+    };
+  });
 </script>

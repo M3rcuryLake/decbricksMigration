@@ -46,8 +46,8 @@ async function buildAssets(): Promise<CollageAsset[]> {
         const optimized = await getImage({
           src: image,
           width: STILL_WIDTH,
-          format: "webp",
-          quality: 80,
+          format: "avif",
+          quality: 72,
         });
         return {
           path,

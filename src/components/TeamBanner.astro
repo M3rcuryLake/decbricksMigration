@@ -113,7 +113,8 @@ const isLanding = variant === "landing";
             alt=""
             width={140}
             densities={[1, 2, 3]}
-            quality={95}
+            format="avif"
+            quality={85}
             class="about-polar-logo"
             loading={isLanding ? "lazy" : "eager"}
             decoding="async"
@@ -137,6 +138,8 @@ const isLanding = variant === "landing";
                       alt=""
                       width={96}
                       height={96}
+                      format="avif"
+                      quality={80}
                       class="platform-orb-canvas"
                       loading="lazy"
                       decoding="async"
@@ -147,16 +150,14 @@ const isLanding = variant === "landing";
                 <div class="platform-agent-body">
                   <div class="platform-turn" data-shown="true">
                     <p class="platform-user-msg">
-                      Can you get us ready for an enterprise security review?
+                      Buyer wants a security check before signing. Are we good?
                     </p>
                   </div>
                   <div class="platform-turn" data-shown="true">
                     <div class="platform-agent-text">
                       <p>
-                        Your auditor handles the certificate. We build to SOC 2,
-                        HIPAA, GDPR, DPDP, and ISO 27001 controls from week one
-                        and hand over a 10-item Evidence Pack so questionnaires
-                        take days.
+                        Yeah, sending the evidence pack today with our scan logs
+                        and data flows. Your auditor handles the formal cert.
                       </p>
                     </div>
                   </div>

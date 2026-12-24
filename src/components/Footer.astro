@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import "../styles/footer.css";
+import AsyncStyles from "./AsyncStyles.astro";
+import footerCssUrl from "../styles/footer.css?url";
 import footerLogo from "../assets/footer/logo-wordmark.svg";
 import openaiMark from "../assets/hero/openai.svg";
 import claudeMark from "../assets/hero/claude.svg";
@@ -29,28 +30,28 @@ const askAiPrompt = encodeURIComponent(
 const ASK_AI_LINKS = [
     {
         assistant: "chatgpt",
-        label: "Open in ChatGPT",
+        label: "Ask ChatGPT",
         href: `https://chatgpt.com/?hints=search&q=${askAiPrompt}`,
         mark: openaiMark.src,
         markSize: "140%",
     },
     {
         assistant: "claude",
-        label: "Open in Claude",
+        label: "Ask Claude",
         href: `https://claude.ai/new?q=${askAiPrompt}`,
         mark: claudeMark.src,
         markSize: "90%",
     },
     {
         assistant: "perplexity",
-        label: "Open in Perplexity",
+        label: "Ask Perplexity",
         href: `https://www.perplexity.ai/search?q=${askAiPrompt}`,
         mark: perplexityMark.src,
         markSize: "110%",
     },
     {
         assistant: "grok",
-        label: "Open in Grok",
+        label: "Ask Grok",
         href: `https://grok.com/?q=${askAiPrompt}`,
         mark: grokMark.src,
         markSize: "125%",
@@ -108,13 +109,13 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     {
         groups: [
             {
-                title: "PMO, QA & Security",
+                title: "Delivery & QA",
                 links: [
-                    { label: "In-house PMO", href: "/#services" },
-                    { label: "In-house QA team", href: "/#services" },
-                    { label: "Effective surface review", href: "/#services" },
+                    { label: "Executive PM", href: "/#services" },
+                    { label: "Manual QA", href: "/#services" },
+                    { label: "Pre-delivery security", href: "/#services" },
                     { label: "Security in architecture", href: "/#services" },
-                    { label: "Continuous security", href: "/#services" },
+                    { label: "WCAG 2.2 checks", href: "/#services" },
                     { label: "Compliance mapping", href: "/#faq" },
                     { label: "Threat modeling", href: "/#faq" },
                 ],
@@ -158,6 +159,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
 ];
 ---
 
+<AsyncStyles hrefs={[footerCssUrl]} />
 <footer
     data-footer
     class="relative mt-12 overflow-hidden bg-hp-text text-sm leading-normal font-normal text-white/60 dark:bg-[#161616] [&_a]:text-inherit [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:text-white [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0"
@@ -181,9 +183,9 @@ const FOOTER_COLUMNS: FooterColumn[] = [
                 />
 
                 <p class="m-0 max-w-[300px] text-pretty leading-[1.5]">
-                    A Growth, Strategy and Development community of 100+
-                    professionals building secure products and growth engines
-                    from first MVP to enterprise scale.
+                    Small vetted pods of 2–5 engineers, designers, and growth
+                    specialists led by one Executive PM. Daily QA, security
+                    review, and 100% ownership on handover.
                 </p>
 
                 <ul aria-label="Social" class="flex flex-wrap gap-1.5">
@@ -275,7 +277,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
                 </ul>
 
                 <div class="grid gap-2">
-                    <p class="m-0 font-medium text-white">Ask AI about Decbricks</p>
+                    <p class="m-0 font-medium text-white">Ask AI about DecBricks</p>
                     <ul aria-label="Ask AI about Decbricks" class="m-0 list-none p-0 grid gap-2.5">
                         {ASK_AI_LINKS.map((item) => (
                             <li>
@@ -353,7 +355,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
                     >
                         Ankit Mukherjee
                     </a>
-                    , &amp;{" "}
+                    , and{" "}
                     <a
                         href="https://decbricks.com/"
                         rel="noopener noreferrer"

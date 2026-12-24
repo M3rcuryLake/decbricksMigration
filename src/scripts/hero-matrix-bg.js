@@ -160,8 +160,9 @@ export function initHeroMatrixBg(container) {
 
   const resize = () => {
     updateRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = Math.max(1, Math.round(cachedRect.width));
+    const rawW = Math.max(1, Math.round(cachedRect.width));
+    const dpr = rawW < 700 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    width = rawW;
     height = Math.max(1, Math.round(cachedRect.height));
     cellSize = width < 700 ? 12 : 14;
     if (!atlas || atlasSize !== cellSize || atlasDpr !== dpr) {
@@ -381,10 +382,14 @@ export function initHeroMatrixBg(container) {
     }
   };
 
+  let lastRenderMs = -1e9;
   const loop = (nowMs) => {
     rafId = 0;
     if (!isVisible) return;
-    render(nowMs);
+    if (width >= 700 || nowMs - lastRenderMs >= 32) {
+      lastRenderMs = nowMs;
+      render(nowMs);
+    }
     rafId = requestAnimationFrame(loop);
   };
 

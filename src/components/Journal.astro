@@ -1,7 +1,8 @@
 ---
 import { Image, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import "../styles/journal.css";
+import AsyncStyles from "./AsyncStyles.astro";
+import journalCssUrl from "../styles/journal.css?url";
 import posts from "../data/journal.json";
 
 const thumbModules = import.meta.glob<{ default: ImageMetadata }>(
@@ -18,7 +19,7 @@ const resolvedPosts = await Promise.all(
         const filename = post.thumb.split("/").pop() || "";
         const meta = thumbMetaByName[filename];
         if (!meta) return { ...post, thumbMeta: null as ImageMetadata | null };
-        const optimized = await getImage({ src: meta, width: 560, format: "webp", quality: 82 });
+        const optimized = await getImage({ src: meta, width: 560, format: "avif", quality: 75 });
         return { ...post, thumb: optimized.src, thumbMeta: meta };
     }),
 );
@@ -38,6 +39,7 @@ const initialPost = initialSlug
     : undefined;
 ---
 
+<AsyncStyles hrefs={[journalCssUrl]} />
 <section
     class="section section__grey journal-section"
     aria-label="Journal"
@@ -206,6 +208,8 @@ const initialPost = initialSlug
                                         alt={initialNextPost.title}
                                         width={560}
                                         height={720}
+                                        format="avif"
+                                        quality={75}
                                         loading="lazy"
                                         decoding="async"
                                         data-next-img
@@ -232,10 +236,15 @@ const initialPost = initialSlug
 </section>
 
 <script>
+    import { deferOnVisible } from "../lib/defer-init";
     import { initJournal } from "../scripts/journal.js";
 
-    const journalSection = document.querySelector(".journal-section");
+    const journalSection = document.querySelector(".journal-section") as HTMLElement | null;
     if (journalSection) {
-        initJournal(journalSection);
+        if (journalSection.dataset.initialSlug) {
+            initJournal(journalSection);
+        } else {
+            deferOnVisible(journalSection, (target) => initJournal(target));
+        }
     }
 </script>

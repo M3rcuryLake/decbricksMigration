@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import "../styles/logo-loop.css";
+import AsyncStyles from "./AsyncStyles.astro";
+import logoLoopCssUrl from "../styles/logo-loop.css?url";
 import chargebeeLogo from "../assets/logo-loop/chargebee.webp";
 import eyLogo from "../assets/logo-loop/ey.webp";
 import findternLogo from "../assets/logo-loop/findtern.webp";
@@ -28,6 +29,8 @@ const PARTNER_LOGOS = [
 ];
 ---
 
+<AsyncStyles hrefs={[logoLoopCssUrl]} />
+
 <section class="logo-loop-section w-full" aria-label="Teams">
   <div class="logo-loop-inner">
     <p class="logo-loop-kicker">Teams our contributors have shipped with</p>
@@ -53,6 +56,8 @@ const PARTNER_LOGOS = [
                   src={logo.src}
                   alt={logo.name}
                   title={logo.name}
+                  format="avif"
+                  quality={80}
                   loading="lazy"
                   decoding="async"
                   draggable="false"
@@ -67,8 +72,9 @@ const PARTNER_LOGOS = [
 </section>
 
 <script>
+  import { deferOnVisible } from "../lib/defer-init";
   import { initLogoLoop } from "../scripts/logo-loop.js";
   document.querySelectorAll("[data-logo-loop]").forEach((el) => {
-    initLogoLoop(el);
+    deferOnVisible(el, (target) => initLogoLoop(target));
   });
 </script>

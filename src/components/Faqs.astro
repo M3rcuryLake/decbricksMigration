@@ -36,6 +36,8 @@ const fmtNum = (n: number) => String(n + 1).padStart(3, "0");
             src={s.src}
             alt=""
             width={s.width}
+            format="avif"
+            quality={75}
             class:list={["faq-sticker", s.cls]}
             data-paper-color={s.paperColor}
             loading="lazy"
@@ -79,13 +81,14 @@ const fmtNum = (n: number) => String(n + 1).padStart(3, "0");
 </section>
 
 <script>
+  import { deferOnVisible } from "../lib/defer-init";
   import { initFaqs } from "../scripts/faqs.js";
   import { initFaqStickers } from "../scripts/faq-stickers.js";
 
   document.querySelectorAll(".faqs-section").forEach((el) => {
-    initFaqs(el);
+    deferOnVisible(el, (target) => {
+      initFaqs(target);
+      return initFaqStickers();
+    });
   });
-
-  const cleanupStickers = initFaqStickers();
-  window.addEventListener("pagehide", cleanupStickers, { once: true });
 </script>

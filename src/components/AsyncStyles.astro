@@ -1,0 +1,15 @@
+---
+interface Props {
+  hrefs: string[];
+}
+
+const { hrefs } = Astro.props;
+const tags = hrefs
+  .map(
+    (href) =>
+      `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="${href}" /></noscript>`,
+  )
+  .join("");
+---
+
+<Fragment set:html={tags} />

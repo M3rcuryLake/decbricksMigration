@@ -1,5 +1,6 @@
 ---
-import "../styles/contact.css";
+import AsyncStyles from "./AsyncStyles.astro";
+import contactCssUrl from "../styles/contact.css?url";
 import ContactForm from "./ContactForm.astro";
 
 interface Props {
@@ -17,6 +18,7 @@ const {
 } = Astro.props;
 ---
 
+<AsyncStyles hrefs={[contactCssUrl]} />
 <section
     class="page-measure section-y group/section"
     aria-label="Contact"
@@ -100,10 +102,8 @@ const {
 </section>
 
 <script>
+    import { deferOnVisible } from "../lib/defer-init";
     import { initContact } from "../scripts/contact.js";
 
-    const contactEl = document.querySelector("[data-contact-section]");
-    if (contactEl) {
-        initContact(contactEl);
-    }
+    deferOnVisible("[data-contact-section]", (contactEl) => initContact(contactEl));
 </script>

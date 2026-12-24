@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import "../styles/about-content.css";
+import AsyncStyles from "./AsyncStyles.astro";
+import aboutContentCssUrl from "../styles/about-content.css?url";
 import { getCollageAssets, getCollageBadges } from "../lib/collage-assets";
 import glowBg from "../assets/about/showcase/glow-bg.webp";
 
@@ -74,6 +75,7 @@ const columns = baseColumns.map((col) => ({
 }));
 ---
 
+<AsyncStyles hrefs={[aboutContentCssUrl]} />
 <section class="about-content-wrap" aria-label="How we work">
   <div class="about-content">
     <div
@@ -91,6 +93,8 @@ const columns = baseColumns.map((col) => ({
         alt=""
         class="about-collage-glow"
         width={1200}
+        format="avif"
+        quality={72}
         loading="lazy"
         decoding="async"
         format="webp"
@@ -194,9 +198,10 @@ const columns = baseColumns.map((col) => ({
 </section>
 
 <script>
+  import { deferOnVisible } from "../lib/defer-init";
   import { initCollageShuffle } from "../scripts/collage-shuffle.js";
 
   document.querySelectorAll("[data-collage]").forEach((el) => {
-    initCollageShuffle(el);
+    deferOnVisible(el, (target) => initCollageShuffle(target));
   });
 </script>

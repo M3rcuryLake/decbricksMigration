@@ -1,8 +1,10 @@
 ---
-import "../styles/section-transition.css";
+import AsyncStyles from "./AsyncStyles.astro";
+import sectionTransitionCssUrl from "../styles/section-transition.css?url";
 import ServiceCards from "./ServiceCards.astro";
 ---
 
+<AsyncStyles hrefs={[sectionTransitionCssUrl]} />
 <section class="showcase-scroll-runway w-full" aria-label="What we deliver" id="services-mobile">
   <div class="showcase-sticky h-svh w-full p-4 sm:p-6 md:p-4">
     <div class="relative flex h-full w-full flex-col justify-center overflow-hidden rounded-3xl bg-[#151518] px-4 pt-20 pb-4 sm:p-6 md:px-4 md:py-8">

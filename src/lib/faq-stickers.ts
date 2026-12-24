@@ -62,7 +62,7 @@ export function getFaqStickerPoolJson(): Promise<string> {
   if (!cachedPoolJson) {
     cachedPoolJson = Promise.all(
       RAW_STICKERS.map(async (item): Promise<FaqStickerItem> => {
-        const img = await getImage({ src: item.src, width: item.width, format: "webp" });
+        const img = await getImage({ src: item.src, width: item.width, format: "avif", quality: 75 });
         return {
           src: img.src,
           width: Number(img.attributes.width) || item.width,
