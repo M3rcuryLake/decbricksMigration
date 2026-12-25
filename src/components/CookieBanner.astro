@@ -1,0 +1,245 @@
+---
+interface Props {
+  privacyHref?: string;
+}
+
+const { privacyHref = "/privacy" } = Astro.props;
+---
+
+<aside
+  id="cookie-banner"
+  class="cookie-banner"
+  role="dialog"
+  aria-label="Cookie preferences"
+  aria-describedby="cookie-banner-desc"
+  hidden
+>
+  <div class="cookie-banner-inner">
+    <p class="cookie-banner-title">Cookies</p>
+    <p id="cookie-banner-desc" class="cookie-banner-desc">
+      We use essential cookies to keep the site working, and optional analytics
+      cookies to measure traffic. Read our{" "}
+      <a href={privacyHref} class="cookie-banner-link">privacy policy</a>.
+    </p>
+    <div class="cookie-banner-actions">
+      <button
+        type="button"
+        class="cookie-btn cookie-btn--secondary"
+        data-cookie-choice="functional"
+      >
+        Functional only
+      </button>
+      <button
+        type="button"
+        class="cookie-btn cookie-btn--primary"
+        data-cookie-choice="all"
+      >
+        Accept all
+      </button>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1200;
+    width: min(368px, calc(100vw - 40px));
+    background: #141416;
+    color: #f2f2f2;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
+    font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .cookie-banner[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cookie-banner[hidden] {
+    display: none;
+  }
+
+  .cookie-banner-inner {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cookie-banner-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #f2f2f2;
+  }
+
+  .cookie-banner-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.48;
+    color: #a3a3a3;
+  }
+
+  .cookie-banner-link {
+    color: #e5e5e5;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .cookie-banner-link:hover {
+    color: #ffffff;
+  }
+
+  .cookie-banner-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .cookie-btn {
+    appearance: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .cookie-btn:focus-visible {
+    outline: 2px solid #f2f2f2;
+    outline-offset: 2px;
+  }
+
+  .cookie-btn--primary {
+    background: #f2f2f2;
+    color: #0f0f0f;
+    border: 1px solid #f2f2f2;
+  }
+
+  .cookie-btn--primary:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .cookie-btn--secondary {
+    background: transparent;
+    color: #e5e5e5;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .cookie-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+  }
+
+  @media (max-width: 640px) {
+    .cookie-banner {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: auto;
+      border-radius: 12px;
+    }
+
+    .cookie-banner-inner {
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    }
+
+    .cookie-banner-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cookie-btn {
+      width: 100%;
+      text-align: center;
+      padding: 10px 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-banner,
+    .cookie-btn {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = "db_cookie_consent";
+  const banner = document.getElementById("cookie-banner");
+
+  function readConsent(): string | null {
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function persistConsent(choice: "all" | "functional") {
+    try {
+      localStorage.setItem(STORAGE_KEY, choice);
+    } catch {
+      // Storage may be blocked in private contexts.
+    }
+    document.cookie = `${STORAGE_KEY}=${choice}; Path=/; Max-Age=31536000; SameSite=Lax`;
+
+    const granted = choice === "all" ? "granted" : "denied";
+    const w = window as unknown as {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: Record<string, unknown>[];
+    };
+    w.gtag?.("consent", "update", {
+      analytics_storage: granted,
+      ad_storage: granted,
+      ad_user_data: granted,
+      ad_personalization: granted,
+    });
+    w.dataLayer?.push({
+      event: "cookie_consent_update",
+      consent_level: choice,
+    });
+  }
+
+  if (banner && !readConsent()) {
+    banner.hidden = false;
+    requestAnimationFrame(() => {
+      banner.setAttribute("data-visible", "true");
+    });
+
+    const onClick = (e: Event) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+        "[data-cookie-choice]"
+      );
+      if (!target) return;
+      const choice = target.dataset.cookieChoice;
+      if (choice !== "all" && choice !== "functional") return;
+      persistConsent(choice);
+      banner.removeAttribute("data-visible");
+      banner.hidden = true;
+    };
+
+    banner.addEventListener("click", onClick);
+    window.addEventListener(
+      "pagehide",
+      () => banner.removeEventListener("click", onClick),
+      { once: true }
+    );
+  }
+</script>

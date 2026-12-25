@@ -26,6 +26,12 @@ export default defineConfig({
         access: 'secret',
         optional: true,
       }),
+      PUBLIC_GTM_ID: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+        startsWith: 'GTM-',
+      }),
     },
   },
   vite: {
